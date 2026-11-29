@@ -152,11 +152,11 @@ Alle Einträge im Browser, Kamera, Mikrofon und was der Server sieht: Ist das si
 # Experimente, leicht erklärt
 
 Adresse: __BASIS__/experimente
-Bereich: Experimente. Stand: 2026-11-27.
+Bereich: Experimente. Stand: 2026-11-29.
 
 Kurz gesagt: Eine KI lernt aus Beispielen, nicht aus Regeln. Zum Verstehen hilft Ausprobieren mehr als Lesen. Antworten einer KI prüfst du nach.
 
-Probiere aus, wie KI arbeitet. Alle Experimente laufen ohne Kamera und ohne Mikrofon.
+Probiere aus, wie KI arbeitet. Zwei Gruppen: Sprache, Daten und Agenten sowie Sehen und Hören.
 
 ## So gehst du vor
 

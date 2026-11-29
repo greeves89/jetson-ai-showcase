@@ -1,7 +1,13 @@
-/* Seite "Experimente, leicht erklärt": Raster der Labore ohne Kamera und Mikrofon. Die Liste INHALT.experimente steht hier einmal
+/* Seite "Experimente, leicht erklärt": Raster aller Labore in zwei Gruppen ("denken" und "sinne"). Die Liste INHALT.experimente steht hier einmal
    und wird von der Seite selbst und vom Start der Rolle "Schule" (app.js, experimenteRaster) benutzt.
-   Felder je Eintrag: id (vorhandene Seite), titel, satz (ein Satz in einfacher Sprache), symbol (lucide), hinweis (optional, kurzer Zusatz). */
+   Felder je Eintrag: id (vorhandene Seite), titel, satz (ein Satz in einfacher Sprache), symbol (lucide), hinweis (optional, kurzer Zusatz),
+   gruppe ("sinne" für Labore mit Kamera oder Mikrofon, sonst "denken"). Der Start der Rolle "Schule" zeigt nur die Gruppe "denken". */
 (function () {
+
+INHALT.experimentGruppen = [
+  {id: "denken", h: "Sprache, Daten und Agenten", symbol: "brain", satz: "Fragen stellen, Punkte sortieren, Netze bauen: alles direkt im Browser."},
+  {id: "sinne", h: "Sehen und Hören", symbol: "scan-eye", satz: "Der Rechner wertet Bild und Ton aus. Kamera und Mikrofon starten erst, wenn du zustimmst."},
+];
 
 INHALT.experimente = [
   {id: "ml", titel: "Punkte-Labor", symbol: "chart-scatter", satz: "Setze bunte Punkte und sieh, wie der Computer neue Punkte einsortiert."},
@@ -18,13 +24,22 @@ INHALT.experimente = [
   {id: "agent", titel: "Agent mit Werkzeugen", symbol: "wrench", satz: "Ein Sprachmodell wählt selbst ein Werkzeug und rechnet damit. Du siehst jeden Schritt."},
   {id: "agenten-planung", titel: "Agenten-Spiel", symbol: "route", satz: "Plane die Schritte eines Agenten und sieh, wo er scheitert."},
   {id: "klassenmodus", titel: "Klassenmodus", symbol: "users", satz: "Eine Lehrkraft startet eine Frage, die Klasse antwortet anonym, die Wand zeigt das Ergebnis.", hinweis: "Für Lehrkräfte"},
+  {id: "koerperhaltung", titel: "Körperhaltung", symbol: "person-standing", satz: "Der Rechner zeichnet ein Skelett in dein Bild und zählt Kniebeugen.", gruppe: "sinne"},
+  {id: "fingeralphabet", titel: "Fingeralphabet", symbol: "hand", satz: "Zeige einen Buchstaben mit der Hand und sieh, was der Rechner erkennt.", gruppe: "sinne"},
+  {id: "text-lesen", titel: "Text auf Papier", symbol: "file-text", satz: "Halte ein Blatt ins Bild und lass den Text lesen, mit Warnung bei unsicheren Wörtern.", gruppe: "sinne"},
+  {id: "bild-schuetzen", titel: "Bild schützen", symbol: "shield-check", satz: "Hintergrund freistellen und Gesichter verpixeln: Datenschutz zum Anfassen.", gruppe: "sinne"},
+  {id: "hand-gesicht", titel: "Hände und Gesichter", symbol: "scan-face", satz: "Handpunkte, Gesten und Gesichtsausdruck im selben Bild.", gruppe: "sinne"},
+  {id: "objekt", titel: "Objekterkennung", symbol: "box", satz: "Der Rechner benennt, was er sieht, und markiert es mit einem Rahmen.", gruppe: "sinne"},
+  {id: "anlernen", titel: "Selbst anlernen", symbol: "focus", satz: "Zeige Beispiele und bring dem Rechner einen Gegenstand bei.", gruppe: "sinne"},
+  {id: "gesicht", titel: "Gesichtserkennung", symbol: "eye", satz: "Der Rechner findet Gesichter. Was er dabei kann und was nicht, siehst du selbst.", gruppe: "sinne"},
+  {id: "whisper", titel: "Sprache zu Text", symbol: "mic", satz: "Sprich einen Satz und sieh, wie der Rechner ihn aufschreibt.", gruppe: "sinne"},
 ];
 
 INHALT.registriere({
   seiten: {
     experimente: {
       nav: "Experimente", typ: "lektion", gruppe: "Experimente", titel: "Experimente, leicht erklärt", symbol: "flask-conical",
-      kurz: "Probiere aus, wie KI arbeitet. Alle Experimente laufen ohne Kamera und ohne Mikrofon.",
+      kurz: "Probiere aus, wie KI arbeitet. Zwei Gruppen: Sprache, Daten und Agenten sowie Sehen und Hören.",
       experimente: true,
       lernziele: ["Du kannst ein Experiment aussuchen und selbst ausprobieren.", "Du kannst mit eigenen Worten sagen, was dabei passiert ist."],
       abschnitte: [

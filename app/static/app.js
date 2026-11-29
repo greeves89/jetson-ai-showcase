@@ -1732,11 +1732,23 @@
       titel: o.h || sd.nav || sd.titel, text: o.satz || ersterSatz(sd.kurz || "", 100),
       meta: zeitFeld(id, "", gel ? () => ", gelesen" : null), href: adresse(id, pfadQuery(o.pfad)), knopf: o.knopf || (gel ? "Noch einmal ansehen" : "Öffnen"), dataset: { seite: id } });
   }
-  /** Raster der Labore ohne Kamera (INHALT.experimente, content-experimente.js): Start der Rolle Schule und Seite "Experimente". */
-  function experimenteRaster(max) {
-    const liste = (INHALT.experimente || []).filter((e) => gibt(e.id)).slice(0, max || 99);
-    return h("div", { class: "karten karten-3 experimente" }, liste.map((e) => karte({ symbol: e.symbol, kicker: e.hinweis || "Ohne Kamera", titel: e.titel, text: e.satz,
+  /** Raster der Labore (INHALT.experimente, content-experimente.js). max begrenzt die Anzahl, gruppe wählt "denken" oder "sinne" (leer: alle).
+   *  Der Start der Rolle Schule zeigt nur die Gruppe "denken" (Labore ohne Kamera und Mikrofon), die Seite "Experimente" beide Gruppen. */
+  function experimenteRaster(max, gruppe) {
+    const liste = (INHALT.experimente || []).filter((e) => gibt(e.id) && (!gruppe || (e.gruppe || "denken") === gruppe)).slice(0, max || 99);
+    return h("div", { class: "karten karten-3 experimente" }, liste.map((e) => karte({ symbol: e.symbol, kicker: e.hinweis || "Labor", titel: e.titel, text: e.satz,
       meta: zeitFeld(e.id), href: adresse(e.id), knopf: "Starten", dataset: { seite: e.id } })));
+  }
+  /** Seite "Experimente": zwei Gruppen mit Überschrift, je ein Raster. Die Gruppe mit Kamera und Mikrofon nennt den Altershinweis. */
+  function experimenteGruppen() {
+    const wrap = h("div", { class: "experiment-gruppen" });
+    for (const g of INHALT.experimentGruppen || [{ id: "denken", h: "Experimente", symbol: "flask-conical", satz: "" }]) {
+      const raster = experimenteRaster(0, g.id);
+      if (!raster.children.length) continue;
+      wrap.append(h("section", { class: "block", id: "experimente-" + g.id }, h("h2", null, icon(g.symbol), g.h), g.satz ? h("p", { class: "lead" }, g.satz) : null,
+        g.id === "sinne" && INHALT.alterHinweis ? h("div", { class: "hinweis" }, icon("users"), h("p", null, h("strong", null, "Ab wann? "), INHALT.alterHinweis)) : null, raster));
+    }
+    return wrap;
   }
   /** Karte eines Lernpfades: Stufe oder Rolle, Umfang, Fortschritt, "Weiter" und die Seitenliste. */
   function pfadKarte(p) {
@@ -1825,7 +1837,7 @@
   function startBlock(name, w, R, seite) {
     const kopf = (symbol, text, id) => h("h2", { id: id || null }, icon(symbol), text);
     if (name === "experimente") {
-      return h("section", { class: "block", id: "experimente" }, kopf("flask-conical", "Zum Ausprobieren"), experimenteRaster(6),
+      return h("section", { class: "block", id: "experimente" }, kopf("flask-conical", "Zum Ausprobieren"), experimenteRaster(6, "denken"),
         h("p", { class: "weg-fuss" }, h("a", { class: "textlink", href: "/experimente" }, "Alle Experimente", icon("chevron")),
           h("span", null, "Labore mit Kamera findest du unter „Alle Bereiche“. Im Unterricht brauchst du sie nicht.")));
     }
@@ -2103,7 +2115,7 @@
         h("span", { class: "dl-icon", "aria-hidden": "true" }, icon("file-text")),
         h("span", { class: "dl-text" }, h("b", null, d.text), d.sub ? h("small", null, d.sub) : null),
         h("span", { class: "btn primary klein dl-knopf" }, icon("download"), h("span", null, "Herunterladen"))))));
-    if (seite.experimente) out.append(h("section", { class: "block" }, experimenteRaster()));
+    if (seite.experimente) out.append(experimenteGruppen());
     if (imSchulweg(id)) out.append(h("p", { class: "kamera-hinweis" }, icon("camera"), h("span", null, h("b", null, "Braucht Kamera oder Mikrofon. "),
       "Im Unterricht ist das nicht nötig. Nutze es nur mit Einverständnis, bei unter 16 Jahren mit dem der Eltern.")));
     if (seite.status === "bald") out.append(h("p", { class: "in-arbeit" }, icon("hammer"), h("span", null, h("b", null, "Vorschau. "), "Die Erklärung steht schon. Eine Demo gibt es hier noch nicht.")));

@@ -3033,7 +3033,7 @@
   "experimente": {
    "titel": "Experimente, leicht erklärt · KI-Labor",
    "ueberschrift": "Experimente, leicht erklärt",
-   "beschreibung": "Probiere aus, wie KI arbeitet. Alle Experimente laufen ohne Kamera und ohne Mikrofon. Gib keine echten Namen, Passwörter oder privaten Daten ein.",
+   "beschreibung": "Probiere aus, wie KI arbeitet. Zwei Gruppen: Sprache, Daten und Agenten sowie Sehen und Hören. Gib keine echten Namen, Passwörter oder privaten Daten ein.",
    "typ": "seite",
    "datei": "content-experimente.js",
    "bild": "/static/og/standard.png",
@@ -3075,7 +3075,7 @@
       "@id": "__BASIS__/experimente#artikel",
       "headline": "Experimente, leicht erklärt",
       "name": "Experimente, leicht erklärt",
-      "description": "Probiere aus, wie KI arbeitet. Alle Experimente laufen ohne Kamera und ohne Mikrofon. Gib keine echten Namen, Passwörter oder privaten Daten ein.",
+      "description": "Probiere aus, wie KI arbeitet. Zwei Gruppen: Sprache, Daten und Agenten sowie Sehen und Hören. Gib keine echten Namen, Passwörter oder privaten Daten ein.",
       "url": "__BASIS__/experimente",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -3094,7 +3094,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-29",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
