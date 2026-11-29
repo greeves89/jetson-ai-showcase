@@ -743,3 +743,9 @@ details.mehr.immer-offen>summary{display:none}
 .nav-alle-inhalt .navkopf{min-height:34px}
 .navkopf .nav-n{margin-left:auto;margin-right:8px;font-size:12px;font-weight:600;color:var(--leise)}
 @media (pointer:coarse),(max-width:900px){.nav-alle-inhalt .navkopf{min-height:44px}}
+
+/* Seite "Experimente": Abstände in den beiden Gruppen (Überschrift, Satz, Altershinweis, Raster) */
+.experiment-gruppen .block > h2 + .lead{margin-top:10px}
+.experiment-gruppen .block > .lead + .hinweis,.experiment-gruppen .block > h2 + .hinweis{margin-top:20px}
+.experiment-gruppen .block > .hinweis{margin-bottom:28px}
+.experiment-gruppen .block > .lead + .karten,.experiment-gruppen .block > h2 + .karten{margin-top:24px}
