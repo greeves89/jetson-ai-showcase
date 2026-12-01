@@ -749,3 +749,13 @@ details.mehr.immer-offen>summary{display:none}
 .experiment-gruppen .block > .lead + .hinweis,.experiment-gruppen .block > h2 + .hinweis{margin-top:20px}
 .experiment-gruppen .block > .hinweis{margin-bottom:28px}
 .experiment-gruppen .block > .lead + .karten,.experiment-gruppen .block > h2 + .karten{margin-top:24px}
+
+/* Lernpfade auf der Startseite: Stufen offen, Pfade nach Rolle eingeklappt */
+.pfade-rollen{margin-top:calc(var(--sp) * 1.5)}
+.pfade-rollen>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 var(--sp);border-radius:var(--r);background:var(--flaeche);font-size:17px;font-weight:700;cursor:pointer;list-style:none}
+.pfade-rollen>summary::-webkit-details-marker{display:none}
+.pfade-rollen>summary svg.ic{color:var(--akzent);transition:transform .25s var(--feder)}
+.pfade-rollen[open]>summary svg.ic{transform:rotate(90deg)}
+.pfade-rollen>summary small{margin-left:auto;font-size:14px;font-weight:500;color:var(--leise)}
+.pfade-rollen>.karten{margin-top:var(--sp)}
+@media(max-width:600px){.pfade-rollen>summary small{display:none}}

@@ -1136,10 +1136,11 @@
       const ids = (M.fuerDich[w] || []).filter(gibt).filter((id) => !(sicher && id === "sicherheit-einfach")).slice(0, (FUER_DICH_MAX[w] || 14) - (sicher ? 1 : 0));        // Reihenfolge und Auswahl liefert INHALT.menue.fuerDich, hier nur die Obergrenze (Aeltere: hoechstens 8)
       if (sicher) ids.push("sicherheit-einfach");
       for (const id of ids) eintraege.push(navEintrag(id).el);
+      eintraege.push(navAnker("route", "Lernpfade", "lernpfade"));
     } else {
       const st = INHALT.seiten.start;
       eintraege.push(navAnker("smile", "Neu hier", "anfangen"), navAnker("briefcase", rechenFeld(() => minutenTitel((st.entscheider.schritte || []).map((x) => x.id), ((st.entscheider && st.entscheider.titel) || "In 15 Minuten").split(":")[0])), "entscheider"),
-        navAnker("user-round", "Rolle wählen", "rollen-zeile"));
+        navAnker("route", "Lernpfade", "lernpfade"), navAnker("user-round", "Rolle wählen", "rollen-zeile"));
     }
     fuerDich.liste.replaceChildren(...eintraege);
     // "Alle Bereiche": feste Reihenfolge, unabhaengig von der Rolle (sie ordnet nur "Fuer dich"); die Rolle blendet nur ihre Sammelgruppen ein
@@ -1899,7 +1900,8 @@
     const sPfade = pfade.length ? h("section", { class: "block", id: "lernpfade" }, h("h2", null, icon("route"), "Lernpfade"),
       h("p", { class: "start-lead" }, "Vier Stufen: Verstehen, Anwenden, Erstellen, Bewerten."),
       stufen.length ? [h("h3", { class: "pfad-gruppe" }, "Nach Stufe"), h("div", { class: "karten karten-2" }, stufen.map(pfadKarte))] : null,
-      rollen.length ? [h("h3", { class: "pfad-gruppe" }, "Nach Rolle"), h("div", { class: "karten karten-2" }, rollen.map(pfadKarte))] : null) : null;
+      rollen.length ? h("details", { class: "pfade-rollen", id: "pfade-rollen" }, h("summary", null, icon("chevron"), h("span", null, "Nach Rolle"), h("small", null, rollen.length + " Pfade, z. B. Schule, Eltern, Betrieb")),
+        h("div", { class: "karten karten-2" }, rollen.map(pfadKarte))) : null) : null;
     /* Alle Bereiche: in vier Gruppen statt dreizehn gleicher Karten; jede Kachel ist ein Link (kein eigener Knopf je Kachel). */
     const CLUSTER = [["Zum Einstieg", ["Alltag in 15 Minuten", "Grundlagen", "Experimente"]],
       ["Verstehen und ausprobieren", ["Sehen", "Sprache", "Wissen und RAG", "Agenten", "Daten und Prognosen"]],
@@ -1922,8 +1924,8 @@
     const sBereiche = h("section", { class: "block", id: "bereiche" }, h("h2", null, icon("layers"), "Alle Bereiche"),
       cluster.map(([titel, gs]) => h("div", { class: "bereich-cluster" }, h("h3", { class: "pfad-gruppe" }, titel), h("div", { class: "bereich-raster" }, gs.map(bereichKachel)))));
     const weitere = h("details", { class: "weitere", id: "weitere" },
-      h("summary", null, icon("chevron"), h("span", null, "Weitere Wege"), h("small", null, "Rolle wählen, Lernpfade, alle Bereiche")),
-      h("div", { class: "weitere-in" }, wegBlock(), sAnfangen, sEntscheider, sPfade, sBereiche));
+      h("summary", null, icon("chevron"), h("span", null, "Weitere Wege"), h("small", null, "Rolle wählen, alle Bereiche")),
+      h("div", { class: "weitere-in" }, wegBlock(), sAnfangen, sEntscheider, sBereiche));
     const einstiege = w ? null : h("section", { class: "block einstiege", id: "einstiege" },
       h("div", { class: "karten karten-3" },
         karte({ symbol: "smile", kicker: "Einstieg", titel: "Neu hier?", text: "Drei Schritte, ohne Vorwissen.", meta: zeitFeld(anfangenFuer(seite).map((x) => x.id)), href: adresse(((anfangenFuer(seite) || [])[0] || { id: "start" }).id), knopf: "Hier anfangen" }),
@@ -1944,6 +1946,7 @@
       rollenZeile,
       einstiege,
       weiterKarte(),
+      sPfade,
       ...(w ? (R.bloecke || []).map((b) => startBlock(b, w, R, seite)) : []),
       weitere,
       fuss);
