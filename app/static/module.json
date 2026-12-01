@@ -63,6 +63,7 @@
     "demo-bildschutz.js",
     "demo-gebaerde.js",
     "widgets-grundlagen.js",
+    "widgets-verzerrung.js",
     "widgets-sprache.js",
     "widgets-prognose.js",
     "widgets-sehen.js",

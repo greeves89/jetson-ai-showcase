@@ -556,6 +556,7 @@ bewertung: {
 "verzerrung-ethik": {
   mathe: true,
   typ: "lektion", gruppe: "Grundlagen", titel: "Fairness, Verzerrung und Verantwortung", nav: "Fairness und Verantwortung", symbol: "info",
+  widget: "verzerrung-labor",
   lernziele: ["Du kannst vier Wege nennen, auf denen Verzerrung entsteht.", "Du kannst erklären, warum das Weglassen eines Merkmals nicht reicht.", "Du kannst sagen, wer für Entscheidungen mit KI Verantwortung trägt."],
   kurz: "Ein Modell wiederholt, was in seinen Daten steckt, auch das Unfaire. Wie entsteht das, wie erkennst du es, und wer trägt die Verantwortung?",
   videos: ["verzerrung-fairness"],
