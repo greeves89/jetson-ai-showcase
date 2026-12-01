@@ -27,6 +27,7 @@ INHALT.experimente = [
   {id: "zeitreihen", titel: "Prognose-Labor", symbol: "trending-up", satz: "Sieh Trend und Saison einer Kurve und lass ein Stück vorhersagen."},
   {id: "tabellen-ml", titel: "Entscheidungsbaum", symbol: "git-fork", satz: "Teile Tabellendaten Schritt für Schritt und sieh, wie ein Baum entsteht."},
   {id: "bewertung", titel: "Bewertungs-Labor", symbol: "check", satz: "Verschiebe die Schwelle und sieh, wie Treffer, Fehlalarme und Übersehenes kippen."},
+  {id: "verzerrung-ethik", titel: "Verzerrungs-Labor", symbol: "scale", satz: "Ein Bewerbungsmodell lernt aus schiefen Daten. Sieh, warum es unfair einlädt, auch ohne das Merkmal Gruppe."},
   {id: "agenten-sicherheit", titel: "Angriff auf einen Agenten", symbol: "shield-alert", satz: "Versuche, einen Agenten auszutricksen, und sieh, was ihn schützt."},
   {id: "klassenmodus", titel: "Klassenmodus", symbol: "users", satz: "Eine Lehrkraft startet eine Frage, die Klasse antwortet anonym, die Wand zeigt das Ergebnis.", hinweis: "Für Lehrkräfte"},
   {id: "koerperhaltung", titel: "Körperhaltung", symbol: "person-standing", satz: "Der Rechner zeichnet ein Skelett in dein Bild und zählt Kniebeugen.", gruppe: "sinne"},

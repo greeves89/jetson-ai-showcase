@@ -515,6 +515,9 @@
     c.lineTo(x1 - ux * kopf + uy * kopf * 0.55, y1 - uy * kopf - ux * kopf * 0.55); c.closePath(); c.fill();
   }
 
+  /* Hilfen fuer weitere Baustein-Dateien (widgets-verzerrung.js) */
+  KL.glHelfer = { de, ganz, klemme, proz, rng, gaussVon, knopf, wahl, regler, schalter, livezeile, leben, sichtbarBeobachten };
+
   /* ============================================================ 1. Netz-Spielplatz */
   KL.widgets["netz-spielplatz"] = function (root) {
     root.classList.add("gl-wid", "gl-netz");
