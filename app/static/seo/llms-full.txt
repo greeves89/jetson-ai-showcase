@@ -152,7 +152,7 @@ Alle Einträge im Browser, Kamera, Mikrofon und was der Server sieht: Ist das si
 # Experimente, leicht erklärt
 
 Adresse: __BASIS__/experimente
-Bereich: Experimente. Stand: 2026-11-29.
+Bereich: Experimente. Stand: 2026-12-01.
 
 Kurz gesagt: Eine KI lernt aus Beispielen, nicht aus Regeln. Zum Verstehen hilft Ausprobieren mehr als Lesen. Antworten einer KI prüfst du nach.
 
@@ -360,7 +360,7 @@ Erklärvideo: KI im Business (1.3 Minuten), __BASIS__/static/videos/ki-im-busine
 # Daten, der Rohstoff
 
 Adresse: __BASIS__/daten
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-01.
 
 Kurz gesagt: Merkmale sind die Eingabe, das Etikett ist die gesuchte Antwort. Beides kommt aus den Daten. Vielfalt und Qualität zählen mehr als reine Menge.
 
@@ -432,7 +432,7 @@ Erklärvideo: Daten, der Rohstoff (1.5 Minuten), __BASIS__/static/videos/daten-r
 # Neuronale Netze von Grund auf
 
 Adresse: __BASIS__/neuronale-netze
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-01.
 
 Kurz gesagt: Ein Neuron bildet eine gewichtete Summe seiner Eingaben und entscheidet per Aktivierung, wie stark es meldet. Schichten bauen Merkmale aus Merkmalen auf. Erst die Aktivierung dazwischen macht mehrere Schichten wertvoll.
 
@@ -508,7 +508,7 @@ Erklärvideo: Neuronale Netze (1.3 Minuten), __BASIS__/static/videos/neuronale-n
 # Wie ein Modell lernt
 
 Adresse: __BASIS__/training
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-01.
 
 Kurz gesagt: Der Verlust misst den Fehler. Training heißt, die Gewichte so zu verschieben, dass er sinkt. Gradientenabstieg geht in kleinen Schritten bergab.
 
@@ -584,7 +584,7 @@ Erklärvideo: Wie ein Modell lernt (1.4 Minuten), __BASIS__/static/videos/traini
 # Wie gut ist ein Modell?
 
 Adresse: __BASIS__/bewertung
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-01.
 
 Kurz gesagt: Bei seltenen Ereignissen täuscht die Genauigkeit. Die Konfusionsmatrix zeigt die vier Fälle und damit, wo Fehler stecken. Precision fragt, wie viele Alarme stimmen.
 
@@ -656,7 +656,7 @@ Erklärvideo: Wie gut ist es? (1.3 Minuten), __BASIS__/static/videos/bewertung-k
 # Fairness, Verzerrung und Verantwortung
 
 Adresse: __BASIS__/verzerrung-ethik
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-01.
 
 Kurz gesagt: Ein Modell wiederholt Muster aus seinen Daten, auch unfaire. Verzerrung entsteht durch Daten, Auswahl, Etiketten und Rückkopplung. Ein Merkmal wegzulassen reicht nicht, denn Stellvertreter schleichen sich ein.
 
@@ -728,7 +728,7 @@ Erklärvideo: Fairness (1.1 Minuten), __BASIS__/static/videos/verzerrung-fairnes
 # Recht und Regeln im Überblick
 
 Adresse: __BASIS__/recht
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-01.
 
 Kurz gesagt: Personenbezogene Daten brauchen eine Rechtsgrundlage, einen Zweck und Sparsamkeit. Dienstleister brauchen einen Auftragsvertrag. Die EU-KI-Verordnung ordnet Systeme nach Risiko.
 
