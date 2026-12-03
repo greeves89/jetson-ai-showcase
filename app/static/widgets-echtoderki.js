@@ -11,15 +11,15 @@
 
   const BASIS = "/static/materialien/bildkarten/";
   const PDF = "/static/materialien/bildkarten-echt-oder-ki.pdf";
-  const KI_QUELLE = "KI-Bild, selbst erzeugt (Bildmodell, 22.11.2026).";
+  const KI_QUELLE = "KI-Bild, selbst erzeugt (Bildmodell, 22.11.2026; Karten 2, 3 und 6: 03.12.2026).";
   const foto = (urheber, lizenz) => "Foto: " + urheber + ", " + lizenz + ", Wikimedia Commons.";
   const KARTEN = [
     { n: 1, ki: false, motiv: "Containerhof mit Lastwagen", hinweis: "Schrift auf dem Container lesbar und logisch.", quelle: foto("Yinan Chen", "Public Domain") },
-    { n: 2, ki: true, motiv: "Bergsee bei Sonnenaufgang", hinweis: "Licht wie auf einem Poster, Spiegelung zu gleichmäßig. Keine Hände, keine Schrift.", quelle: KI_QUELLE },
-    { n: 3, ki: true, motiv: "Fuchs in einer Herbstwiese", hinweis: "Fell und Wiese wirken wie gemalt, Hintergrund weich und sauber.", quelle: KI_QUELLE },
+    { n: 2, ki: true, motiv: "Frühstücksreste auf der Küchenarbeitsplatte", hinweis: "Wirkt wie ein echtes Handyfoto. Verräterisch: Der Kassenbon ist völlig leer, kein einziges Zeichen aufgedruckt.", quelle: KI_QUELLE },
+    { n: 3, ki: true, motiv: "Regennasse Straße mit Fahrrad", hinweis: "Sehr echt, sogar Rauschen und schiefer Horizont. Prüfe die Kennzeichen: Keines ist lesbar, und der Aufkleber am Kasten zeigt nichts.", quelle: KI_QUELLE },
     { n: 4, ki: false, motiv: "Emaille-Tassen auf einem Tisch", hinweis: "Stark gefiltert und unscharf, aber echt.", quelle: foto("André Freitas andrekerygma", "CC0") },
     { n: 5, ki: false, motiv: "Neubau und Straße in der Ferne", hinweis: "Viele kleine Details, lesbare Schilder.", quelle: foto("Retired electrician", "CC0") },
-    { n: 6, ki: true, motiv: "Spaghetti mit Tomatensoße", hinweis: "Soße und Nudeln sehr gleichmäßig, Licht wie im Werbefoto, Wasserglas prüfen.", quelle: KI_QUELLE },
+    { n: 6, ki: true, motiv: "Schreibtisch mit Klebezetteln", hinweis: "Handschrift und Licht stimmen. Verräterisch ist die Tastatur: Die Buchstaben stehen nicht in der Reihenfolge einer echten Tastatur.", quelle: KI_QUELLE },
     { n: 7, ki: false, motiv: "Leere Regale im Laden", hinweis: "Preisschilder lesbar und stimmig, Unordnung wie im echten Laden.", quelle: foto("citytransportinfo", "CC0") },
     { n: 8, ki: true, motiv: "Fachwerkhaus", hinweis: "Fenster, Balken und Dach fast zu regelmäßig, Ränder prüfen.", quelle: KI_QUELLE },
     { n: 9, ki: true, motiv: "Fahrrad an einer Ziegelwand", hinweis: "Sehr sauber, Spiegelung im Fenster und Speichen prüfen.", quelle: KI_QUELLE },

@@ -527,11 +527,11 @@ ${mehrKasten([
 const META = JSON.parse(fs.readFileSync(path.join(STATIC, "beispiele", "fotos", "meta.json"), "utf8"));
 const KARTEN = [
   { n: 1, echt: "logistik-hafenhof-container.jpg", motiv: "Containerhof mit Lastwagen", hinweis: "Schrift auf dem Container lesbar und logisch." },
-  { n: 2, ki: true, motiv: "Bergsee bei Sonnenaufgang", hinweis: "Licht wie auf einem Poster, Spiegelung zu gleichmäßig. Keine Hände, keine Schrift." },
-  { n: 3, ki: true, motiv: "Fuchs in einer Herbstwiese", hinweis: "Fell und Wiese wirken wie gemalt, Hintergrund weich und sauber." },
+  { n: 2, ki: true, motiv: "Frühstücksreste auf der Küchenarbeitsplatte", hinweis: "Wirkt wie ein echtes Handyfoto. Verräterisch: Der Kassenbon ist völlig leer, kein einziges Zeichen aufgedruckt." },
+  { n: 3, ki: true, motiv: "Regennasse Straße mit Fahrrad", hinweis: "Sehr echt, sogar Rauschen und schiefer Horizont. Prüfe die Kennzeichen: Keines ist lesbar, und der Aufkleber am Kasten zeigt nichts." },
   { n: 4, echt: "handel-tassen-tisch.jpg", motiv: "Emaille-Tassen auf einem Tisch", hinweis: "Stark gefiltert und unscharf, aber echt." },
   { n: 5, echt: "baustelle-neubau-ferne.jpg", motiv: "Neubau und Straße in der Ferne", hinweis: "Viele kleine Details, lesbare Schilder." },
-  { n: 6, ki: true, motiv: "Spaghetti mit Tomatensoße", hinweis: "Soße und Nudeln sehr gleichmäßig, Licht wie im Werbefoto, Wasserglas prüfen." },
+  { n: 6, ki: true, motiv: "Schreibtisch mit Klebezetteln", hinweis: "Handschrift und Licht stimmen. Verräterisch ist die Tastatur: Die Buchstaben stehen nicht in der Reihenfolge einer echten Tastatur." },
   { n: 7, echt: "handel-regal-luecken.jpg", motiv: "Leere Regale im Laden", hinweis: "Preisschilder lesbar und stimmig, Unordnung wie im echten Laden." },
   { n: 8, ki: true, motiv: "Fachwerkhaus", hinweis: "Fenster, Balken und Dach fast zu regelmäßig, Ränder prüfen." },
   { n: 9, ki: true, motiv: "Fahrrad an einer Ziegelwand", hinweis: "Sehr sauber, Spiegelung im Fenster und Speichen prüfen." },
@@ -545,7 +545,7 @@ for (const k of KARTEN) {
   if (k.echt && !META[k.echt]) throw new Error("Quelle fehlt in fotos/meta.json: " + k.echt);
 }
 const quelleKarte = (k) => {
-  if (k.ki) return "KI-Bild, selbst erzeugt (Bildmodell, 22.11.2026).";
+  if (k.ki) return "KI-Bild, selbst erzeugt (Bildmodell, 22.11.2026; Karten 2, 3 und 6: 03.12.2026).";
   const m = META[k.echt];
   return `Foto: ${m.urheber}, ${m.lizenz}, Wikimedia Commons.`;
 };
