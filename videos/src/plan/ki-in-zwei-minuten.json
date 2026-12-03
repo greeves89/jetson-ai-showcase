@@ -1,0 +1,108 @@
+{
+ "id": "ki-in-zwei-minuten",
+ "titel": "KI in zwei Minuten",
+ "untertitel": "Was KI ist, wo sie Ihnen begegnet und wo sie danebenliegt",
+ "gesamt": 78.64,
+ "szenen": [
+  {
+   "id": "was-ist-ki",
+   "kapitel": "Was ist KI?",
+   "start": 0,
+   "dauer": 18.48,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 5.76,
+     "text": "Künstliche Intelligenz ist Software, die Aufgaben löst, für die wir sonst Denken brauchen."
+    },
+    {
+     "t": 6.96,
+     "d": 5.12,
+     "text": "Sie lernt aus sehr vielen Beispielen. Niemand schreibt jede Regel einzeln auf."
+    },
+    {
+     "t": 12.38,
+     "d": 5.2,
+     "text": "Sie sortiert zum Beispiel Fotos, übersetzt Sprache oder beantwortet Fragen."
+    }
+   ]
+  },
+  {
+   "id": "eine-sache-gut",
+   "kapitel": "Eine Sache gut",
+   "start": 18.48,
+   "dauer": 8.12,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.72,
+     "text": "Die meiste KI kann genau eine Sache gut. Ein Programm, das Fotos sortiert, schreibt keine Briefe."
+    }
+   ]
+  },
+  {
+   "id": "wo-sie-ihr-begegnen",
+   "kapitel": "Wo Sie ihr begegnen",
+   "start": 26.6,
+   "dauer": 20.56,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.4,
+     "text": "Sie begegnet Ihnen öfter, als Sie denken: im Übersetzer, im Sprachassistenten, in Chatbots."
+    },
+    {
+     "t": 7.2,
+     "d": 7.84,
+     "text": "Ein Chatbot wählt Wort für Wort, was wahrscheinlich als Nächstes kommt. Deshalb kann er erklären, zusammenfassen und formulieren."
+    },
+    {
+     "t": 15.34,
+     "d": 4.32,
+     "text": "Wie das im Einzelnen geht, erfahren Sie auf den nächsten Seiten des Pfads."
+    }
+   ]
+  },
+  {
+   "id": "wo-sie-danebenliegt",
+   "kapitel": "Wo sie danebenliegt",
+   "start": 47.16,
+   "dauer": 12.5,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.96,
+     "text": "Das Modell kennt Muster in Texten, keine Wahrheit. Es erfindet manchmal Zahlen, Namen und Quellen."
+    },
+    {
+     "t": 7.76,
+     "d": 3.84,
+     "text": "Und es schreibt sie im selben ruhigen Ton wie richtige Antworten."
+    }
+   ]
+  },
+  {
+   "id": "der-merksatz",
+   "kapitel": "Der Merksatz",
+   "start": 59.66,
+   "dauer": 18.98,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 2.64,
+     "text": "Klingt sicher heißt nicht: stimmt."
+    },
+    {
+     "t": 3.44,
+     "d": 2.96,
+     "text": "Bei allem, was Folgen hat, prüfen Sie nach."
+    },
+    {
+     "t": 6.7,
+     "d": 10.48,
+     "text": "Drei Sätze zum Mitnehmen: KI löst Aufgaben, für die sonst Denken nötig ist. Ein Chatbot wählt Wort für Wort. Wichtiges prüfen Sie nach."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "eltern-ki-zuhause",
+ "titel": "KI zu Hause",
+ "untertitel": "Was Eltern wissen sollten",
+ "gesamt": 76.52,
+ "szenen": [
+  {
+   "id": "ist-das-sicher",
+   "kapitel": "Ist das sicher?",
+   "start": 0,
+   "dauer": 13.22,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 5.2,
+     "text": "Ist das KI-Labor sicher für Kinder? Zum Lernen und Ausprobieren ja."
+    },
+    {
+     "t": 6.4,
+     "d": 5.92,
+     "text": "Ihr Kind braucht kein Konto, es gibt keine Werbung, und Eingaben werden nicht dauerhaft gespeichert."
+    }
+   ]
+  },
+  {
+   "id": "sicher-heisst-nicht-fehlerfrei",
+   "kapitel": "Sicher heißt nicht fehlerfrei",
+   "start": 13.22,
+   "dauer": 15.22,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.48,
+     "text": "Sicher heißt hier: wenig Daten, keine Werbung. Es heißt nicht, dass jede Antwort passt."
+    },
+    {
+     "t": 7.28,
+     "d": 7.04,
+     "text": "Das Sprachmodell erfindet manchmal Antworten, und einen Jugendschutzfilter, auf den Sie sich verlassen können, gibt es nicht."
+    }
+   ]
+  },
+  {
+   "id": "kamera-und-alter",
+   "kapitel": "Kamera und Alter",
+   "start": 28.44,
+   "dauer": 15.46,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.76,
+     "text": "Kamera, Mikrofon und Gesicht sind ab 16 gedacht. Die Seite prüft das Alter nicht."
+    },
+    {
+     "t": 6.56,
+     "d": 8,
+     "text": "Kein Alterscheck heißt: Sie sind der Alterscheck. Kinder unter 16 nutzen den Chat mit einer erwachsenen Person."
+    }
+   ]
+  },
+  {
+   "id": "drei-gespraeche",
+   "kapitel": "Drei Gespräche",
+   "start": 43.9,
+   "dauer": 14.58,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.2,
+     "text": "Fangen Sie mit Fragen an, nicht mit Verboten. Echt oder KI? Woher weißt du das? Und: Wie machen wir es bei den Hausaufgaben?"
+    },
+    {
+     "t": 10,
+     "d": 3.68,
+     "text": "Gespräche wirken besser als Regeln, die jemand verordnet."
+    }
+   ]
+  },
+  {
+   "id": "ohne-kamera-anfangen",
+   "kapitel": "Ohne Kamera anfangen",
+   "start": 58.48,
+   "dauer": 18.04,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.36,
+     "text": "Der einfachste sichere Anfang: ein Gerät, zwei Personen, ohne Kamera."
+    },
+    {
+     "t": 6.16,
+     "d": 10.08,
+     "text": "Setzen Sie sich dazu, tippen Sie nur erfundene Beispiele ein und sagen Sie Ihrem Kind: Wenn dir etwas komisch vorkommt, sag es mir. Du bekommst keinen Ärger."
+    }
+   ]
+  }
+ ]
+}

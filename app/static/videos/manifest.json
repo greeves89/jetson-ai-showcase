@@ -1867,6 +1867,234 @@
           "titel": "Deine Vorlage"
         }
       ]
+    },
+    {
+      "id": "falscher-anruf",
+      "titel": "Falscher Anruf",
+      "untertitel": "Drei Schritte gegen Enkeltrick und Schockanruf",
+      "dauer_s": 96.2,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Das Telefon klingelt"
+        },
+        {
+          "t": 14.4,
+          "titel": "Das Muster"
+        },
+        {
+          "t": 29.2,
+          "titel": "Drei Schritte"
+        },
+        {
+          "t": 49.9,
+          "titel": "KI-Stimmen"
+        },
+        {
+          "t": 66.7,
+          "titel": "Das Codewort"
+        },
+        {
+          "t": 81.8,
+          "titel": "Wenn es passiert ist"
+        }
+      ]
+    },
+    {
+      "id": "experimente-ausprobieren",
+      "titel": "Experimente, leicht erklärt",
+      "untertitel": "So probierst du aus, wie KI arbeitet",
+      "dauer_s": 76.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ausprobieren statt lesen"
+        },
+        {
+          "t": 18.4,
+          "titel": "Zwei Minuten reichen"
+        },
+        {
+          "t": 37,
+          "titel": "Keine Anmeldung"
+        },
+        {
+          "t": 44,
+          "titel": "Der Chat braucht Geduld"
+        },
+        {
+          "t": 54.8,
+          "titel": "Erfundene Beispiele"
+        }
+      ]
+    },
+    {
+      "id": "ki-in-zwei-minuten",
+      "titel": "KI in zwei Minuten",
+      "untertitel": "Was KI ist, wo sie Ihnen begegnet und wo sie danebenliegt",
+      "dauer_s": 78.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Was ist KI?"
+        },
+        {
+          "t": 18.5,
+          "titel": "Eine Sache gut"
+        },
+        {
+          "t": 26.6,
+          "titel": "Wo Sie ihr begegnen"
+        },
+        {
+          "t": 47.2,
+          "titel": "Wo sie danebenliegt"
+        },
+        {
+          "t": 59.7,
+          "titel": "Der Merksatz"
+        }
+      ]
+    },
+    {
+      "id": "uc-handwerk",
+      "titel": "KI im Handwerk",
+      "untertitel": "Angebot, Baustellenfoto, Rechnungen: Was bleibt bei Ihnen",
+      "dauer_s": 76.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Drei Aufgaben"
+        },
+        {
+          "t": 13.9,
+          "titel": "Das Angebot"
+        },
+        {
+          "t": 26.2,
+          "titel": "Das Foto"
+        },
+        {
+          "t": 39.7,
+          "titel": "Die Rechnungen"
+        },
+        {
+          "t": 54.2,
+          "titel": "Die KI irrt"
+        }
+      ]
+    },
+    {
+      "id": "schule-lehrkraefte",
+      "titel": "Handreichung für Lehrkräfte",
+      "untertitel": "So sind die KI-Einheiten gebaut",
+      "dauer_s": 84.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Zehn Einheiten"
+        },
+        {
+          "t": 20.4,
+          "titel": "Das Arbeitsblatt"
+        },
+        {
+          "t": 44.7,
+          "titel": "Einzel- oder Doppelstunde"
+        },
+        {
+          "t": 57,
+          "titel": "Vorbereitung in zehn Minuten"
+        },
+        {
+          "t": 68.2,
+          "titel": "Grenzen und Kamera"
+        }
+      ]
+    },
+    {
+      "id": "eltern-ki-zuhause",
+      "titel": "KI zu Hause",
+      "untertitel": "Was Eltern wissen sollten",
+      "dauer_s": 76.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ist das sicher?"
+        },
+        {
+          "t": 13.2,
+          "titel": "Sicher heißt nicht fehlerfrei"
+        },
+        {
+          "t": 28.4,
+          "titel": "Kamera und Alter"
+        },
+        {
+          "t": 43.9,
+          "titel": "Drei Gespräche"
+        },
+        {
+          "t": 58.5,
+          "titel": "Ohne Kamera anfangen"
+        }
+      ]
+    },
+    {
+      "id": "zusammen-ausprobieren",
+      "titel": "Zusammen ausprobieren",
+      "untertitel": "Drei Experimente für zwei",
+      "dauer_s": 75.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Gerät, zwei Stühle"
+        },
+        {
+          "t": 10.6,
+          "titel": "Das Punkte-Labor"
+        },
+        {
+          "t": 29.6,
+          "titel": "Eine Antwort prüfen"
+        },
+        {
+          "t": 45.3,
+          "titel": "Echt oder KI?"
+        },
+        {
+          "t": 59.1,
+          "titel": "Druck herausnehmen"
+        }
+      ]
+    },
+    {
+      "id": "selbst-bauen-jetson",
+      "titel": "Selbst auf einem Jetson aufbauen",
+      "untertitel": "Vom leeren Gerät zum laufenden Labor",
+      "dauer_s": 77.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Das Ziel"
+        },
+        {
+          "t": 13.9,
+          "titel": "Das brauchst du"
+        },
+        {
+          "t": 28.6,
+          "titel": "Sechs Schritte"
+        },
+        {
+          "t": 47.3,
+          "titel": "Wenn etwas nicht klappt"
+        },
+        {
+          "t": 63.1,
+          "titel": "Heimnetz oder öffentlich"
+        }
+      ]
     }
   ]
 }

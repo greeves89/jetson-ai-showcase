@@ -3,7 +3,7 @@ import React from "react";
 import { C, Icon as BasisIcon, lerp } from "./lib.jsx";
 import { Panel, Lbl, Skel } from "./bausteine.jsx";
 
-const X = {
+export const X = {
   pin: <><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></>,
   mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>,
   phone: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,

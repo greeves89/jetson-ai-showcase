@@ -1,0 +1,108 @@
+{
+ "id": "schule-lehrkraefte",
+ "titel": "Handreichung für Lehrkräfte",
+ "untertitel": "So sind die KI-Einheiten gebaut",
+ "gesamt": 84.56,
+ "szenen": [
+  {
+   "id": "zehn-einheiten",
+   "kapitel": "Zehn Einheiten",
+   "start": 0,
+   "dauer": 20.4,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 5.12,
+     "text": "Das Labor bietet drei KI-Stunden und sieben Medien-Einheiten für Klasse 8."
+    },
+    {
+     "t": 6.32,
+     "d": 6.16,
+     "text": "Jede läuft nach demselben Schema: Einstieg, Erarbeitung, Sicherung, Reflexion."
+    },
+    {
+     "t": 12.78,
+     "d": 6.72,
+     "text": "Am Ende kann die Klasse verstehen, anwenden, erstellen und bewerten, und das ganz ohne Kamera."
+    }
+   ]
+  },
+  {
+   "id": "das-arbeitsblatt",
+   "kapitel": "Das Arbeitsblatt",
+   "start": 20.4,
+   "dauer": 24.32,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.8,
+     "text": "Das Arbeitsblatt hat vier Seiten und ist schwarzweiß druckbar. Zuerst kommen Ziele und Aufgaben, danach Quiz und Nachdenken."
+    },
+    {
+     "t": 9.6,
+     "d": 6.64,
+     "text": "Jede Aufgabe beginnt mit einem Operator wie Beschreibe. Das Kürzel zeigt den Anforderungsbereich."
+    },
+    {
+     "t": 16.54,
+     "d": 6.88,
+     "text": "Die Aufgaben sind gestaffelt: nennen und beschreiben, erklären und vergleichen, beurteilen."
+    }
+   ]
+  },
+  {
+   "id": "einzel-oder-doppelstunde",
+   "kapitel": "Einzel- oder Doppelstunde",
+   "start": 44.72,
+   "dauer": 12.26,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.04,
+     "text": "Dasselbe Material, zwei Pläne. In der Einzelstunde bleiben Quiz und Nachdenken als Hausaufgabe."
+    },
+    {
+     "t": 7.84,
+     "d": 3.52,
+     "text": "Das Lösungsblatt enthält beide Pläne mit allen Schritten."
+    }
+   ]
+  },
+  {
+   "id": "vorbereitung-in-zehn-minuten",
+   "kapitel": "Vorbereitung in zehn Minuten",
+   "start": 56.98,
+   "dauer": 11.22,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.16,
+     "text": "Testen Sie den Klassenlink und probieren Sie die Labore der Stunde aus."
+    },
+    {
+     "t": 4.96,
+     "d": 5.36,
+     "text": "Bilden Sie Vierergruppen, ein Gerät je Gruppe, und kopieren Sie das Arbeitsblatt."
+    }
+   ]
+  },
+  {
+   "id": "grenzen-und-kamera",
+   "kapitel": "Grenzen und Kamera",
+   "start": 68.2,
+   "dauer": 16.36,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.76,
+     "text": "Kamera und Mikrofon schalten sich nie von allein ein. Sie können beides für die Seite sperren."
+    },
+    {
+     "t": 6.56,
+     "d": 8,
+     "text": "Der Lehrplanbezug ist ein Vorschlag, keine amtliche Zuordnung. Bewerten Sie die Begründung der Klasse, nicht den Wortlaut."
+    }
+   ]
+  }
+ ]
+}

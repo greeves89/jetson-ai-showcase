@@ -1,0 +1,113 @@
+{
+ "id": "experimente-ausprobieren",
+ "titel": "Experimente, leicht erklärt",
+ "untertitel": "So probierst du aus, wie KI arbeitet",
+ "gesamt": 76.54,
+ "szenen": [
+  {
+   "id": "ausprobieren-statt-lesen",
+   "kapitel": "Ausprobieren statt lesen",
+   "start": 0,
+   "dauer": 18.4,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 4.4,
+     "text": "Wie arbeitet eine KI? Am besten findest du es selbst heraus."
+    },
+    {
+     "t": 5.6,
+     "d": 4.24,
+     "text": "Im Labor tippst du ein Experiment an und siehst sofort, was passiert."
+    },
+    {
+     "t": 10.14,
+     "d": 7.36,
+     "text": "Es gibt zwei Gruppen: Sprache, Daten und Agenten auf der einen Seite, Sehen und Hören auf der anderen."
+    }
+   ]
+  },
+  {
+   "id": "zwei-minuten-reichen",
+   "kapitel": "Zwei Minuten reichen",
+   "start": 18.4,
+   "dauer": 18.56,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.24,
+     "text": "Such dir ein Experiment aus und probiere es zwei Minuten aus."
+    },
+    {
+     "t": 5.04,
+     "d": 6.08,
+     "text": "Danach beschreibst du in einem Satz, was passiert ist. Das merkst du dir besser als jeden Text."
+    },
+    {
+     "t": 11.42,
+     "d": 6.24,
+     "text": "Die meisten Experimente haben oben das Labor zum Ausprobieren und darunter eine kurze Erklärung."
+    }
+   ]
+  },
+  {
+   "id": "keine-anmeldung",
+   "kapitel": "Keine Anmeldung",
+   "start": 36.96,
+   "dauer": 7.06,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.28,
+     "text": "Du musst nichts installieren und dich nirgends anmelden."
+    },
+    {
+     "t": 4.08,
+     "d": 2.08,
+     "text": "Öffne die Seite und leg los."
+    }
+   ]
+  },
+  {
+   "id": "der-chat-braucht-geduld",
+   "kapitel": "Der Chat braucht Geduld",
+   "start": 44.02,
+   "dauer": 10.74,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.48,
+     "text": "Der Chat läuft auf einem kleinen Rechner und braucht manchmal einen Moment."
+    },
+    {
+     "t": 5.28,
+     "d": 4.56,
+     "text": "Wenn viel los ist, wartest du kurz oder probierst es gleich noch einmal."
+    }
+   ]
+  },
+  {
+   "id": "erfundene-beispiele",
+   "kapitel": "Erfundene Beispiele",
+   "start": 54.76,
+   "dauer": 21.78,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.88,
+     "text": "Tippe keine echten Namen, Passwörter oder privaten Daten ein. Zum Üben reichen erfundene Beispiele."
+    },
+    {
+     "t": 7.68,
+     "d": 3.92,
+     "text": "Und prüfe Antworten nach. Eine KI kann sich irren."
+    },
+    {
+     "t": 11.9,
+     "d": 8.08,
+     "text": "Drei Dinge nimmst du mit: Eine KI lernt aus Beispielen, nicht aus Regeln. Ausprobieren hilft mehr als Lesen."
+    }
+   ]
+  }
+ ]
+}

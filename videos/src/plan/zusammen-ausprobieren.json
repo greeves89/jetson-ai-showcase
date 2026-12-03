@@ -1,0 +1,98 @@
+{
+ "id": "zusammen-ausprobieren",
+ "titel": "Zusammen ausprobieren",
+ "untertitel": "Drei Experimente für zwei",
+ "gesamt": 75.32,
+ "szenen": [
+  {
+   "id": "ein-geraet-zwei-stuehle",
+   "kapitel": "Ein Gerät, zwei Stühle",
+   "start": 0,
+   "dauer": 10.58,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 5.36,
+     "text": "Drei Experimente, je etwa zehn Minuten, ein Gerät, zwei Personen."
+    },
+    {
+     "t": 6.56,
+     "d": 3.12,
+     "text": "Sie brauchen keine Anmeldung und keine Kamera."
+    }
+   ]
+  },
+  {
+   "id": "das-punkte-labor",
+   "kapitel": "Das Punkte-Labor",
+   "start": 10.58,
+   "dauer": 18.98,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.28,
+     "text": "Erstes Experiment: Sie setzen abwechselnd Punkte in zwei Farben. Stellen Sie sich vor, eine Farbe sind Katzen, die andere Hunde."
+    },
+    {
+     "t": 10.08,
+     "d": 8,
+     "text": "Dann sehen Sie, wie der Computer neue Punkte einordnet. Fragen Sie: Was wäre, wenn wir nur Katzen mit langen Ohren zeigen?"
+    }
+   ]
+  },
+  {
+   "id": "eine-antwort-pruefen",
+   "kapitel": "Eine Antwort prüfen",
+   "start": 29.56,
+   "dauer": 15.78,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.8,
+     "text": "Zweites Experiment: Das Kind fragt den Chat nach etwas, das es gut kennt, zum Beispiel seinem Hobby."
+    },
+    {
+     "t": 7.6,
+     "d": 7.28,
+     "text": "Sie prüfen die Antwort gemeinsam gegen eine zweite Quelle. Wo lag der Chat falsch, und wie habt ihr es gemerkt?"
+    }
+   ]
+  },
+  {
+   "id": "echt-oder-ki",
+   "kapitel": "Echt oder KI?",
+   "start": 45.34,
+   "dauer": 13.78,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.36,
+     "text": "Drittes Experiment: Drucken Sie das Kartenset aus und sortieren Sie die Karten gemeinsam in echt und KI."
+    },
+    {
+     "t": 8.16,
+     "d": 4.72,
+     "text": "Jeder begründet laut. Danach fragen Sie: War das verlässlich?"
+    }
+   ]
+  },
+  {
+   "id": "druck-herausnehmen",
+   "kapitel": "Druck herausnehmen",
+   "start": 59.12,
+   "dauer": 16.2,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8,
+     "text": "Drei Sätze nehmen den Druck heraus: Wir probieren etwas aus. Die KI darf sich irren. Du darfst widersprechen."
+    },
+    {
+     "t": 8.8,
+     "d": 5.6,
+     "text": "Und danach reicht eine offene Frage. Was hat dich überrascht? Hören Sie einfach zu."
+    }
+   ]
+  }
+ ]
+}
