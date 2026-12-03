@@ -1,0 +1,56 @@
+{
+ "id": "schule-lehrkraefte",
+ "titel": "Handreichung für Lehrkräfte",
+ "untertitel": "So sind die KI-Einheiten gebaut",
+ "seite": "schule-lehrkraefte",
+ "prioritaet": "mittel (erster Schritt Pfad lehrende)",
+ "szenen": [
+  {
+   "id": "zehn-einheiten",
+   "kapitel": "Zehn Einheiten",
+   "saetze": [
+    "Das Labor bietet drei KI-Stunden und sieben Medien-Einheiten für Klasse 8.",
+    "Jede läuft nach demselben Schema: Einstieg, Erarbeitung, Sicherung, Reflexion.",
+    "Am Ende kann die Klasse verstehen, anwenden, erstellen und bewerten, und das ganz ohne Kamera."
+   ],
+   "bild": "Zehn Karten in zwei Reihen: drei KI-Stunden, sieben Medien-Einheiten."
+  },
+  {
+   "id": "das-arbeitsblatt",
+   "kapitel": "Das Arbeitsblatt",
+   "saetze": [
+    "Das Arbeitsblatt hat vier Seiten und ist schwarzweiß druckbar. Zuerst kommen Ziele und Aufgaben, danach Quiz und Nachdenken.",
+    "Jede Aufgabe beginnt mit einem Operator wie Beschreibe. Das Kürzel zeigt den Anforderungsbereich.",
+    "Die Aufgaben sind gestaffelt: nennen und beschreiben, erklären und vergleichen, beurteilen."
+   ],
+   "bild": "Ein Blatt DIN A4 mit vier Seiten, Seitenvorschau: Aufgaben, Quiz, Nachdenken, Zusatz."
+  },
+  {
+   "id": "einzel-oder-doppelstunde",
+   "kapitel": "Einzel- oder Doppelstunde",
+   "saetze": [
+    "Dasselbe Material, zwei Pläne. In der Einzelstunde bleiben Quiz und Nachdenken als Hausaufgabe.",
+    "Das Lösungsblatt enthält beide Pläne mit allen Schritten."
+   ],
+   "bild": "Zwei Zeitbalken untereinander, 45 und 90 Minuten, mit denselben farbigen Phasen."
+  },
+  {
+   "id": "vorbereitung-in-zehn-minuten",
+   "kapitel": "Vorbereitung in zehn Minuten",
+   "saetze": [
+    "Testen Sie den Klassenlink und probieren Sie die Labore der Stunde aus.",
+    "Bilden Sie Vierergruppen, ein Gerät je Gruppe, und kopieren Sie das Arbeitsblatt."
+   ],
+   "bild": "Eine Checkliste mit vier Haken: Link, Labore, Gruppen, Kopien."
+  },
+  {
+   "id": "grenzen-und-kamera",
+   "kapitel": "Grenzen und Kamera",
+   "saetze": [
+    "Kamera und Mikrofon schalten sich nie von allein ein. Sie können beides für die Seite sperren.",
+    "Der Lehrplanbezug ist ein Vorschlag, keine amtliche Zuordnung. Bewerten Sie die Begründung der Klasse, nicht den Wortlaut."
+   ],
+   "bild": "Ein Kamera-Symbol mit Schloss, daneben ein Schild: Vorschlag, kein Lehrplan."
+  }
+ ]
+}

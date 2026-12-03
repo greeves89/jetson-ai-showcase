@@ -1,0 +1,56 @@
+{
+ "id": "koerperhaltung",
+ "titel": "Körperhaltung",
+ "untertitel": "Ein Skelett aus Zahlen",
+ "seite": "koerperhaltung",
+ "prioritaet": "niedrig",
+ "szenen": [
+  {
+   "id": "ein-strichmaennchen-aus-zahlen",
+   "kapitel": "Ein Strichmännchen aus Zahlen",
+   "saetze": [
+    "Der Jetson legt ein Skelett aus 33 Punkten über dich.",
+    "Jeder Punkt ist ein Zahlenpaar im Bild. Das ist eine Schätzung, keine Diagnose.",
+    "Du siehst die Winkel live im Bild."
+   ],
+   "bild": "Eine Person im Umriss, auf Schultern, Ellbogen, Hüfte, Knie und Füßen sitzen Punkte."
+  },
+  {
+   "id": "drei-punkte-ein-winkel",
+   "kapitel": "Drei Punkte, ein Winkel",
+   "saetze": [
+    "Aus drei Punkten wird ein Winkel. Hüfte, Knie, Knöchel: 180 Grad heißt gestreckt, 90 Grad ist ein rechter Winkel.",
+    "So rechnet der Jetson auch am Ellbogen und an der Hüfte."
+   ],
+   "bild": "Hüfte, Knie und Knöchel werden mit Linien verbunden, am Knie erscheint der Winkel 180 Grad, dann 90 Grad."
+  },
+  {
+   "id": "zaehler-mit-zwei-schwellen",
+   "kapitel": "Zähler mit zwei Schwellen",
+   "saetze": [
+    "Ein Zähler mit zwei Schwellen macht aus Winkeln Wiederholungen.",
+    "Beugst du tief genug, zählt er eine Kniebeuge, und erst nach dem Aufrichten die nächste."
+   ],
+   "bild": "Der Kniewinkel schwingt auf und ab, ein Zähler springt bei jeder Wiederholung um eins hoch."
+  },
+  {
+   "id": "wo-es-danebenliegt",
+   "kapitel": "Wo es danebenliegt",
+   "saetze": [
+    "Verdeckte Punkte rät das Modell. Blasse Punkte zeigen: Hier ist es unsicher.",
+    "Wer ihnen trotzdem folgt, folgt einer Vermutung.",
+    "Von der Seite zeigt das Bild, ob der Kopf vorsteht. Von vorn sieht man das nicht, denn dem Bild fehlt die Tiefe."
+   ],
+   "bild": "Eine Hantelstange verdeckt Punkte, die Punkte hinter ihr sind blass gezeichnet."
+  },
+  {
+   "id": "kein-gesicht-trotzdem-persoenlich",
+   "kapitel": "Kein Gesicht, trotzdem persönlich",
+   "saetze": [
+    "Ein Skelett zeigt kein Gesicht. Trotzdem können Haltung und Gang eine Person verraten.",
+    "Kein Gesicht heißt nicht anonym. Frag darum immer, wer das auswertet und wozu."
+   ],
+   "bild": "Ein Skelett ohne Gesicht, daneben eine Personen-Silhouette, die mit einer Linie zur gleichen Gangspur gehört."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "jetson-hardware",
+ "titel": "Der Jetson",
+ "untertitel": "Ein kleiner Computer für KI am Gerät",
+ "gesamt": 82.26,
+ "szenen": [
+  {
+   "id": "ein-computer-im-kartenformat",
+   "kapitel": "Ein Computer im Kartenformat",
+   "start": 0,
+   "dauer": 18.18,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.04,
+     "text": "Der Jetson Orin Nano ist ein Computer im Kartenformat. Er hat sechs Prozessorkerne und eine GPU."
+    },
+    {
+     "t": 8.24,
+     "d": 9.04,
+     "text": "Die GPU führt viele einfache Rechnungen gleichzeitig aus. Genau das brauchen neuronale Netze. Dabei nimmt er nur wenige Watt auf."
+    }
+   ]
+  },
+  {
+   "id": "gemeinsamer-speicher",
+   "kapitel": "Gemeinsamer Speicher",
+   "start": 18.18,
+   "dauer": 14.66,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.84,
+     "text": "CPU und GPU teilen sich denselben Arbeitsspeicher von acht Gigabyte."
+    },
+    {
+     "t": 6.64,
+     "d": 7.12,
+     "text": "Ein Modell, das fünf Gigabyte braucht, lässt kaum Platz für das Betriebssystem. Deshalb laufen hier kleine Modelle."
+    }
+   ]
+  },
+  {
+   "id": "die-anzeigen",
+   "kapitel": "Die Anzeigen",
+   "start": 32.84,
+   "dauer": 17.54,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.44,
+     "text": "Fünf Werte zeigen, wie ausgelastet der Jetson ist: GPU, Arbeitsspeicher, CPU, Leistung und Temperatur."
+    },
+    {
+     "t": 10.24,
+     "d": 6.4,
+     "text": "Der GPU-Wert steigt, wenn ein Modell rechnet. So siehst du live, wie viel Spielraum bleibt."
+    }
+   ]
+  },
+  {
+   "id": "das-modell",
+   "kapitel": "Das Modell",
+   "start": 50.38,
+   "dauer": 13.86,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.12,
+     "text": "Hier läuft Llama 3.2 mit 3,2 Milliarden Parametern."
+    },
+    {
+     "t": 5.92,
+     "d": 7.04,
+     "text": "Es ist quantisiert, also mit etwa vier Bit je Zahl gespeichert. Darum passt es in rund zwei Gigabyte."
+    }
+   ]
+  },
+  {
+   "id": "warum-edge",
+   "kapitel": "Warum Edge",
+   "start": 64.24,
+   "dauer": 18.02,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.2,
+     "text": "Wer Bilder, Sprache oder Maschinendaten direkt am Entstehungsort auswertet, spart Netzwerk und Wartezeit."
+    },
+    {
+     "t": 8,
+     "d": 5.12,
+     "text": "Und sensible Daten bleiben vor Ort. Das ist die Idee hinter Edge-Computing."
+    },
+    {
+     "t": 13.42,
+     "d": 2.8,
+     "text": "Sieh auf der Seite live, was er gerade tut."
+    }
+   ]
+  }
+ ]
+}

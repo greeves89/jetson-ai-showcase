@@ -1,0 +1,103 @@
+{
+ "id": "prompts-alltag",
+ "titel": "Gute Fragen an die KI",
+ "untertitel": "Wer, Was, Wie",
+ "gesamt": 76.98,
+ "szenen": [
+  {
+   "id": "drei-bausteine",
+   "kapitel": "Drei Bausteine",
+   "start": 0,
+   "dauer": 16.58,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 5.76,
+     "text": "Eine gute Frage an die KI hat drei Bausteine: Wer, Was, Wie."
+    },
+    {
+     "t": 6.96,
+     "d": 8.72,
+     "text": "Wer antwortet, zum Beispiel ein Reiseberater? Was soll sie tun? Und wie soll es aussehen, als Liste oder in drei Sätzen?"
+    }
+   ]
+  },
+  {
+   "id": "beispiel-einkauf",
+   "kapitel": "Beispiel Einkauf",
+   "start": 16.58,
+   "dauer": 13.54,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.52,
+     "text": "Ein Beispiel: Du bist Ernährungsberaterin. Plane fünf günstige Abendessen für zwei Erwachsene und zwei Kinder."
+    },
+    {
+     "t": 8.32,
+     "d": 4.32,
+     "text": "Schreibe die Einkaufsliste dazu, sortiert nach Supermarktabteilung."
+    }
+   ]
+  },
+  {
+   "id": "beispiel-brief",
+   "kapitel": "Beispiel Brief",
+   "start": 30.12,
+   "dauer": 19.2,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.44,
+     "text": "Oder ein Brief: Schreibe einen höflichen, sachlichen Brief an meine Vermieterin."
+    },
+    {
+     "t": 6.24,
+     "d": 6.48,
+     "text": "Je genauer Sie das Problem beschreiben, desto besser passt der Text. Ersetzen Sie die Angaben durch Ihre."
+    },
+    {
+     "t": 13.02,
+     "d": 5.28,
+     "text": "Und ein Urlaubsplan: Nennen Sie Ziel, Dauer und was Ihnen wichtig ist."
+    }
+   ]
+  },
+  {
+   "id": "dann-pruefen",
+   "kapitel": "Dann prüfen",
+   "start": 49.32,
+   "dauer": 14.66,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.88,
+     "text": "Hängen Sie an jede Frage an: Sag mir am Ende, was du nicht sicher weißt und was ich selbst nachprüfen sollte."
+    },
+    {
+     "t": 7.68,
+     "d": 6.08,
+     "text": "Das erinnert Sie ans Prüfen, aber es ersetzt es nicht. Das Modell kann sich auch dann irren."
+    }
+   ]
+  },
+  {
+   "id": "zum-mitnehmen",
+   "kapitel": "Zum Mitnehmen",
+   "start": 63.98,
+   "dauer": 13,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.44,
+     "text": "Wer, Was, Wie, dann prüfen. Mehr braucht es für den Anfang nicht."
+    },
+    {
+     "t": 6.24,
+     "d": 4.96,
+     "text": "Geben Sie keine privaten Daten ein. Erfundene Beispiele reichen zum Üben."
+    }
+   ]
+  }
+ ]
+}

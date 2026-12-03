@@ -1,0 +1,108 @@
+{
+ "id": "labor-architektur",
+ "titel": "Wie das Labor aufgebaut ist",
+ "untertitel": "Vom Browser zum Sprachmodell",
+ "gesamt": 79.92,
+ "szenen": [
+  {
+   "id": "der-weg-einer-anfrage",
+   "kapitel": "Der Weg einer Anfrage",
+   "start": 0,
+   "dauer": 23.52,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 8.4,
+     "text": "Eine Anfrage nimmt im öffentlichen Betrieb zwei Vermittler. Einen Proxy-Server mit nginx und den Tunneldienst von Cloudflare."
+    },
+    {
+     "t": 9.6,
+     "d": 7.84,
+     "text": "Der Tunnel endet am Jetson. Der Jetson öffnet dafür keinen Port im Router, der Tunnel verbindet nur ausgehend."
+    },
+    {
+     "t": 17.74,
+     "d": 4.88,
+     "text": "Vermittler im öffentlichen Betrieb sind also ein Proxy-Server und Cloudflare."
+    }
+   ]
+  },
+  {
+   "id": "im-heimnetz",
+   "kapitel": "Im Heimnetz",
+   "start": 23.52,
+   "dauer": 6.52,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.12,
+     "text": "Im Heimnetz entfallen die Vermittler. Dann spricht dein Browser direkt mit dem Jetson."
+    }
+   ]
+  },
+  {
+   "id": "die-bausteine",
+   "kapitel": "Die Bausteine",
+   "start": 30.04,
+   "dauer": 16.72,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.92,
+     "text": "Auf dem Jetson nimmt die App alles entgegen. Ollama rechnet Sprachmodell und Einbettung."
+    },
+    {
+     "t": 6.72,
+     "d": 5.36,
+     "text": "Whisper hört, Piper spricht. Jeder Baustein hat genau eine Aufgabe."
+    },
+    {
+     "t": 12.38,
+     "d": 3.44,
+     "text": "Die Kamera geht über eine WebSocket-Verbindung zur App."
+    }
+   ]
+  },
+  {
+   "id": "wohin-die-daten-gehen",
+   "kapitel": "Wohin die Daten gehen",
+   "start": 46.76,
+   "dauer": 19.6,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.84,
+     "text": "Chat und Dokumentenfragen gehen zu Ollama, Aufnahmen zu Whisper, Texte zu Piper."
+    },
+    {
+     "t": 6.64,
+     "d": 6.16,
+     "text": "Sitzungen liegen im Arbeitsspeicher und verfallen nach 30 Minuten. Es gibt keine Datenbank."
+    },
+    {
+     "t": 13.1,
+     "d": 5.6,
+     "text": "Die Modelle liegen auf der SSD. Aufnahmen und Kamerabilder werden nicht gespeichert."
+    }
+   ]
+  },
+  {
+   "id": "wo-du-weiterliest",
+   "kapitel": "Wo du weiterliest",
+   "start": 66.36,
+   "dauer": 13.56,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.44,
+     "text": "Welche Ports lauschen und was geloggt wird, steht auf der Seite Betrieb und Sicherheit."
+    },
+    {
+     "t": 6.24,
+     "d": 5.52,
+     "text": "Die Schritte zum Nachbau stehen auf Selbst aufbauen, die Messwerte auf der Hardware-Seite."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "schule-stunde-1",
+ "titel": "KI 1: Was ist KI?",
+ "untertitel": "So läuft die Stunde",
+ "seite": "schule-stunde-1",
+ "prioritaet": "niedrig",
+ "szenen": [
+  {
+   "id": "einstieg",
+   "kapitel": "Einstieg",
+   "saetze": [
+    "Fünf Minuten Einstieg: Die Klasse sortiert Beispiele in drei Spalten: erkennen, lernen, entscheiden.",
+    "Fragen Sie: Woher weiß das Programm, was es tun soll?",
+    "Das Wort programmiert greifen Sie in der Sicherung wieder auf."
+   ],
+   "bild": "Eine Tafel mit drei Spalten: erkennen, lernen, entscheiden."
+  },
+  {
+   "id": "zwei-stationen",
+   "kapitel": "Zwei Stationen",
+   "saetze": [
+    "In 20 Minuten arbeiten die Gruppen an zwei Stationen: dem Punkte-Labor und der Prompt-Werkstatt.",
+    "Die Werkstatt braucht das Sprachmodell. Lassen Sie die Gruppen darum versetzt starten.",
+    "Die Stichpunkte der Gruppen sammeln Sie für die Sicherung."
+   ],
+   "bild": "Zwei Stationen nebeneinander: Punkte-Labor mit Punkten, Prompt-Werkstatt mit zwei Fragen."
+  },
+  {
+   "id": "das-tafelbild",
+   "kapitel": "Das Tafelbild",
+   "saetze": [
+    "In der Sicherung ordnen die Gruppen ihre Notizen einem Kreis zu: Beispiele sammeln, Muster nutzen, Entscheidung.",
+    "Hat jemand dem Labor die Regel links ist blau gesagt? Nein. Das Programm hat sie aus Beispielen gefunden."
+   ],
+   "bild": "Ein Kreis mit drei Stationen: Beispiele sammeln, Muster nutzen, entscheiden."
+  },
+  {
+   "id": "reflexion",
+   "kapitel": "Reflexion",
+   "saetze": [
+    "Zehn Minuten Reflexion mit drei Fragen. Wo hat KI schon über dich entschieden? Was passiert, wenn alle Beispiele aus einer Ecke kommen?",
+    "Der Merksatz: Ein Modell lernt Muster aus Beispielen. Wer die Beispiele auswählt, bestimmt, was es lernt.",
+    "Für schnelle und für unsichere Gruppen gibt es leichtere und schwerere Wege, dazu zu jeder Aufgabe zwei gestufte Tipps."
+   ],
+   "bild": "Drei Sprechblasen mit Fragen, eine Uhr zeigt zehn Minuten."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "ist-das-sicher",
+ "titel": "Ist das sicher?",
+ "untertitel": "Was das Labor speichert und was du nirgends eintippst",
+ "seite": "sicherheit-einfach",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "die-kurze-antwort",
+   "kapitel": "Die kurze Antwort",
+   "saetze": [
+    "Das KI-Labor ist ein Lernangebot. Du brauchst kein Konto, bezahlst nichts und siehst keine Werbung.",
+    "Was du aufnimmst oder eintippst, wird auf dem Rechner dahinter nicht dauerhaft abgelegt."
+   ],
+   "bild": "Ein Laborfenster mit drei durchgestrichenen Symbolen: Konto, Bezahlung, Werbung."
+  },
+  {
+   "id": "kamera-und-mikrofon",
+   "kapitel": "Kamera und Mikrofon",
+   "saetze": [
+    "Kamera und Mikrofon schalten sich nie von allein ein. Erst musst du ausdrücklich zustimmen, dann fragt noch dein Browser.",
+    "Bilder und Aufnahmen werden nicht gespeichert. Beides ist ab 16 Jahren gedacht."
+   ],
+   "bild": "Ein Dialogfenster mit Zustimmen-Knopf, danach ein zweites Fenster vom Browser."
+  },
+  {
+   "id": "was-du-eintippst",
+   "kapitel": "Was du eintippst",
+   "saetze": [
+    "Texte, die du im Chat oder in der RAG-Werkstatt eintippst, werden auf dem kleinen Rechner hinter der Seite verarbeitet.",
+    "Sitzungen verfallen nach 30 Minuten Ruhe. Ein KI-Dienst in der Cloud ist nicht beteiligt."
+   ],
+   "bild": "Ein Textfeld, ein Stoppuhr-Symbol mit 30 Minuten, danach löst sich der Text auf."
+  },
+  {
+   "id": "kein-echtdaten-labor",
+   "kapitel": "Kein Echtdaten-Labor",
+   "saetze": [
+    "Echte Kundendaten, Personaldaten und Gesundheitsdaten gehören nicht ins Labor. Es ist ein Lernangebot ohne Vertrag zur Auftragsverarbeitung.",
+    "Nimm erfundene Beispiele. Wer eine Schweigepflicht hat, gibt keine Mandantendaten ein."
+   ],
+   "bild": "Ein Zettel mit Kundenname und Kontonummer wird rot durchgestrichen, daneben ein erfundener Beispielzettel mit Haken."
+  },
+  {
+   "id": "was-bleibt-im-browser",
+   "kapitel": "Was bleibt im Browser",
+   "saetze": [
+    "Auf deinem Gerät legt die Seite ein Cookie und ein paar kleine Merkzettel ab, damit sie sich deine Einstellungen merkt.",
+    "Du kannst alles jederzeit in den Browser-Einstellungen unter Websitedaten selbst löschen."
+   ],
+   "bild": "Ein Browser-Fenster mit einem kleinen Cookie und ein paar Merkzetteln, ein Papierkorb-Symbol."
+  }
+ ]
+}

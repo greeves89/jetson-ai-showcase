@@ -1,0 +1,54 @@
+{
+ "id": "eltern-ki-zuhause",
+ "titel": "KI zu Hause",
+ "untertitel": "Was Eltern wissen sollten",
+ "seite": "eltern-zuhause",
+ "prioritaet": "mittel (erster Schritt Pfad eltern)",
+ "szenen": [
+  {
+   "id": "ist-das-sicher",
+   "kapitel": "Ist das sicher?",
+   "saetze": [
+    "Ist das KI-Labor sicher für Kinder? Zum Lernen und Ausprobieren ja.",
+    "Ihr Kind braucht kein Konto, es gibt keine Werbung, und Eingaben werden nicht dauerhaft gespeichert."
+   ],
+   "bild": "Ein Kind und ein Erwachsener vor einem Bildschirm, daneben drei durchgestrichene Symbole: Konto, Werbung, Speicher."
+  },
+  {
+   "id": "sicher-heisst-nicht-fehlerfrei",
+   "kapitel": "Sicher heißt nicht fehlerfrei",
+   "saetze": [
+    "Sicher heißt hier: wenig Daten, keine Werbung. Es heißt nicht, dass jede Antwort passt.",
+    "Das Sprachmodell erfindet manchmal Antworten, und einen Jugendschutzfilter, auf den Sie sich verlassen können, gibt es nicht."
+   ],
+   "bild": "Eine Chat-Antwort mit Haken und einem Warnschild, daneben das Wort Filter mit Fragezeichen."
+  },
+  {
+   "id": "kamera-und-alter",
+   "kapitel": "Kamera und Alter",
+   "saetze": [
+    "Kamera, Mikrofon und Gesicht sind ab 16 gedacht. Die Seite prüft das Alter nicht.",
+    "Kein Alterscheck heißt: Sie sind der Alterscheck. Kinder unter 16 nutzen den Chat mit einer erwachsenen Person."
+   ],
+   "bild": "Kamera- und Mikrofon-Symbol mit der Zahl 16, daneben ein Erwachsenen-Symbol neben einem Kind."
+  },
+  {
+   "id": "drei-gespraeche",
+   "kapitel": "Drei Gespräche",
+   "saetze": [
+    "Fangen Sie mit Fragen an, nicht mit Verboten. Echt oder KI? Woher weißt du das? Und: Wie machen wir es bei den Hausaufgaben?",
+    "Gespräche wirken besser als Regeln, die jemand verordnet."
+   ],
+   "bild": "Drei Sprechblasen: ein Bild mit Fragezeichen, ein Link mit Lupe, ein Heft mit Stift."
+  },
+  {
+   "id": "ohne-kamera-anfangen",
+   "kapitel": "Ohne Kamera anfangen",
+   "saetze": [
+    "Der einfachste sichere Anfang: ein Gerät, zwei Personen, ohne Kamera.",
+    "Setzen Sie sich dazu, tippen Sie nur erfundene Beispiele ein und sagen Sie Ihrem Kind: Wenn dir etwas komisch vorkommt, sag es mir. Du bekommst keinen Ärger."
+   ],
+   "bild": "Ein Tablet zwischen zwei Stühlen, daneben ein durchgestrichenes Kamera-Symbol."
+  }
+ ]
+}

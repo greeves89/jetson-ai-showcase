@@ -1,0 +1,55 @@
+{
+ "id": "jetson-hardware",
+ "titel": "Der Jetson",
+ "untertitel": "Ein kleiner Computer für KI am Gerät",
+ "seite": "hardware",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "ein-computer-im-kartenformat",
+   "kapitel": "Ein Computer im Kartenformat",
+   "saetze": [
+    "Der Jetson Orin Nano ist ein Computer im Kartenformat. Er hat sechs Prozessorkerne und eine GPU.",
+    "Die GPU führt viele einfache Rechnungen gleichzeitig aus. Genau das brauchen neuronale Netze. Dabei nimmt er nur wenige Watt auf."
+   ],
+   "bild": "Ein Jetson in Originalgröße neben einer Kreditkarte."
+  },
+  {
+   "id": "gemeinsamer-speicher",
+   "kapitel": "Gemeinsamer Speicher",
+   "saetze": [
+    "CPU und GPU teilen sich denselben Arbeitsspeicher von acht Gigabyte.",
+    "Ein Modell, das fünf Gigabyte braucht, lässt kaum Platz für das Betriebssystem. Deshalb laufen hier kleine Modelle."
+   ],
+   "bild": "Ein Block mit acht Gigabyte, aufgeteilt in CPU, GPU und Betriebssystem."
+  },
+  {
+   "id": "die-anzeigen",
+   "kapitel": "Die Anzeigen",
+   "saetze": [
+    "Fünf Werte zeigen, wie ausgelastet der Jetson ist: GPU, Arbeitsspeicher, CPU, Leistung und Temperatur.",
+    "Der GPU-Wert steigt, wenn ein Modell rechnet. So siehst du live, wie viel Spielraum bleibt."
+   ],
+   "bild": "Fünf Instrumente: GPU, Speicher, CPU, Leistung, Temperatur."
+  },
+  {
+   "id": "das-modell",
+   "kapitel": "Das Modell",
+   "saetze": [
+    "Hier läuft Llama 3.2 mit 3,2 Milliarden Parametern.",
+    "Es ist quantisiert, also mit etwa vier Bit je Zahl gespeichert. Darum passt es in rund zwei Gigabyte."
+   ],
+   "bild": "Ein Modellkasten mit 3,2 Milliarden Parametern, daneben ein Schrumpf-Pfeil von groß zu klein."
+  },
+  {
+   "id": "warum-edge",
+   "kapitel": "Warum Edge",
+   "saetze": [
+    "Wer Bilder, Sprache oder Maschinendaten direkt am Entstehungsort auswertet, spart Netzwerk und Wartezeit.",
+    "Und sensible Daten bleiben vor Ort. Das ist die Idee hinter Edge-Computing.",
+    "Sieh auf der Seite live, was er gerade tut."
+   ],
+   "bild": "Eine Kamera, ein Jetson direkt daneben, eine durchgestrichene Wolke."
+  }
+ ]
+}

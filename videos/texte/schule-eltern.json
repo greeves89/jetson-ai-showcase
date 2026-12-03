@@ -1,0 +1,48 @@
+{
+ "id": "schule-eltern",
+ "titel": "Information für Eltern",
+ "untertitel": "Das KI-Labor im Unterricht",
+ "seite": "schule-eltern",
+ "prioritaet": "niedrig (organisatorisch)",
+ "szenen": [
+  {
+   "id": "worum-es-geht",
+   "kapitel": "Worum es geht",
+   "saetze": [
+    "Ihre Klasse arbeitet im Unterricht mit dem KI-Labor. Das ist ein kostenloses Lernangebot.",
+    "Ihr Kind lernt, wie künstliche Intelligenz funktioniert.",
+    "Für zu Hause gibt es eine eigene Seite."
+   ],
+   "bild": "Ein Klassenzimmer mit Vierergruppen an Laptops."
+  },
+  {
+   "id": "was-ihr-kind-tut",
+   "kapitel": "Was Ihr Kind tut",
+   "saetze": [
+    "Ihr Kind setzt Punkte, lässt ein kleines Netz lernen und stellt Fragen an ein Sprachmodell.",
+    "Vor allem lernt es, dass KI Fehler macht und erfindet, und prüft Antworten, statt ihnen blind zu glauben.",
+    "Die Klasse arbeitet in Vierergruppen an einem Gerät. Im Chat gilt der Hinweis: Unter 16 bitte gemeinsam mit einer erwachsenen Person. Im Unterricht ist das die Lehrkraft."
+   ],
+   "bild": "Vier Symbole nacheinander: Punkte setzen, Netz trainieren, Frage stellen, Antwort prüfen."
+  },
+  {
+   "id": "daten-kamera-mikrofon",
+   "kapitel": "Daten, Kamera, Mikrofon",
+   "saetze": [
+    "Es gibt kein Konto, keine Namensabfrage und keine dauerhafte Speicherung der Eingaben.",
+    "Im Unterricht werden weder Kamera noch Mikrofon noch Gesichtserkennung benutzt.",
+    "Technisch nötig sind ein kleines Sitzungs-Cookie und die üblichen Verbindungsdaten des Servers."
+   ],
+   "bild": "Ein durchgestrichenes Kamera- und Mikrofon-Symbol, ein Schild kein Konto."
+  },
+  {
+   "id": "fragen",
+   "kapitel": "Fragen",
+   "saetze": [
+    "Ob und wie das Labor eingesetzt wird, entscheidet die Schule. Bei Fragen hilft die Lehrkraft.",
+    "Fragen zum Labor beantwortet der Betreiber. Seine Kontaktdaten stehen im Impressum."
+   ],
+   "bild": "Ein Briefumschlag mit Lehrkraft und Betreiber als zwei Empfängern."
+  }
+ ]
+}

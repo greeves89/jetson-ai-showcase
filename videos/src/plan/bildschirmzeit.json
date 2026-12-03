@@ -1,0 +1,98 @@
+{
+ "id": "bildschirmzeit",
+ "titel": "Bildschirmzeit",
+ "untertitel": "Kurz und ehrlich",
+ "gesamt": 75.4,
+ "szenen": [
+  {
+   "id": "keine-zahl-fuer-alle",
+   "kapitel": "Keine Zahl für alle",
+   "start": 0,
+   "dauer": 13.86,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 4.4,
+     "text": "Wie viel Bildschirm ist in Ordnung? Eine Zahl für alle gibt es nicht."
+    },
+    {
+     "t": 5.6,
+     "d": 7.36,
+     "text": "Alter, Inhalt und Begleitung zählen mehr als die Stoppuhr. Wichtig ist auch, was für die Zeit am Gerät ausfällt."
+    }
+   ]
+  },
+  {
+   "id": "richtwerte",
+   "kapitel": "Richtwerte",
+   "start": 13.86,
+   "dauer": 15.46,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.96,
+     "text": "Als Richtwert nennt klicksafe für zwölf bis sechzehn Jahre ein bis zwei Stunden freie Bildschirmzeit am Tag."
+    },
+    {
+     "t": 7.76,
+     "d": 6.8,
+     "text": "Das sind Anregungen, kein Regelwerk. Beide Stellen betonen: Auch der Inhalt ist entscheidend."
+    }
+   ]
+  },
+  {
+   "id": "regeln-gemeinsam",
+   "kapitel": "Regeln gemeinsam",
+   "start": 29.32,
+   "dauer": 16.82,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 10.8,
+     "text": "Setzen Sie sich zusammen und legen Sie fest: Wann sind Geräte aus, zum Beispiel beim Essen und vor dem Schlafen? Welche Apps sind erlaubt? Was passiert bei Verstößen?"
+    },
+    {
+     "t": 11.6,
+     "d": 4.32,
+     "text": "Halten Sie es schriftlich fest und schauen Sie nach ein paar Wochen, ob es passt."
+    }
+   ]
+  },
+  {
+   "id": "gespraech-statt-verbot",
+   "kapitel": "Gespräch statt Verbot",
+   "start": 46.14,
+   "dauer": 13.22,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.4,
+     "text": "Fragen Sie: Was machst du gerade am liebsten am Handy? Zeig es mir."
+    },
+    {
+     "t": 5.2,
+     "d": 7.12,
+     "text": "Und sagen Sie: Wenn dich etwas online ärgert oder erschreckt, komm zu mir. Du bekommst keinen Ärger."
+    }
+   ]
+  },
+  {
+   "id": "wenn-sie-sich-sorgen",
+   "kapitel": "Wenn Sie sich sorgen",
+   "start": 59.36,
+   "dauer": 16.04,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 10.4,
+     "text": "Zieht sich Ihr Kind stark zurück, schläft schlecht oder dreht sich alles um Streit ums Gerät, sprechen Sie mit der Kinderärztin, dem Kinderarzt oder einer Beratungsstelle."
+    },
+    {
+     "t": 11.2,
+     "d": 3.04,
+     "text": "Diese Seite ist keine medizinische Beratung."
+    }
+   ]
+  }
+ ]
+}

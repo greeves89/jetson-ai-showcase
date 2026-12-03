@@ -1,0 +1,56 @@
+{
+ "id": "betrieb-sicherheit-labor",
+ "titel": "Betrieb und Sicherheit",
+ "untertitel": "So ist das Referenzgerät eingestellt",
+ "seite": "betrieb-sicherheit",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "nur-ein-geraet-getestet",
+   "kapitel": "Nur ein Gerät getestet",
+   "saetze": [
+    "Alles auf dieser Seite beschreibt ein einziges Gerät und den Code im Repo.",
+    "Prüfe jede Angabe auf deinem eigenen Gerät nach, statt sie zu übernehmen."
+   ],
+   "bild": "Ein einzelner Jetson mit Stempel Referenzgerät, daneben ein Fragezeichen für andere Geräte."
+  },
+  {
+   "id": "ports",
+   "kapitel": "Ports",
+   "saetze": [
+    "Nach außen braucht das Labor nur einen Port. Leite ihn nicht im Router ins Internet weiter.",
+    "Ollama soll nur lokal hören. Prüfe das mit ss -tlnp. Am Referenzgerät tut es das noch nicht."
+   ],
+   "bild": "Zwei Türen am Jetson: eine offen mit 8443, eine halboffen mit 11434 und Fragezeichen."
+  },
+  {
+   "id": "datenort-und-logs",
+   "kapitel": "Datenort und Logs",
+   "saetze": [
+    "Alles liegt auf dem Jetson, die Modelle auf der SSD. Sitzungen leben im Arbeitsspeicher, es gibt keine Datenbank.",
+    "Im Zugriffsprotokoll stehen Adresse, Methode, Pfad und Status. Eingabetexte stehen nicht darin.",
+    "Eine feste Frist für die Aufbewahrung ist nicht eingestellt. Das Journal liegt am Referenzgerät im Arbeitsspeicher."
+   ],
+   "bild": "Ein Zugriffsprotokoll mit Adresse, Methode, Pfad, Status; Eingabetexte fehlen."
+  },
+  {
+   "id": "schutz-der-app",
+   "kapitel": "Schutz der App",
+   "saetze": [
+    "Die App schützt sich an mehreren Stellen, zum Beispiel mit einer Herkunftsprüfung und einer Erlaubnisliste für Hostnamen.",
+    "Für den Firmenbetrieb ergänzt du Zugriffsbeschränkung im Netz oder einen Proxy mit Anmeldung.",
+    "Es gibt keine Nutzerverwaltung."
+   ],
+   "bild": "Vier Schilder: Herkunftsprüfung, Hostliste, Ratenbegrenzung, Eingabegrenzen."
+  },
+  {
+   "id": "updates",
+   "kapitel": "Updates",
+   "saetze": [
+    "Ein Neustart beendet laufende Chats und Verbindungen.",
+    "Prüfe danach mit dem Check-Skript, ob alles läuft."
+   ],
+   "bild": "Ein Neustart-Symbol, dahinter laufende Chats, die abbrechen."
+  }
+ ]
+}

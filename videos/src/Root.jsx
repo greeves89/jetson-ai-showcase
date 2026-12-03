@@ -3,6 +3,7 @@ import { Composition, Sequence } from "remotion";
 import { FPS, SceneProvider, C, FONT, useCues, lin } from "./lib.jsx";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { VIDEOS } from "./registry.js";
+import { MatchSymbol } from "./studio.jsx";
 
 
 function Fortschritt({ plan }) {
@@ -20,19 +21,34 @@ function Fortschritt({ plan }) {
   );
 }
 
+// Übergänge im Studio-Stil: Szenen überlappen um UEBERLAPP Sekunden (je halb vor und nach der Szenengrenze).
+// Die Szenen-Datei schaltet das über ihren Standard-Export ein: STIL: "studio", UEBERGAENGE: [..], MATCH: {..}
+// Alte Videos ohne STIL laufen unverändert (harte Schnitte, eigene Ein- und Ausblendung in Szene).
+export const UEBERLAPP = 0.5;
+
 function Film({ plan, szenen }) {
+  const studio = szenen.STIL === "studio";
+  const VOR = studio ? UEBERLAPP / 2 : 0;
+  const n = plan.szenen.length;
+  const art = (i) => (szenen.UEBERGAENGE && szenen.UEBERGAENGE[i]) || "licht";
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: FONT }}>
-      {plan.szenen.map((s) => {
+      {plan.szenen.map((s, i) => {
         const Comp = szenen[s.id];
+        const vor = i > 0 ? VOR : 0, nach = i < n - 1 ? VOR : 0;
         return (
-          <Sequence key={s.id} from={Math.round(s.start * FPS)} durationInFrames={Math.round(s.dauer * FPS)} premountFor={FPS}>
-            <SceneProvider value={{ saetze: s.saetze, dur: s.dauer, label: plan.titel, kapitel: s.kapitel, start: s.start }}>
+          <Sequence key={s.id} from={Math.round((s.start - vor) * FPS)} durationInFrames={Math.round((s.dauer + vor + nach) * FPS)} premountFor={FPS}>
+            <SceneProvider value={{ saetze: s.saetze, dur: s.dauer, label: plan.titel, kapitel: s.kapitel, start: s.start, vor, nach, rein: i > 0 ? art(i) : null, raus: i < n - 1 ? art(i + 1) : null }}>
               <Comp />
             </SceneProvider>
           </Sequence>
         );
       })}
+      {studio && szenen.MATCH && plan.szenen.map((s, i) => (szenen.MATCH[i] && i > 0 ? (
+        <Sequence key={"m" + s.id} from={Math.round((s.start - VOR - 0.3) * FPS)} durationInFrames={Math.round((UEBERLAPP + 0.9) * FPS)}>
+          <MatchSymbol cfg={szenen.MATCH[i]} />
+        </Sequence>
+      ) : null))}
       <Fortschritt plan={plan} />
     </AbsoluteFill>
   );

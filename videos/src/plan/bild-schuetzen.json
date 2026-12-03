@@ -1,0 +1,108 @@
+{
+ "id": "bild-schuetzen",
+ "titel": "Bild schützen",
+ "untertitel": "Freistellen und verpixeln",
+ "gesamt": 79.52,
+ "szenen": [
+  {
+   "id": "zwei-aufgaben",
+   "kapitel": "Zwei Aufgaben",
+   "start": 0,
+   "dauer": 13.6,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.04,
+     "text": "Aus einem Kamerabild lassen sich zwei Dinge machen: die Person freistellen oder Gesichter unkenntlich machen."
+    },
+    {
+     "t": 8.24,
+     "d": 2,
+     "text": "Beides läuft hier am selben Bild."
+    },
+    {
+     "t": 10.54,
+     "d": 2.16,
+     "text": "Beides kannst du selbst ausprobieren."
+    }
+   ]
+  },
+  {
+   "id": "die-maske",
+   "kapitel": "Die Maske",
+   "start": 13.6,
+   "dauer": 21.92,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.44,
+     "text": "Beim Freistellen entsteht eine Maske, ein Graustufenbild. Weiß heißt: Hier ist sicher die Person. Schwarz heißt Hintergrund."
+    },
+    {
+     "t": 10.24,
+     "d": 5.36,
+     "text": "Alles dazwischen ist eine Schätzung. Darum franst der Rand bei Haaren und Glas aus."
+    },
+    {
+     "t": 15.9,
+     "d": 5.12,
+     "text": "Glas, Haare und ähnliche Farben sind die drei klassischen Fehlerquellen."
+    }
+   ]
+  },
+  {
+   "id": "gesichter-finden",
+   "kapitel": "Gesichter finden",
+   "start": 35.52,
+   "dauer": 11.86,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.04,
+     "text": "Zum Unkenntlichmachen findet der Jetson erst jedes Gesicht und verdeckt es dann."
+    },
+    {
+     "t": 5.84,
+     "d": 5.12,
+     "text": "Was er nicht findet, bleibt sichtbar. Prüfe das Ergebnis also immer selbst."
+    }
+   ]
+  },
+  {
+   "id": "mosaik-schuetzt-weniger",
+   "kapitel": "Mosaik schützt weniger",
+   "start": 47.38,
+   "dauer": 13.62,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.2,
+     "text": "Ein Mosaik und ein Weichzeichner verstecken ein Gesicht für dein Auge. Für ein Programm bleibt oft etwas übrig."
+    },
+    {
+     "t": 8,
+     "d": 4.72,
+     "text": "Sicher ist, was nicht mehr im Bild steht. Ein deckender Balken ist besser."
+    }
+   ]
+  },
+  {
+   "id": "recht-am-eigenen-bild",
+   "kapitel": "Recht am eigenen Bild",
+   "start": 61,
+   "dauer": 18.52,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.8,
+     "text": "Fotos von anderen darfst du in der Regel nur ins Netz stellen, wenn die Person eingewilligt hat. Bei Minderjährigen gilt das für die Sorgeberechtigten."
+    },
+    {
+     "t": 9.6,
+     "d": 7.12,
+     "text": "Verpixeln ersetzt keine Einwilligung. Das ist keine Rechtsberatung, aber eine gute Regel: Frag erst."
+    }
+   ]
+  }
+ ]
+}

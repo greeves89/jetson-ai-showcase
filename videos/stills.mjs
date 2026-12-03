@@ -1,5 +1,5 @@
 // Standbilder zur Sichtprüfung: node stills.mjs <id> [sek,sek,...]
-// Ohne Zeiten: je Satz 1,1 s nach Satzbeginn und kurz vor Szenenende, dazu die Mitte jeder Szene.
+// "mehr" als zweites Argument: dichter Satz mit Übergängen. Ohne Zeiten: je Satz 1,1 s nach Satzbeginn und kurz vor Szenenende, dazu die Mitte jeder Szene.
 // Ergebnis: arbeit/stills/<id>/*.jpg und Kontaktbögen kontakt-<id>-<n>.jpg
 import { renderStill } from "@remotion/renderer";
 import { mkdirSync, rmSync } from "node:fs";
@@ -12,7 +12,13 @@ const dir = `arbeit/stills/${id}`;
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 let punkte = [];
-if (zeiten) punkte = zeiten.split(",").map((s) => ({ t: Number(s), name: s }));
+if (zeiten === "mehr") {
+  // dichter: Szenengrenzen (Übergänge), je Satz vier Punkte, Szenenende
+  plan.szenen.forEach((s, k) => {
+    if (k > 0) [-0.22, 0, 0.22].forEach((d) => punkte.push({ t: s.start + d, name: `${k + 1}.uebergang${d}` }));
+    s.saetze.forEach((x, i) => [0.3, 0.35, 0.7, 1].forEach((f, j) => punkte.push({ t: s.start + x.t + (j === 0 ? 0.3 : x.d * f * (j === 3 ? 0.97 : 1)), name: `${k + 1}.${i + 1}${"abcd"[j]}` })));
+  });
+} else if (zeiten) punkte = zeiten.split(",").map((s) => ({ t: Number(s), name: s }));
 else plan.szenen.forEach((s, k) => {
   s.saetze.forEach((x, i) => punkte.push({ t: s.start + x.t + Math.min(1.1, x.d * 0.6), name: `${k + 1}.${i + 1}` }));
   punkte.push({ t: s.start + s.dauer - 0.6, name: `${k + 1}.ende` });

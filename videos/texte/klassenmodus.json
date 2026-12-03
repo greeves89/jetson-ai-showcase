@@ -1,0 +1,56 @@
+{
+ "id": "klassenmodus",
+ "titel": "Klassenmodus",
+ "untertitel": "Gemeinsam abstimmen, ohne Namen",
+ "seite": "klassenmodus",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "eine-sitzung-starten",
+   "kapitel": "Eine Sitzung starten",
+   "saetze": [
+    "Sie starten eine Sitzung. Es erscheint ein Code mit acht Zeichen, den Sie an die Tafel schreiben.",
+    "Die Klasse gibt den Code auf dem eigenen Gerät ein. Ohne Konto und ohne Namen."
+   ],
+   "bild": "Ein Knopf Sitzung starten, daraus erscheint ein Code in zwei Vierergruppen an der Tafel."
+  },
+  {
+   "id": "nur-auswahlwerte",
+   "kapitel": "Nur Auswahlwerte",
+   "saetze": [
+    "Die Klasse schickt nur Auswahlwerte, nie Text. Darum braucht der Klassenmodus keine Moderation.",
+    "Die Aufgaben stammen aus den Lektionen dieses Labors.",
+    "Sieben Arten von Aufgaben stehen zur Auswahl."
+   ],
+   "bild": "Handys der Klasse mit Antwortknöpfen A bis D, Pfeile zu einer Wand-Anzeige."
+  },
+  {
+   "id": "die-wand-zeigt-summen",
+   "kapitel": "Die Wand zeigt Summen",
+   "saetze": [
+    "Vor dem Ergebnis sehen alle nur, wie viele geantwortet haben. Erst nach Ihrem Knopfdruck erscheint die Verteilung.",
+    "Kleine Felder bleiben verdeckt. Je kleiner die Gruppe, desto weniger Schutz bietet jede Zusammenfassung."
+   ],
+   "bild": "Anzeige 7 von 23 haben geantwortet, nach einem Knopfdruck erscheinen Balken, ein sehr kleiner Balken bleibt verdeckt."
+  },
+  {
+   "id": "nichts-bleibt-liegen",
+   "kapitel": "Nichts bleibt liegen",
+   "saetze": [
+    "Alles liegt nur im Arbeitsspeicher. Die Sitzung endet nach höchstens zwei Stunden oder sofort auf Knopfdruck.",
+    "Ein Löschprotokoll belegt die Löschung. Es gilt für die Anwendung, nicht für Zugriffsprotokolle des Webservers.",
+    "Der Klassenmodus ist für Klassen gedacht, nicht für Dreiergruppen."
+   ],
+   "bild": "Ein Arbeitsspeicher-Symbol, eine Uhr mit zwei Stunden und ein Löschknopf."
+  },
+  {
+   "id": "fuer-die-schulleitung",
+   "kapitel": "Für die Schulleitung",
+   "saetze": [
+    "Für Schulleitung und Datenschutzbeauftragte gibt es die Einzelheiten und einen Muster-Satz für den Elternbrief.",
+    "Das Löschprotokoll können Sie auf einer öffentlichen Prüfseite prüfen lassen."
+   ],
+   "bild": "Ein Blatt mit Muster-Satz für den Elternbrief und ein Prüfsiegel mit Haken."
+  }
+ ]
+}

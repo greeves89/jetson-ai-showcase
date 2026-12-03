@@ -1,0 +1,98 @@
+{
+ "id": "schule-faecher",
+ "titel": "Welche Fächer passen?",
+ "untertitel": "Anknüpfungen für sechs Fächer",
+ "gesamt": 76.52,
+ "szenen": [
+  {
+   "id": "ein-vorschlag-kein-lehrplan",
+   "kapitel": "Ein Vorschlag, kein Lehrplan",
+   "start": 0,
+   "dauer": 13.86,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 8.64,
+     "text": "Die Seite sammelt Ideen, in welchen Fächern KI vorkommen kann. Sie ist ein Vorschlag, kein Lehrplan und für kein Bundesland geprüft."
+    },
+    {
+     "t": 9.84,
+     "d": 3.12,
+     "text": "Was in Ihr Fach passt, entscheiden Sie."
+    }
+   ]
+  },
+  {
+   "id": "mathe-und-informatik",
+   "kapitel": "Mathe und Informatik",
+   "start": 13.86,
+   "dauer": 20.66,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 11.76,
+     "text": "In Mathe messen die Schülerinnen und Schüler im Punkte-Labor Abstände und zählen Mehrheiten. Eine Fehlerrechnung zeigt, warum eine Quote von 99 Prozent nicht immer gut ist."
+    },
+    {
+     "t": 12.56,
+     "d": 7.2,
+     "text": "In Informatik geht es um Daten, Training, Test und darum, wie ein Sprachmodell Text in Token zerlegt."
+    }
+   ]
+  },
+  {
+   "id": "biologie",
+   "kapitel": "Biologie",
+   "start": 34.52,
+   "dauer": 10.58,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.96,
+     "text": "In Biologie lässt sich Mustererkennung beim Sehen mit der bei Netzen vergleichen."
+    },
+    {
+     "t": 5.76,
+     "d": 3.92,
+     "text": "Wichtig ist, mit der Klasse zu benennen, wo der Vergleich endet."
+    }
+   ]
+  },
+  {
+   "id": "deutsch-ethik-geschichte",
+   "kapitel": "Deutsch, Ethik, Geschichte",
+   "start": 45.1,
+   "dauer": 17.86,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.8,
+     "text": "In Deutsch prüft die Klasse Textqualität und übt das Zitieren. In Ethik geht es um Verzerrung und um das Dilemma bei Deepfakes."
+    },
+    {
+     "t": 9.6,
+     "d": 7.36,
+     "text": "In Geschichte gelten dieselben Fragen wie bei historischen Quellen: Wer hat das wann und mit welchem Interesse veröffentlicht?"
+    }
+   ]
+  },
+  {
+   "id": "die-zehn-einheiten",
+   "kapitel": "Die zehn Einheiten",
+   "start": 62.96,
+   "dauer": 13.56,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.4,
+     "text": "Zehn Einheiten liefern Arbeitsblatt, Lösungen und je einen Plan für Einzel- und Doppelstunde."
+    },
+    {
+     "t": 7.2,
+     "d": 4.56,
+     "text": "Wählen Sie, was zu Ihrem Fach passt, und probieren Sie es zuerst selbst aus."
+    }
+   ]
+  }
+ ]
+}

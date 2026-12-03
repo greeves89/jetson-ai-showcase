@@ -1,0 +1,103 @@
+{
+ "id": "betrieb-entscheidung",
+ "titel": "Sechs Fragen vor dem Start",
+ "untertitel": "Starten, nachbessern oder lassen",
+ "gesamt": 74.9,
+ "szenen": [
+  {
+   "id": "das-ende-des-pfads",
+   "kapitel": "Das Ende des Pfads",
+   "start": 0,
+   "dauer": 13.62,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 8.72,
+     "text": "Am Ende steht Ihre Entscheidung. Starten, nachbessern oder lassen: Alle drei sind gute Ergebnisse, wenn Sie sie begründen können."
+    },
+    {
+     "t": 9.92,
+     "d": 2.8,
+     "text": "Das ist der letzte Schritt des Betriebspfads."
+    }
+   ]
+  },
+  {
+   "id": "sechs-fragen",
+   "kapitel": "Sechs Fragen",
+   "start": 13.62,
+   "dauer": 15.86,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.56,
+     "text": "Sechs Fragen genügen: Welches Problem lösen Sie? Was ist das Ziel? Welche Daten brauchen Sie, und dürfen Sie sie nutzen?"
+    },
+    {
+     "t": 9.36,
+     "d": 5.6,
+     "text": "Wer ist verantwortlich? Wer ist betroffen? Und was tun Sie, wenn es nicht klappt?"
+    }
+   ]
+  },
+  {
+   "id": "jedes-nein-ist-eine-aufgabe",
+   "kapitel": "Jedes Nein ist eine Aufgabe",
+   "start": 29.48,
+   "dauer": 20.32,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.72,
+     "text": "Bei einzelnen Nein erledigen Sie zuerst diese Aufgaben. Ein Nein ist kein Grund aufzugeben."
+    },
+    {
+     "t": 7.52,
+     "d": 7.68,
+     "text": "Bei lauter Ja starten Sie klein: mit einem Pilot, einem Ausgangswert, einem Ziel und einer Abbruchregel."
+    },
+    {
+     "t": 15.5,
+     "d": 3.92,
+     "text": "Jedes Nein ist eine Aufgabe, kein Grund zum Aufgeben."
+    }
+   ]
+  },
+  {
+   "id": "lassen-ist-erlaubt",
+   "kapitel": "Lassen ist erlaubt",
+   "start": 49.8,
+   "dauer": 6.68,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.28,
+     "text": "Wenn Sie den Nutzen nicht in einem Satz begründen können, ist Lassen die richtige Entscheidung."
+    }
+   ]
+  },
+  {
+   "id": "zum-mitnehmen",
+   "kapitel": "Zum Mitnehmen",
+   "start": 56.48,
+   "dauer": 18.42,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.2,
+     "text": "Die Entscheidungshilfe gibt es als Blatt mit Kästchen und Notizfeld zum Ausdrucken."
+    },
+    {
+     "t": 6,
+     "d": 5.04,
+     "text": "Wer einem Berufsgeheimnis unterliegt, klärt Frage drei mit besonderer Sorgfalt."
+    },
+    {
+     "t": 11.34,
+     "d": 5.28,
+     "text": "Wer ein konkretes Vorhaben besprechen möchte, findet den Betreiber über die Kontaktseite."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "id": "schule-stunde-1",
+ "titel": "KI 1: Was ist KI?",
+ "untertitel": "So läuft die Stunde",
+ "gesamt": 77.88,
+ "szenen": [
+  {
+   "id": "einstieg",
+   "kapitel": "Einstieg",
+   "start": 0,
+   "dauer": 17.12,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.44,
+     "text": "Fünf Minuten Einstieg: Die Klasse sortiert Beispiele in drei Spalten: erkennen, lernen, entscheiden."
+    },
+    {
+     "t": 8.64,
+     "d": 3.68,
+     "text": "Fragen Sie: Woher weiß das Programm, was es tun soll?"
+    },
+    {
+     "t": 12.62,
+     "d": 3.6,
+     "text": "Das Wort programmiert greifen Sie in der Sicherung wieder auf."
+    }
+   ]
+  },
+  {
+   "id": "zwei-stationen",
+   "kapitel": "Zwei Stationen",
+   "start": 17.12,
+   "dauer": 16.88,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.72,
+     "text": "In 20 Minuten arbeiten die Gruppen an zwei Stationen: dem Punkte-Labor und der Prompt-Werkstatt."
+    },
+    {
+     "t": 7.52,
+     "d": 5.12,
+     "text": "Die Werkstatt braucht das Sprachmodell. Lassen Sie die Gruppen darum versetzt starten."
+    },
+    {
+     "t": 12.94,
+     "d": 3.04,
+     "text": "Die Stichpunkte der Gruppen sammeln Sie für die Sicherung."
+    }
+   ]
+  },
+  {
+   "id": "das-tafelbild",
+   "kapitel": "Das Tafelbild",
+   "start": 34,
+   "dauer": 16.26,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.6,
+     "text": "In der Sicherung ordnen die Gruppen ihre Notizen einem Kreis zu: Beispiele sammeln, Muster nutzen, Entscheidung."
+    },
+    {
+     "t": 8.4,
+     "d": 6.96,
+     "text": "Hat jemand dem Labor die Regel links ist blau gesagt? Nein. Das Programm hat sie aus Beispielen gefunden."
+    }
+   ]
+  },
+  {
+   "id": "reflexion",
+   "kapitel": "Reflexion",
+   "start": 50.26,
+   "dauer": 27.62,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.28,
+     "text": "Zehn Minuten Reflexion mit drei Fragen. Wo hat KI schon über dich entschieden? Was passiert, wenn alle Beispiele aus einer Ecke kommen?"
+    },
+    {
+     "t": 10.08,
+     "d": 7.44,
+     "text": "Der Merksatz: Ein Modell lernt Muster aus Beispielen. Wer die Beispiele auswählt, bestimmt, was es lernt."
+    },
+    {
+     "t": 17.82,
+     "d": 8,
+     "text": "Für schnelle und für unsichere Gruppen gibt es leichtere und schwerere Wege, dazu zu jeder Aufgabe zwei gestufte Tipps."
+    }
+   ]
+  }
+ ]
+}

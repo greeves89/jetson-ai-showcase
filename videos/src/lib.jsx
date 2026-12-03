@@ -13,10 +13,12 @@ const Ctx = createContext({ saetze: [], dur: 6, label: "", kapitel: "", start: 0
 export const SceneProvider = Ctx.Provider;
 
 // Zeit in der Szene (Sekunden) + Satzmarken der Stimme
+export const useSzene = () => useContext(Ctx);
 export function useCues() {
   const f = useCurrentFrame();
   const c = useContext(Ctx);
-  const t = f / FPS;
+  // Studio-Stil: Die Sequenz beginnt um c.vor Sekunden früher (Überlappung), t bleibt auf den Szenenbeginn bezogen
+  const t = f / FPS - (c.vor ?? 0);
   const cue = (i) => (c.saetze[i] ? c.saetze[i].t : 0);
   const end = (i) => (c.saetze[i] ? c.saetze[i].t + c.saetze[i].d : c.dur);
   // Zeitpunkt, an dem ein Wort im Satz i ungefähr gesprochen wird

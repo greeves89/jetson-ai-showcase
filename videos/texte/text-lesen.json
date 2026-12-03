@@ -1,0 +1,55 @@
+{
+ "id": "text-lesen",
+ "titel": "Text auf Papier lesen",
+ "untertitel": "Finden, raten, zusammensetzen",
+ "seite": "text-lesen",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "der-computer-liest-anders",
+   "kapitel": "Der Computer liest anders",
+   "saetze": [
+    "Für den Computer ist dein Blatt eine Tabelle aus Helligkeitswerten. Er weiß nicht, dass dort Wörter stehen.",
+    "Lesen heißt für ihn: finden, raten, zusammensetzen."
+   ],
+   "bild": "Ein Blatt Papier, darüber ein Raster aus Helligkeitswerten."
+  },
+  {
+   "id": "blatt-finden-gerade-ziehen",
+   "kapitel": "Blatt finden, gerade ziehen",
+   "saetze": [
+    "Zuerst sucht der Jetson ein großes helles Viereck mit vier Ecken.",
+    "Dann rechnet er die Perspektive heraus. Das schräge Blatt wird gerade, als würdest du von oben darauf schauen."
+   ],
+   "bild": "Ein schräges helles Viereck wird zu einem geraden Rechteck."
+  },
+  {
+   "id": "zeilen-und-zeichen",
+   "kapitel": "Zeilen und Zeichen",
+   "saetze": [
+    "Ein kleines Netz markiert alle Zeilen. Ein zweites rät für jeden Streifen ein Zeichen.",
+    "Alles danach, von der Reihenfolge der Zeilen bis zur Silbentrennung, sind feste Regeln.",
+    "Das Ergebnis zeigt dir den Text, die Beträge und die Termine darin."
+   ],
+   "bild": "Jede Zeile wird mit einem Rahmen markiert und als Streifen ausgeschnitten, unter dem Streifen erscheinen Buchstaben."
+  },
+  {
+   "id": "warum-es-sich-irrt",
+   "kapitel": "Warum es sich irrt",
+   "saetze": [
+    "Manche Zeichen sehen für das Netz fast gleich aus: null und O, eins und l, rn und m.",
+    "Schlechtes Licht und kleine Schrift machen es schlimmer. Handschrift ist besonders schwer."
+   ],
+   "bild": "Eine Null und ein großes O stehen nebeneinander, dazu eine Eins, ein kleines l und ein großes I."
+  },
+  {
+   "id": "nachpruefen-vor-allem-zahlen",
+   "kapitel": "Nachprüfen, vor allem Zahlen",
+   "saetze": [
+    "Hohe Sicherheit heißt nicht, dass der Text stimmt. Zahlen, Beträge und Termine prüft immer ein Mensch am Papier.",
+    "Das Vorlesen hilft Menschen, die schlecht sehen. Und frag bei jeder Scanner-App, wohin das Bild geht."
+   ],
+   "bild": "Ein Rechnungsbetrag mit Lupe und Haken, daneben ein Lautsprecher-Symbol für Vorlesen."
+  }
+ ]
+}

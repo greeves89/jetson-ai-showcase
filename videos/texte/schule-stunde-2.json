@@ -1,0 +1,47 @@
+{
+ "id": "schule-stunde-2",
+ "titel": "KI 2: Wie lernt ein Computer?",
+ "untertitel": "So läuft die Stunde",
+ "seite": "schule-stunde-2",
+ "prioritaet": "niedrig",
+ "szenen": [
+  {
+   "id": "einstieg",
+   "kapitel": "Einstieg",
+   "saetze": [
+    "Kleine Kinder lernen durch Zeigen: Das ist ein Hund. Ein Computer bekommt viele Beispiele mit Etikett und stellt sich selbst ein.",
+    "Schreiben Sie an die Tafel: Daten, Training, Fehler.",
+    "Die Stunde baut auf KI 1 auf."
+   ],
+   "bild": "Ein Kind zeigt auf einen Hund, daneben drei Wörter an der Tafel: Daten, Training, Fehler."
+  },
+  {
+   "id": "zwei-stationen",
+   "kapitel": "Zwei Stationen",
+   "saetze": [
+    "Die Gruppen arbeiten im Punkte-Labor und im Netz-Spielplatz. Beide Labore rechnen im Browser, die Gruppen können gleichzeitig arbeiten.",
+    "Sie sehen: Falsche Beispiele schaden bei kleinem k stark. Und schwierige Muster brauchen Zwischenschichten."
+   ],
+   "bild": "Punkte-Labor mit einer Insel in falscher Farbe, daneben der Netz-Spielplatz mit einer Entscheidungsfläche."
+  },
+  {
+   "id": "das-tafelbild",
+   "kapitel": "Das Tafelbild",
+   "saetze": [
+    "In der Sicherung heißt Fehler messen im Netz Verlust. Nachjustieren verändert die Gewichte der Verbindungen.",
+    "Verbinden Sie mit Stunde 1: Die Beispiele sind die Daten. Mit schlechten Beispielen lernt auch das beste Netz Falsches.",
+    "Das Arbeitsblatt hat drei Aufgaben zu Daten, Netz und Lernrate."
+   ],
+   "bild": "Der Kreis aus Stunde 1, ergänzt um Verlust und Gewichte."
+  },
+  {
+   "id": "reflexion",
+   "kapitel": "Reflexion",
+   "saetze": [
+    "Drei Fragen für zehn Minuten. Woran merkst du, dass Trainingsdaten schief sind? Ein Netz stimmt zu 95 Prozent: Reicht dir das bei deiner Gesundheit? Und bei der Auswahl eines Videos?",
+    "Wer ist verantwortlich, wenn ein Modell wegen schiefer Beispiele falsch entscheidet?"
+   ],
+   "bild": "Drei Sprechblasen, eine Prozentanzeige mit 95 Prozent, daneben Gesundheit und Videoauswahl."
+  }
+ ]
+}

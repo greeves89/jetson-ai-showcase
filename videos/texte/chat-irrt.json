@@ -1,0 +1,54 @@
+{
+ "id": "chat-irrt",
+ "titel": "Das kleine Modell irrt",
+ "untertitel": "Drei geprüfte Fälle",
+ "seite": "chat-irrt",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "klingt-sicher-stimmt-nicht",
+   "kapitel": "Klingt sicher, stimmt nicht",
+   "saetze": [
+    "Das Modell im Labor ist klein. Es ist schnell und privat, weiß aber weniger und erfindet öfter.",
+    "Darum steht unter den Antworten ein Hinweis zum Prüfen. Drei typische Fehler zeigen, warum."
+   ],
+   "bild": "Eine Chat-Antwort mit ruhigem Ton, daneben ein rotes Fragezeichen."
+  },
+  {
+   "id": "fall-1-lenkzeiten",
+   "kapitel": "Fall 1: Lenkzeiten",
+   "saetze": [
+    "Fall eins: Wie lange darf ein Berufsfahrer am Stück fahren? Das Modell behauptet gern, es gebe keine feste Vorgabe, und nennt Stellen, die sich nicht belegen lassen.",
+    "Bei Arbeits-, Lenk- und Ruhezeiten zählt der Gesetzestext, nicht der Chat."
+   ],
+   "bild": "Ein Lkw-Symbol, eine Uhr, ein Gesetzbuch mit Haken, daneben eine Organisation mit Fragezeichen."
+  },
+  {
+   "id": "fall-2-enkeltrick",
+   "kapitel": "Fall 2: Enkeltrick",
+   "saetze": [
+    "Fall zwei: Ein angeblicher Enkel braucht Geld. Das Modell hält es für möglich, dass der Anrufer echt ist, und lässt Auflegen, Zurückrufen und die 110 weg.",
+    "Bei Geldforderungen am Telefon braucht es keinen Chat. Auflegen, zurückrufen, bei Verdacht 110."
+   ],
+   "bild": "Ein Telefon, daneben drei Schritte: Auflegen, Zurückrufen, 110."
+  },
+  {
+   "id": "fall-3-eine-rechnung",
+   "kapitel": "Fall 3: Eine Rechnung",
+   "saetze": [
+    "Fall drei: Das Modell soll die Ausgabe eines Neurons ausrechnen. Es nennt eine glatte Zahl, die nicht aus der Rechnung folgt.",
+    "Kleine Modelle rechnen schlecht. Zahlen aus dem Chat rechnest du selbst nach."
+   ],
+   "bild": "Ein Neuron-Symbol mit Zahlen, eine glatte Antwortzahl wird mit der selbst gerechneten verglichen."
+  },
+  {
+   "id": "drei-schritte",
+   "kapitel": "Drei Schritte",
+   "saetze": [
+    "So prüfst du: Erstens schreibst du auf, was die Antwort behauptet. Zweitens suchst du die zuständige Stelle.",
+    "Drittens vergleichst du. Weichen beide ab, gilt die Quelle."
+   ],
+   "bild": "Drei Karten: Behauptung notieren, zuständige Stelle suchen, vergleichen."
+  }
+ ]
+}

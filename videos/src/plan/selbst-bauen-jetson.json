@@ -1,0 +1,98 @@
+{
+ "id": "selbst-bauen-jetson",
+ "titel": "Selbst auf einem Jetson aufbauen",
+ "untertitel": "Vom leeren Gerät zum laufenden Labor",
+ "gesamt": 77.56,
+ "szenen": [
+  {
+   "id": "das-ziel",
+   "kapitel": "Das Ziel",
+   "start": 0,
+   "dauer": 13.86,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 5.52,
+     "text": "Das Labor ist frei verfügbar. So bringst du es auf deinen eigenen Jetson Orin Nano."
+    },
+    {
+     "t": 6.72,
+     "d": 6.24,
+     "text": "Aufgebaut ist es bisher nur auf einem einzigen Gerät. Ein Nachbau durch Dritte steht noch aus."
+    }
+   ]
+  },
+  {
+   "id": "das-brauchst-du",
+   "kapitel": "Das brauchst du",
+   "start": 13.86,
+   "dauer": 14.74,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.4,
+     "text": "Du brauchst einen Jetson Orin Nano mit 8 Gigabyte, eine SSD und einen zweiten Rechner."
+    },
+    {
+     "t": 7.2,
+     "d": 6.64,
+     "text": "Kamera und Mikrofon kommen aus dem Browser deines Rechners, nicht vom Jetson. Programmieren musst du nicht."
+    }
+   ]
+  },
+  {
+   "id": "sechs-schritte",
+   "kapitel": "Sechs Schritte",
+   "start": 28.6,
+   "dauer": 18.66,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 10,
+     "text": "Zuerst kommt das Betriebssystem JetPack 6 auf das Gerät. Dann prüfst du den Leistungsmodus und lässt den Vorab-Check laufen. Er liest nur und ändert nichts."
+    },
+    {
+     "t": 10.8,
+     "d": 6.96,
+     "text": "Danach installierst du Ollama und lädst die Modelle. Zwei Skripte richten das Labor und den Autostart ein."
+    }
+   ]
+  },
+  {
+   "id": "wenn-etwas-nicht-klappt",
+   "kapitel": "Wenn etwas nicht klappt",
+   "start": 47.26,
+   "dauer": 15.86,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.8,
+     "text": "Die meisten Fehler sind Speicherfragen. CPU und GPU teilen sich denselben Speicher."
+    },
+    {
+     "t": 7.6,
+     "d": 7.36,
+     "text": "Lass zuerst den Check laufen, dann schau in die Fehlersuche der Anleitung. Erst Platz schaffen, dann weitersuchen."
+    }
+   ]
+  },
+  {
+   "id": "heimnetz-oder-oeffentlich",
+   "kapitel": "Heimnetz oder öffentlich",
+   "start": 63.12,
+   "dauer": 14.44,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.76,
+     "text": "Standardmäßig ist das Labor nur in deinem Heimnetz erreichbar. Das ist der einfache Weg."
+    },
+    {
+     "t": 6.56,
+     "d": 6.08,
+     "text": "Leite den Port nicht im Router ins Internet weiter. Öffentlich zu betreiben ist ein eigenes Projekt."
+    }
+   ]
+  }
+ ]
+}

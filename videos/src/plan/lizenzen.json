@@ -1,0 +1,95 @@
+{
+ "id": "lizenzen",
+ "titel": "Lizenzen und Quellen",
+ "untertitel": "Was im Labor von anderen stammt",
+ "gesamt": 78.28,
+ "szenen": [
+  {
+   "id": "was-eine-lizenz-ist",
+   "kapitel": "Was eine Lizenz ist",
+   "start": 0,
+   "dauer": 21.04,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 8.8,
+     "text": "Das Labor nutzt fremde Modelle, Programme, Stimmen und Fotos. Eine Lizenz ist die Erlaubnis der Urheber, ihr Werk zu nutzen."
+    },
+    {
+     "t": 10,
+     "d": 6.32,
+     "text": "Oft verlangt sie wenig: den Namen nennen, den Lizenztext mitgeben oder einen Satz anzeigen."
+    },
+    {
+     "t": 16.62,
+     "d": 3.52,
+     "text": "Diese Seite ist ein Überblick, keine Rechtsberatung."
+    }
+   ]
+  },
+  {
+   "id": "built-with-llama",
+   "kapitel": "Built with Llama",
+   "start": 21.04,
+   "dauer": 17.6,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.76,
+     "text": "Das Sprachmodell ist Llama 3.2 von Meta. Die Lizenz verlangt den gut sichtbaren Hinweis Built with Llama und eine Kopie der Lizenz."
+    },
+    {
+     "t": 10.56,
+     "d": 2.64,
+     "text": "Den Hinweis findest du in der Fußzeile."
+    },
+    {
+     "t": 13.5,
+     "d": 3.2,
+     "text": "Die Lizenz erlaubt den Einsatz hier ausdrücklich."
+    }
+   ]
+  },
+  {
+   "id": "ki-inhalte-erkennen",
+   "kapitel": "KI-Inhalte erkennen",
+   "start": 38.64,
+   "dauer": 16.74,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.16,
+     "text": "Die europäische KI-Verordnung verlangt, dass Menschen erkennen, wann ein Text, ein Bild oder eine Stimme von einer KI stammt."
+    },
+    {
+     "t": 8.96,
+     "d": 6.88,
+     "text": "Antworten im Chat tragen einen Hinweis, Stimmen sind markiert, und auch die Erklärvideos sind gekennzeichnet."
+    }
+   ]
+  },
+  {
+   "id": "stimmen-videos-fotos",
+   "kapitel": "Stimmen, Videos, Fotos",
+   "start": 55.38,
+   "dauer": 22.9,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.52,
+     "text": "Die Stimme Thorsten stammt aus freien Aufnahmen. Die Sprecherstimme der Erklärvideos ist KI-erzeugt, Bilder und Musik entstehen aus Programmcode."
+    },
+    {
+     "t": 10.32,
+     "d": 7.2,
+     "text": "Die Beispielfotos sind gemeinfrei oder frei lizenziert und tragen keine versteckten Angaben wie den Aufnahmeort."
+    },
+    {
+     "t": 17.82,
+     "d": 3.28,
+     "text": "Verbindlich ist immer der Lizenztext an der Quelle."
+    }
+   ]
+  }
+ ]
+}

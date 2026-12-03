@@ -1,0 +1,98 @@
+{
+ "id": "praxis-gesundheit",
+ "titel": "KI in der Arztpraxis",
+ "untertitel": "Was geht, was nicht",
+ "gesamt": 82.92,
+ "szenen": [
+  {
+   "id": "texte-ohne-patienten",
+   "kapitel": "Texte ohne Patienten",
+   "start": 0,
+   "dauer": 17.14,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.36,
+     "text": "Ein Sprachmodell schreibt Entwürfe. In der Praxis hilft es dort, wo der Text ohne einen echten Patienten auskommt."
+    },
+    {
+     "t": 8.56,
+     "d": 7.68,
+     "text": "Zum Beispiel eine Terminerinnerung mit Platzhaltern. Die echten Namen setzt Ihre Praxissoftware ein, nicht die KI."
+    }
+   ]
+  },
+  {
+   "id": "was-nicht-hineingehoert",
+   "kapitel": "Was nicht hineingehört",
+   "start": 17.14,
+   "dauer": 18.5,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.8,
+     "text": "Alles, was auf einen Patienten schließen lässt, behandeln Sie wie ein anvertrautes Geheimnis: Name, Befund, Anamnese, Bilder."
+    },
+    {
+     "t": 9.6,
+     "d": 8,
+     "text": "Das gehört nicht in eine Cloud-KI und nicht in dieses Labor. Im Zweifel: erfundener Fall statt echtem Fall."
+    }
+   ]
+  },
+  {
+   "id": "schweigepflicht",
+   "kapitel": "Schweigepflicht",
+   "start": 35.64,
+   "dauer": 16.98,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.52,
+     "text": "Wer als Ärztin oder Arzt ein anvertrautes Geheimnis unbefugt offenbart, kann nach Paragraph 203 des Strafgesetzbuchs bestraft werden."
+    },
+    {
+     "t": 10.32,
+     "d": 5.76,
+     "text": "Auch die Datenschutz-Grundverordnung zieht Grenzen: Gesundheitsdaten sind besonders geschützt."
+    }
+   ]
+  },
+  {
+   "id": "vertraege",
+   "kapitel": "Verträge",
+   "start": 52.62,
+   "dauer": 13.06,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.24,
+     "text": "Verarbeitet ein Dienstleister Daten in Ihrem Auftrag, braucht es einen Vertrag zur Auftragsverarbeitung."
+    },
+    {
+     "t": 7.04,
+     "d": 5.12,
+     "text": "Bei umfangreicher Verarbeitung kann zusätzlich eine Folgenabschätzung nötig sein."
+    }
+   ]
+  },
+  {
+   "id": "der-naechste-schritt",
+   "kapitel": "Der nächste Schritt",
+   "start": 65.68,
+   "dauer": 17.24,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.32,
+     "text": "Ob ein Einsatz mit echten Daten möglich ist, klären Datenschutzbeauftragte und Kammer vorher. Dieses Video ist kein Rechtsrat."
+    },
+    {
+     "t": 9.12,
+     "d": 6.32,
+     "text": "Als Hilfe gibt es sechs Fragen zum Abhaken. Frage drei steht für Daten und Rechtsgrundlage."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "kamera-grenzen",
+ "titel": "Kameraprüfung: Grenzen",
+ "untertitel": "Licht, Haftung, Taktzeit, Datenschutz",
+ "seite": "kamera-grenzen",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "wo-die-kamera-scheitert",
+   "kapitel": "Wo die Kamera scheitert",
+   "saetze": [
+    "Echte Teile glänzen, spiegeln und haben Fehler an beliebiger Stelle. Ändert sich das Licht, ändert sich das Bild.",
+    "Ob die Kamera für Ihre Teile reicht, zeigt nur ein Pilot mit Ihren Teilen am echten Platz.",
+    "Die Beispiele im Labor sind gezeichnet, echte Teile sind schwieriger."
+   ],
+   "bild": "Ein glänzendes Bauteil mit Spiegelung, daneben eine Lampe, die Schatten wirft."
+  },
+  {
+   "id": "wer-haftet",
+   "kapitel": "Wer haftet?",
+   "saetze": [
+    "Rutscht ein Fehlteil durch, hängt die Haftung vom Vertrag und vom Einzelfall ab. Das beurteilt dieses Video nicht.",
+    "Klären Sie vor dem Einsatz schriftlich mit Versicherung, Hersteller und Kunden, was gilt."
+   ],
+   "bild": "Ein Fehlteil rutscht durch die Weiche, davor stehen vier Fragezeichen: Versicherung, Hersteller, Kunde, Vertrag."
+  },
+  {
+   "id": "passt-es-in-den-takt",
+   "kapitel": "Passt es in den Takt?",
+   "saetze": [
+    "Aufnahme, Auswertung und Aussortieren müssen zusammen kürzer sein als der Takt.",
+    "Ein Beispiel mit erfundenen Zahlen: Dauert alles zwei Sekunden und kommt alle sechs Sekunden ein Teil, bleibt Reserve. Wird der Takt schneller, schrumpft sie."
+   ],
+   "bild": "Ein Zeitbalken mit drei Abschnitten: Aufnahme, Auswertung, Weiche, kürzer als ein Taktbalken darüber."
+  },
+  {
+   "id": "bilder-von-beschaeftigten",
+   "kapitel": "Bilder von Beschäftigten",
+   "saetze": [
+    "Am besten zeigen die Bilder nur Teile. Sind Beschäftigte erkennbar, sind das personenbezogene Daten.",
+    "Klären Sie das früh mit Datenschutz und Betriebsrat."
+   ],
+   "bild": "Ein Kamerabild, auf dem nur Teile zu sehen sind, ein zweites mit Händen und Namensschild, rot markiert."
+  },
+  {
+   "id": "kosten",
+   "kapitel": "Kosten",
+   "saetze": [
+    "Rechnen Sie ehrlich: Kamera, Licht, Halterung, Einrichtung und Pflege gegen die Handprüfung.",
+    "Eine Beispielrechnung mit erfundenen Zahlen steht auf der Seite Kosten und Energie."
+   ],
+   "bild": "Eine Waage: links Kamera, Licht, Halterung, Pflege, rechts Handprüfung."
+  }
+ ]
+}

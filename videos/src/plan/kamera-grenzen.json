@@ -1,0 +1,103 @@
+{
+ "id": "kamera-grenzen",
+ "titel": "Kameraprüfung: Grenzen",
+ "untertitel": "Licht, Haftung, Taktzeit, Datenschutz",
+ "gesamt": 77.46,
+ "szenen": [
+  {
+   "id": "wo-die-kamera-scheitert",
+   "kapitel": "Wo die Kamera scheitert",
+   "start": 0,
+   "dauer": 19.6,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.28,
+     "text": "Echte Teile glänzen, spiegeln und haben Fehler an beliebiger Stelle. Ändert sich das Licht, ändert sich das Bild."
+    },
+    {
+     "t": 8.48,
+     "d": 5.44,
+     "text": "Ob die Kamera für Ihre Teile reicht, zeigt nur ein Pilot mit Ihren Teilen am echten Platz."
+    },
+    {
+     "t": 14.22,
+     "d": 4.48,
+     "text": "Die Beispiele im Labor sind gezeichnet, echte Teile sind schwieriger."
+    }
+   ]
+  },
+  {
+   "id": "wer-haftet",
+   "kapitel": "Wer haftet?",
+   "start": 19.6,
+   "dauer": 14.5,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.28,
+     "text": "Rutscht ein Fehlteil durch, hängt die Haftung vom Vertrag und vom Einzelfall ab. Das beurteilt dieses Video nicht."
+    },
+    {
+     "t": 8.08,
+     "d": 5.52,
+     "text": "Klären Sie vor dem Einsatz schriftlich mit Versicherung, Hersteller und Kunden, was gilt."
+    }
+   ]
+  },
+  {
+   "id": "passt-es-in-den-takt",
+   "kapitel": "Passt es in den Takt?",
+   "start": 34.1,
+   "dauer": 17.22,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.36,
+     "text": "Aufnahme, Auswertung und Aussortieren müssen zusammen kürzer sein als der Takt."
+    },
+    {
+     "t": 6.16,
+     "d": 10.16,
+     "text": "Ein Beispiel mit erfundenen Zahlen: Dauert alles zwei Sekunden und kommt alle sechs Sekunden ein Teil, bleibt Reserve. Wird der Takt schneller, schrumpft sie."
+    }
+   ]
+  },
+  {
+   "id": "bilder-von-beschaeftigten",
+   "kapitel": "Bilder von Beschäftigten",
+   "start": 51.32,
+   "dauer": 11.54,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.56,
+     "text": "Am besten zeigen die Bilder nur Teile. Sind Beschäftigte erkennbar, sind das personenbezogene Daten."
+    },
+    {
+     "t": 7.36,
+     "d": 3.28,
+     "text": "Klären Sie das früh mit Datenschutz und Betriebsrat."
+    }
+   ]
+  },
+  {
+   "id": "kosten",
+   "kapitel": "Kosten",
+   "start": 62.86,
+   "dauer": 14.6,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.8,
+     "text": "Rechnen Sie ehrlich: Kamera, Licht, Halterung, Einrichtung und Pflege gegen die Handprüfung."
+    },
+    {
+     "t": 7.6,
+     "d": 5.2,
+     "text": "Eine Beispielrechnung mit erfundenen Zahlen steht auf der Seite Kosten und Energie."
+    }
+   ]
+  }
+ ]
+}

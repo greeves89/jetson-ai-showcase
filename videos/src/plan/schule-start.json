@@ -1,0 +1,103 @@
+{
+ "id": "schule-start",
+ "titel": "KI im Unterricht",
+ "untertitel": "Einstieg für Klassen und Lehrkräfte",
+ "gesamt": 80.18,
+ "szenen": [
+  {
+   "id": "was-das-labor-ist",
+   "kapitel": "Was das Labor ist",
+   "start": 0,
+   "dauer": 21.28,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.68,
+     "text": "Das KI-Labor ist kostenlos und braucht kein Konto. Ihre Klasse probiert aus, wie künstliche Intelligenz funktioniert."
+    },
+    {
+     "t": 8.88,
+     "d": 6.32,
+     "text": "Es ist ein Lernprojekt. Es zeigt, wie KI arbeitet, und ist kein Werkzeug für Hausaufgaben."
+    },
+    {
+     "t": 15.5,
+     "d": 4.88,
+     "text": "Alles läuft auf einem einzigen kleinen Rechner, ohne externe KI-Dienste."
+    }
+   ]
+  },
+  {
+   "id": "drei-stunden",
+   "kapitel": "Drei Stunden",
+   "start": 21.28,
+   "dauer": 12.82,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.16,
+     "text": "Es gibt drei Stunden zu je 45 Minuten für Klasse 8."
+    },
+    {
+     "t": 4.96,
+     "d": 6.96,
+     "text": "Jede hat Einstieg, Erarbeitung, Sicherung und Reflexion. Dazu kommen sieben Medien-Einheiten."
+    }
+   ]
+  },
+  {
+   "id": "der-klassenlink",
+   "kapitel": "Der Klassenlink",
+   "start": 34.1,
+   "dauer": 15.54,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.76,
+     "text": "Mit dem Klassenlink öffnet das Labor im Schulweg und speichert nichts. Geben Sie ihn an der Tafel, über die Lernplattform oder als QR-Code weiter."
+    },
+    {
+     "t": 10.56,
+     "d": 4.08,
+     "text": "Arbeiten Sie in Vierergruppen mit einem Gerät je Gruppe."
+    }
+   ]
+  },
+  {
+   "id": "wie-viele-geraete-gehen",
+   "kapitel": "Wie viele Geräte gehen",
+   "start": 49.64,
+   "dauer": 15.94,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.64,
+     "text": "Der kleine Rechner beantwortet nur wenige Sprachmodell-Anfragen gleichzeitig. Weitere warten, dann erscheint ein Hinweis mit der Platznummer."
+    },
+    {
+     "t": 9.44,
+     "d": 5.6,
+     "text": "Planen Sie höchstens sieben Geräte gleichzeitig ein und lassen Sie die Gruppen versetzt starten."
+    }
+   ]
+  },
+  {
+   "id": "daten-und-kamera",
+   "kapitel": "Daten und Kamera",
+   "start": 65.58,
+   "dauer": 14.6,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.84,
+     "text": "Es gibt kein Konto, keine Namensabfrage und keine dauerhafte Speicherung der Eingaben."
+    },
+    {
+     "t": 6.64,
+     "d": 6.16,
+     "text": "Kamera, Mikrofon und Gesichtserkennung bleiben im Unterricht aus. Die Aufgaben brauchen sie nicht."
+    }
+   ]
+  }
+ ]
+}

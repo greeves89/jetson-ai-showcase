@@ -1,0 +1,118 @@
+{
+ "id": "sprache-zu-text",
+ "titel": "Sprache zu Text",
+ "untertitel": "Wie ein Netz aus Ton Wörter macht",
+ "gesamt": 74.84,
+ "szenen": [
+  {
+   "id": "du-sprichst-er-schreibt",
+   "kapitel": "Du sprichst, er schreibt",
+   "start": 0,
+   "dauer": 12.24,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 5.2,
+     "text": "Du sprichst in dein Mikrofon, und der Jetson schreibt mit. Ganz ohne Cloud."
+    },
+    {
+     "t": 6.4,
+     "d": 2.16,
+     "text": "Wie macht er aus Ton Text?"
+    },
+    {
+     "t": 8.86,
+     "d": 2.48,
+     "text": "Das Modell dahinter heißt Whisper."
+    }
+   ]
+  },
+  {
+   "id": "der-weg-des-tons",
+   "kapitel": "Der Weg des Tons",
+   "start": 12.24,
+   "dauer": 14.48,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.44,
+     "text": "Dein Browser nimmt den Ton auf und schickt ihn an den Jetson."
+    },
+    {
+     "t": 4.24,
+     "d": 4.4,
+     "text": "Dort läuft das Modell Whisper. Es arbeitet lokal, ohne Cloud."
+    },
+    {
+     "t": 8.94,
+     "d": 4.64,
+     "text": "Es gibt keine Cloud, die mithört, und die Aufnahme wird nicht gespeichert."
+    }
+   ]
+  },
+  {
+   "id": "fenster-und-frequenzbild",
+   "kapitel": "Fenster und Frequenzbild",
+   "start": 26.72,
+   "dauer": 10.9,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 2.8,
+     "text": "Whisper zerlegt den Ton in kurze Fenster."
+    },
+    {
+     "t": 3.6,
+     "d": 6.4,
+     "text": "Aus jedem Fenster wird ein Bild der Frequenzen, ein Spektrogramm. So sieht ein Netz Töne."
+    }
+   ]
+  },
+  {
+   "id": "das-netz-raet-woerter",
+   "kapitel": "Das Netz rät Wörter",
+   "start": 37.62,
+   "dauer": 18.88,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.68,
+     "text": "Ein neuronales Netz übersetzt dieses Bild in Text."
+    },
+    {
+     "t": 4.48,
+     "d": 5.44,
+     "text": "Dabei kann es sich irren. Prüfe, ob das Geschriebene zu dem passt, was du gesagt hast."
+    },
+    {
+     "t": 10.22,
+     "d": 7.76,
+     "text": "Probiere es aus: Sprich langsam, sprich schnell, sprich mit Hintergrundgeräusch, und vergleiche das Ergebnis."
+    }
+   ]
+  },
+  {
+   "id": "schneller-als-echtzeit",
+   "kapitel": "Schneller als Echtzeit?",
+   "start": 56.5,
+   "dauer": 18.34,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.36,
+     "text": "Die Anzeige trennt Aufnahmedauer und Rechenzeit."
+    },
+    {
+     "t": 4.16,
+     "d": 7.28,
+     "text": "Ist die Rechenzeit kürzer als die Aufnahme, ist das Modell schneller als Echtzeit. Dann reicht es für Live-Untertitel."
+    },
+    {
+     "t": 11.74,
+     "d": 4.8,
+     "text": "So kannst du selbst beurteilen, ob das Modell für Live-Untertitel mithalten kann."
+    }
+   ]
+  }
+ ]
+}

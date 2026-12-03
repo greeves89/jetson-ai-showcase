@@ -1,0 +1,56 @@
+{
+ "id": "alltag-chat",
+ "titel": "Chatbot nutzen, Antwort prüfen",
+ "untertitel": "Erst fragen, dann nachsehen",
+ "seite": "alltag-chat",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "eine-frage-stellen",
+   "kapitel": "Eine Frage stellen",
+   "saetze": [
+    "Öffnen Sie den Chat und stellen Sie eine Alltagsfrage. Zum Beispiel: Drei Ideen für ein schnelles Abendessen mit Kartoffeln.",
+    "Beim ersten Mal lädt das Modell, das dauert bis zu einer Minute.",
+    "Das Labor hat dafür einen eigenen Chat. Eine Frage stellen und die Antwort prüfen, bevor man ihr traut: Das ist der ganze Trick."
+   ],
+   "bild": "Ein Chat-Fenster, in das eine Alltagsfrage getippt wird: drei Ideen für ein schnelles Abendessen mit Kartoffeln."
+  },
+  {
+   "id": "geduld",
+   "kapitel": "Geduld",
+   "saetze": [
+    "Der Chat läuft auf einem kleinen Rechner. Ist viel los, warten Sie in einer Schlange.",
+    "Die Antwort kann dann bis zu zwei Minuten dauern."
+   ],
+   "bild": "Eine Warteschlange vor einem kleinen Rechner, eine Sanduhr."
+  },
+  {
+   "id": "die-antwort-pruefen",
+   "kapitel": "Die Antwort prüfen",
+   "saetze": [
+    "Merken Sie sich, was die Antwort behauptet: Zahlen, Namen, Fristen.",
+    "Dann suchen Sie eine zweite Quelle, am besten die Seite der Behörde, des Herstellers oder der Verbraucherzentrale.",
+    "Stimmen beide überein, ist das ein gutes Zeichen."
+   ],
+   "bild": "Eine Antwort, in der Zahl, Name und Frist markiert sind, daneben eine zweite Quelle mit Haken."
+  },
+  {
+   "id": "je-groesser-die-folgen",
+   "kapitel": "Je größer die Folgen",
+   "saetze": [
+    "Je größer die Folgen, desto weniger reicht ein Chatbot allein.",
+    "Bei Arbeitszeiten, Fristen oder der Dosierung eines Medikaments fragen Sie die zuständige Stelle."
+   ],
+   "bild": "Eine Waage, links Chat, rechts zuständige Stelle, die rechte Seite wird schwerer."
+  },
+  {
+   "id": "mehr-dazu",
+   "kapitel": "Mehr dazu",
+   "saetze": [
+    "Drei geprüfte Fälle zeigen, wie ein Chat danebenliegt, zum Beispiel bei Lenkzeiten.",
+    "Wie Sie Quellen prüfen, steht auf der Seite Quellen prüfen."
+   ],
+   "bild": "Drei Karten: Lenkzeiten, Enkeltrick, Rechnung, daneben eine Lupe mit fünf Schritten."
+  }
+ ]
+}

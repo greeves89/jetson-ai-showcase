@@ -1,0 +1,57 @@
+{
+ "id": "alltag-sicher",
+ "titel": "Ist das sicher?",
+ "untertitel": "Die Kurzfassung",
+ "seite": "alltag-sicher",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "was-das-labor-tut",
+   "kapitel": "Was das Labor tut",
+   "saetze": [
+    "Sie brauchen kein Konto. Kamerabilder und Aufnahmen werden nicht gespeichert.",
+    "Eingefügte Texte bleiben im Arbeitsspeicher und verfallen nach 30 Minuten Ruhe.",
+    "Das Labor ist ein Lernangebot ohne Bezahlung und ohne Werbung."
+   ],
+   "bild": "Drei durchgestrichene Symbole: Konto, gespeichertes Bild, gespeicherte Aufnahme."
+  },
+  {
+   "id": "was-sie-nirgends-eintippen",
+   "kapitel": "Was Sie nirgends eintippen",
+   "saetze": [
+    "Geben Sie in keinen Chatbot Passwörter, PINs, Kontodaten oder Gesundheitsdaten ein. Auch nicht die anderer Menschen.",
+    "Im Labor genügen erfundene Beispiele.",
+    "Das gilt für jeden Chatbot, nicht nur für dieses Labor."
+   ],
+   "bild": "Ein Textfeld, in dem Passwort, PIN und Kontonummer rot durchgestrichen werden."
+  },
+  {
+   "id": "bei-anderen-diensten",
+   "kapitel": "Bei anderen Diensten",
+   "saetze": [
+    "Bei anderen Diensten lesen Sie vorher, ob Eingaben zum Training verwendet werden und wo die Daten liegen.",
+    "Die ganze Antwort mit allen Einzelheiten steht auf der Seite Ist das sicher.",
+    "Tipps für den Alltag finden Sie auf der Seite Datenschutz im Alltag."
+   ],
+   "bild": "Ein Kleingedrucktes-Symbol mit Lupe und der Frage: Training?"
+  },
+  {
+   "id": "kamera-und-mikrofon",
+   "kapitel": "Kamera und Mikrofon",
+   "saetze": [
+    "Kamera und Mikrofon schalten sich nie von allein ein. Erst fragt die Seite, dann Ihr Browser.",
+    "Sie können beides jederzeit stoppen."
+   ],
+   "bild": "Ein Dialog mit Zustimmen-Knopf, danach ein Stopp-Knopf."
+  },
+  {
+   "id": "was-auf-dem-geraet-bleibt",
+   "kapitel": "Was auf dem Gerät bleibt",
+   "saetze": [
+    "Auf Ihrem Gerät liegen ein Cookie und ein paar kleine Merkzettel, damit die Seite sich Ihre Einstellungen merkt.",
+    "Keine Werbung, keine Verfolgung. Sie können alles in den Browser-Einstellungen löschen."
+   ],
+   "bild": "Ein Browser mit einem Cookie und drei Merkzetteln, ein Papierkorb."
+  }
+ ]
+}

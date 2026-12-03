@@ -1,0 +1,98 @@
+{
+ "id": "ki-im-schueleralltag",
+ "titel": "KI in deinem Alltag",
+ "untertitel": "Wo sie überall steckt",
+ "gesamt": 72.44,
+ "szenen": [
+  {
+   "id": "eine-liste-die-du-kennst",
+   "kapitel": "Eine Liste, die du kennst",
+   "start": 0,
+   "dauer": 15.06,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.84,
+     "text": "Feed, Playlist, Filter, Übersetzer: KI ist schon da, auch wenn niemand KI draufschreibt."
+    },
+    {
+     "t": 9.04,
+     "d": 5.12,
+     "text": "Meist ist es kein Roboter, sondern ein Programm, das aus Daten Muster gelernt hat."
+    }
+   ]
+  },
+  {
+   "id": "wie-ein-feed-entscheidet",
+   "kapitel": "Wie ein Feed entscheidet",
+   "start": 15.06,
+   "dauer": 14.5,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.88,
+     "text": "Ein Feed zählt, was du ansiehst, likest, teilst und kommentierst."
+    },
+    {
+     "t": 5.68,
+     "d": 7.92,
+     "text": "Daraus schätzt ein Modell, was dich als Nächstes interessieren könnte. Es rät, was dich festhält, nicht, was gut für dich ist."
+    }
+   ]
+  },
+  {
+   "id": "musik-und-kamera",
+   "kapitel": "Musik und Kamera",
+   "start": 29.56,
+   "dauer": 16.1,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.08,
+     "text": "Bei der Playlist vergleicht ein Dienst, was du hörst, mit dem, was andere mit ähnlichem Geschmack hören."
+    },
+    {
+     "t": 6.88,
+     "d": 8.32,
+     "text": "Ein Kamerafilter muss erst finden, wo im Bild dein Gesicht ist und wo Augen und Mund sitzen. Das passiert viele Male pro Sekunde."
+    }
+   ]
+  },
+  {
+   "id": "du-lenkst-mit",
+   "kapitel": "Du lenkst mit",
+   "start": 45.66,
+   "dauer": 11.94,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.88,
+     "text": "Du kannst dem Feed beibringen, was du nicht sehen willst. Meist gibt es dafür einen Knopf wie Nicht interessiert."
+    },
+    {
+     "t": 7.68,
+     "d": 3.36,
+     "text": "Auch den Verlauf kannst du in den Einstellungen zurücksetzen."
+    }
+   ]
+  },
+  {
+   "id": "dein-feed-ist-kein-schicksal",
+   "kapitel": "Dein Feed ist kein Schicksal",
+   "start": 57.6,
+   "dauer": 14.84,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.76,
+     "text": "Nicht alles, was schlau wirkt, ist KI. Manche Spielgegner folgen festen Regeln."
+    },
+    {
+     "t": 6.56,
+     "d": 6.48,
+     "text": "Und dein Feed ist kein Schicksal. Du kannst ihn beeinflussen, durch dein Verhalten und durch Einstellungen."
+    }
+   ]
+  }
+ ]
+}

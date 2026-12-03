@@ -1,0 +1,113 @@
+{
+ "id": "fingeralphabet",
+ "titel": "Fingeralphabet",
+ "untertitel": "Buchstaben mit der Hand und was Technik dabei kann",
+ "gesamt": 83.26,
+ "szenen": [
+  {
+   "id": "buchstaben-auf-der-hand",
+   "kapitel": "Buchstaben auf der Hand",
+   "start": 0,
+   "dauer": 18.8,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 3.68,
+     "text": "Das Fingeralphabet gibt jedem Buchstaben eine Handform."
+    },
+    {
+     "t": 4.88,
+     "d": 5.84,
+     "text": "Wer Lena buchstabiert, zeigt nacheinander L, E, N und A."
+    },
+    {
+     "t": 11.02,
+     "d": 6.88,
+     "text": "Im deutschen Alphabet sind es etwa dreißig Formen: die 26 Buchstaben und einige Sonderzeichen."
+    }
+   ]
+  },
+  {
+   "id": "nicht-dasselbe-wie-gebaerdensprache",
+   "kapitel": "Nicht dasselbe wie Gebärdensprache",
+   "start": 18.8,
+   "dauer": 14.18,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.32,
+     "text": "Fingeralphabet und Gebärdensprache sind nicht dasselbe. Die Deutsche Gebärdensprache hat eigenen Wortschatz und eigene Grammatik."
+    },
+    {
+     "t": 9.12,
+     "d": 4.16,
+     "text": "Das Fingeralphabet ist ein Werkzeug für Namen und Fremdwörter."
+    }
+   ]
+  },
+  {
+   "id": "wie-das-labor-liest",
+   "kapitel": "Wie das Labor liest",
+   "start": 32.98,
+   "dauer": 16.64,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.4,
+     "text": "Zuerst findet ein Netz die Hand und setzt 21 Punkte. Danach arbeitet kein Netz mehr."
+    },
+    {
+     "t": 7.2,
+     "d": 4.96,
+     "text": "Das Labor rechnet Merkmale aus den Punkten und vergleicht sie mit Vorlagen."
+    },
+    {
+     "t": 12.46,
+     "d": 3.28,
+     "text": "Besucherdaten dienen nie als Trainingsmaterial."
+    }
+   ]
+  },
+  {
+   "id": "ehrlich-unsicher",
+   "kapitel": "Ehrlich unsicher",
+   "start": 49.62,
+   "dauer": 17.52,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.24,
+     "text": "Unter sechzig Prozent Sicherheit sagt das Labor: nicht sicher."
+    },
+    {
+     "t": 5.04,
+     "d": 7.68,
+     "text": "Das ist keine Panne. Verdeckte Finger und ähnliche Handformen sind schwer, und dann ist Zweifeln die richtige Antwort."
+    },
+    {
+     "t": 13.02,
+     "d": 3.6,
+     "text": "Ob deine Hand erkannt wird, siehst du selbst im Labor."
+    }
+   ]
+  },
+  {
+   "id": "bruecke-kein-ersatz",
+   "kapitel": "Brücke, kein Ersatz",
+   "start": 67.14,
+   "dauer": 16.12,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.96,
+     "text": "Wer das Fingeralphabet kann, kann einen Namen auch ohne Stift klären. Das ist ein kleiner, echter Gewinn."
+    },
+    {
+     "t": 7.76,
+     "d": 6.56,
+     "text": "Technik ersetzt aber weder Dolmetscher noch den Kontakt zu Gehörlosen. Und dein Bild wird nicht gespeichert."
+    }
+   ]
+  }
+ ]
+}

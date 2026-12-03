@@ -1,0 +1,95 @@
+{
+ "id": "schule-schulleitung",
+ "titel": "Information für die Schulleitung",
+ "untertitel": "Was Ihre Schule entscheidet",
+ "gesamt": 79.8,
+ "szenen": [
+  {
+   "id": "das-angebot",
+   "kapitel": "Das Angebot",
+   "start": 0,
+   "dauer": 20.24,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.68,
+     "text": "Das KI-Labor ist ein kostenloses Lernprojekt: drei Unterrichtsstunden zu je 45 Minuten für Klasse 8."
+    },
+    {
+     "t": 8.88,
+     "d": 4.64,
+     "text": "Es braucht weder Kamera noch Mikrofon, kein Konto und keine Namen."
+    },
+    {
+     "t": 13.82,
+     "d": 5.52,
+     "text": "Diese Seite ist kein Rechtsrat. Verbindlich sind Impressum und Datenschutzerklärung."
+    }
+   ]
+  },
+  {
+   "id": "welche-daten",
+   "kapitel": "Welche Daten",
+   "start": 20.24,
+   "dauer": 19.84,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.68,
+     "text": "Wie bei jeder Webseite sieht der Server Verbindungsdaten wie Internetadresse und Uhrzeit."
+    },
+    {
+     "t": 6.48,
+     "d": 6.4,
+     "text": "Es gibt keine Profile und keine Werbung. Einzelheiten stehen in der Datenschutzerklärung des Betreibers."
+    },
+    {
+     "t": 13.18,
+     "d": 5.76,
+     "text": "Alle Berechnungen laufen auf einem kleinen Rechner des Betreibers, ohne externe KI-Dienste."
+    }
+   ]
+  },
+  {
+   "id": "wer-verantwortlich-ist",
+   "kapitel": "Wer verantwortlich ist",
+   "start": 40.08,
+   "dauer": 14.02,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.96,
+     "text": "Verantwortlich ist der Betreiber des Labors. Impressum und Datenschutzerklärung sind in jeder Fußzeile verlinkt."
+    },
+    {
+     "t": 7.76,
+     "d": 5.36,
+     "text": "Das Angebot ist kostenlos, ohne Vertrag und ohne Zusage zur Verfügbarkeit."
+    }
+   ]
+  },
+  {
+   "id": "das-entscheidet-die-schule",
+   "kapitel": "Das entscheidet die Schule",
+   "start": 54.1,
+   "dauer": 25.7,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.68,
+     "text": "Ob und wie das Labor im Unterricht läuft, entscheidet Ihre Schule. Dazu gehört die Rechtsgrundlage nach Datenschutz-Grundverordnung und Landesvorgaben."
+    },
+    {
+     "t": 10.48,
+     "d": 6,
+     "text": "Klären Sie sie im Zweifel mit Ihrer Datenschutzbeauftragten. Dieses Video ist kein Rechtsrat."
+    },
+    {
+     "t": 16.78,
+     "d": 7.12,
+     "text": "Sollen die Eltern vorab informiert werden? Dafür liegt eine Kurzinfo vor. Und wie dokumentieren Sie die Nutzung?"
+    }
+   ]
+  }
+ ]
+}

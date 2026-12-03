@@ -1,0 +1,103 @@
+{
+ "id": "alltag-betrug",
+ "titel": "Betrug am Telefon und mit KI",
+ "untertitel": "Die Kurzfassung",
+ "gesamt": 70.82,
+ "szenen": [
+  {
+   "id": "drei-schritte",
+   "kapitel": "Drei Schritte",
+   "start": 0,
+   "dauer": 14.02,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 4.88,
+     "text": "Die Polizei rät: Legen Sie sofort auf. Das ist nicht unhöflich."
+    },
+    {
+     "t": 6.08,
+     "d": 7.04,
+     "text": "Dann rufen Sie die Person selbst an, unter einer Nummer, die Sie schon hatten. Bei Verdacht wählen Sie die 110."
+    }
+   ]
+  },
+  {
+   "id": "nummer-im-display",
+   "kapitel": "Nummer im Display",
+   "start": 14.02,
+   "dauer": 15.92,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.88,
+     "text": "Die Nummer im Display kann gefälscht sein. Nutzen Sie weder die Wahlwiederholung noch die Nummer, die der Anrufer nennt."
+    },
+    {
+     "t": 7.68,
+     "d": 3.6,
+     "text": "Geben Sie niemals Geld oder Wertsachen an Unbekannte."
+    },
+    {
+     "t": 11.58,
+     "d": 3.44,
+     "text": "Das Muster der Täter ist immer Druck und Angst."
+    }
+   ]
+  },
+  {
+   "id": "ki-stimmen",
+   "kapitel": "KI-Stimmen",
+   "start": 29.94,
+   "dauer": 14.9,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.04,
+     "text": "Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen. Das Bundesamt für Sicherheit in der Informationstechnik warnt vor solchen Anrufen."
+    },
+    {
+     "t": 9.84,
+     "d": 4.16,
+     "text": "Eine bekannte Stimme beweist darum nichts. Der Rückruf klärt es."
+    }
+   ]
+  },
+  {
+   "id": "das-codewort",
+   "kapitel": "Das Codewort",
+   "start": 44.84,
+   "dauer": 12.58,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.96,
+     "text": "Vereinbaren Sie in der Familie ein Codewort. Eines, das nicht im Internet steht, und sagen Sie es sich persönlich."
+    },
+    {
+     "t": 7.76,
+     "d": 3.92,
+     "text": "Wer in Not anruft und es nicht kennt, ist nicht die Person."
+    }
+   ]
+  },
+  {
+   "id": "wenn-es-passiert-ist",
+   "kapitel": "Wenn es passiert ist",
+   "start": 57.42,
+   "dauer": 13.4,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.64,
+     "text": "Und wenn es schon passiert ist? Schämen Sie sich nicht. Informieren Sie die Polizei und erstatten Sie Anzeige."
+    },
+    {
+     "t": 7.44,
+     "d": 4.16,
+     "text": "Die ganze Seite mit Quiz und Quellen heißt Falscher Anruf."
+    }
+   ]
+  }
+ ]
+}

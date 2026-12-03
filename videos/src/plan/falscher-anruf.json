@@ -1,0 +1,121 @@
+{
+ "id": "falscher-anruf",
+ "titel": "Falscher Anruf",
+ "untertitel": "Drei Schritte gegen Enkeltrick und Schockanruf",
+ "gesamt": 96.2,
+ "szenen": [
+  {
+   "id": "das-telefon-klingelt",
+   "kapitel": "Das Telefon klingelt",
+   "start": 0,
+   "dauer": 14.42,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.92,
+     "text": "Das Telefon klingelt. Eine aufgeregte Stimme sagt: Ich hatte einen Unfall, ich brauche heute noch Geld, sag keinem etwas."
+    },
+    {
+     "t": 9.12,
+     "d": 4.4,
+     "text": "Die Stimme klingt wie Ihr Enkel. Genau darauf bauen die Täter."
+    }
+   ]
+  },
+  {
+   "id": "das-muster",
+   "kapitel": "Das Muster",
+   "start": 14.42,
+   "dauer": 14.82,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.2,
+     "text": "Enkeltrick, Schockanruf, falscher Polizist: Die Geschichten sind verschieden, das Muster ist gleich."
+    },
+    {
+     "t": 8,
+     "d": 5.92,
+     "text": "Es gibt Eile, ein Geheimnis und Bargeld. Die Täter wollen, dass Sie nicht nachdenken."
+    }
+   ]
+  },
+  {
+   "id": "drei-schritte",
+   "kapitel": "Drei Schritte",
+   "start": 29.24,
+   "dauer": 20.64,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.92,
+     "text": "Dagegen helfen drei Schritte. Erstens: Legen Sie auf. Das ist nicht unhöflich."
+    },
+    {
+     "t": 6.72,
+     "d": 8.8,
+     "text": "Zweitens: Rufen Sie die Person selbst an, unter einer Nummer, die Sie kennen. Nicht über die Wahlwiederholung und nicht über die Nummer im Display."
+    },
+    {
+     "t": 15.82,
+     "d": 3.92,
+     "text": "Drittens: Bei Verdacht wählen Sie die 110."
+    }
+   ]
+  },
+  {
+   "id": "ki-stimmen",
+   "kapitel": "KI-Stimmen",
+   "start": 49.88,
+   "dauer": 16.82,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.6,
+     "text": "Heute lassen sich Stimmen mit KI nachbauen. Laut dem Bundesamt für Sicherheit in der Informationstechnik reichen dafür mitunter wenige Sekunden Aufnahme."
+    },
+    {
+     "t": 10.4,
+     "d": 5.52,
+     "text": "Eine vertraute Stimme beweist darum nichts. Der Rückruf klärt es, nicht der Klang."
+    }
+   ]
+  },
+  {
+   "id": "das-codewort",
+   "kapitel": "Das Codewort",
+   "start": 66.7,
+   "dauer": 15.06,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.88,
+     "text": "Vereinbaren Sie mit Ihrer Familie ein Codewort. Eines, das niemand erraten kann und das nicht im Internet steht."
+    },
+    {
+     "t": 7.68,
+     "d": 6.48,
+     "text": "Wer in Not anruft und das Wort nicht kennt, ist nicht die Person. Dann legen Sie auf und rufen zurück."
+    }
+   ]
+  },
+  {
+   "id": "wenn-es-passiert-ist",
+   "kapitel": "Wenn es passiert ist",
+   "start": 81.76,
+   "dauer": 14.44,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.88,
+     "text": "Und wenn es schon passiert ist? Schämen Sie sich nicht. Die Täter sind geübt."
+    },
+    {
+     "t": 5.68,
+     "d": 6.96,
+     "text": "Gehen Sie zur Polizei und erstatten Sie Anzeige. Haben Sie Geld überwiesen, rufen Sie sofort Ihre Bank an."
+    }
+   ]
+  }
+ ]
+}

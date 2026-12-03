@@ -1,0 +1,98 @@
+{
+ "id": "prompts-schulaufgaben",
+ "titel": "Gute Fragen, drei Schulaufgaben",
+ "untertitel": "Aus einer schwachen Frage wird eine gute",
+ "gesamt": 70.28,
+ "szenen": [
+  {
+   "id": "was-ist-ein-prompt",
+   "kapitel": "Was ist ein Prompt?",
+   "start": 0,
+   "dauer": 12.82,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 6.64,
+     "text": "Ein Prompt ist deine Frage an die KI. Sie kennt nur, was du schreibst, und ergänzt den Rest mit dem Üblichen."
+    },
+    {
+     "t": 7.84,
+     "d": 4.08,
+     "text": "Nennst du Klasse, Länge und Ziel, passt die Antwort besser."
+    }
+   ]
+  },
+  {
+   "id": "aufgabe-1-referat",
+   "kapitel": "Aufgabe 1: Referat",
+   "start": 12.82,
+   "dauer": 14.34,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.68,
+     "text": "Schlecht: Die KI soll das Referat schreiben. Dann hast du nichts gelernt und gibst etwas ab, das nicht von dir ist."
+    },
+    {
+     "t": 8.48,
+     "d": 4.96,
+     "text": "Besser: Du bittest nur um Ideen für eine Gliederung und schreibst selbst."
+    }
+   ]
+  },
+  {
+   "id": "aufgabe-2-vokabeln",
+   "kapitel": "Aufgabe 2: Vokabeln",
+   "start": 27.16,
+   "dauer": 14.02,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.4,
+     "text": "Schlecht: Du bekommst eine lange Liste und liest sie nur durch."
+    },
+    {
+     "t": 5.2,
+     "d": 7.92,
+     "text": "Besser: Die KI fragt dich ab, eine Vokabel nach der anderen, und wartet auf deine Antwort. So übst du aktiv."
+    }
+   ]
+  },
+  {
+   "id": "aufgabe-3-lernplan",
+   "kapitel": "Aufgabe 3: Lernplan",
+   "start": 41.18,
+   "dauer": 10.42,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.28,
+     "text": "Schlecht: Der Plan passt nicht zu deiner Woche."
+    },
+    {
+     "t": 4.08,
+     "d": 5.44,
+     "text": "Besser: Du sagst, an welchen Tagen du wie viel Zeit hast und was du schon kannst."
+    }
+   ]
+  },
+  {
+   "id": "pruefen-dann-nutzen",
+   "kapitel": "Prüfen, dann nutzen",
+   "start": 51.6,
+   "dauer": 18.68,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.32,
+     "text": "Gute Prompts nennen Aufgabe, Niveau, Zeit und Format. Probiere sie im Chat aus."
+    },
+    {
+     "t": 7.12,
+     "d": 9.76,
+     "text": "Und prüfe jede Antwort. Die KI klingt sicher, auch wenn sie irrt. Ob du sie für Hausaufgaben nutzen darfst, entscheiden Schule und Lehrkraft."
+    }
+   ]
+  }
+ ]
+}

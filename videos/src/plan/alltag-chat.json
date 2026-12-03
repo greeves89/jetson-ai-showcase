@@ -1,0 +1,108 @@
+{
+ "id": "alltag-chat",
+ "titel": "Chatbot nutzen, Antwort prüfen",
+ "untertitel": "Erst fragen, dann nachsehen",
+ "gesamt": 73.92,
+ "szenen": [
+  {
+   "id": "eine-frage-stellen",
+   "kapitel": "Eine Frage stellen",
+   "start": 0,
+   "dauer": 22.96,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.84,
+     "text": "Öffnen Sie den Chat und stellen Sie eine Alltagsfrage. Zum Beispiel: Drei Ideen für ein schnelles Abendessen mit Kartoffeln."
+    },
+    {
+     "t": 9.04,
+     "d": 4.24,
+     "text": "Beim ersten Mal lädt das Modell, das dauert bis zu einer Minute."
+    },
+    {
+     "t": 13.58,
+     "d": 8.48,
+     "text": "Das Labor hat dafür einen eigenen Chat. Eine Frage stellen und die Antwort prüfen, bevor man ihr traut: Das ist der ganze Trick."
+    }
+   ]
+  },
+  {
+   "id": "geduld",
+   "kapitel": "Geduld",
+   "start": 22.96,
+   "dauer": 10.26,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.6,
+     "text": "Der Chat läuft auf einem kleinen Rechner. Ist viel los, warten Sie in einer Schlange."
+    },
+    {
+     "t": 6.4,
+     "d": 2.96,
+     "text": "Die Antwort kann dann bis zu zwei Minuten dauern."
+    }
+   ]
+  },
+  {
+   "id": "die-antwort-pruefen",
+   "kapitel": "Die Antwort prüfen",
+   "start": 33.22,
+   "dauer": 16.8,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.96,
+     "text": "Merken Sie sich, was die Antwort behauptet: Zahlen, Namen, Fristen."
+    },
+    {
+     "t": 5.76,
+     "d": 6.56,
+     "text": "Dann suchen Sie eine zweite Quelle, am besten die Seite der Behörde, des Herstellers oder der Verbraucherzentrale."
+    },
+    {
+     "t": 12.62,
+     "d": 3.28,
+     "text": "Stimmen beide überein, ist das ein gutes Zeichen."
+    }
+   ]
+  },
+  {
+   "id": "je-groesser-die-folgen",
+   "kapitel": "Je größer die Folgen",
+   "start": 50.02,
+   "dauer": 11.86,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.92,
+     "text": "Je größer die Folgen, desto weniger reicht ein Chatbot allein."
+    },
+    {
+     "t": 4.72,
+     "d": 6.24,
+     "text": "Bei Arbeitszeiten, Fristen oder der Dosierung eines Medikaments fragen Sie die zuständige Stelle."
+    }
+   ]
+  },
+  {
+   "id": "mehr-dazu",
+   "kapitel": "Mehr dazu",
+   "start": 61.88,
+   "dauer": 12.04,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.52,
+     "text": "Drei geprüfte Fälle zeigen, wie ein Chat danebenliegt, zum Beispiel bei Lenkzeiten."
+    },
+    {
+     "t": 6.32,
+     "d": 3.92,
+     "text": "Wie Sie Quellen prüfen, steht auf der Seite Quellen prüfen."
+    }
+   ]
+  }
+ ]
+}

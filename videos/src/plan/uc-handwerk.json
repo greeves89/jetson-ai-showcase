@@ -1,0 +1,103 @@
+{
+ "id": "uc-handwerk",
+ "titel": "KI im Handwerk",
+ "untertitel": "Angebot, Baustellenfoto, Rechnungen: Was bleibt bei Ihnen",
+ "gesamt": 76.58,
+ "szenen": [
+  {
+   "id": "drei-aufgaben",
+   "kapitel": "Drei Aufgaben",
+   "start": 0,
+   "dauer": 13.86,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.36,
+     "text": "Nach dem Aufmaß liegt ein Zettel da. Auf dem Handy ein Baustellenfoto. Im Büro ein Stapel Rechnungen."
+    },
+    {
+     "t": 8.56,
+     "d": 4.4,
+     "text": "Was davon kann eine KI abnehmen? Und was bleibt bei Ihnen?"
+    }
+   ]
+  },
+  {
+   "id": "das-angebot",
+   "kapitel": "Das Angebot",
+   "start": 13.86,
+   "dauer": 12.34,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.12,
+     "text": "Aus Stichworten kann ein Sprachmodell einen lesbaren Angebotstext formulieren."
+    },
+    {
+     "t": 5.92,
+     "d": 5.52,
+     "text": "Preise und Mengen geben Sie vor und prüfen sie selbst. Rechnen Sie jede Zahl nach."
+    }
+   ]
+  },
+  {
+   "id": "das-foto",
+   "kapitel": "Das Foto",
+   "start": 26.2,
+   "dauer": 13.54,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.64,
+     "text": "Ein Erkennungsmodell findet im Foto Personen, Fahrzeuge und viele Alltagsgegenstände und markiert sie."
+    },
+    {
+     "t": 7.44,
+     "d": 5.2,
+     "text": "Ob eine Arbeit fachgerecht ist, beurteilt es nicht. Das bleibt bei der Fachkraft."
+    }
+   ]
+  },
+  {
+   "id": "die-rechnungen",
+   "kapitel": "Die Rechnungen",
+   "start": 39.74,
+   "dauer": 14.42,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.4,
+     "text": "Bei Rechnungen liest das System zuerst den Text aus dem Scan und sortiert dann nach Art des Dokuments."
+    },
+    {
+     "t": 7.2,
+     "d": 6.32,
+     "text": "Die Ablage bleibt, die Vorarbeit wird kürzer. Beträge und Steuerliches prüfen Sie selbst."
+    }
+   ]
+  },
+  {
+   "id": "die-ki-irrt",
+   "kapitel": "Die KI irrt",
+   "start": 54.16,
+   "dauer": 22.42,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.16,
+     "text": "Bei einer Prüfung erklärte das kleine Modell im Labor den FI-Schalter als Fusionsschalter und erfand Heizelemente dazu."
+    },
+    {
+     "t": 8.96,
+     "d": 7.6,
+     "text": "Eine Fachkraft sieht den Fehler sofort. Ein Kunde nicht. Darum gilt: erst Fachwissen, dann der Kunde."
+    },
+    {
+     "t": 16.86,
+     "d": 3.76,
+     "text": "Vorsortieren darf die KI, entscheiden bleibt bei Ihnen."
+    }
+   ]
+  }
+ ]
+}

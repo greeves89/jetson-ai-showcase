@@ -1,0 +1,55 @@
+{
+ "id": "schule-start",
+ "titel": "KI im Unterricht",
+ "untertitel": "Einstieg für Klassen und Lehrkräfte",
+ "seite": "schule-start",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "was-das-labor-ist",
+   "kapitel": "Was das Labor ist",
+   "saetze": [
+    "Das KI-Labor ist kostenlos und braucht kein Konto. Ihre Klasse probiert aus, wie künstliche Intelligenz funktioniert.",
+    "Es ist ein Lernprojekt. Es zeigt, wie KI arbeitet, und ist kein Werkzeug für Hausaufgaben.",
+    "Alles läuft auf einem einzigen kleinen Rechner, ohne externe KI-Dienste."
+   ],
+   "bild": "Ein Browser-Fenster mit dem Labor, ein Schild kostenlos, kein Konto."
+  },
+  {
+   "id": "drei-stunden",
+   "kapitel": "Drei Stunden",
+   "saetze": [
+    "Es gibt drei Stunden zu je 45 Minuten für Klasse 8.",
+    "Jede hat Einstieg, Erarbeitung, Sicherung und Reflexion. Dazu kommen sieben Medien-Einheiten."
+   ],
+   "bild": "Drei Karten KI 1, KI 2, KI 3 mit je 45 Minuten, darunter Einstieg, Erarbeitung, Sicherung, Reflexion."
+  },
+  {
+   "id": "der-klassenlink",
+   "kapitel": "Der Klassenlink",
+   "saetze": [
+    "Mit dem Klassenlink öffnet das Labor im Schulweg und speichert nichts. Geben Sie ihn an der Tafel, über die Lernplattform oder als QR-Code weiter.",
+    "Arbeiten Sie in Vierergruppen mit einem Gerät je Gruppe."
+   ],
+   "bild": "Ein QR-Code und ein Link an der Tafel, ein Klassenzimmer mit Vierergruppen."
+  },
+  {
+   "id": "wie-viele-geraete-gehen",
+   "kapitel": "Wie viele Geräte gehen",
+   "saetze": [
+    "Der kleine Rechner beantwortet nur wenige Sprachmodell-Anfragen gleichzeitig. Weitere warten, dann erscheint ein Hinweis mit der Platznummer.",
+    "Planen Sie höchstens sieben Geräte gleichzeitig ein und lassen Sie die Gruppen versetzt starten."
+   ],
+   "bild": "Ein kleiner Rechner mit zwei aktiven Plätzen und einer Warteschlange, Anzeige Du bist Nr. 2."
+  },
+  {
+   "id": "daten-und-kamera",
+   "kapitel": "Daten und Kamera",
+   "saetze": [
+    "Es gibt kein Konto, keine Namensabfrage und keine dauerhafte Speicherung der Eingaben.",
+    "Kamera, Mikrofon und Gesichtserkennung bleiben im Unterricht aus. Die Aufgaben brauchen sie nicht."
+   ],
+   "bild": "Ein Schild kein Konto und ein durchgestrichenes Kamera- und Mikrofon-Symbol."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "elternabend",
+ "titel": "Elternabend",
+ "untertitel": "Info-Blatt und Gesprächsleitfaden",
+ "seite": "elternabend",
+ "prioritaet": "niedrig (organisatorisch)",
+ "szenen": [
+  {
+   "id": "drei-bausteine",
+   "kapitel": "Drei Bausteine",
+   "saetze": [
+    "Für den Elternabend gibt es drei Bausteine: ein Info-Blatt zum Austeilen, einen Gesprächsleitfaden und Antworten auf typische Elternfragen.",
+    "Das Material nennt nur, was die Seiten des Labors belegen."
+   ],
+   "bild": "Drei Dokumente: Info-Blatt, Gesprächsleitfaden, Fragen und Antworten."
+  },
+  {
+   "id": "das-info-blatt",
+   "kapitel": "Das Info-Blatt",
+   "saetze": [
+    "Das Info-Blatt passt auf eine Seite. Es sagt, worum es geht, was das Kind tut, welche Daten anfallen und was zu Hause hilft.",
+    "Es verspricht nicht mehr, als die Seiten des Labors belegen.",
+    "Die Kinder lernen in sieben Einheiten, KI zu erkennen, Quellen zu prüfen und KI fair zu nutzen."
+   ],
+   "bild": "Ein Blatt DIN A4 mit vier Überschriften: Worum es geht, Was Ihr Kind tut, Daten, Zu Hause."
+  },
+  {
+   "id": "zehn-minuten",
+   "kapitel": "Zehn Minuten",
+   "saetze": [
+    "Der Leitfaden dauert zehn Minuten: Begrüßung, ein Beispiel, Datenfragen, Fragen, Abschluss.",
+    "Zeigen Sie zwei Bildkarten und lassen Sie die Eltern raten. Sie merken: Sichere Erkennung von KI-Bildern gibt es nicht.",
+    "Die Eltern üben so selbst, was die Kinder üben: das Prüfen."
+   ],
+   "bild": "Eine Uhr mit fünf Abschnitten: Begrüßung, Beispiel, Datenfragen, Fragen, Abschluss."
+  },
+  {
+   "id": "fragen-und-antworten",
+   "kapitel": "Fragen und Antworten",
+   "saetze": [
+    "Acht typische Elternfragen haben eine Kurzantwort aus den Seiten des Labors.",
+    "Sagen Sie klar: Die Schule entscheidet über den Einsatz, verbindlich ist die Datenschutzerklärung des Betreibers."
+   ],
+   "bild": "Acht Sprechblasen, eine wird aufgeklappt."
+  }
+ ]
+}

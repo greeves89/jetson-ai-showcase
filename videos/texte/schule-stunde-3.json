@@ -1,0 +1,48 @@
+{
+ "id": "schule-stunde-3",
+ "titel": "KI 3: Echt oder erfunden?",
+ "untertitel": "So läuft die Stunde",
+ "seite": "schule-stunde-3",
+ "prioritaet": "niedrig",
+ "szenen": [
+  {
+   "id": "einstieg",
+   "kapitel": "Einstieg",
+   "saetze": [
+    "Schreiben Sie zwei gleich gebaute Sätze an die Tafel, einer stimmt, einer ist erfunden. Die Klasse stimmt ab und begründet.",
+    "Sie merkt: Am Klang erkennt man es nicht.",
+    "Die Stunde baut auf KI 2 auf."
+   ],
+   "bild": "Zwei gleich gebaute Sätze an der Tafel, einer mit Haken, einer mit Fragezeichen."
+  },
+  {
+   "id": "drei-schritte",
+   "kapitel": "Drei Schritte",
+   "saetze": [
+    "In 20 Minuten gibt es drei Schritte: eine erfundene Frage im Chat, das Risiko-Spiel und das Prüfen einer Antwort.",
+    "Der Chat braucht das Sprachmodell. Die Gruppen fragen deshalb zeitlich versetzt.",
+    "Zu jeder Aufgabe gibt es zwei gestufte Tipps."
+   ],
+   "bild": "Drei Stationen: Chat mit erfundener Frage, Risiko-Spiel, Prüfliste."
+  },
+  {
+   "id": "was-die-klasse-sieht",
+   "kapitel": "Was die Klasse sieht",
+   "saetze": [
+    "Erfindet das Modell Autor und Jahr, ist das eine Halluzination. Sagt es kenne ich nicht, hat es richtig reagiert.",
+    "Beides lehrt etwas. Prüfen heißt: Quelle nennen, zweite Quelle suchen, Datum ansehen."
+   ],
+   "bild": "Eine Chat-Antwort mit Autor und Jahr, daneben der Satz kenne ich nicht mit Haken."
+  },
+  {
+   "id": "reflexion",
+   "kapitel": "Reflexion",
+   "saetze": [
+    "Zum Schluss geht es um den Alltag. Wann hast du etwas geglaubt, ohne es zu prüfen? Was ist fair bei Hausaufgaben? Was tippst du nie in einen Chat?",
+    "Der Merksatz: Je wichtiger die Antwort, desto genauer prüfst du sie.",
+    "Das Modell zu fragen, ob es stimmt, ersetzt keine Prüfung."
+   ],
+   "bild": "Drei Sprechblasen: Hausaufgaben, soziale Medien, Eingaben im Chat."
+  }
+ ]
+}

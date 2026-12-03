@@ -1,0 +1,54 @@
+{
+ "id": "schule-faecher",
+ "titel": "Welche Fächer passen?",
+ "untertitel": "Anknüpfungen für sechs Fächer",
+ "seite": "schule-faecher",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "ein-vorschlag-kein-lehrplan",
+   "kapitel": "Ein Vorschlag, kein Lehrplan",
+   "saetze": [
+    "Die Seite sammelt Ideen, in welchen Fächern KI vorkommen kann. Sie ist ein Vorschlag, kein Lehrplan und für kein Bundesland geprüft.",
+    "Was in Ihr Fach passt, entscheiden Sie."
+   ],
+   "bild": "Ein Schild mit dem Text Vorschlag, daneben ein durchgestrichener Stempel Lehrplan."
+  },
+  {
+   "id": "mathe-und-informatik",
+   "kapitel": "Mathe und Informatik",
+   "saetze": [
+    "In Mathe messen die Schülerinnen und Schüler im Punkte-Labor Abstände und zählen Mehrheiten. Eine Fehlerrechnung zeigt, warum eine Quote von 99 Prozent nicht immer gut ist.",
+    "In Informatik geht es um Daten, Training, Test und darum, wie ein Sprachmodell Text in Token zerlegt."
+   ],
+   "bild": "Ein Koordinatensystem mit Punkten und Abstandspfeil, daneben eine Zeile Code und ein Textstück, das in Token zerfällt."
+  },
+  {
+   "id": "biologie",
+   "kapitel": "Biologie",
+   "saetze": [
+    "In Biologie lässt sich Mustererkennung beim Sehen mit der bei Netzen vergleichen.",
+    "Wichtig ist, mit der Klasse zu benennen, wo der Vergleich endet."
+   ],
+   "bild": "Ein Auge neben einem Netz aus Knoten, dazwischen ein Gleichheitszeichen mit Fragezeichen."
+  },
+  {
+   "id": "deutsch-ethik-geschichte",
+   "kapitel": "Deutsch, Ethik, Geschichte",
+   "saetze": [
+    "In Deutsch prüft die Klasse Textqualität und übt das Zitieren. In Ethik geht es um Verzerrung und um das Dilemma bei Deepfakes.",
+    "In Geschichte gelten dieselben Fragen wie bei historischen Quellen: Wer hat das wann und mit welchem Interesse veröffentlicht?"
+   ],
+   "bild": "Drei Karten: ein Text mit Lupe, eine Waage mit zwei Gesichtern, ein altes Dokument mit Siegel."
+  },
+  {
+   "id": "die-zehn-einheiten",
+   "kapitel": "Die zehn Einheiten",
+   "saetze": [
+    "Zehn Einheiten liefern Arbeitsblatt, Lösungen und je einen Plan für Einzel- und Doppelstunde.",
+    "Wählen Sie, was zu Ihrem Fach passt, und probieren Sie es zuerst selbst aus."
+   ],
+   "bild": "Zehn Karten, daneben Arbeitsblatt, Lösungen, zwei Zeitbalken."
+  }
+ ]
+}

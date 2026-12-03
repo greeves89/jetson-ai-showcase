@@ -1,0 +1,54 @@
+{
+ "id": "zusammen-ausprobieren",
+ "titel": "Zusammen ausprobieren",
+ "untertitel": "Drei Experimente für zwei",
+ "seite": "zusammen-ausprobieren",
+ "prioritaet": "mittel (erster Schritt Pfad eltern-zusammen)",
+ "szenen": [
+  {
+   "id": "ein-geraet-zwei-stuehle",
+   "kapitel": "Ein Gerät, zwei Stühle",
+   "saetze": [
+    "Drei Experimente, je etwa zehn Minuten, ein Gerät, zwei Personen.",
+    "Sie brauchen keine Anmeldung und keine Kamera."
+   ],
+   "bild": "Zwei Stühle vor einem Tablet, eine Uhr zeigt zehn Minuten."
+  },
+  {
+   "id": "das-punkte-labor",
+   "kapitel": "Das Punkte-Labor",
+   "saetze": [
+    "Erstes Experiment: Sie setzen abwechselnd Punkte in zwei Farben. Stellen Sie sich vor, eine Farbe sind Katzen, die andere Hunde.",
+    "Dann sehen Sie, wie der Computer neue Punkte einordnet. Fragen Sie: Was wäre, wenn wir nur Katzen mit langen Ohren zeigen?"
+   ],
+   "bild": "Zwei Hände setzen abwechselnd blaue und orange Punkte, eine Grenzlinie bildet sich, ein neuer Punkt wird eingeordnet."
+  },
+  {
+   "id": "eine-antwort-pruefen",
+   "kapitel": "Eine Antwort prüfen",
+   "saetze": [
+    "Zweites Experiment: Das Kind fragt den Chat nach etwas, das es gut kennt, zum Beispiel seinem Hobby.",
+    "Sie prüfen die Antwort gemeinsam gegen eine zweite Quelle. Wo lag der Chat falsch, und wie habt ihr es gemerkt?"
+   ],
+   "bild": "Ein Kind stellt im Chat eine Frage zu seinem Lieblingsthema, ein Erwachsener hält eine zweite Quelle daneben."
+  },
+  {
+   "id": "echt-oder-ki",
+   "kapitel": "Echt oder KI?",
+   "saetze": [
+    "Drittes Experiment: Drucken Sie das Kartenset aus und sortieren Sie die Karten gemeinsam in echt und KI.",
+    "Jeder begründet laut. Danach fragen Sie: War das verlässlich?"
+   ],
+   "bild": "Zwei Kartenstapel, echt und KI, ein Bild wandert in einen Stapel, beide zeigen auf es."
+  },
+  {
+   "id": "druck-herausnehmen",
+   "kapitel": "Druck herausnehmen",
+   "saetze": [
+    "Drei Sätze nehmen den Druck heraus: Wir probieren etwas aus. Die KI darf sich irren. Du darfst widersprechen.",
+    "Und danach reicht eine offene Frage. Was hat dich überrascht? Hören Sie einfach zu."
+   ],
+   "bild": "Drei Sprechblasen mit je einem Satz, im Hintergrund ein lächelndes Gesicht-Symbol."
+  }
+ ]
+}

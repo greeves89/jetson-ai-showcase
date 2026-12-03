@@ -1,0 +1,98 @@
+{
+ "id": "ist-das-sicher",
+ "titel": "Ist das sicher?",
+ "untertitel": "Was das Labor speichert und was du nirgends eintippst",
+ "gesamt": 75.56,
+ "szenen": [
+  {
+   "id": "die-kurze-antwort",
+   "kapitel": "Die kurze Antwort",
+   "start": 0,
+   "dauer": 13.94,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 6.64,
+     "text": "Das KI-Labor ist ein Lernangebot. Du brauchst kein Konto, bezahlst nichts und siehst keine Werbung."
+    },
+    {
+     "t": 7.84,
+     "d": 5.2,
+     "text": "Was du aufnimmst oder eintippst, wird auf dem Rechner dahinter nicht dauerhaft abgelegt."
+    }
+   ]
+  },
+  {
+   "id": "kamera-und-mikrofon",
+   "kapitel": "Kamera und Mikrofon",
+   "start": 13.94,
+   "dauer": 14.9,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.68,
+     "text": "Kamera und Mikrofon schalten sich nie von allein ein. Erst musst du ausdrücklich zustimmen, dann fragt noch dein Browser."
+    },
+    {
+     "t": 8.48,
+     "d": 5.52,
+     "text": "Bilder und Aufnahmen werden nicht gespeichert. Beides ist ab 16 Jahren gedacht."
+    }
+   ]
+  },
+  {
+   "id": "was-du-eintippst",
+   "kapitel": "Was du eintippst",
+   "start": 28.84,
+   "dauer": 15.06,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.04,
+     "text": "Texte, die du im Chat oder in der RAG-Werkstatt eintippst, werden auf dem kleinen Rechner hinter der Seite verarbeitet."
+    },
+    {
+     "t": 7.84,
+     "d": 6.32,
+     "text": "Sitzungen verfallen nach 30 Minuten Ruhe. Ein KI-Dienst in der Cloud ist nicht beteiligt."
+    }
+   ]
+  },
+  {
+   "id": "kein-echtdaten-labor",
+   "kapitel": "Kein Echtdaten-Labor",
+   "start": 43.9,
+   "dauer": 17.14,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.52,
+     "text": "Echte Kundendaten, Personaldaten und Gesundheitsdaten gehören nicht ins Labor. Es ist ein Lernangebot ohne Vertrag zur Auftragsverarbeitung."
+    },
+    {
+     "t": 10.32,
+     "d": 5.92,
+     "text": "Nimm erfundene Beispiele. Wer eine Schweigepflicht hat, gibt keine Mandantendaten ein."
+    }
+   ]
+  },
+  {
+   "id": "was-bleibt-im-browser",
+   "kapitel": "Was bleibt im Browser",
+   "start": 61.04,
+   "dauer": 14.52,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.48,
+     "text": "Auf deinem Gerät legt die Seite ein Cookie und ein paar kleine Merkzettel ab, damit sie sich deine Einstellungen merkt."
+    },
+    {
+     "t": 7.28,
+     "d": 5.44,
+     "text": "Du kannst alles jederzeit in den Browser-Einstellungen unter Websitedaten selbst löschen."
+    }
+   ]
+  }
+ ]
+}

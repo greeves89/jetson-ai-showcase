@@ -1,0 +1,56 @@
+{
+ "id": "bild-schuetzen",
+ "titel": "Bild schützen",
+ "untertitel": "Freistellen und verpixeln",
+ "seite": "bild-schuetzen",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "zwei-aufgaben",
+   "kapitel": "Zwei Aufgaben",
+   "saetze": [
+    "Aus einem Kamerabild lassen sich zwei Dinge machen: die Person freistellen oder Gesichter unkenntlich machen.",
+    "Beides läuft hier am selben Bild.",
+    "Beides kannst du selbst ausprobieren."
+   ],
+   "bild": "Ein Kamerabild, links freigestellte Person vor Farbfläche, rechts verpixeltes Gesicht."
+  },
+  {
+   "id": "die-maske",
+   "kapitel": "Die Maske",
+   "saetze": [
+    "Beim Freistellen entsteht eine Maske, ein Graustufenbild. Weiß heißt: Hier ist sicher die Person. Schwarz heißt Hintergrund.",
+    "Alles dazwischen ist eine Schätzung. Darum franst der Rand bei Haaren und Glas aus.",
+    "Glas, Haare und ähnliche Farben sind die drei klassischen Fehlerquellen."
+   ],
+   "bild": "Ein Schwarzweißbild der Person, Weiß heißt sicher Person, Grautöne dazwischen."
+  },
+  {
+   "id": "gesichter-finden",
+   "kapitel": "Gesichter finden",
+   "saetze": [
+    "Zum Unkenntlichmachen findet der Jetson erst jedes Gesicht und verdeckt es dann.",
+    "Was er nicht findet, bleibt sichtbar. Prüfe das Ergebnis also immer selbst."
+   ],
+   "bild": "Rahmen werden um zwei Gesichter gelegt, ein drittes, abgewandtes Gesicht bekommt keinen Rahmen und bleibt sichtbar."
+  },
+  {
+   "id": "mosaik-schuetzt-weniger",
+   "kapitel": "Mosaik schützt weniger",
+   "saetze": [
+    "Ein Mosaik und ein Weichzeichner verstecken ein Gesicht für dein Auge. Für ein Programm bleibt oft etwas übrig.",
+    "Sicher ist, was nicht mehr im Bild steht. Ein deckender Balken ist besser."
+   ],
+   "bild": "Ein Gesicht wird zu großen Kästchen, daneben ein deckender schwarzer Balken mit Haken."
+  },
+  {
+   "id": "recht-am-eigenen-bild",
+   "kapitel": "Recht am eigenen Bild",
+   "saetze": [
+    "Fotos von anderen darfst du in der Regel nur ins Netz stellen, wenn die Person eingewilligt hat. Bei Minderjährigen gilt das für die Sorgeberechtigten.",
+    "Verpixeln ersetzt keine Einwilligung. Das ist keine Rechtsberatung, aber eine gute Regel: Frag erst."
+   ],
+   "bild": "Zwei Personen auf einem Foto, ein Haken Einwilligung, ein Kamera-Symbol mit Pfeil ins Netz."
+  }
+ ]
+}
