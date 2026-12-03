@@ -1,0 +1,54 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:06.250
+Du sprichst in dein Mikrofon, und der
+Jetson schreibt mit. Ganz ohne Cloud.
+
+00:00:06.400 --> 00:00:08.710
+Wie macht er aus Ton Text?
+
+00:00:08.860 --> 00:00:11.490
+Das Modell dahinter heißt Whisper.
+
+00:00:12.740 --> 00:00:16.330
+Dein Browser nimmt den Ton auf
+und schickt ihn an den Jetson.
+
+00:00:16.480 --> 00:00:21.030
+Dort läuft das Modell Whisper.
+Es arbeitet lokal, ohne Cloud.
+
+00:00:21.180 --> 00:00:25.970
+Es gibt keine Cloud, die mithört, und
+die Aufnahme wird nicht gespeichert.
+
+00:00:27.220 --> 00:00:30.170
+Whisper zerlegt den Ton in kurze Fenster.
+
+00:00:30.320 --> 00:00:36.870
+Aus jedem Fenster wird ein Bild der Frequenzen,
+ein Spektrogramm. So sieht ein Netz Töne.
+
+00:00:38.120 --> 00:00:41.950
+Ein neuronales Netz übersetzt
+dieses Bild in Text.
+
+00:00:42.100 --> 00:00:47.690
+Dabei kann es sich irren. Prüfe, ob das
+Geschriebene zu dem passt, was du gesagt hast.
+
+00:00:47.840 --> 00:00:55.750
+Probiere es aus: Sprich langsam, sprich schnell, sprich
+mit Hintergrundgeräusch, und vergleiche das Ergebnis.
+
+00:00:57.000 --> 00:01:00.510
+Die Anzeige trennt
+Aufnahmedauer und Rechenzeit.
+
+00:01:00.660 --> 00:01:08.090
+Ist die Rechenzeit kürzer als die Aufnahme, ist das Modell
+schneller als Echtzeit. Dann reicht es für Live-Untertitel.
+
+00:01:08.240 --> 00:01:13.190
+So kannst du selbst beurteilen, ob das
+Modell für Live-Untertitel mithalten kann.

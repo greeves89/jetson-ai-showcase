@@ -1,0 +1,48 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.890
+Der Jetson legt ein Skelett
+aus 33 Punkten über dich.
+
+00:00:05.040 --> 00:00:10.630
+Jeder Punkt ist ein Zahlenpaar im Bild.
+Das ist eine Schätzung, keine Diagnose.
+
+00:00:10.780 --> 00:00:13.250
+Du siehst die Winkel live im Bild.
+
+00:00:14.500 --> 00:00:24.490
+Aus drei Punkten wird ein Winkel. Hüfte, Knie, Knöchel:
+180 Grad heißt gestreckt, 90 Grad ist ein rechter Winkel.
+
+00:00:24.640 --> 00:00:28.630
+So rechnet der Jetson auch am
+Ellbogen und an der Hüfte.
+
+00:00:29.880 --> 00:00:33.950
+Ein Zähler mit zwei Schwellen
+macht aus Winkeln Wiederholungen.
+
+00:00:34.100 --> 00:00:39.690
+Beugst du tief genug, zählt er eine Kniebeuge,
+und erst nach dem Aufrichten die nächste.
+
+00:00:40.940 --> 00:00:46.690
+Verdeckte Punkte rät das Modell. Blasse
+Punkte zeigen: Hier ist es unsicher.
+
+00:00:46.840 --> 00:00:50.270
+Wer ihnen trotzdem folgt,
+folgt einer Vermutung.
+
+00:00:50.420 --> 00:00:57.450
+Von der Seite zeigt das Bild, ob der Kopf vorsteht. Von
+vorn sieht man das nicht, denn dem Bild fehlt die Tiefe.
+
+00:00:58.700 --> 00:01:04.850
+Ein Skelett zeigt kein Gesicht. Trotzdem
+können Haltung und Gang eine Person verraten.
+
+00:01:05.000 --> 00:01:10.910
+Kein Gesicht heißt nicht anonym. Frag
+darum immer, wer das auswertet und wozu.

@@ -49,7 +49,8 @@
     "content-architektur.js",
     "content-alltag.js",
     "content-bildschutz.js",
-    "content-klasse.js"
+    "content-klasse.js",
+    "content-videos-schritte.js"
   ],
   "module": [
     "laien.js",
