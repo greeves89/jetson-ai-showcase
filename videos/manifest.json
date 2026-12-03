@@ -1867,6 +1867,470 @@
           "titel": "Deine Vorlage"
         }
       ]
+    },
+    {
+      "id": "eltern-ki-zuhause",
+      "titel": "KI zu Hause",
+      "untertitel": "Was Eltern wissen sollten",
+      "dauer_s": 76.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ist das sicher?"
+        },
+        {
+          "t": 13.2,
+          "titel": "Sicher heißt nicht fehlerfrei"
+        },
+        {
+          "t": 28.4,
+          "titel": "Kamera und Alter"
+        },
+        {
+          "t": 43.9,
+          "titel": "Drei Gespräche"
+        },
+        {
+          "t": 58.5,
+          "titel": "Ohne Kamera anfangen"
+        }
+      ]
+    },
+    {
+      "id": "experimente-ausprobieren",
+      "titel": "Experimente, leicht erklärt",
+      "untertitel": "So probierst du aus, wie KI arbeitet",
+      "dauer_s": 76.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ausprobieren statt lesen"
+        },
+        {
+          "t": 18.4,
+          "titel": "Zwei Minuten reichen"
+        },
+        {
+          "t": 37,
+          "titel": "Keine Anmeldung"
+        },
+        {
+          "t": 44,
+          "titel": "Der Chat braucht Geduld"
+        },
+        {
+          "t": 54.8,
+          "titel": "Erfundene Beispiele"
+        }
+      ]
+    },
+    {
+      "id": "falscher-anruf",
+      "titel": "Falscher Anruf",
+      "untertitel": "Drei Schritte gegen Enkeltrick und Schockanruf",
+      "dauer_s": 96.2,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Das Telefon klingelt"
+        },
+        {
+          "t": 14.4,
+          "titel": "Das Muster"
+        },
+        {
+          "t": 29.2,
+          "titel": "Drei Schritte"
+        },
+        {
+          "t": 49.9,
+          "titel": "KI-Stimmen"
+        },
+        {
+          "t": 66.7,
+          "titel": "Das Codewort"
+        },
+        {
+          "t": 81.8,
+          "titel": "Wenn es passiert ist"
+        }
+      ]
+    },
+    {
+      "id": "fingeralphabet",
+      "titel": "Fingeralphabet",
+      "untertitel": "Buchstaben mit der Hand und was Technik dabei kann",
+      "dauer_s": 83.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Buchstaben auf der Hand"
+        },
+        {
+          "t": 18.8,
+          "titel": "Nicht dasselbe wie Gebärdensprache"
+        },
+        {
+          "t": 33,
+          "titel": "Wie das Labor liest"
+        },
+        {
+          "t": 49.6,
+          "titel": "Ehrlich unsicher"
+        },
+        {
+          "t": 67.1,
+          "titel": "Brücke, kein Ersatz"
+        }
+      ]
+    },
+    {
+      "id": "ki-in-zwei-minuten",
+      "titel": "KI in zwei Minuten",
+      "untertitel": "Was KI ist, wo sie Ihnen begegnet und wo sie danebenliegt",
+      "dauer_s": 78.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Was ist KI?"
+        },
+        {
+          "t": 18.5,
+          "titel": "Eine Sache gut"
+        },
+        {
+          "t": 26.6,
+          "titel": "Wo Sie ihr begegnen"
+        },
+        {
+          "t": 47.2,
+          "titel": "Wo sie danebenliegt"
+        },
+        {
+          "t": 59.7,
+          "titel": "Der Merksatz"
+        }
+      ]
+    },
+    {
+      "id": "klassenmodus",
+      "titel": "Klassenmodus",
+      "untertitel": "Gemeinsam abstimmen, ohne Namen",
+      "dauer_s": 76.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Eine Sitzung starten"
+        },
+        {
+          "t": 13.4,
+          "titel": "Nur Auswahlwerte"
+        },
+        {
+          "t": 28,
+          "titel": "Die Wand zeigt Summen"
+        },
+        {
+          "t": 43.2,
+          "titel": "Nichts bleibt liegen"
+        },
+        {
+          "t": 62.9,
+          "titel": "Für die Schulleitung"
+        }
+      ]
+    },
+    {
+      "id": "koerperhaltung",
+      "titel": "Körperhaltung",
+      "untertitel": "Ein Skelett aus Zahlen",
+      "dauer_s": 72.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Strichmännchen aus Zahlen"
+        },
+        {
+          "t": 14,
+          "titel": "Drei Punkte, ein Winkel"
+        },
+        {
+          "t": 29.4,
+          "titel": "Zähler mit zwei Schwellen"
+        },
+        {
+          "t": 40.4,
+          "titel": "Wo es danebenliegt"
+        },
+        {
+          "t": 58.2,
+          "titel": "Kein Gesicht, trotzdem persönlich"
+        }
+      ]
+    },
+    {
+      "id": "lizenzen",
+      "titel": "Lizenzen und Quellen",
+      "untertitel": "Was im Labor von anderen stammt",
+      "dauer_s": 78.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Was eine Lizenz ist"
+        },
+        {
+          "t": 21,
+          "titel": "Built with Llama"
+        },
+        {
+          "t": 38.6,
+          "titel": "KI-Inhalte erkennen"
+        },
+        {
+          "t": 55.4,
+          "titel": "Stimmen, Videos, Fotos"
+        }
+      ]
+    },
+    {
+      "id": "objekterkennung",
+      "titel": "Objekterkennung",
+      "untertitel": "Rahmen, Klasse, Sicherheit",
+      "dauer_s": 71.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Blick reicht"
+        },
+        {
+          "t": 13.8,
+          "titel": "Rahmen, Klasse, Sicherheit"
+        },
+        {
+          "t": 27.6,
+          "titel": "Die Schwelle"
+        },
+        {
+          "t": 45.1,
+          "titel": "Doppelte Rahmen"
+        },
+        {
+          "t": 56.6,
+          "titel": "Wo die Zeit bleibt"
+        }
+      ]
+    },
+    {
+      "id": "schule-lehrkraefte",
+      "titel": "Handreichung für Lehrkräfte",
+      "untertitel": "So sind die KI-Einheiten gebaut",
+      "dauer_s": 84.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Zehn Einheiten"
+        },
+        {
+          "t": 20.4,
+          "titel": "Das Arbeitsblatt"
+        },
+        {
+          "t": 44.7,
+          "titel": "Einzel- oder Doppelstunde"
+        },
+        {
+          "t": 57,
+          "titel": "Vorbereitung in zehn Minuten"
+        },
+        {
+          "t": 68.2,
+          "titel": "Grenzen und Kamera"
+        }
+      ]
+    },
+    {
+      "id": "schule-stunde-1",
+      "titel": "KI 1: Was ist KI?",
+      "untertitel": "So läuft die Stunde",
+      "dauer_s": 77.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Einstieg"
+        },
+        {
+          "t": 17.1,
+          "titel": "Zwei Stationen"
+        },
+        {
+          "t": 34,
+          "titel": "Das Tafelbild"
+        },
+        {
+          "t": 50.3,
+          "titel": "Reflexion"
+        }
+      ]
+    },
+    {
+      "id": "schule-stunde-2",
+      "titel": "KI 2: Wie lernt ein Computer?",
+      "untertitel": "So läuft die Stunde",
+      "dauer_s": 77.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Einstieg"
+        },
+        {
+          "t": 17.7,
+          "titel": "Zwei Stationen"
+        },
+        {
+          "t": 35.5,
+          "titel": "Das Tafelbild"
+        },
+        {
+          "t": 57.1,
+          "titel": "Reflexion"
+        }
+      ]
+    },
+    {
+      "id": "schule-stunde-3",
+      "titel": "KI 3: Echt oder erfunden?",
+      "untertitel": "So läuft die Stunde",
+      "dauer_s": 72.4,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Einstieg"
+        },
+        {
+          "t": 16.2,
+          "titel": "Drei Schritte"
+        },
+        {
+          "t": 34.3,
+          "titel": "Was die Klasse sieht"
+        },
+        {
+          "t": 51.1,
+          "titel": "Reflexion"
+        }
+      ]
+    },
+    {
+      "id": "selbst-bauen-jetson",
+      "titel": "Selbst auf einem Jetson aufbauen",
+      "untertitel": "Vom leeren Gerät zum laufenden Labor",
+      "dauer_s": 77.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Das Ziel"
+        },
+        {
+          "t": 13.9,
+          "titel": "Das brauchst du"
+        },
+        {
+          "t": 28.6,
+          "titel": "Sechs Schritte"
+        },
+        {
+          "t": 47.3,
+          "titel": "Wenn etwas nicht klappt"
+        },
+        {
+          "t": 63.1,
+          "titel": "Heimnetz oder öffentlich"
+        }
+      ]
+    },
+    {
+      "id": "sprache-zu-text",
+      "titel": "Sprache zu Text",
+      "untertitel": "Wie ein Netz aus Ton Wörter macht",
+      "dauer_s": 74.8,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Du sprichst, er schreibt"
+        },
+        {
+          "t": 12.2,
+          "titel": "Der Weg des Tons"
+        },
+        {
+          "t": 26.7,
+          "titel": "Fenster und Frequenzbild"
+        },
+        {
+          "t": 37.6,
+          "titel": "Das Netz rät Wörter"
+        },
+        {
+          "t": 56.5,
+          "titel": "Schneller als Echtzeit?"
+        }
+      ]
+    },
+    {
+      "id": "uc-handwerk",
+      "titel": "KI im Handwerk",
+      "untertitel": "Angebot, Baustellenfoto, Rechnungen: Was bleibt bei Ihnen",
+      "dauer_s": 76.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Drei Aufgaben"
+        },
+        {
+          "t": 13.9,
+          "titel": "Das Angebot"
+        },
+        {
+          "t": 26.2,
+          "titel": "Das Foto"
+        },
+        {
+          "t": 39.7,
+          "titel": "Die Rechnungen"
+        },
+        {
+          "t": 54.2,
+          "titel": "Die KI irrt"
+        }
+      ]
+    },
+    {
+      "id": "zusammen-ausprobieren",
+      "titel": "Zusammen ausprobieren",
+      "untertitel": "Drei Experimente für zwei",
+      "dauer_s": 75.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Gerät, zwei Stühle"
+        },
+        {
+          "t": 10.6,
+          "titel": "Das Punkte-Labor"
+        },
+        {
+          "t": 29.6,
+          "titel": "Eine Antwort prüfen"
+        },
+        {
+          "t": 45.3,
+          "titel": "Echt oder KI?"
+        },
+        {
+          "t": 59.1,
+          "titel": "Druck herausnehmen"
+        }
+      ]
     }
   ]
 }

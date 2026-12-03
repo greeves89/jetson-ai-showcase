@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:06.570
+Das Labor ist frei verfügbar. So bringst
+du es auf deinen eigenen Jetson Orin Nano.
+
+00:00:06.720 --> 00:00:13.110
+Aufgebaut ist es bisher nur auf einem einzigen
+Gerät. Ein Nachbau durch Dritte steht noch aus.
+
+00:00:14.360 --> 00:00:20.910
+Du brauchst einen Jetson Orin Nano mit 8
+Gigabyte, eine SSD und einen zweiten Rechner.
+
+00:00:21.060 --> 00:00:27.850
+Kamera und Mikrofon kommen aus dem Browser deines
+Rechners, nicht vom Jetson. Programmieren musst du nicht.
+
+00:00:29.100 --> 00:00:39.250
+Zuerst kommt das Betriebssystem JetPack 6 auf das Gerät. Dann prüfst du den
+Leistungsmodus und lässt den Vorab-Check laufen. Er liest nur und ändert nichts.
+
+00:00:39.400 --> 00:00:46.510
+Danach installierst du Ollama und lädst die Modelle.
+Zwei Skripte richten das Labor und den Autostart ein.
+
+00:00:47.760 --> 00:00:54.710
+Die meisten Fehler sind Speicherfragen. CPU
+und GPU teilen sich denselben Speicher.
+
+00:00:54.860 --> 00:01:02.370
+Lass zuerst den Check laufen, dann schau in die Fehlersuche
+der Anleitung. Erst Platz schaffen, dann weitersuchen.
+
+00:01:03.620 --> 00:01:09.530
+Standardmäßig ist das Labor nur in deinem
+Heimnetz erreichbar. Das ist der einfache Weg.
+
+00:01:09.680 --> 00:01:15.910
+Leite den Port nicht im Router ins Internet weiter.
+Öffentlich zu betreiben ist ein eigenes Projekt.
