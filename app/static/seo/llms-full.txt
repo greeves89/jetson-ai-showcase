@@ -66,6 +66,8 @@ Drei geprüfte Fälle: Das kleine Modell irrt. Wie du Quellen prüfst: Quellen p
 - Zahlen, Namen und Fristen prüfst du gegen eine zweite Quelle.
 - Bei Regeln mit Folgen fragst du die zuständige Stelle.
 
+Erklärvideo: Chatbot nutzen, Antwort prüfen (1.2 Minuten), __BASIS__/static/videos/alltag-chat.mp4, Untertitel: __BASIS__/static/videos/alltag-chat.vtt
+
 # Betrug am Telefon und mit KI: das Wichtigste
 
 Adresse: __BASIS__/alltag-betrug
@@ -95,6 +97,8 @@ Vereinbart in der Familie ein Kennwort. Wer in Not anruft und es nicht kennt, is
 - Eine vertraute Stimme beweist nichts.
 - Ein Codewort in der Familie schützt auch gegen gute Fälschungen.
 
+Erklärvideo: Betrug am Telefon und mit KI (1.2 Minuten), __BASIS__/static/videos/alltag-betrug.mp4, Untertitel: __BASIS__/static/videos/alltag-betrug.vtt
+
 # Gute Fragen an die KI: die Alltagskarte
 
 Adresse: __BASIS__/prompts-alltag
@@ -121,6 +125,8 @@ Lass die KI am Ende ihre Unsicherheiten nennen, und prüfe trotzdem selbst.
 - Wer, Was, Wie: Rolle, Aufgabe, Form.
 - Erfundene Beispiele reichen zum Üben. Gib keine privaten Daten ein.
 - Antworten prüfst du immer selbst.
+
+Erklärvideo: Gute Fragen an die KI (1.3 Minuten), __BASIS__/static/videos/prompts-alltag.mp4, Untertitel: __BASIS__/static/videos/prompts-alltag.vtt
 
 # Ist das sicher? Die Kurzfassung
 
@@ -150,6 +156,8 @@ Alle Einträge im Browser, Kamera, Mikrofon und was der Server sieht: Ist das si
 - Kein Konto, keine gespeicherten Bilder, Texte nur kurz.
 - Passwörter, Kontodaten und Gesundheitsdaten gehören in keinen Chatbot.
 - Die ganze Antwort steht auf der Seite Ist das sicher?
+
+Erklärvideo: Ist das sicher? (1.3 Minuten), __BASIS__/static/videos/alltag-sicher.mp4, Untertitel: __BASIS__/static/videos/alltag-sicher.vtt
 
 # Experimente, leicht erklärt
 
@@ -1168,6 +1176,8 @@ Antwort: Vorher die Einwilligung der Sorgeberechtigten einholen oder das Foto ni
 Frage: Der Jetson findet ein Gesicht im Bild nicht. Was passiert mit ihm?
 Antwort: Es bleibt sichtbar. Verdeckt wird nur, was gefunden wird. Seitlich gedrehte, sehr kleine oder verdeckte Gesichter werden schlechter gefunden. Schau dir das Ergebnis immer selbst an.
 
+Erklärvideo: Bild schützen (1.3 Minuten), __BASIS__/static/videos/bild-schuetzen.mp4, Untertitel: __BASIS__/static/videos/bild-schuetzen.vtt
+
 # Fingeralphabet: Buchstaben mit der Hand
 
 Adresse: __BASIS__/fingeralphabet
@@ -1410,6 +1420,8 @@ Antwort: Das Bild verlässt dein Gerät, du musst wissen, was der Anbieter damit
 
 Frage: Eine blinde Person nutzt eine App, die Medikamentenpackungen vorliest. Was ist die größte Gefahr?
 Antwort: Ein Lesefehler fällt nicht auf, weil sie den Text nicht prüfen kann. Ein Fehler wie 0,5 statt 5 wird mit vorgelesen. Gute Hilfsmittel sagen an, wenn sie unsicher sind, und es bleibt wichtig, Wichtiges von einem Menschen prüfen zu lassen.
+
+Erklärvideo: Text auf Papier lesen (1.3 Minuten), __BASIS__/static/videos/text-lesen.mp4, Untertitel: __BASIS__/static/videos/text-lesen.vtt
 
 # Objekterkennung
 
@@ -3158,6 +3170,8 @@ Bei Fragen zum Labor und zur Einführung hilft die Kontaktseite des Betreibers.
 - Jedes Nein ist eine Aufgabe, kein Grund zum Aufgeben.
 - Starten, nachbessern und lassen sind gleichwertige Ergebnisse.
 
+Erklärvideo: Sechs Fragen vor dem Start (1.2 Minuten), __BASIS__/static/videos/betrieb-entscheidung.mp4, Untertitel: __BASIS__/static/videos/betrieb-entscheidung.vtt
+
 # Kameraprüfung: Grenzen, Haftung, Taktzeit, Datenschutz
 
 Adresse: __BASIS__/kamera-grenzen
@@ -3205,6 +3219,8 @@ Antwort: Es gibt keine Reserve, du brauchst Tempo oder Stichproben. Die Prüfung
 
 Frage: Auf den Bildern sind Hände der Prüfenden zu sehen. Was tust du?
 Antwort: Mit Datenschutz und Betriebsrat klären, ob das zulässig ist, oder den Bildausschnitt auf die Teile begrenzen. Erkennbare Beschäftigte machen Bilder zu personenbezogenen Daten. Am besten zeigen die Bilder nur Teile, sonst wird früh geklärt.
+
+Erklärvideo: Kameraprüfung: Grenzen (1.3 Minuten), __BASIS__/static/videos/kamera-grenzen.mp4, Untertitel: __BASIS__/static/videos/kamera-grenzen.vtt
 
 # KI in der Arztpraxis: was geht, was nicht
 
@@ -3267,6 +3283,8 @@ Antwort: Er erlaubt mitwirkende Personen, wenn sie zur Geheimhaltung verpflichte
 
 Frage: Warum reicht ein kostenloses Konto bei einem KI-Dienst für Patientendaten nicht aus?
 Antwort: Gesundheitsdaten sind besonders geschützt, und ein Dienstleister braucht einen Vertrag. Art. 9 DSGVO schützt Gesundheitsdaten besonders, und Art. 28 verlangt für die Verarbeitung im Auftrag einen Vertrag. Ein Konto allein ist keiner.
+
+Erklärvideo: KI in der Arztpraxis (1.4 Minuten), __BASIS__/static/videos/praxis-gesundheit.mp4, Untertitel: __BASIS__/static/videos/praxis-gesundheit.vtt
 
 # Sichtprüfung: Gutteil oder Ausschuss
 
@@ -4170,6 +4188,8 @@ Diese Seite ist eine Erklärung in Alltagssprache. Verbindlich sind Impressum un
 - Kamera und Mikrofon starten nur, wenn du ausdrücklich zustimmst, und lassen sich jederzeit stoppen.
 - Bilder und Aufnahmen werden nicht gespeichert. Texte verfallen nach 30 Minuten Ruhe.
 
+Erklärvideo: Ist das sicher? (1.3 Minuten), __BASIS__/static/videos/ist-das-sicher.mp4, Untertitel: __BASIS__/static/videos/ist-das-sicher.vtt
+
 # Über das KI-Labor
 
 Adresse: __BASIS__/ueber
@@ -4411,6 +4431,8 @@ Kamera, Mikrofon und Gesichtserkennung sind im Unterricht nicht nötig und nicht
 - Das Labor ist kostenlos, braucht kein Konto und speichert keine Eingaben dauerhaft.
 - Vierergruppen, höchstens 7 Geräte gleichzeitig, kurze Wartezeiten einplanen.
 - Kamera, Mikrofon und Gesichtserkennung bleiben im Unterricht aus. Die Aufgaben brauchen sie nicht.
+
+Erklärvideo: KI im Unterricht (1.3 Minuten), __BASIS__/static/videos/schule-start.mp4, Untertitel: __BASIS__/static/videos/schule-start.vtt
 
 # KI 1: Was ist KI? Erkennen, Lernen, Entscheiden
 
@@ -4756,6 +4778,8 @@ Ob und wie das Labor eingesetzt wird und welche Rechtsgrundlage gilt, entscheide
 - Verantwortlicher ist Daniel Alisch. Impressum und Datenschutzerklärung sind verlinkt. Stand: 22.11.2026.
 - Kamera und Mikrofon sind im Unterricht nicht vorgesehen. Die Schule entscheidet über den Einsatz und klärt die Rechtsgrundlage.
 
+Erklärvideo: Information für die Schulleitung (1.3 Minuten), __BASIS__/static/videos/schule-schulleitung.mp4, Untertitel: __BASIS__/static/videos/schule-schulleitung.vtt
+
 # Information für Eltern
 
 Adresse: __BASIS__/schule-eltern
@@ -4796,6 +4820,8 @@ Merke: Ihr Kind kann das Labor auch zu Hause kostenlos nutzen. Die Seite Ist das
 - Das Labor ist kostenlos und braucht kein Konto.
 - Im Unterricht werden keine Kamera, kein Mikrofon und keine Gesichtserkennung benutzt.
 - Eingaben werden nicht dauerhaft gespeichert. Details stehen in der Datenschutzerklärung des Betreibers, Stand 22.11.2026.
+
+Erklärvideo: Information für Eltern (1.2 Minuten), __BASIS__/static/videos/schule-eltern.mp4, Untertitel: __BASIS__/static/videos/schule-eltern.vtt
 
 # Medien-Einheit 1: Echt oder KI? Bilder sortieren und begründen
 
@@ -5313,6 +5339,8 @@ Antwort: Danach, was du ansiehst, likest und wie lange du bleibst. Der Feed rät
 Frage: Du willst ein Thema im Feed nicht mehr sehen. Was hilft am meisten?
 Antwort: Nicht interessiert wählen und bewusst anders klicken. Du kannst dem Feed beibringen, was du nicht sehen willst.
 
+Erklärvideo: KI in deinem Alltag (1.2 Minuten), __BASIS__/static/videos/ki-im-schueleralltag.mp4, Untertitel: __BASIS__/static/videos/ki-im-schueleralltag.vtt
+
 # Elternabend: Info-Blatt, Gesprächsleitfaden, Fragen und Antworten
 
 Adresse: __BASIS__/elternabend
@@ -5530,6 +5558,8 @@ Vier Labore beschreiben eine Unterrichtsidee für 45 Minuten. Sie brauchen eine 
 - Zu jedem der sechs Fächer gibt es zwei bis drei Anknüpfungen mit einer passenden Seite im Labor.
 - Die Zuordnung ist ein Vorschlag, kein Lehrplan, und für kein Bundesland geprüft.
 - Die zehn Einheiten (drei KI-Stunden, sieben Medien-Einheiten) liefern Arbeitsblatt, Lösungen und Plan für Einzel- und Doppelstunde.
+
+Erklärvideo: Welche Fächer passen? (1.3 Minuten), __BASIS__/static/videos/schule-faecher.mp4, Untertitel: __BASIS__/static/videos/schule-faecher.vtt
 
 # Klassenmodus: gemeinsam abstimmen, ohne Namen
 
@@ -6118,6 +6148,8 @@ Antwort: Nicht interessiert wählen, Einstellungen prüfen. Plattformen bieten m
 Frage: Wie arbeitet ein Kamerafilter, der dir Hasenohren aufsetzt, grob?
 Antwort: Er findet erst dein Gesicht und setzt den Effekt dann dazu. Zuerst wird das Gesicht samt Augen und Mund erkannt, dann sitzt der Effekt passend, und das viele Male pro Sekunde.
 
+Erklärvideo: KI in deinem Alltag (1.2 Minuten), __BASIS__/static/videos/ki-im-schueleralltag.mp4, Untertitel: __BASIS__/static/videos/ki-im-schueleralltag.vtt
+
 # Falscher Anruf, Enkeltrick, Schockanruf: so schützen Sie sich
 
 Adresse: __BASIS__/falscher-anruf
@@ -6221,6 +6253,8 @@ Sechs Fragen, bevor du das Referat abgibst oder hältst.
 - Gib Betreiber, Titel, Jahr, Adresse und Abrufdatum an.
 - Das Labor ist zum Verstehen da. Als einzige Quelle reicht es nicht.
 
+Erklärvideo: Dein Referat über KI (1.3 Minuten), __BASIS__/static/videos/referat-ki.mp4, Untertitel: __BASIS__/static/videos/referat-ki.vtt
+
 # Gute Fragen stellen, mit Schulbeispielen
 
 Adresse: __BASIS__/prompts-schule
@@ -6272,6 +6306,8 @@ Antwort: Frag mich zehn Vokabeln ab, immer nur eine, und warte. Beim Abfragen mu
 
 Frage: Die KI nennt für dein Referat ein Buch mit Autor und Jahr. Was tust du?
 Antwort: Ich suche das Buch selbst, bevor ich es angebe. Genaue Angaben können erfunden sein. Nur die eigene Suche klärt, ob es das Buch gibt.
+
+Erklärvideo: Gute Fragen, drei Schulaufgaben (1.2 Minuten), __BASIS__/static/videos/prompts-schulaufgaben.mp4, Untertitel: __BASIS__/static/videos/prompts-schulaufgaben.vtt
 
 # KI zu Hause: Was Eltern wissen sollten
 
@@ -6502,6 +6538,8 @@ Antwort: Auflegen und unter der bekannten Nummer zurückrufen. Die Polizei rät,
 
 Frage: Das Modell nennt 0,855 als Ergebnis einer Rechnung. Was ist ein guter nächster Schritt?
 Antwort: Die Rechnung selbst nachrechnen, am besten Schritt für Schritt. Kleine Modelle raten Zahlen Stück für Stück. Nachrechnen zeigt, ob sie stimmt. Im Beispiel ergibt die Rechnung etwa 0,634.
+
+Erklärvideo: Das kleine Modell irrt (1.4 Minuten), __BASIS__/static/videos/chat-irrt.mp4, Untertitel: __BASIS__/static/videos/chat-irrt.vtt
 
 # Hausaufgaben und KI zu Hause: eine Vereinbarung
 
