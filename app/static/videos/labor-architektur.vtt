@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:09.450
+Eine Anfrage nimmt im öffentlichen Betrieb zwei Vermittler. Einen
+Proxy-Server mit nginx und den Tunneldienst von Cloudflare.
+
+00:00:09.600 --> 00:00:17.590
+Der Tunnel endet am Jetson. Der Jetson öffnet dafür keinen
+Port im Router, der Tunnel verbindet nur ausgehend.
+
+00:00:17.740 --> 00:00:22.770
+Vermittler im öffentlichen Betrieb sind
+also ein Proxy-Server und Cloudflare.
+
+00:00:24.020 --> 00:00:29.290
+Im Heimnetz entfallen die Vermittler. Dann
+spricht dein Browser direkt mit dem Jetson.
+
+00:00:30.540 --> 00:00:36.610
+Auf dem Jetson nimmt die App alles entgegen.
+Ollama rechnet Sprachmodell und Einbettung.
+
+00:00:36.760 --> 00:00:42.270
+Whisper hört, Piper spricht. Jeder
+Baustein hat genau eine Aufgabe.
+
+00:00:42.420 --> 00:00:46.010
+Die Kamera geht über eine
+WebSocket-Verbindung zur App.
+
+00:00:47.260 --> 00:00:53.250
+Chat und Dokumentenfragen gehen zu Ollama,
+Aufnahmen zu Whisper, Texte zu Piper.
+
+00:00:53.400 --> 00:00:59.710
+Sitzungen liegen im Arbeitsspeicher und verfallen
+nach 30 Minuten. Es gibt keine Datenbank.
+
+00:00:59.860 --> 00:01:05.610
+Die Modelle liegen auf der SSD. Aufnahmen
+und Kamerabilder werden nicht gespeichert.
+
+00:01:06.860 --> 00:01:12.450
+Welche Ports lauschen und was geloggt wird,
+steht auf der Seite Betrieb und Sicherheit.
+
+00:01:12.600 --> 00:01:18.270
+Die Schritte zum Nachbau stehen auf Selbst
+aufbauen, die Messwerte auf der Hardware-Seite.

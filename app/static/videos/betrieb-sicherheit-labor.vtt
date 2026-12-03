@@ -1,0 +1,48 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:05.850
+Alles auf dieser Seite beschreibt ein
+einziges Gerät und den Code im Repo.
+
+00:00:06.000 --> 00:00:10.710
+Prüfe jede Angabe auf deinem eigenen
+Gerät nach, statt sie zu übernehmen.
+
+00:00:11.960 --> 00:00:17.710
+Nach außen braucht das Labor nur einen Port.
+Leite ihn nicht im Router ins Internet weiter.
+
+00:00:17.860 --> 00:00:26.490
+Ollama soll nur lokal hören. Prüfe das mit ss
+-tlnp. Am Referenzgerät tut es das noch nicht.
+
+00:00:27.740 --> 00:00:35.570
+Alles liegt auf dem Jetson, die Modelle auf der SSD.
+Sitzungen leben im Arbeitsspeicher, es gibt keine Datenbank.
+
+00:00:35.720 --> 00:00:43.390
+Im Zugriffsprotokoll stehen Adresse, Methode,
+Pfad und Status. Eingabetexte stehen nicht darin.
+
+00:00:43.540 --> 00:00:50.810
+Eine feste Frist für die Aufbewahrung ist nicht eingestellt.
+Das Journal liegt am Referenzgerät im Arbeitsspeicher.
+
+00:00:52.060 --> 00:00:59.410
+Die App schützt sich an mehreren Stellen, zum Beispiel mit
+einer Herkunftsprüfung und einer Erlaubnisliste für Hostnamen.
+
+00:00:59.560 --> 00:01:05.710
+Für den Firmenbetrieb ergänzt du Zugriffsbeschränkung
+im Netz oder einen Proxy mit Anmeldung.
+
+00:01:05.860 --> 00:01:08.090
+Es gibt keine Nutzerverwaltung.
+
+00:01:09.340 --> 00:01:13.010
+Ein Neustart beendet laufende
+Chats und Verbindungen.
+
+00:01:13.160 --> 00:01:16.350
+Prüfe danach mit dem
+Check-Skript, ob alles läuft.
