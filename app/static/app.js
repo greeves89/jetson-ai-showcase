@@ -83,7 +83,12 @@
      Suche: Pfeiltasten (aria-activedescendant), Enter oeffnet den ersten Treffer, Escape schliesst; passende INHALT.lernpfade erscheinen als Karte "Lernpfad" vor den Seiten.
      SPRUNGMARKEN: Seiten mit mehr als 5 Abschnitten oder mehr als 3 Bildschirmen zeigen den aufklappbaren Block "Auf dieser Seite" (nicht im Druck).
      DRUCK: Mehr-dazu-Teile werden gedruckt, Quiz nur mit seite.typ "arbeitsblatt" oder seite.quizDruck, Downloads als Hinweis "Als PDF: Dateiname", Kopf mit oeffentlicher Adresse.
-     MENUE: "Fuer dich" zeigt bei erwachsene und eltern hoechstens 8 Eintraege (Auswahl und Reihenfolge aus INHALT.menue.fuerDich).
+     MENUE MIT ROLLE (Entscheidung 03.12.2026, docs/entscheidung-navigation-lernpfade.md): hoechstens 8 Eintraege: Start, Mein Pfad (n von m, springt zum naechsten
+       offenen Schritt des Rollenpfades, rollenPfad()), die drei Einstiege INHALT.menue.einstiege, "Alle Bereiche" (zugeklappt), "Rolle aendern".
+     STARTSEITE MIT ROLLE: Knopf "Weiter: Titel, Schritt n von m" (ohne Fortschritt "Mit Schritt 1 starten"), Schrittliste mit Haken, "Direkt zu" (die drei Einstiege),
+       alles Uebrige (Rollenbloecke, Lernpfade, Bereiche, Hinweise) in einem zugeklappten Block #alle-pfade.
+     PFADANGABEN NUR IM AKTIVEN PFAD: pfadFuer(id) kennt nur den per ?pfad= oder pfadMerken gewaehlten Pfad, nie einen Rueckfall aus der Rolle. Im Pfad steht am
+       Seitenende genau ein Knopf "Weiter: <naechste Seite>", andere Verweise liegen unter "Mehr Seiten".
    BILDER UND LESEMODUS (docs/visuals.md): KL.visual(spec) baut ein Bild (visuals.js), KL.montiere({destroy}) haengt Aufraeumer an die Seite,
      KL.lesemodus ist "kompakt" (Standard) oder "ausfuehrlich" (Zuweisung wechselt und merkt sich die Wahl), KL.hatIcon(name) prueft Icon-Namen. */
 (function () {
@@ -555,6 +560,7 @@
     }
     for (const b of $$(".fs-balken")) { b.setAttribute("aria-valuenow", String(f.prozent)); const i = $("i", b); if (i) i.style.width = f.prozent + "%"; }
     for (const a of $$(".nav")) { const ok = $(".ok", a); if (ok) ok.hidden = !(gelesen.has(a.dataset.id) && a.dataset.id !== "start"); }
+    navPfadAktualisieren();
     for (const gr of navGruppen) {
       const ids = gr.ids || [];
       const n = ids.filter((id) => gelesen.has(id)).length;
@@ -708,7 +714,7 @@
   }
   /* Gewaehlter Pfad: Wer einen Pfad startet (Karte, Weiter, Naechste Seite), bekommt ?pfad=<id> in die Adresse. route() merkt ihn im Arbeitsspeicher
      (mit Einwilligung zum Merken zusaetzlich je Sitzung in sessionStorage), damit Pfadfuss und "Naechste Seite" im gewaehlten Pfad bleiben,
-     auch wenn eine Seite in mehreren Pfaden steht. Ohne Wahl gilt der Pfad der Rolle, sonst der erste Pfad mit dieser Seite. */
+     auch wenn eine Seite in mehreren Pfaden steht. Ohne Wahl gibt es KEINE Pfadangaben: nie als Rueckfall aus der Rolle, nie "erster Pfad mit dieser Seite". */
   let pfadWahl = null;
   if (merken) { try { pfadWahl = sessionStorage.getItem("kl-pfad") || null; } catch (e) { /* ohne Speicher */ } }
   function pfadMerken(id) {
@@ -716,13 +722,18 @@
     try { if (merken && id) sessionStorage.setItem("kl-pfad", id); else sessionStorage.removeItem("kl-pfad"); } catch (e) { /* nur im Arbeitsspeicher */ }
   }
   const pfadQuery = (pfadId) => (pfadId ? "pfad=" + encodeURIComponent(pfadId) : "");
-  /** Der Pfad, in dem die Seite gerade eingeordnet wird (gewaehlter Pfad, sonst Pfad der Rolle, sonst der erste). */
+  /** Der aktiv gewaehlte Pfad (?pfad= oder pfadMerken), falls die Seite darin steht; sonst null (dann keine Pfadangaben auf der Seite). */
   function pfadFuer(id) {
-    const alle = pfadeListe().filter((q) => q.ids.includes(id));
-    if (!alle.length) return null;
-    const w = aktiverWeg();
-    return alle.find((q) => pfadWahl && q.id === pfadWahl) || alle.find((q) => w && q.rolle === w) || alle[0];
+    const q = pfadWahl && pfadeListe().find((x) => x.id === pfadWahl);
+    return q && q.ids.includes(id) ? q : null;
   }
+  /** Der Pfad der Rolle (erster Pfad mit p.rolle === Weg), im Weg Schule ohne Kamera-Labore. null, wenn die Rolle keinen Pfad hat. */
+  function rollenPfad(w) {
+    const p = w && pfadeListe().find((q) => q.rolle === w);
+    return p ? Object.assign({}, p, { ids: p.ids.filter((id) => !(w === "schule" && kameraSeiten().has(id))) }) : null;
+  }
+  /** Die drei Einstiege der Rolle (INHALT.menue.einstiege): Startseite "Direkt zu" und Seitenleiste. */
+  const einstiegeFuer = (w) => ((((INHALT.menue || {}).einstiege || {})[w]) || []).filter((e) => gibt(e.id));
   function pfadNaechste(p) {
     if (zuletzt && p.ids.includes(zuletzt.id) && !gelesen.has(zuletzt.id)) return zuletzt.id;
     return p.ids.find((id) => !gelesen.has(id)) || null;
@@ -1017,6 +1028,7 @@
     if (alle) {
       // Suche: "Fuer dich" weg, "Alle Bereiche" offen; ohne Suche wieder wie zuvor
       fuerDich.sec.hidden = !!q.length;
+      if (rolleBlock) rolleBlock.hidden = !!q.length || !aktiverWeg();
       alle.kopf.hidden = !!q.length;
       alleOeffnen(q.length ? true : alle.offen, false);
       alle.inhalt.append(...(sortiert ? gruppen : navGruppen).map((g) => g.sec));
@@ -1096,16 +1108,31 @@
   /* Menue: Suche, "Fuer dich" (je Rolle hoechstens sechs Seiten, offen) und der zugeklappte Block "Alle Bereiche" (Akkordeon der Gruppen).
      Ohne Rolle steht statt "Fuer dich" der "Einstieg": Start, Neu hier, In 15 Minuten. */
   let fuerDich = null, alle = null;
-  const SICHER_LETZT = ["eltern", "beruf", "schule"];
+  let rolleBlock = null;                       // "Rolle ändern" unter "Alle Bereiche", nur mit gewaehlter Rolle sichtbar
   /** Ein Menueeintrag (Link) fuer eine Seite. */
-  function navEintrag(id) {
+  function navEintrag(id, text) {
     const s = INHALT.seiten[id];
     // Leerzeichen vor dem Zusatz, damit auch der reine Text "Bilder erzeugen in Arbeit" lautet (nicht "Bilder erzeugenbald")
-    const el = h("a", { class: "nav", id: "nav-treffer-" + id, href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, s.nav || s.titel, kameraSeiten().has(id) ? [" ", h("small", { class: "kam", hidden: true }, kameraHinweis)] : null),
+    const el = h("a", { class: "nav", id: "nav-treffer-" + id, href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel, kameraSeiten().has(id) ? [" ", h("small", { class: "kam", hidden: true }, kameraHinweis)] : null),
       s.demo && s.typ !== "lektion" ? h("span", { class: "nav-labor", title: "Zum Ausprobieren", "aria-label": "Zum Ausprobieren" }, icon("flask-conical")) : null,
       s.anfaenger ? [" ", h("span", { class: "einst" }, "Einsteiger")] : null,
       s.status === "bald" ? [" ", h("span", { class: "bald" }, "in Arbeit")] : h("span", { class: "ok", hidden: true }, icon("check")));
     return { el, id, haystack: ((s.nav || "") + " " + s.titel + " " + (s.kurz || "")).toLowerCase() };
+  }
+  /** "Mein Pfad (n von m)": springt zum naechsten offenen Schritt des Rollenpfades; Zaehler und Ziel folgen dem Fortschritt (navPfadAktualisieren). */
+  function navPfadEintrag(rp) {
+    const el = h("a", { class: "nav nav-pfad", href: "/", dataset: { rolle: rp.rolle, pfad: rp.id } }, icon("route"),
+      h("span", { class: "nav-text" }, "Mein Pfad ", h("small", { class: "nav-pfad-zahl" })));
+    navPfadSetzen(el, rp);
+    return el;
+  }
+  function navPfadSetzen(el, rp) {
+    const next = pfadNaechste(rp) || rp.ids[0];
+    el.setAttribute("href", adresse(next, pfadQuery(rp.id)));
+    $(".nav-pfad-zahl", el).textContent = rp.ids.filter((id) => gelesen.has(id)).length + " von " + rp.ids.length;
+  }
+  function navPfadAktualisieren() {
+    for (const el of $$("a.nav-pfad")) { const rp = rollenPfad(el.dataset.rolle); if (rp) navPfadSetzen(el, rp); }
   }
   /** Eintrag, der zu einem Abschnitt der Startseite fuehrt (Neu hier, In 15 Minuten). */
   function navAnker(symbol, text, anker) {
@@ -1123,7 +1150,6 @@
     if (merken !== false) alle.offen = auf;
   }
   /** "Fuer dich" bzw. "Einstieg" je nach Weg neu aufbauen und die Gruppen in der Reihenfolge der Rolle ordnen. */
-  const FUER_DICH_MAX = { erwachsene: 8, eltern: 8 };
   function navAnordnen() {
     if (!fuerDich || !alle) return;
     const w = aktiverWeg();
@@ -1131,18 +1157,17 @@
     fuerDich.titel.textContent = "Für dich";               // gleiche Ueberschrift mit und ohne Rolle: der Block wechselt nur seine Eintraege, nicht sein Aussehen
     const eintraege = [navEintrag("start").el];
     if (w) {
-      // "Ist das sicher?" steht fuer Eltern, Betrieb und Schule immer als letzter Eintrag (Heike, Svenja: sonst nur ueber die Suche zu finden)
-      const sicher = SICHER_LETZT.includes(w) && gibt("sicherheit-einfach");
-      const ids = (M.fuerDich[w] || []).filter(gibt).filter((id) => !(sicher && id === "sicherheit-einfach")).slice(0, (FUER_DICH_MAX[w] || 14) - (sicher ? 1 : 0));        // Reihenfolge und Auswahl liefert INHALT.menue.fuerDich, hier nur die Obergrenze (Aeltere: hoechstens 8)
-      if (sicher) ids.push("sicherheit-einfach");
-      for (const id of ids) eintraege.push(navEintrag(id).el);
-      eintraege.push(navAnker("route", "Lernpfade", "lernpfade"));
+      // Mit Rolle hoechstens 8 Eintraege (Entscheidung 03.12.2026): Start, Mein Pfad, drei Einstiege; danach "Alle Bereiche" (zugeklappt) und "Rolle aendern"
+      const rp = rollenPfad(w);
+      if (rp) eintraege.push(navPfadEintrag(rp));
+      for (const e of einstiegeFuer(w).slice(0, 3)) eintraege.push(navEintrag(e.id, e.titel).el);
     } else {
       const st = INHALT.seiten.start;
       eintraege.push(navAnker("smile", "Neu hier", "anfangen"), navAnker("briefcase", rechenFeld(() => minutenTitel((st.entscheider.schritte || []).map((x) => x.id), ((st.entscheider && st.entscheider.titel) || "In 15 Minuten").split(":")[0])), "entscheider"),
         navAnker("route", "Lernpfade", "lernpfade"), navAnker("user-round", "Rolle wählen", "rollen-zeile"));
     }
     fuerDich.liste.replaceChildren(...eintraege);
+    if (rolleBlock) rolleBlock.hidden = !w;
     // "Alle Bereiche": feste Reihenfolge, unabhaengig von der Rolle (sie ordnet nur "Fuer dich"); die Rolle blendet nur ihre Sammelgruppen ein
     const reihe = (w && M.reihenfolge[w]) || [];
     for (const gr of navGruppen) gr.verborgen = gr.name === "Start" || (gr.sammel && !reihe.includes(gr.name));
@@ -1218,7 +1243,8 @@
     const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true });
     alle = { kopf, inhalt, offen: false, sec: h("div", { class: "navgruppe nav-alle-block" }, h("h2", null, kopf), inhalt) };
     kopf.addEventListener("click", () => alleOeffnen(kopf.getAttribute("aria-expanded") !== "true"));
-    nav.append(fuerDich.sec, alle.sec, h("p", { id: "nav-leer", class: "nav-leer", hidden: true }, "Keine Seite gefunden."));
+    rolleBlock = h("div", { class: "navgruppe nav-rolle", hidden: true }, h("a", { class: "nav nav-rolle-link", href: "/", onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); wegAendern(); } }, icon("user-round"), h("span", { class: "nav-text" }, "Rolle ändern")));
+    nav.append(fuerDich.sec, alle.sec, rolleBlock, h("p", { id: "nav-leer", class: "nav-leer", hidden: true }, "Keine Seite gefunden."));
     const f = document.createDocumentFragment();
     f.append(suche, nav);
     return f;
@@ -1751,20 +1777,52 @@
     }
     return wrap;
   }
+  /** Schrittliste eines Pfades mit Haken (Pfadkarte und Startseite mit Rolle); aktuell: Seiten-ID des naechsten offenen Schritts, wird markiert. */
+  function pfadSchrittListe(p, aktuell) {
+    return h("ol", { class: "pfad-seiten" }, p.ids.map((id) => {
+      const sd = INHALT.seiten[id];
+      const gel = gelesen.has(id);
+      return h("li", null, h("a", { href: adresse(id, pfadQuery(p.id)), "aria-current": id === aktuell ? "step" : null, class: id === aktuell ? "pfad-jetzt" : null },
+        h("span", { class: "pfad-haken" + (gel ? " an" : ""), "aria-hidden": "true" }, gel ? icon("check") : null),
+        h("span", null, sd.nav || sd.titel, imSchulweg(id) ? [" ", h("small", { class: "kam" }, kameraHinweis)] : null),
+        gel ? h("span", { class: "sr-nur" }, " (gelesen)") : null));
+    }));
+  }
+  /** Startseite mit Rolle, ganz oben: ein grosser Knopf "Weiter: Titel, Schritt n von m" (ohne Fortschritt "Mit Schritt 1 starten") und darunter die Schrittliste des Rollenpfades. */
+  function pfadKopfBlock(rp) {
+    const m = rp.ids.length;
+    const n = rp.ids.filter((id) => gelesen.has(id)).length;
+    const next = pfadNaechste(rp);
+    const gestartet = n > 0 || !!(zuletzt && rp.ids.includes(zuletzt.id));
+    const sd = next && INHALT.seiten[next];
+    const knopf = !next
+      ? h("a", { class: "pfad-start pfad-fertig-knopf", href: adresse(rp.ids[0], pfadQuery(rp.id)) }, icon("check"),
+          h("span", { class: "pfad-start-text" }, h("b", null, "Pfad geschafft"), h("small", null, rp.name + ", noch einmal von vorn")), icon("arrow-right"))
+      : h("a", { class: "pfad-start", href: adresse(next, pfadQuery(rp.id)), dataset: { schritt: String(rp.ids.indexOf(next) + 1) } }, icon("route"),
+          h("span", { class: "pfad-start-text" },
+            h("b", null, gestartet ? "Weiter: " + (sd.nav || sd.titel) + " · Schritt " + (rp.ids.indexOf(next) + 1) + " von " + m : "Mit Schritt 1 starten"),
+            h("small", null, gestartet ? rp.name : (sd.nav || sd.titel) + " · Schritt 1 von " + m + " · " + rp.name)), icon("arrow-right"));
+    return h("section", { class: "block mein-pfad-block", id: "mein-pfad", "aria-label": "Mein Pfad" }, knopf,
+      h("div", { class: "pfad-kopf-liste" }, h("h2", null, "Mein Pfad", h("small", null, n + " von " + m)),
+        // lange Pfade (mehr als 8 Schritte) liegen zugeklappt, damit "Direkt zu" ohne Scrollen sichtbar bleibt; bis die Pfade in Kapitel geteilt sind (Schritt 2)
+        m > 8 ? h("details", { class: "pfad-liste" }, h("summary", null, icon("chevron"), "Alle " + m + " Schritte"), pfadSchrittListe(rp, next)) : pfadSchrittListe(rp, next)));
+  }
+  /** "Direkt zu": die drei Einstiege der Rolle (INHALT.menue.einstiege) als Kacheln, gleiche Optik wie die Kacheln von "Alle Bereiche". */
+  function direktBlock(w) {
+    const liste = einstiegeFuer(w).slice(0, 3);
+    if (!liste.length) return null;
+    return h("section", { class: "block direkt", id: "direkt" }, h("h2", null, "Direkt zu"),
+      h("div", { class: "direkt-raster" }, liste.map((e) => h("a", { class: "bereich-kachel", href: adresse(e.id), dataset: { seite: e.id } },
+        h("span", { class: "bk-icon", "aria-hidden": "true" }, icon(INHALT.seiten[e.id].symbol)),
+        h("span", { class: "bk-text" }, h("b", null, e.titel), e.satz ? h("small", null, e.satz) : null), icon("chevron")))));
+  }
   /** Karte eines Lernpfades: Stufe oder Rolle, Umfang, Fortschritt, "Weiter" und die Seitenliste. */
   function pfadKarte(p) {
     const n = p.ids.filter((id) => gelesen.has(id)).length;
     const next = pfadNaechste(p);
     const anteil = Math.round(n / p.ids.length * 100);
     const tag = p.stufe ? "Stufe " + p.stufe + " von 4" : (WEGE[p.rolle] ? WEGE[p.rolle].name : "Pfad");
-    const liste = h("ol", { class: "pfad-seiten" }, p.ids.map((id) => {
-      const sd = INHALT.seiten[id];
-      const gel = gelesen.has(id);
-      return h("li", null, h("a", { href: adresse(id, pfadQuery(p.id)) },
-        h("span", { class: "pfad-haken" + (gel ? " an" : ""), "aria-hidden": "true" }, gel ? icon("check") : null),
-        h("span", null, sd.nav || sd.titel, imSchulweg(id) ? [" ", h("small", { class: "kam" }, kameraHinweis)] : null),
-        gel ? h("span", { class: "sr-nur" }, " (gelesen)") : null));
-    }));
+    const liste = pfadSchrittListe(p);
     const k = karte({ kicker: tag, titel: p.name, text: p.kurz, meta: zeitFeld(p.ids, p.ids.length + " Schritte, ", () => ", " + n + " gelesen"),
       balken: anteil, balkenLabel: "Fortschritt im Pfad " + p.name, href: next ? adresse(next, pfadQuery(p.id)) : null, knopf: n ? "Weiter im Pfad" : "Pfad starten", fertig: !next, dataset: { pfad: p.id }, klasse: "pfad-karte" });
     k.append(h("details", { class: "pfad-liste" }, h("summary", null, icon("chevron"), "Alle " + p.ids.length + " Schritte"), liste));
@@ -1923,9 +1981,10 @@
       .map(([titel, namen]) => [titel, namen.map((n) => alleGruppen.find((g) => g.name === n)).filter(Boolean)]).filter(([, gs]) => gs.length);
     const sBereiche = h("section", { class: "block", id: "bereiche" }, h("h2", null, icon("layers"), "Alle Bereiche"),
       cluster.map(([titel, gs]) => h("div", { class: "bereich-cluster" }, h("h3", { class: "pfad-gruppe" }, titel), h("div", { class: "bereich-raster" }, gs.map(bereichKachel)))));
-    const weitere = h("details", { class: "weitere", id: "weitere" },
+    const wegZeile = wegBlock();          // genau einmal bauen: mit Rolle steht sie oben unter "Direkt zu", ohne Rolle in "Weitere Wege"
+    const weitere = w ? null : h("details", { class: "weitere", id: "weitere" },
       h("summary", null, icon("chevron"), h("span", null, "Weitere Wege"), h("small", null, "Rolle wählen, alle Bereiche")),
-      h("div", { class: "weitere-in" }, wegBlock(), sAnfangen, sEntscheider, sBereiche));
+      h("div", { class: "weitere-in" }, wegZeile, sAnfangen, sEntscheider, sBereiche));
     const einstiege = w ? null : h("section", { class: "block einstiege", id: "einstiege" },
       h("div", { class: "karten karten-3" },
         karte({ symbol: "smile", kicker: "Einstieg", titel: "Neu hier?", text: "Drei Schritte, ohne Vorwissen.", meta: zeitFeld(anfangenFuer(seite).map((x) => x.id)), href: adresse(((anfangenFuer(seite) || [])[0] || { id: "start" }).id), knopf: "Hier anfangen" }),
@@ -1940,16 +1999,24 @@
       h("div", { class: "hinweis" }, icon("shield-check"), h("p", null, h("strong", null, "Ist das sicher? "), ersterSatz(seite.datenschutz), " ", h("a", { href: "/sicherheit-einfach" }, "Mehr dazu"))),
       h("div", { class: "hinweis" }, icon("users"), h("p", null, h("strong", null, "Ab wann? "), INHALT.alterHinweis || "Kamera, Mikro und Gesicht ab 16 Jahren, Jüngere nur mit Einverständnis der Eltern, kein Alterscheck.")),
       h("div", { class: "hinweis" }, icon("cpu"), h("p", null, h("strong", null, "Was ist ein Jetson? "), ersterSatz(seite.jetson), " ", h("a", { href: "/hardware" }, "Mehr zum Rechner"))));
+    // Mit Rolle: Weiter-Knopf und Rollenpfad, "Direkt zu" (drei Einstiege), alles Uebrige in EINEM zugeklappten Block (Entscheidung 03.12.2026)
+    const rp = w ? rollenPfad(w) : null;
+    const alleBlock = !w ? null : h("details", { class: "weitere alle-pfade", id: "alle-pfade" },
+      h("summary", null, icon("chevron"), h("span", null, "Alle Pfade und Bereiche"), h("small", null, "Pfade, Bereiche, Hinweise")),
+      h("div", { class: "weitere-in" }, weiterKarte(), ...(R.bloecke || []).map((b) => startBlock(b, w, R, seite)), sPfade, sAnfangen, sEntscheider, sBereiche, fuss));
     return h("div", { class: "seitenbreite breit start" },
       hero({ ueber: w ? "KI-Labor · " + WEGE[w].name : "KI-Labor", titel: R.h1 || seite.titel, leadMd: R.satz || seite.kurz, lead: klar(R.satz || seite.kurz), gross: true, ohneIcon: true,
         kennzahlen: [kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung")], unten: h("div", { class: "hero-aktionen" }, chip) }),
       rollenZeile,
       einstiege,
-      weiterKarte(),
-      ...(w ? (R.bloecke || []).map((b) => startBlock(b, w, R, seite)) : []),
-      sPfade,          // nach den Bloecken der Rolle: mit gewaehlter Rolle steht ihr Inhalt zuerst
+      rp ? pfadKopfBlock(rp) : null,
+      w ? direktBlock(w) : null,
+      w ? wegZeile : null,
+      alleBlock,
+      w ? null : weiterKarte(),
+      w ? null : sPfade,
       weitere,
-      fuss);
+      w ? null : fuss);
   }
   /** Sichtbarer Zurueck-Knopf auf Unterseiten: einen Schritt zurueck, wenn man von einer Seite des Labors kommt, sonst zur Startseite. */
   function zurueckZeile() {
@@ -2007,11 +2074,12 @@
     const w = aktiverWeg();
     const i = pf.ids.indexOf(id);
     const next = pf.ids.slice(i + 1).find((x) => !(w === "schule" && kameraSeiten().has(x)));
-    if (!next) return null;
+    const info = h("p", { class: "pfad-weiter-info" }, "Pfad „" + pf.name + "“, Schritt " + (i + 1) + " von " + pf.ids.length + ".");
+    if (!next) return h("section", { class: "block pfad-weiter", dataset: { pfad: pf.id } },
+      h("a", { class: "pfad-start pfad-fertig-knopf", href: "/" }, icon("check"), h("span", { class: "pfad-start-text" }, h("b", null, "Pfad geschafft"), h("small", null, pf.name)), icon("arrow-right")), info);
     const sd = INHALT.seiten[next];
-    return h("section", { class: "block pfad-weiter", dataset: { pfad: pf.id } }, h("h2", null, icon("route"), "Nächste Seite im Pfad"),
-      h("div", { class: "weiter" }, h("a", { href: adresse(next, pfadQuery(pf.id)) }, icon(sd.symbol), sd.titel)),
-      h("p", { class: "pfad-weiter-info" }, "Pfad „" + pf.name + "“, Schritt " + (i + 1) + " von " + pf.ids.length + "."));
+    return h("section", { class: "block pfad-weiter", dataset: { pfad: pf.id } },
+      h("a", { class: "pfad-start", href: adresse(next, pfadQuery(pf.id)) }, icon("route"), h("span", { class: "pfad-start-text" }, h("b", null, "Weiter: " + (sd.nav || sd.titel)), h("small", null, "Schritt " + (pf.ids.indexOf(next) + 1) + " von " + pf.ids.length)), icon("arrow-right")), info);
   }
   /** Ohne gewaehlten Pfad: vorherige und naechste Seite im Bereich des Menues (gleiche Reihenfolge wie dort). Kamera-Labore bleiben im Weg "Schule" aussen vor. */
   function bereichWeiterBlock(id) {
@@ -2154,8 +2222,12 @@
     }
     if (seite.rechtslinks) out.append(rechtsBlock());
     const d3 = dreiSchritteBlock(seite.dreiSchritte); if (d3) out.append(d3);
-    const pw = pfadWeiterBlock(id); if (pw) out.append(pw); else { const bw = bereichWeiterBlock(id); if (bw) out.append(bw); }
-    const w = weiterBlock(seite.weiter); if (w) out.append(w);
+    // Nur im aktiv gewaehlten Pfad: genau EIN grosser Knopf "Weiter", alle anderen Verweise liegen zugeklappt unter "Mehr Seiten"
+    const pw = pfadWeiterBlock(id), bw = bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
+    if (pw) {
+      out.append(pw);
+      if (bw || w) out.append(h("details", { class: "mehr-seiten" }, h("summary", null, icon("chevron"), "Mehr Seiten"), bw, w));
+    } else { if (bw) out.append(bw); if (w) out.append(w); }
     out.append(h("div", { class: "seitenende", "aria-hidden": "true" }));
     return out;
   }

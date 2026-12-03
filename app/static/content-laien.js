@@ -534,6 +534,8 @@ INHALT.kameraSeiten = ["gesicht", "hand-gesicht", "bild-schuetzen", "text-lesen"
 /* Menü und Startseite je Rolle (gelesen von app.js, nur Darstellung im Browser).
    menue.fuerDich     je Rolle höchstens zwölf Seiten (meist sechs): der Block "Für dich" im Menü, aufgeklappt.
    menue.reihenfolge  je Rolle die Gruppen im zugeklappten Block "Alle Bereiche", die genannten zuerst; "Sicherheit" ist eine Sammelgruppe (menue.sammel).
+   menue.einstiege    je Rolle genau drei Einstiege {id, titel, satz}: "Direkt zu" auf der Startseite und die drei Einträge in der Seitenleiste (Entscheidung 03.12.2026, Tabelle D).
+                      titel steht als Beschriftung, satz als kurze Zeile darunter; Seiten-IDs, die es nicht gibt, fallen weg.
    startRollen        je Rolle Überschrift, ein Satz, die Blöcke der Startseite (experimente, morgen, minuten, empfohlen, repo) und die Karten:
                       empfohlen/morgen [{id, satz, h?}] mit einem kurzen Satz; "ohne" gilt, wenn keine Rolle gewählt ist. */
 INHALT.menue = {
@@ -544,6 +546,26 @@ INHALT.menue = {
     technik: ["selbst-bauen", "architektur", "betrieb-sicherheit", "hardware", "lizenzen", "rag-ueberblick", "agenten-grundlagen", "neuronale-netze"],
     beruf: ["praxis-gesundheit", "uc-handwerk", "uc-fertigung-sichtpruefung", "uc-buero-dokumente", "kamera-grenzen", "prompting", "business", "ki-einfuehrung", "kosten-energie", "betrieb-entscheidung", "sicherheit-einfach"],
     eltern: ["eltern-zuhause", "falscher-anruf", "zusammen-ausprobieren", "echt-oder-ki", "chat-irrt", "hausaufgaben-familie", "bildschirmzeit", "sicherheit-einfach"],
+  },
+  einstiege: {
+    schule: [{id: "referat", titel: "Referat", satz: "Gliederung, Quellen, Zitieren"},
+      {id: "experimente", titel: "Ausprobieren", satz: "Labore ohne Kamera"},
+      {id: "ki-hausaufgaben-fair", titel: "Hausaufgaben", satz: "Wann KI hilft, wann nicht"}],
+    erwachsene: [{id: "falscher-anruf", titel: "Betrug am Telefon", satz: "Auflegen, zurückrufen, 110"},
+      {id: "chat-irrt", titel: "Wo KI irrt", satz: "Drei geprüfte Fehlerfälle"},
+      {id: "datenschutz-im-alltag", titel: "Meine Daten", satz: "Was Apps über uns wissen"}],
+    lehrende: [{id: "schule-stunde-1", titel: "KI-Stunden", satz: "Drei Stunden mit Lösungen"},
+      {id: "medien-stunde-1", titel: "Medienkompetenz", satz: "Sieben Einheiten"},
+      {id: "klassenmodus", titel: "Klassenlink", satz: "Abstimmen ohne Namen"}],
+    beruf: [{id: "uc-handwerk", titel: "Beispiele", satz: "Handwerk, Fertigung, Büro, Praxis"},
+      {id: "kosten-energie", titel: "Kosten", satz: "Was der Einsatz kostet"},
+      {id: "recht", titel: "Recht und Datenschutz", satz: "Überblick, keine Rechtsberatung"}],
+    eltern: [{id: "eltern-zuhause", titel: "KI zu Hause", satz: "Was Eltern wissen sollten"},
+      {id: "falscher-anruf", titel: "Betrug am Telefon", satz: "Auch für die Großeltern"},
+      {id: "zusammen-ausprobieren", titel: "Zusammen ausprobieren", satz: "Drei Experimente zu zweit"}],
+    technik: [{id: "selbst-bauen", titel: "Selbst aufbauen", satz: "Einkaufsliste und Befehle"},
+      {id: "architektur", titel: "Aufbau", satz: "Vom Browser bis zum Modell"},
+      {id: "hardware", titel: "Hardware", satz: "Der Rechner dahinter"}],
   },
   reihenfolge: {
     schule: ["Experimente", "Medienkompetenz", "Grundlagen", "Oberstufe und Abitur"],
