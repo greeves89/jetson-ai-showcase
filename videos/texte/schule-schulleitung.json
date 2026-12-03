@@ -1,0 +1,48 @@
+{
+ "id": "schule-schulleitung",
+ "titel": "Information für die Schulleitung",
+ "untertitel": "Was Ihre Schule entscheidet",
+ "seite": "schule-schulleitung",
+ "prioritaet": "niedrig (organisatorisch)",
+ "szenen": [
+  {
+   "id": "das-angebot",
+   "kapitel": "Das Angebot",
+   "saetze": [
+    "Das KI-Labor ist ein kostenloses Lernprojekt: drei Unterrichtsstunden zu je 45 Minuten für Klasse 8.",
+    "Es braucht weder Kamera noch Mikrofon, kein Konto und keine Namen.",
+    "Diese Seite ist kein Rechtsrat. Verbindlich sind Impressum und Datenschutzerklärung."
+   ],
+   "bild": "Ein Schulgebäude neben drei Karten mit je 45 Minuten, Kamera und Mikrofon durchgestrichen."
+  },
+  {
+   "id": "welche-daten",
+   "kapitel": "Welche Daten",
+   "saetze": [
+    "Wie bei jeder Webseite sieht der Server Verbindungsdaten wie Internetadresse und Uhrzeit.",
+    "Es gibt keine Profile und keine Werbung. Einzelheiten stehen in der Datenschutzerklärung des Betreibers.",
+    "Alle Berechnungen laufen auf einem kleinen Rechner des Betreibers, ohne externe KI-Dienste."
+   ],
+   "bild": "Ein Server-Symbol mit Zeile Adresse und Uhrzeit, daneben ein durchgestrichenes Profil."
+  },
+  {
+   "id": "wer-verantwortlich-ist",
+   "kapitel": "Wer verantwortlich ist",
+   "saetze": [
+    "Verantwortlich ist der Betreiber des Labors. Impressum und Datenschutzerklärung sind in jeder Fußzeile verlinkt.",
+    "Das Angebot ist kostenlos, ohne Vertrag und ohne Zusage zur Verfügbarkeit."
+   ],
+   "bild": "Ein Impressum-Symbol mit Name, verlinkt in der Fußzeile."
+  },
+  {
+   "id": "das-entscheidet-die-schule",
+   "kapitel": "Das entscheidet die Schule",
+   "saetze": [
+    "Ob und wie das Labor im Unterricht läuft, entscheidet Ihre Schule. Dazu gehört die Rechtsgrundlage nach Datenschutz-Grundverordnung und Landesvorgaben.",
+    "Klären Sie sie im Zweifel mit Ihrer Datenschutzbeauftragten. Dieses Video ist kein Rechtsrat.",
+    "Sollen die Eltern vorab informiert werden? Dafür liegt eine Kurzinfo vor. Und wie dokumentieren Sie die Nutzung?"
+   ],
+   "bild": "Eine Checkliste mit vier Fragen: Entscheidung, Rechtsgrundlage, Eltern, Dokumentation."
+  }
+ ]
+}

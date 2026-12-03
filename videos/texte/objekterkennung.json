@@ -1,0 +1,56 @@
+{
+ "id": "objekterkennung",
+ "titel": "Objekterkennung",
+ "untertitel": "Rahmen, Klasse, Sicherheit",
+ "seite": "objekt",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "ein-blick-reicht",
+   "kapitel": "Ein Blick reicht",
+   "saetze": [
+    "Der Jetson schaut sich ein Bild einmal an und sagt zugleich, wo etwas ist und was es ist.",
+    "Darum ist das Verfahren schnell genug für Video.",
+    "Das Verfahren gehört zur YOLO-Familie."
+   ],
+   "bild": "Ein Foto vom Schreibtisch, ein Raster legt sich einmal darüber."
+  },
+  {
+   "id": "rahmen-klasse-sicherheit",
+   "kapitel": "Rahmen, Klasse, Sicherheit",
+   "saetze": [
+    "Jedes Objekt bekommt drei Dinge: einen Rahmen, eine von achtzig Alltagsklassen und eine Konfidenz.",
+    "Die Konfidenz sagt, wie sicher sich das Netz ist, zwischen null und eins."
+   ],
+   "bild": "Um eine Tasse und einen Laptop erscheinen Rahmen mit Beschriftung und Prozentwert."
+  },
+  {
+   "id": "die-schwelle",
+   "kapitel": "Die Schwelle",
+   "saetze": [
+    "Mit dem Regler Schwelle legst du fest, ab welcher Konfidenz ein Rahmen erscheint.",
+    "Niedrig findest du mehr, aber mit mehr Fehlalarmen. Hoch irrt das Netz weniger, übersieht aber Dinge.",
+    "Diese Abwägung gibt es bei jedem Erkennungssystem."
+   ],
+   "bild": "Ein Schieberegler, links erscheinen viele Rahmen mit einigen Fehlalarmen, rechts nur wenige."
+  },
+  {
+   "id": "doppelte-rahmen",
+   "kapitel": "Doppelte Rahmen",
+   "saetze": [
+    "Das Netz meldet dasselbe Objekt oft mehrfach, mit leicht versetzten Rahmen.",
+    "Ein Aufräumschritt behält nur den sichersten Rahmen und wirft die überlappenden weg."
+   ],
+   "bild": "Drei übereinanderliegende Rahmen um eine Tasse, zwei verschwinden, einer bleibt."
+  },
+  {
+   "id": "wo-die-zeit-bleibt",
+   "kapitel": "Wo die Zeit bleibt",
+   "saetze": [
+    "Hier rechnet der Prozessor mit einem einfachen Verfahren. Der Streifen über dem Bild zeigt, dass das Erkennen den größten Teil der Zeit braucht.",
+    "Probier verschiedene Schwellen aus und beobachte, was sich ändert."
+   ],
+   "bild": "Ein Zeitstreifen über dem Bild, der größte Teil ist mit Erkennen beschriftet."
+  }
+ ]
+}

@@ -175,7 +175,7 @@ Gib keine echten Namen, Passwörter oder privaten Daten ein. Zum Üben reichen e
 # Was ist KI?
 
 Adresse: __BASIS__/karte
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-03.
 
 Kurz gesagt: KI ist ein Sammelbegriff, kein einzelnes Verfahren. Die meiste KI ist auf eine Aufgabe spezialisiert. Sprachmodelle sind breiter, aber keine allgemeine Intelligenz.
 
@@ -212,7 +212,7 @@ Erklärvideo: Was ist KI? (1.4 Minuten), __BASIS__/static/videos/was-ist-ki.mp4,
 # Maschinelles Lernen
 
 Adresse: __BASIS__/ml
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-03.
 
 Kurz gesagt: Ein Modell besteht aus Zahlen, die im Training aus Beispielen entstehen. Training passiert einmal und ist teuer, Inferenz passiert ständig und ist günstig. Die Qualität der Beispiele bestimmt die Qualität des Modells.
 
@@ -257,7 +257,7 @@ Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschin
 # Generative KI
 
 Adresse: __BASIS__/genki
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-03.
 
 Kurz gesagt: Ein Sprachmodell sagt immer nur das nächste Token voraus. Die Temperatur steuert, wie mutig es wählt. Was nicht im Kontext steht, weiß das Modell nicht.
 
@@ -294,7 +294,7 @@ Erklärvideo: Generative KI (1.4 Minuten), __BASIS__/static/videos/generative-ki
 # Robotik
 
 Adresse: __BASIS__/robotik
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-03.
 
 Kurz gesagt: Roboter arbeiten im Kreis aus Wahrnehmen, Entscheiden und Handeln. KI liefert meist die Entscheidung aus Sensordaten. Schnelle Reaktion verlangt Rechenleistung direkt am Gerät.
 
@@ -327,7 +327,7 @@ Erklärvideo: Robotik (1.4 Minuten), __BASIS__/static/videos/robotik.mp4, Untert
 # KI im Business
 
 Adresse: __BASIS__/business
-Bereich: Grundlagen. Stand: 2026-11-27.
+Bereich: Grundlagen. Stand: 2026-12-03.
 
 Kurz gesagt: Gute Einsatzfelder haben klare Aufgaben, genug Daten und einen Menschen, der prüft. Lokal lohnt sich bei sensiblen Daten und schneller Reaktion. Fang klein an und miss gegen den heutigen Ablauf.
 
@@ -1010,7 +1010,7 @@ Erklärvideo: Fünf Fragen an ein Bild (1.4 Minuten), __BASIS__/static/videos/vi
 # Gesichtserkennung
 
 Adresse: __BASIS__/gesicht
-Bereich: Sehen. Stand: 2026-11-27.
+Bereich: Sehen. Stand: 2026-12-03.
 
 Kurz gesagt: Das Bild reist zum Jetson, ein kleines Netz findet Gesichter, das markierte Bild kommt zurück. Stufe drei, den Ausdruck zu deuten, probierst du im Labor Hände und Gesichter aus. Dort ist er eine Schätzung.
 
@@ -1406,7 +1406,7 @@ Antwort: Ein Lesefehler fällt nicht auf, weil sie den Text nicht prüfen kann. 
 # Objekterkennung
 
 Adresse: __BASIS__/objekt
-Bereich: Sehen. Stand: 2026-11-27.
+Bereich: Sehen. Stand: 2026-12-03.
 
 Kurz gesagt: Das Netz betrachtet das ganze Bild einmal und sagt zugleich, wo etwas ist und was es ist. Jedes Objekt bekommt einen Rahmen, eine von 80 Klassen und eine Konfidenz zwischen 0 und 1. Ab welcher Konfidenz ein Rahmen erscheint, bestimmst du.
 
@@ -1439,7 +1439,7 @@ Teste, was du hier gelernt hast: 5 Quizfragen auf der Seite Fünf Fragen an ein 
 # Bildmodell anlernen
 
 Adresse: __BASIS__/anlernen
-Bereich: Sehen. Stand: 2026-11-27.
+Bereich: Sehen. Stand: 2026-12-03.
 
 Kurz gesagt: Jedes Beispiel wird zu 1000 Zahlen und mit dem Klassennamen gespeichert. Ein neues Bild wird verglichen, die drei ähnlichsten Beispiele stimmen ab. Das Netz bleibt unverändert.
 
@@ -1457,10 +1457,12 @@ Ein neues Bild wird verglichen, die drei ähnlichsten Beispiele stimmen ab. Das 
 
 Vielfalt schlägt Menge: wenige Beispiele aus vielen Lagen helfen mehr als viele gleiche.
 
+Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschinelles-lernen.mp4, Untertitel: __BASIS__/static/videos/maschinelles-lernen.vtt
+
 # Sprachmodell im Chat
 
 Adresse: __BASIS__/chat
-Bereich: Sprache. Stand: 2026-11-27.
+Bereich: Sprache. Stand: 2026-12-03.
 
 Kurz gesagt: Jedes farbige Stück ist ein Token, das das Modell einzeln gewählt hat. Das Modell wird einmal in den Speicher geladen, danach rechnet es Token für Token, größtenteils auf der GPU. Im Labor passen 4096 Token in den Kontext: Frage, Verlauf und Antwort zusammen.
 
@@ -1486,10 +1488,12 @@ Das kleine Modell ist sofort da und privat, weiß aber weniger und irrt öfter.
 
 Teste, was du hier gelernt hast: 5 Quizfragen auf der Seite Wie ein Sprachmodell gebaut ist.
 
+Erklärvideo: Generative KI (1.4 Minuten), __BASIS__/static/videos/generative-ki.mp4, Untertitel: __BASIS__/static/videos/generative-ki.vtt
+
 # Sprache zu Text
 
 Adresse: __BASIS__/whisper
-Bereich: Sprache. Stand: 2026-11-27.
+Bereich: Sprache. Stand: 2026-12-03.
 
 Kurz gesagt: Ton wird in kurze Fenster zerlegt, zu einem Frequenzbild und von einem Netz in Text übersetzt. Ist die Rechenzeit kürzer als die Aufnahme, hält das Modell mit Live-Untertiteln mit.
 
@@ -2310,7 +2314,7 @@ Erklärvideo: Gut ist, was du misst (1.4 Minuten), __BASIS__/static/videos/rag-b
 # RAG-Werkstatt: Fragen an eigene Dokumente
 
 Adresse: __BASIS__/rag
-Bereich: Wissen und RAG. Stand: 2026-11-27.
+Bereich: Wissen und RAG. Stand: 2026-12-03.
 
 Kurz gesagt: Deine Dokumente stecken nicht im Modell. Ohne Nachschlagen würde es raten. Zerlegen, einbetten, suchen, antworten.
 
@@ -2475,7 +2479,7 @@ Erklärvideo: Planen, Schritte und Fehler (1.3 Minuten), __BASIS__/static/videos
 # Agent mit Werkzeugen
 
 Adresse: __BASIS__/agent
-Bereich: Agenten. Stand: 2026-11-27.
+Bereich: Agenten. Stand: 2026-12-03.
 
 Kurz gesagt: Das Modell entscheidet selbst, ob es ein Werkzeug aufruft oder antwortet. Aufruf, Ergebnis, neue Entscheidung. Nach höchstens fünf Runden endet die Schleife.
 
@@ -4012,7 +4016,7 @@ Antwort: Mit einer erfundenen Notiz ohne echte Namen und Preise. Im Labor gehör
 # Der Jetson und seine Hardware
 
 Adresse: __BASIS__/hardware
-Bereich: Der Rechner dahinter. Stand: 2026-11-27.
+Bereich: Der Rechner dahinter. Stand: 2026-12-03.
 
 Kurz gesagt: Der Jetson rechnet das Sprachmodell größtenteils auf einer GPU, andere Modelle laufen auf dem Prozessor. Der gemeinsame Speicher von 8 GB begrenzt die Modellgröße. Lokal bedeutet: keine Cloud, kurze Wege, Daten bleiben vor Ort.
 

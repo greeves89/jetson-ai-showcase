@@ -1,0 +1,55 @@
+{
+ "id": "referat-ki",
+ "titel": "Dein Referat über KI",
+ "untertitel": "Gliederung, Quellen, Zitieren",
+ "seite": "referat",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "sechs-teile",
+   "kapitel": "Sechs Teile",
+   "saetze": [
+    "Ein Referat über KI dauert fünf bis zehn Minuten. Teile es in sechs Teile, je etwa eine Minute.",
+    "Einstieg, Was ist KI, wie sie lernt, Beispiele aus dem Alltag, Grenzen und Fazit."
+   ],
+   "bild": "Ein Zeitstrahl mit sechs Abschnitten: Einstieg, Was ist KI, Lernen, Alltag, Grenzen, Fazit."
+  },
+  {
+   "id": "mit-einem-beispiel-anfangen",
+   "kapitel": "Mit einem Beispiel anfangen",
+   "saetze": [
+    "Beginne mit etwas, das alle kennen, etwa dem Wortvorschlag auf dem Handy.",
+    "Dann erklärst du in zwei Sätzen, was KI ist."
+   ],
+   "bild": "Ein Handy-Wortvorschlag auf der Tastatur."
+  },
+  {
+   "id": "jeder-teil-mit-quelle",
+   "kapitel": "Jeder Teil mit Quelle",
+   "saetze": [
+    "Belege jeden Teil mit einer Quelle. Gute Startpunkte sind deutsche Seiten mit erkennbarem Betreiber.",
+    "Das Labor hilft dir beim Verstehen. Als einzige Quelle reicht es nicht.",
+    "Gute deutsche Quellen sind zum Beispiel klicksafe und die Bundeszentrale für politische Bildung."
+   ],
+   "bild": "Sechs Abschnitte, an jedem hängt ein Quellen-Etikett."
+  },
+  {
+   "id": "so-gibst-du-quellen-an",
+   "kapitel": "So gibst du Quellen an",
+   "saetze": [
+    "Zu jeder Quelle gehören Betreiber, Titel, Jahr, Adresse und das Datum, an dem du die Seite gelesen hast.",
+    "Auf Webseiten ändert sich der Inhalt. Darum ist das Abrufdatum wichtig."
+   ],
+   "bild": "Eine Quellenzeile, in der fünf Teile farbig markiert werden: Betreiber, Titel, Jahr, Adresse, Abrufdatum."
+  },
+  {
+   "id": "checkliste",
+   "kapitel": "Checkliste",
+   "saetze": [
+    "Vor dem Vortrag prüfst du: Ist jeder Teil belegt? Habe ich Zahlen und Namen in einer zweiten Quelle nachgeprüft?",
+    "Und: Kann ich jeden Satz mit eigenen Worten erklären? Wenn ja, bist du bereit."
+   ],
+   "bild": "Sechs Kästchen, vier sind abgehakt, bei zweien steht eine Lupe."
+  }
+ ]
+}

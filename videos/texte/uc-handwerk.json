@@ -1,0 +1,55 @@
+{
+ "id": "uc-handwerk",
+ "titel": "KI im Handwerk",
+ "untertitel": "Angebot, Baustellenfoto, Rechnungen: Was bleibt bei Ihnen",
+ "seite": "uc-handwerk",
+ "prioritaet": "mittel (erster Schritt Pfad beruf-praxis)",
+ "szenen": [
+  {
+   "id": "drei-aufgaben",
+   "kapitel": "Drei Aufgaben",
+   "saetze": [
+    "Nach dem Aufmaß liegt ein Zettel da. Auf dem Handy ein Baustellenfoto. Im Büro ein Stapel Rechnungen.",
+    "Was davon kann eine KI abnehmen? Und was bleibt bei Ihnen?"
+   ],
+   "bild": "Ein Zettel vom Aufmaß, ein Baustellenfoto und ein Rechnungsstapel nebeneinander auf einem Tisch."
+  },
+  {
+   "id": "das-angebot",
+   "kapitel": "Das Angebot",
+   "saetze": [
+    "Aus Stichworten kann ein Sprachmodell einen lesbaren Angebotstext formulieren.",
+    "Preise und Mengen geben Sie vor und prüfen sie selbst. Rechnen Sie jede Zahl nach."
+   ],
+   "bild": "Die Notiz mit Stichworten wird zu einem Briefkopf mit Positionen. Daneben ein Taschenrechner."
+  },
+  {
+   "id": "das-foto",
+   "kapitel": "Das Foto",
+   "saetze": [
+    "Ein Erkennungsmodell findet im Foto Personen, Fahrzeuge und viele Alltagsgegenstände und markiert sie.",
+    "Ob eine Arbeit fachgerecht ist, beurteilt es nicht. Das bleibt bei der Fachkraft."
+   ],
+   "bild": "Das Baustellenfoto bekommt Rahmen um Personen und Fahrzeuge. Ein Fachmann-Symbol mit Haken bleibt außerhalb des Bildes."
+  },
+  {
+   "id": "die-rechnungen",
+   "kapitel": "Die Rechnungen",
+   "saetze": [
+    "Bei Rechnungen liest das System zuerst den Text aus dem Scan und sortiert dann nach Art des Dokuments.",
+    "Die Ablage bleibt, die Vorarbeit wird kürzer. Beträge und Steuerliches prüfen Sie selbst."
+   ],
+   "bild": "Ein Scan wird zu Text, danach laufen die Dokumente in drei Ablagefächer."
+  },
+  {
+   "id": "die-ki-irrt",
+   "kapitel": "Die KI irrt",
+   "saetze": [
+    "Bei einer Prüfung erklärte das kleine Modell im Labor den FI-Schalter als Fusionsschalter und erfand Heizelemente dazu.",
+    "Eine Fachkraft sieht den Fehler sofort. Ein Kunde nicht. Darum gilt: erst Fachwissen, dann der Kunde.",
+    "Vorsortieren darf die KI, entscheiden bleibt bei Ihnen."
+   ],
+   "bild": "Eine Chat-Antwort erklärt einen Schalter falsch, ein Elektriker-Symbol hält ein rotes Kreuz hoch."
+  }
+ ]
+}

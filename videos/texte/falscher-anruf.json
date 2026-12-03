@@ -1,0 +1,64 @@
+{
+ "id": "falscher-anruf",
+ "titel": "Falscher Anruf",
+ "untertitel": "Drei Schritte gegen Enkeltrick und Schockanruf",
+ "seite": "falscher-anruf",
+ "prioritaet": "hoch (zuerst)",
+ "szenen": [
+  {
+   "id": "das-telefon-klingelt",
+   "kapitel": "Das Telefon klingelt",
+   "saetze": [
+    "Das Telefon klingelt. Eine aufgeregte Stimme sagt: Ich hatte einen Unfall, ich brauche heute noch Geld, sag keinem etwas.",
+    "Die Stimme klingt wie Ihr Enkel. Genau darauf bauen die Täter."
+   ],
+   "bild": "Festnetztelefon, im Display eine unbekannte Nummer, daneben eine Sprechblase: Ich hatte einen Unfall."
+  },
+  {
+   "id": "das-muster",
+   "kapitel": "Das Muster",
+   "saetze": [
+    "Enkeltrick, Schockanruf, falscher Polizist: Die Geschichten sind verschieden, das Muster ist gleich.",
+    "Es gibt Eile, ein Geheimnis und Bargeld. Die Täter wollen, dass Sie nicht nachdenken."
+   ],
+   "bild": "Drei Karten nebeneinander: Enkeltrick, Schockanruf, falscher Polizist. Darunter dieselben drei Symbole: Uhr, Schloss, Geldschein."
+  },
+  {
+   "id": "drei-schritte",
+   "kapitel": "Drei Schritte",
+   "saetze": [
+    "Dagegen helfen drei Schritte. Erstens: Legen Sie auf. Das ist nicht unhöflich.",
+    "Zweitens: Rufen Sie die Person selbst an, unter einer Nummer, die Sie kennen. Nicht über die Wahlwiederholung und nicht über die Nummer im Display.",
+    "Drittens: Bei Verdacht wählen Sie die 110."
+   ],
+   "bild": "Ein Hörer wird aufgelegt, danach ein Notizbuch mit einer bekannten Nummer, zuletzt ein Notruf-Symbol mit 110."
+  },
+  {
+   "id": "ki-stimmen",
+   "kapitel": "KI-Stimmen",
+   "saetze": [
+    "Heute lassen sich Stimmen mit KI nachbauen. Laut dem Bundesamt für Sicherheit in der Informationstechnik reichen dafür mitunter wenige Sekunden Aufnahme.",
+    "Eine vertraute Stimme beweist darum nichts. Der Rückruf klärt es, nicht der Klang."
+   ],
+   "bild": "Eine Klangwelle wird von einem Roboter-Symbol nachgezeichnet, daneben eine Stoppuhr mit dem Wort Sekunden."
+  },
+  {
+   "id": "das-codewort",
+   "kapitel": "Das Codewort",
+   "saetze": [
+    "Vereinbaren Sie mit Ihrer Familie ein Codewort. Eines, das niemand erraten kann und das nicht im Internet steht.",
+    "Wer in Not anruft und das Wort nicht kennt, ist nicht die Person. Dann legen Sie auf und rufen zurück."
+   ],
+   "bild": "Ein Schloss mit Sprechblase, drei Personen sind mit einer Linie verbunden. Ein Zettel mit dem Namen des Hundes wird durchgestrichen."
+  },
+  {
+   "id": "wenn-es-passiert-ist",
+   "kapitel": "Wenn es passiert ist",
+   "saetze": [
+    "Und wenn es schon passiert ist? Schämen Sie sich nicht. Die Täter sind geübt.",
+    "Gehen Sie zur Polizei und erstatten Sie Anzeige. Haben Sie Geld überwiesen, rufen Sie sofort Ihre Bank an."
+   ],
+   "bild": "Eine Hand schreibt Uhrzeit und Namen auf einen Block, daneben ein Polizei-Symbol und ein Bank-Symbol."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "ki-in-zwei-minuten",
+ "titel": "KI in zwei Minuten",
+ "untertitel": "Was KI ist, wo sie Ihnen begegnet und wo sie danebenliegt",
+ "seite": "alltag-ki-kurz",
+ "prioritaet": "mittel (erster Schritt Pfade alltag-15 und beruf)",
+ "szenen": [
+  {
+   "id": "was-ist-ki",
+   "kapitel": "Was ist KI?",
+   "saetze": [
+    "Künstliche Intelligenz ist Software, die Aufgaben löst, für die wir sonst Denken brauchen.",
+    "Sie lernt aus sehr vielen Beispielen. Niemand schreibt jede Regel einzeln auf.",
+    "Sie sortiert zum Beispiel Fotos, übersetzt Sprache oder beantwortet Fragen."
+   ],
+   "bild": "Ein Foto-Stapel wird von einem Zahnrad-Symbol in Ordner sortiert, daneben ein Gehirn-Umriss."
+  },
+  {
+   "id": "eine-sache-gut",
+   "kapitel": "Eine Sache gut",
+   "saetze": [
+    "Die meiste KI kann genau eine Sache gut. Ein Programm, das Fotos sortiert, schreibt keine Briefe."
+   ],
+   "bild": "Ein Foto-Sortierer und ein Übersetzer als zwei getrennte Kästen, dazwischen ein Fragezeichen."
+  },
+  {
+   "id": "wo-sie-ihr-begegnen",
+   "kapitel": "Wo Sie ihr begegnen",
+   "saetze": [
+    "Sie begegnet Ihnen öfter, als Sie denken: im Übersetzer, im Sprachassistenten, in Chatbots.",
+    "Ein Chatbot wählt Wort für Wort, was wahrscheinlich als Nächstes kommt. Deshalb kann er erklären, zusammenfassen und formulieren.",
+    "Wie das im Einzelnen geht, erfahren Sie auf den nächsten Seiten des Pfads."
+   ],
+   "bild": "Handy mit Übersetzer, Sprachassistent und Chat-Fenster, drei Symbole leuchten nacheinander auf."
+  },
+  {
+   "id": "wo-sie-danebenliegt",
+   "kapitel": "Wo sie danebenliegt",
+   "saetze": [
+    "Das Modell kennt Muster in Texten, keine Wahrheit. Es erfindet manchmal Zahlen, Namen und Quellen.",
+    "Und es schreibt sie im selben ruhigen Ton wie richtige Antworten."
+   ],
+   "bild": "Eine Chat-Antwort mit selbstsicherem Ton, in der eine Zahl, ein Name und eine Quelle rot unterstrichen werden."
+  },
+  {
+   "id": "der-merksatz",
+   "kapitel": "Der Merksatz",
+   "saetze": [
+    "Klingt sicher heißt nicht: stimmt.",
+    "Bei allem, was Folgen hat, prüfen Sie nach.",
+    "Drei Sätze zum Mitnehmen: KI löst Aufgaben, für die sonst Denken nötig ist. Ein Chatbot wählt Wort für Wort. Wichtiges prüfen Sie nach."
+   ],
+   "bild": "Ein Haken und eine Lupe neben einem Chat-Fenster, ein Zettel mit dem Merksatz."
+  }
+ ]
+}

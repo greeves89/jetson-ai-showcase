@@ -1,0 +1,58 @@
+{
+ "id": "sprache-zu-text",
+ "titel": "Sprache zu Text",
+ "untertitel": "Wie ein Netz aus Ton Wörter macht",
+ "seite": "whisper",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "du-sprichst-er-schreibt",
+   "kapitel": "Du sprichst, er schreibt",
+   "saetze": [
+    "Du sprichst in dein Mikrofon, und der Jetson schreibt mit. Ganz ohne Cloud.",
+    "Wie macht er aus Ton Text?",
+    "Das Modell dahinter heißt Whisper."
+   ],
+   "bild": "Ein Mikrofon-Symbol, daneben ein Textfeld, in dem Wörter nacheinander erscheinen."
+  },
+  {
+   "id": "der-weg-des-tons",
+   "kapitel": "Der Weg des Tons",
+   "saetze": [
+    "Dein Browser nimmt den Ton auf und schickt ihn an den Jetson.",
+    "Dort läuft das Modell Whisper. Es arbeitet lokal, ohne Cloud.",
+    "Es gibt keine Cloud, die mithört, und die Aufnahme wird nicht gespeichert."
+   ],
+   "bild": "Eine Klangwelle fließt vom Browser-Symbol zum Jetson-Symbol."
+  },
+  {
+   "id": "fenster-und-frequenzbild",
+   "kapitel": "Fenster und Frequenzbild",
+   "saetze": [
+    "Whisper zerlegt den Ton in kurze Fenster.",
+    "Aus jedem Fenster wird ein Bild der Frequenzen, ein Spektrogramm. So sieht ein Netz Töne."
+   ],
+   "bild": "Die Klangwelle wird in kurze Fenster geschnitten, jedes Fenster wird zu einem farbigen Streifen im Spektrogramm."
+  },
+  {
+   "id": "das-netz-raet-woerter",
+   "kapitel": "Das Netz rät Wörter",
+   "saetze": [
+    "Ein neuronales Netz übersetzt dieses Bild in Text.",
+    "Dabei kann es sich irren. Prüfe, ob das Geschriebene zu dem passt, was du gesagt hast.",
+    "Probiere es aus: Sprich langsam, sprich schnell, sprich mit Hintergrundgeräusch, und vergleiche das Ergebnis."
+   ],
+   "bild": "Das Spektrogramm läuft in ein Netz-Symbol, am Ausgang erscheinen Wörter."
+  },
+  {
+   "id": "schneller-als-echtzeit",
+   "kapitel": "Schneller als Echtzeit?",
+   "saetze": [
+    "Die Anzeige trennt Aufnahmedauer und Rechenzeit.",
+    "Ist die Rechenzeit kürzer als die Aufnahme, ist das Modell schneller als Echtzeit. Dann reicht es für Live-Untertitel.",
+    "So kannst du selbst beurteilen, ob das Modell für Live-Untertitel mithalten kann."
+   ],
+   "bild": "Zwei Balken untereinander: Aufnahmedauer lang, Rechenzeit kurz, ein grüner Haken."
+  }
+ ]
+}

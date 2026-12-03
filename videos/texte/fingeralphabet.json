@@ -1,0 +1,57 @@
+{
+ "id": "fingeralphabet",
+ "titel": "Fingeralphabet",
+ "untertitel": "Buchstaben mit der Hand und was Technik dabei kann",
+ "seite": "fingeralphabet",
+ "prioritaet": "niedrig",
+ "szenen": [
+  {
+   "id": "buchstaben-auf-der-hand",
+   "kapitel": "Buchstaben auf der Hand",
+   "saetze": [
+    "Das Fingeralphabet gibt jedem Buchstaben eine Handform.",
+    "Wer Lena buchstabiert, zeigt nacheinander L, E, N und A.",
+    "Im deutschen Alphabet sind es etwa dreißig Formen: die 26 Buchstaben und einige Sonderzeichen."
+   ],
+   "bild": "Eine Hand zeigt nacheinander die Formen für L, E, N, A, darunter das Wort Lena."
+  },
+  {
+   "id": "nicht-dasselbe-wie-gebaerdensprache",
+   "kapitel": "Nicht dasselbe wie Gebärdensprache",
+   "saetze": [
+    "Fingeralphabet und Gebärdensprache sind nicht dasselbe. Die Deutsche Gebärdensprache hat eigenen Wortschatz und eigene Grammatik.",
+    "Das Fingeralphabet ist ein Werkzeug für Namen und Fremdwörter."
+   ],
+   "bild": "Links ein Alphabet-Raster, rechts ein Gebärden-Symbol mit Gesicht und Bewegung, ein Ungleichzeichen dazwischen."
+  },
+  {
+   "id": "wie-das-labor-liest",
+   "kapitel": "Wie das Labor liest",
+   "saetze": [
+    "Zuerst findet ein Netz die Hand und setzt 21 Punkte. Danach arbeitet kein Netz mehr.",
+    "Das Labor rechnet Merkmale aus den Punkten und vergleicht sie mit Vorlagen.",
+    "Besucherdaten dienen nie als Trainingsmaterial."
+   ],
+   "bild": "Eine Hand bekommt 21 Punkte, aus den Punkten wird eine Zahlenreihe, die mit Vorlagen verglichen wird."
+  },
+  {
+   "id": "ehrlich-unsicher",
+   "kapitel": "Ehrlich unsicher",
+   "saetze": [
+    "Unter sechzig Prozent Sicherheit sagt das Labor: nicht sicher.",
+    "Das ist keine Panne. Verdeckte Finger und ähnliche Handformen sind schwer, und dann ist Zweifeln die richtige Antwort.",
+    "Ob deine Hand erkannt wird, siehst du selbst im Labor."
+   ],
+   "bild": "Ein Prozentbalken unter sechzig Prozent, daneben die Anzeige nicht sicher."
+  },
+  {
+   "id": "bruecke-kein-ersatz",
+   "kapitel": "Brücke, kein Ersatz",
+   "saetze": [
+    "Wer das Fingeralphabet kann, kann einen Namen auch ohne Stift klären. Das ist ein kleiner, echter Gewinn.",
+    "Technik ersetzt aber weder Dolmetscher noch den Kontakt zu Gehörlosen. Und dein Bild wird nicht gespeichert."
+   ],
+   "bild": "Zwei Personen, zwischen ihnen eine Hand mit einem Namen. Ein durchgestrichenes Dolmetscher-Symbol bleibt daneben stehen."
+  }
+ ]
+}

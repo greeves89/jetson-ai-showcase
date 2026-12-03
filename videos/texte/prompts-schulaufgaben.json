@@ -1,0 +1,54 @@
+{
+ "id": "prompts-schulaufgaben",
+ "titel": "Gute Fragen, drei Schulaufgaben",
+ "untertitel": "Aus einer schwachen Frage wird eine gute",
+ "seite": "prompts-schule",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "was-ist-ein-prompt",
+   "kapitel": "Was ist ein Prompt?",
+   "saetze": [
+    "Ein Prompt ist deine Frage an die KI. Sie kennt nur, was du schreibst, und ergänzt den Rest mit dem Üblichen.",
+    "Nennst du Klasse, Länge und Ziel, passt die Antwort besser."
+   ],
+   "bild": "Eine Sprechblase mit knapper Frage führt zu einer Standardantwort, eine zweite Sprechblase mit Klasse, Länge und Ziel führt zu einer passenden Antwort."
+  },
+  {
+   "id": "aufgabe-1-referat",
+   "kapitel": "Aufgabe 1: Referat",
+   "saetze": [
+    "Schlecht: Die KI soll das Referat schreiben. Dann hast du nichts gelernt und gibst etwas ab, das nicht von dir ist.",
+    "Besser: Du bittest nur um Ideen für eine Gliederung und schreibst selbst."
+   ],
+   "bild": "Zwei Karten: links Referat schreiben lassen mit rotem Kreuz, rechts Gliederung als Idee mit Haken, ein Stift in deiner Hand."
+  },
+  {
+   "id": "aufgabe-2-vokabeln",
+   "kapitel": "Aufgabe 2: Vokabeln",
+   "saetze": [
+    "Schlecht: Du bekommst eine lange Liste und liest sie nur durch.",
+    "Besser: Die KI fragt dich ab, eine Vokabel nach der anderen, und wartet auf deine Antwort. So übst du aktiv."
+   ],
+   "bild": "Links eine lange Liste, rechts eine Frage-Antwort-Schleife mit Haken."
+  },
+  {
+   "id": "aufgabe-3-lernplan",
+   "kapitel": "Aufgabe 3: Lernplan",
+   "saetze": [
+    "Schlecht: Der Plan passt nicht zu deiner Woche.",
+    "Besser: Du sagst, an welchen Tagen du wie viel Zeit hast und was du schon kannst."
+   ],
+   "bild": "Ein Wochenraster, zuerst überfüllt, dann mit den Tagen und Zeiten, die du angegeben hast."
+  },
+  {
+   "id": "pruefen-dann-nutzen",
+   "kapitel": "Prüfen, dann nutzen",
+   "saetze": [
+    "Gute Prompts nennen Aufgabe, Niveau, Zeit und Format. Probiere sie im Chat aus.",
+    "Und prüfe jede Antwort. Die KI klingt sicher, auch wenn sie irrt. Ob du sie für Hausaufgaben nutzen darfst, entscheiden Schule und Lehrkraft."
+   ],
+   "bild": "Eine Chat-Antwort mit Lupe, daneben ein Schild Lehrkraft entscheidet."
+  }
+ ]
+}

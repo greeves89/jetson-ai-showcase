@@ -1,0 +1,55 @@
+{
+ "id": "betrieb-entscheidung",
+ "titel": "Sechs Fragen vor dem Start",
+ "untertitel": "Starten, nachbessern oder lassen",
+ "seite": "betrieb-entscheidung",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "das-ende-des-pfads",
+   "kapitel": "Das Ende des Pfads",
+   "saetze": [
+    "Am Ende steht Ihre Entscheidung. Starten, nachbessern oder lassen: Alle drei sind gute Ergebnisse, wenn Sie sie begründen können.",
+    "Das ist der letzte Schritt des Betriebspfads."
+   ],
+   "bild": "Ein Wegweiser mit drei Pfeilen: Starten, Nachbessern, Lassen."
+  },
+  {
+   "id": "sechs-fragen",
+   "kapitel": "Sechs Fragen",
+   "saetze": [
+    "Sechs Fragen genügen: Welches Problem lösen Sie? Was ist das Ziel? Welche Daten brauchen Sie, und dürfen Sie sie nutzen?",
+    "Wer ist verantwortlich? Wer ist betroffen? Und was tun Sie, wenn es nicht klappt?"
+   ],
+   "bild": "Sechs Karten mit Symbolen: Problem, Ziel, Daten, Verantwortung, Betroffene, Rückfall."
+  },
+  {
+   "id": "jedes-nein-ist-eine-aufgabe",
+   "kapitel": "Jedes Nein ist eine Aufgabe",
+   "saetze": [
+    "Bei einzelnen Nein erledigen Sie zuerst diese Aufgaben. Ein Nein ist kein Grund aufzugeben.",
+    "Bei lauter Ja starten Sie klein: mit einem Pilot, einem Ausgangswert, einem Ziel und einer Abbruchregel.",
+    "Jedes Nein ist eine Aufgabe, kein Grund zum Aufgeben."
+   ],
+   "bild": "Eine Liste, bei einem Nein erscheint ein Werkzeug-Symbol statt eines Kreuzes."
+  },
+  {
+   "id": "lassen-ist-erlaubt",
+   "kapitel": "Lassen ist erlaubt",
+   "saetze": [
+    "Wenn Sie den Nutzen nicht in einem Satz begründen können, ist Lassen die richtige Entscheidung."
+   ],
+   "bild": "Eine Waage mit Nutzen auf einer Seite, auf der anderen ein leerer Teller, daneben ein Haken bei Lassen."
+  },
+  {
+   "id": "zum-mitnehmen",
+   "kapitel": "Zum Mitnehmen",
+   "saetze": [
+    "Die Entscheidungshilfe gibt es als Blatt mit Kästchen und Notizfeld zum Ausdrucken.",
+    "Wer einem Berufsgeheimnis unterliegt, klärt Frage drei mit besonderer Sorgfalt.",
+    "Wer ein konkretes Vorhaben besprechen möchte, findet den Betreiber über die Kontaktseite."
+   ],
+   "bild": "Ein Blatt mit Kästchen und Notizfeld, daneben ein Drucker-Symbol."
+  }
+ ]
+}

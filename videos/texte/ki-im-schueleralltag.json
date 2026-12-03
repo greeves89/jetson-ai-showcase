@@ -1,0 +1,54 @@
+{
+ "id": "ki-im-schueleralltag",
+ "titel": "KI in deinem Alltag",
+ "untertitel": "Wo sie überall steckt",
+ "seite": "schueler-alltag-ki (auch medien-stunde-7)",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "eine-liste-die-du-kennst",
+   "kapitel": "Eine Liste, die du kennst",
+   "saetze": [
+    "Feed, Playlist, Filter, Übersetzer: KI ist schon da, auch wenn niemand KI draufschreibt.",
+    "Meist ist es kein Roboter, sondern ein Programm, das aus Daten Muster gelernt hat."
+   ],
+   "bild": "Ein Handy mit vier Symbolen: Feed, Playlist, Kamerafilter, Übersetzer."
+  },
+  {
+   "id": "wie-ein-feed-entscheidet",
+   "kapitel": "Wie ein Feed entscheidet",
+   "saetze": [
+    "Ein Feed zählt, was du ansiehst, likest, teilst und kommentierst.",
+    "Daraus schätzt ein Modell, was dich als Nächstes interessieren könnte. Es rät, was dich festhält, nicht, was gut für dich ist."
+   ],
+   "bild": "Ein Daumen, ein Herz und eine Uhr als Signale, die in ein Modell laufen, daraus kommt das nächste Video."
+  },
+  {
+   "id": "musik-und-kamera",
+   "kapitel": "Musik und Kamera",
+   "saetze": [
+    "Bei der Playlist vergleicht ein Dienst, was du hörst, mit dem, was andere mit ähnlichem Geschmack hören.",
+    "Ein Kamerafilter muss erst finden, wo im Bild dein Gesicht ist und wo Augen und Mund sitzen. Das passiert viele Male pro Sekunde."
+   ],
+   "bild": "Links zwei Hörerprofile, die sich überschneiden und eine Playlist ergeben; rechts ein Gesicht mit Punkten für Augen und Mund und einem Filter."
+  },
+  {
+   "id": "du-lenkst-mit",
+   "kapitel": "Du lenkst mit",
+   "saetze": [
+    "Du kannst dem Feed beibringen, was du nicht sehen willst. Meist gibt es dafür einen Knopf wie Nicht interessiert.",
+    "Auch den Verlauf kannst du in den Einstellungen zurücksetzen."
+   ],
+   "bild": "Ein Knopf Nicht interessiert und ein Verlauf-Symbol mit Zurücksetzen-Pfeil."
+  },
+  {
+   "id": "dein-feed-ist-kein-schicksal",
+   "kapitel": "Dein Feed ist kein Schicksal",
+   "saetze": [
+    "Nicht alles, was schlau wirkt, ist KI. Manche Spielgegner folgen festen Regeln.",
+    "Und dein Feed ist kein Schicksal. Du kannst ihn beeinflussen, durch dein Verhalten und durch Einstellungen."
+   ],
+   "bild": "Ein Feed-Strom, der von einer Hand in eine neue Richtung gelenkt wird."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "praxis-gesundheit",
+ "titel": "KI in der Arztpraxis",
+ "untertitel": "Was geht, was nicht",
+ "seite": "praxis-gesundheit",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "texte-ohne-patienten",
+   "kapitel": "Texte ohne Patienten",
+   "saetze": [
+    "Ein Sprachmodell schreibt Entwürfe. In der Praxis hilft es dort, wo der Text ohne einen echten Patienten auskommt.",
+    "Zum Beispiel eine Terminerinnerung mit Platzhaltern. Die echten Namen setzt Ihre Praxissoftware ein, nicht die KI."
+   ],
+   "bild": "Ein Formbrief mit Platzhaltern in eckigen Klammern: Name, Termin. Kein echter Name im Text."
+  },
+  {
+   "id": "was-nicht-hineingehoert",
+   "kapitel": "Was nicht hineingehört",
+   "saetze": [
+    "Alles, was auf einen Patienten schließen lässt, behandeln Sie wie ein anvertrautes Geheimnis: Name, Befund, Anamnese, Bilder.",
+    "Das gehört nicht in eine Cloud-KI und nicht in dieses Labor. Im Zweifel: erfundener Fall statt echtem Fall."
+   ],
+   "bild": "Akte mit Namen, Röntgenbild und Befund, ein Pfeil in eine Wolke, rot gesperrt."
+  },
+  {
+   "id": "schweigepflicht",
+   "kapitel": "Schweigepflicht",
+   "saetze": [
+    "Wer als Ärztin oder Arzt ein anvertrautes Geheimnis unbefugt offenbart, kann nach Paragraph 203 des Strafgesetzbuchs bestraft werden.",
+    "Auch die Datenschutz-Grundverordnung zieht Grenzen: Gesundheitsdaten sind besonders geschützt."
+   ],
+   "bild": "Ein Paragraphen-Symbol und ein Schloss um eine Patientenakte."
+  },
+  {
+   "id": "vertraege",
+   "kapitel": "Verträge",
+   "saetze": [
+    "Verarbeitet ein Dienstleister Daten in Ihrem Auftrag, braucht es einen Vertrag zur Auftragsverarbeitung.",
+    "Bei umfangreicher Verarbeitung kann zusätzlich eine Folgenabschätzung nötig sein."
+   ],
+   "bild": "Ein Dienstleister-Symbol, daneben ein Vertrag mit Stempel und ein Aufsichtsbehörde-Symbol."
+  },
+  {
+   "id": "der-naechste-schritt",
+   "kapitel": "Der nächste Schritt",
+   "saetze": [
+    "Ob ein Einsatz mit echten Daten möglich ist, klären Datenschutzbeauftragte und Kammer vorher. Dieses Video ist kein Rechtsrat.",
+    "Als Hilfe gibt es sechs Fragen zum Abhaken. Frage drei steht für Daten und Rechtsgrundlage."
+   ],
+   "bild": "Eine Checkliste mit sechs Kästchen, das dritte, Daten und Rechtsgrundlage, ist hervorgehoben."
+  }
+ ]
+}

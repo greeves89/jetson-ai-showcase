@@ -493,7 +493,7 @@ objekt: {
 },
 
 anlernen: {
-  typ: "labor", gruppe: "Sehen", titel: "Bildmodell anlernen", symbol: "anlernen", demo: "teach",
+  typ: "labor", gruppe: "Sehen", titel: "Bildmodell anlernen", symbol: "anlernen", demo: "teach", videos: ["maschinelles-lernen"],
   lernziele: ["Du kannst beschreiben, was beim Aufnehmen und beim Erkennen im Labor passiert.", "Du kannst drei Wege nennen, wie das angelernte Modell besser wird."],
   kurz: "Zeige dem Jetson Beispiele, und er erkennt sie danach selbst. In einer halben Minute, ohne Training.",
   abschnitte: [
@@ -542,7 +542,7 @@ anlernen: {
 /* ------------------------------------------------------------------ Labor: Sprache */
 
 chat: {
-  typ: "labor", gruppe: "Sprache", titel: "Sprachmodell im Chat", symbol: "chat", demo: "chat",
+  typ: "labor", gruppe: "Sprache", titel: "Sprachmodell im Chat", symbol: "chat", demo: "chat", videos: ["generative-ki"],
   lernziele: ["Du kannst im Chat Einstellungen wie die Temperatur ändern und die Wirkung beschreiben.", "Du kannst erklären, was auf dem Jetson passiert, wenn du eine Frage stellst.", "Du kannst sagen, warum dieses Modell kleiner ist als bekannte Chatbots."],
   kurz: "Ein Modell mit etwa drei Milliarden Parametern antwortet lokal, größtenteils auf der GPU. Du siehst jedes Token.",
   abschnitte: [

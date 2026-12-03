@@ -1,0 +1,56 @@
+{
+ "id": "labor-architektur",
+ "titel": "Wie das Labor aufgebaut ist",
+ "untertitel": "Vom Browser zum Sprachmodell",
+ "seite": "architektur",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "der-weg-einer-anfrage",
+   "kapitel": "Der Weg einer Anfrage",
+   "saetze": [
+    "Eine Anfrage nimmt im öffentlichen Betrieb zwei Vermittler. Einen Proxy-Server mit nginx und den Tunneldienst von Cloudflare.",
+    "Der Tunnel endet am Jetson. Der Jetson öffnet dafür keinen Port im Router, der Tunnel verbindet nur ausgehend.",
+    "Vermittler im öffentlichen Betrieb sind also ein Proxy-Server und Cloudflare."
+   ],
+   "bild": "Vier Stationen von links nach rechts: Browser, nginx-Proxy, Cloudflare-Tunnel, Jetson."
+  },
+  {
+   "id": "im-heimnetz",
+   "kapitel": "Im Heimnetz",
+   "saetze": [
+    "Im Heimnetz entfallen die Vermittler. Dann spricht dein Browser direkt mit dem Jetson."
+   ],
+   "bild": "Browser und Jetson direkt verbunden, die beiden Vermittler grau."
+  },
+  {
+   "id": "die-bausteine",
+   "kapitel": "Die Bausteine",
+   "saetze": [
+    "Auf dem Jetson nimmt die App alles entgegen. Ollama rechnet Sprachmodell und Einbettung.",
+    "Whisper hört, Piper spricht. Jeder Baustein hat genau eine Aufgabe.",
+    "Die Kamera geht über eine WebSocket-Verbindung zur App."
+   ],
+   "bild": "Vier Kästen im Jetson: App, Ollama, Whisper, Piper, mit Pfeilen von der App aus."
+  },
+  {
+   "id": "wohin-die-daten-gehen",
+   "kapitel": "Wohin die Daten gehen",
+   "saetze": [
+    "Chat und Dokumentenfragen gehen zu Ollama, Aufnahmen zu Whisper, Texte zu Piper.",
+    "Sitzungen liegen im Arbeitsspeicher und verfallen nach 30 Minuten. Es gibt keine Datenbank.",
+    "Die Modelle liegen auf der SSD. Aufnahmen und Kamerabilder werden nicht gespeichert."
+   ],
+   "bild": "Ein Chat-Pfeil zu Ollama, ein Aufnahme-Pfeil zu Whisper, ein Text-Pfeil zu Piper, ein Arbeitsspeicher-Block mit 30 Minuten."
+  },
+  {
+   "id": "wo-du-weiterliest",
+   "kapitel": "Wo du weiterliest",
+   "saetze": [
+    "Welche Ports lauschen und was geloggt wird, steht auf der Seite Betrieb und Sicherheit.",
+    "Die Schritte zum Nachbau stehen auf Selbst aufbauen, die Messwerte auf der Hardware-Seite."
+   ],
+   "bild": "Drei Wegweiser: Betrieb und Sicherheit, Selbst aufbauen, Hardware."
+  }
+ ]
+}

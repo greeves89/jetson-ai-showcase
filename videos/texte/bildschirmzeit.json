@@ -1,0 +1,54 @@
+{
+ "id": "bildschirmzeit",
+ "titel": "Bildschirmzeit",
+ "untertitel": "Kurz und ehrlich",
+ "seite": "bildschirmzeit",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "keine-zahl-fuer-alle",
+   "kapitel": "Keine Zahl für alle",
+   "saetze": [
+    "Wie viel Bildschirm ist in Ordnung? Eine Zahl für alle gibt es nicht.",
+    "Alter, Inhalt und Begleitung zählen mehr als die Stoppuhr. Wichtig ist auch, was für die Zeit am Gerät ausfällt."
+   ],
+   "bild": "Eine Stoppuhr mit Fragezeichen, daneben ein Kind, ein Buch, ein Ball."
+  },
+  {
+   "id": "richtwerte",
+   "kapitel": "Richtwerte",
+   "saetze": [
+    "Als Richtwert nennt klicksafe für zwölf bis sechzehn Jahre ein bis zwei Stunden freie Bildschirmzeit am Tag.",
+    "Das sind Anregungen, kein Regelwerk. Beide Stellen betonen: Auch der Inhalt ist entscheidend."
+   ],
+   "bild": "Zwei Altersstufen als Karten, daneben das Wort Richtwert statt Grenzwert."
+  },
+  {
+   "id": "regeln-gemeinsam",
+   "kapitel": "Regeln gemeinsam",
+   "saetze": [
+    "Setzen Sie sich zusammen und legen Sie fest: Wann sind Geräte aus, zum Beispiel beim Essen und vor dem Schlafen? Welche Apps sind erlaubt? Was passiert bei Verstößen?",
+    "Halten Sie es schriftlich fest und schauen Sie nach ein paar Wochen, ob es passt."
+   ],
+   "bild": "Eltern und Kind füllen ein Blatt aus: Geräte aus beim Essen und vor dem Schlafen."
+  },
+  {
+   "id": "gespraech-statt-verbot",
+   "kapitel": "Gespräch statt Verbot",
+   "saetze": [
+    "Fragen Sie: Was machst du gerade am liebsten am Handy? Zeig es mir.",
+    "Und sagen Sie: Wenn dich etwas online ärgert oder erschreckt, komm zu mir. Du bekommst keinen Ärger."
+   ],
+   "bild": "Zwei Sprechblasen: Zeig mir, was du gern machst. Du bekommst keinen Ärger."
+  },
+  {
+   "id": "wenn-sie-sich-sorgen",
+   "kapitel": "Wenn Sie sich sorgen",
+   "saetze": [
+    "Zieht sich Ihr Kind stark zurück, schläft schlecht oder dreht sich alles um Streit ums Gerät, sprechen Sie mit der Kinderärztin, dem Kinderarzt oder einer Beratungsstelle.",
+    "Diese Seite ist keine medizinische Beratung."
+   ],
+   "bild": "Ein Wegweiser mit Kinderarzt und Beratungsstelle."
+  }
+ ]
+}

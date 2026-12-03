@@ -1,0 +1,54 @@
+{
+ "id": "selbst-bauen-jetson",
+ "titel": "Selbst auf einem Jetson aufbauen",
+ "untertitel": "Vom leeren Gerät zum laufenden Labor",
+ "seite": "selbst-bauen",
+ "prioritaet": "mittel (erster Schritt Pfad technik)",
+ "szenen": [
+  {
+   "id": "das-ziel",
+   "kapitel": "Das Ziel",
+   "saetze": [
+    "Das Labor ist frei verfügbar. So bringst du es auf deinen eigenen Jetson Orin Nano.",
+    "Aufgebaut ist es bisher nur auf einem einzigen Gerät. Ein Nachbau durch Dritte steht noch aus."
+   ],
+   "bild": "Ein kleiner Jetson-Platinen-Umriss, daneben ein Browser-Fenster mit dem Labor."
+  },
+  {
+   "id": "das-brauchst-du",
+   "kapitel": "Das brauchst du",
+   "saetze": [
+    "Du brauchst einen Jetson Orin Nano mit 8 Gigabyte, eine SSD und einen zweiten Rechner.",
+    "Kamera und Mikrofon kommen aus dem Browser deines Rechners, nicht vom Jetson. Programmieren musst du nicht."
+   ],
+   "bild": "Drei Gegenstände: Jetson mit 8 GB, SSD, Laptop."
+  },
+  {
+   "id": "sechs-schritte",
+   "kapitel": "Sechs Schritte",
+   "saetze": [
+    "Zuerst kommt das Betriebssystem JetPack 6 auf das Gerät. Dann prüfst du den Leistungsmodus und lässt den Vorab-Check laufen. Er liest nur und ändert nichts.",
+    "Danach installierst du Ollama und lädst die Modelle. Zwei Skripte richten das Labor und den Autostart ein."
+   ],
+   "bild": "Ein Band mit sechs Stationen: Betriebssystem, Leistungsmodus, Check, Ollama, Skripte, Browser."
+  },
+  {
+   "id": "wenn-etwas-nicht-klappt",
+   "kapitel": "Wenn etwas nicht klappt",
+   "saetze": [
+    "Die meisten Fehler sind Speicherfragen. CPU und GPU teilen sich denselben Speicher.",
+    "Lass zuerst den Check laufen, dann schau in die Fehlersuche der Anleitung. Erst Platz schaffen, dann weitersuchen."
+   ],
+   "bild": "Ein Speicherbalken, in dem CPU und GPU sich einen Block teilen, der Balken ist fast voll."
+  },
+  {
+   "id": "heimnetz-oder-oeffentlich",
+   "kapitel": "Heimnetz oder öffentlich",
+   "saetze": [
+    "Standardmäßig ist das Labor nur in deinem Heimnetz erreichbar. Das ist der einfache Weg.",
+    "Leite den Port nicht im Router ins Internet weiter. Öffentlich zu betreiben ist ein eigenes Projekt."
+   ],
+   "bild": "Ein Haus mit Router, ein Pfeil ins Internet ist durchgestrichen."
+  }
+ ]
+}

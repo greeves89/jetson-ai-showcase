@@ -1,0 +1,55 @@
+{
+ "id": "alltag-betrug",
+ "titel": "Betrug am Telefon und mit KI",
+ "untertitel": "Die Kurzfassung",
+ "seite": "alltag-betrug",
+ "prioritaet": "mittel",
+ "szenen": [
+  {
+   "id": "drei-schritte",
+   "kapitel": "Drei Schritte",
+   "saetze": [
+    "Die Polizei rät: Legen Sie sofort auf. Das ist nicht unhöflich.",
+    "Dann rufen Sie die Person selbst an, unter einer Nummer, die Sie schon hatten. Bei Verdacht wählen Sie die 110."
+   ],
+   "bild": "Ein Hörer wird aufgelegt, eine bekannte Nummer wird gewählt, 110 leuchtet auf."
+  },
+  {
+   "id": "nummer-im-display",
+   "kapitel": "Nummer im Display",
+   "saetze": [
+    "Die Nummer im Display kann gefälscht sein. Nutzen Sie weder die Wahlwiederholung noch die Nummer, die der Anrufer nennt.",
+    "Geben Sie niemals Geld oder Wertsachen an Unbekannte.",
+    "Das Muster der Täter ist immer Druck und Angst."
+   ],
+   "bild": "Ein Display mit einer vertrauten Nummer, darüber ein Maskensymbol."
+  },
+  {
+   "id": "ki-stimmen",
+   "kapitel": "KI-Stimmen",
+   "saetze": [
+    "Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen. Das Bundesamt für Sicherheit in der Informationstechnik warnt vor solchen Anrufen.",
+    "Eine bekannte Stimme beweist darum nichts. Der Rückruf klärt es."
+   ],
+   "bild": "Eine Klangwelle wird von einem Roboter-Symbol nachgebaut."
+  },
+  {
+   "id": "das-codewort",
+   "kapitel": "Das Codewort",
+   "saetze": [
+    "Vereinbaren Sie in der Familie ein Codewort. Eines, das nicht im Internet steht, und sagen Sie es sich persönlich.",
+    "Wer in Not anruft und es nicht kennt, ist nicht die Person."
+   ],
+   "bild": "Ein Schloss mit Sprechblase, mehrere Personen sind verbunden."
+  },
+  {
+   "id": "wenn-es-passiert-ist",
+   "kapitel": "Wenn es passiert ist",
+   "saetze": [
+    "Und wenn es schon passiert ist? Schämen Sie sich nicht. Informieren Sie die Polizei und erstatten Sie Anzeige.",
+    "Die ganze Seite mit Quiz und Quellen heißt Falscher Anruf."
+   ],
+   "bild": "Eine Hand legt einen Zettel mit Uhrzeit auf einen Tisch, daneben ein Polizei-Symbol."
+  }
+ ]
+}
