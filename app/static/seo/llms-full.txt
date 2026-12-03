@@ -4100,7 +4100,7 @@ Repo aktualisieren, setup.sh ausführen, Dienst neu starten. Ein Neustart beende
 # Ist das sicher? Was wird gespeichert?
 
 Adresse: __BASIS__/sicherheit-einfach
-Bereich: Der Rechner dahinter. Stand: 2026-11-27.
+Bereich: Der Rechner dahinter. Stand: 2026-12-03.
 
 Kurz gesagt: Kein Konto, keine Bezahlung, keine Werbung. Kamera und Mikrofon starten nur, wenn du ausdrücklich zustimmst, und lassen sich jederzeit stoppen. Bilder und Aufnahmen werden nicht gespeichert.
 

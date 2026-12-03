@@ -87,11 +87,13 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   const gemeinsam = ohne.filter((n) => mit.includes(n));
   pruefe(gemeinsam.length >= 8 && JSON.stringify(gemeinsam) === JSON.stringify(mit.filter((n) => ohne.includes(n))), "Reihenfolge der Gruppen in Alle Bereiche ist mit und ohne Rolle gleich (" + gemeinsam.length + " gemeinsame Gruppen)");
   pruefe(await page.locator(".nav-fuerdich a.nav[data-id='start']").count() === 1, "Start bleibt der erste Eintrag");
-  for (const [weg, soll] of [["eltern", true], ["beruf", true], ["schule", true], ["lehrende", false], ["technik", false]]) {
+  // Navigation Schritt 1: mit Rolle hoechstens 8 Eintraege (Start, Mein Pfad, drei Einstiege, Alle Bereiche, Rolle aendern), Alle Bereiche zugeklappt
+  for (const weg of ["schule", "erwachsene", "lehrende", "beruf", "eltern", "technik"]) {
     await page.goto(`${URL_LABOR}/?weg=${weg}`, { waitUntil: "load" }); await page.waitForSelector(".nav-fuerdich a.nav");
-    const ids = await page.$$eval(".nav-fuerdich a.nav", (a) => a.map((x) => x.dataset.id));
-    const letzte = ids[ids.length - 1];
-    pruefe(soll ? letzte === "sicherheit-einfach" && ids.length <= 15 : letzte !== "sicherheit-einfach" || ids.length > 0, `Rolle ${weg}: letzter Eintrag in "Für dich": ${letzte}` + (soll ? " (Ist das sicher?)" : ""));
+    const ids = await page.$$eval(".nav-fuerdich a.nav", (a) => a.map((x) => x.dataset.id || x.className));
+    const sichtbar = ids.length + 1 + (await page.locator(".nav-rolle:not([hidden])").count());
+    pruefe(ids.length === 5 && ids[1].includes("nav-pfad") && sichtbar <= 8, `Rolle ${weg}: Start, Mein Pfad, drei Einstiege (${ids.length}), mit Alle Bereiche und Rolle ändern ${sichtbar} Einträge`);
+    pruefe(await page.$eval(".nav-alle", (b) => b.getAttribute("aria-expanded") === "false") && await page.locator(".nav-rolle:not([hidden])").count() === 1, `Rolle ${weg}: Alle Bereiche zugeklappt, Rolle ändern sichtbar`);
   }
   await t.schliessen();
 }
