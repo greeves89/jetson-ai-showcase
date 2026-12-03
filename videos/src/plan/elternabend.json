@@ -1,0 +1,90 @@
+{
+ "id": "elternabend",
+ "titel": "Elternabend",
+ "untertitel": "Info-Blatt und Gesprächsleitfaden",
+ "gesamt": 72.22,
+ "szenen": [
+  {
+   "id": "drei-bausteine",
+   "kapitel": "Drei Bausteine",
+   "start": 0,
+   "dauer": 15.3,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 9.36,
+     "text": "Für den Elternabend gibt es drei Bausteine: ein Info-Blatt zum Austeilen, einen Gesprächsleitfaden und Antworten auf typische Elternfragen."
+    },
+    {
+     "t": 10.56,
+     "d": 3.84,
+     "text": "Das Material nennt nur, was die Seiten des Labors belegen."
+    }
+   ]
+  },
+  {
+   "id": "das-info-blatt",
+   "kapitel": "Das Info-Blatt",
+   "start": 15.3,
+   "dauer": 21.12,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.48,
+     "text": "Das Info-Blatt passt auf eine Seite. Es sagt, worum es geht, was das Kind tut, welche Daten anfallen und was zu Hause hilft."
+    },
+    {
+     "t": 9.28,
+     "d": 3.6,
+     "text": "Es verspricht nicht mehr, als die Seiten des Labors belegen."
+    },
+    {
+     "t": 13.18,
+     "d": 7.04,
+     "text": "Die Kinder lernen in sieben Einheiten, KI zu erkennen, Quellen zu prüfen und KI fair zu nutzen."
+    }
+   ]
+  },
+  {
+   "id": "zehn-minuten",
+   "kapitel": "Zehn Minuten",
+   "start": 36.42,
+   "dauer": 21.44,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.6,
+     "text": "Der Leitfaden dauert zehn Minuten: Begrüßung, ein Beispiel, Datenfragen, Fragen, Abschluss."
+    },
+    {
+     "t": 8.4,
+     "d": 7.68,
+     "text": "Zeigen Sie zwei Bildkarten und lassen Sie die Eltern raten. Sie merken: Sichere Erkennung von KI-Bildern gibt es nicht."
+    },
+    {
+     "t": 16.38,
+     "d": 4.16,
+     "text": "Die Eltern üben so selbst, was die Kinder üben: das Prüfen."
+    }
+   ]
+  },
+  {
+   "id": "fragen-und-antworten",
+   "kapitel": "Fragen und Antworten",
+   "start": 57.86,
+   "dauer": 14.36,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.88,
+     "text": "Acht typische Elternfragen haben eine Kurzantwort aus den Seiten des Labors."
+    },
+    {
+     "t": 5.68,
+     "d": 6.88,
+     "text": "Sagen Sie klar: Die Schule entscheidet über den Einsatz, verbindlich ist die Datenschutzerklärung des Betreibers."
+    }
+   ]
+  }
+ ]
+}

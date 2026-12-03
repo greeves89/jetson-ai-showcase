@@ -1,0 +1,90 @@
+{
+ "id": "schule-stunde-2",
+ "titel": "KI 2: Wie lernt ein Computer?",
+ "untertitel": "So läuft die Stunde",
+ "gesamt": 77.34,
+ "szenen": [
+  {
+   "id": "einstieg",
+   "kapitel": "Einstieg",
+   "start": 0,
+   "dauer": 17.68,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 8.56,
+     "text": "Kleine Kinder lernen durch Zeigen: Das ist ein Hund. Ein Computer bekommt viele Beispiele mit Etikett und stellt sich selbst ein."
+    },
+    {
+     "t": 9.76,
+     "d": 4,
+     "text": "Schreiben Sie an die Tafel: Daten, Training, Fehler."
+    },
+    {
+     "t": 14.06,
+     "d": 2.72,
+     "text": "Die Stunde baut auf KI 1 auf."
+    }
+   ]
+  },
+  {
+   "id": "zwei-stationen",
+   "kapitel": "Zwei Stationen",
+   "start": 17.68,
+   "dauer": 17.78,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.72,
+     "text": "Die Gruppen arbeiten im Punkte-Labor und im Netz-Spielplatz. Beide Labore rechnen im Browser, die Gruppen können gleichzeitig arbeiten."
+    },
+    {
+     "t": 9.52,
+     "d": 7.36,
+     "text": "Sie sehen: Falsche Beispiele schaden bei kleinem k stark. Und schwierige Muster brauchen Zwischenschichten."
+    }
+   ]
+  },
+  {
+   "id": "das-tafelbild",
+   "kapitel": "Das Tafelbild",
+   "start": 35.46,
+   "dauer": 21.68,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.04,
+     "text": "In der Sicherung heißt Fehler messen im Netz Verlust. Nachjustieren verändert die Gewichte der Verbindungen."
+    },
+    {
+     "t": 7.84,
+     "d": 7.84,
+     "text": "Verbinden Sie mit Stunde 1: Die Beispiele sind die Daten. Mit schlechten Beispielen lernt auch das beste Netz Falsches."
+    },
+    {
+     "t": 15.98,
+     "d": 4.8,
+     "text": "Das Arbeitsblatt hat drei Aufgaben zu Daten, Netz und Lernrate."
+    }
+   ]
+  },
+  {
+   "id": "reflexion",
+   "kapitel": "Reflexion",
+   "start": 57.14,
+   "dauer": 20.2,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 12.72,
+     "text": "Drei Fragen für zehn Minuten. Woran merkst du, dass Trainingsdaten schief sind? Ein Netz stimmt zu 95 Prozent: Reicht dir das bei deiner Gesundheit? Und bei der Auswahl eines Videos?"
+    },
+    {
+     "t": 13.52,
+     "d": 4.88,
+     "text": "Wer ist verantwortlich, wenn ein Modell wegen schiefer Beispiele falsch entscheidet?"
+    }
+   ]
+  }
+ ]
+}

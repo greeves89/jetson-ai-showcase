@@ -1,0 +1,95 @@
+{
+ "id": "schule-stunde-3",
+ "titel": "KI 3: Echt oder erfunden?",
+ "untertitel": "So läuft die Stunde",
+ "gesamt": 72.44,
+ "szenen": [
+  {
+   "id": "einstieg",
+   "kapitel": "Einstieg",
+   "start": 0,
+   "dauer": 16.16,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 8.24,
+     "text": "Schreiben Sie zwei gleich gebaute Sätze an die Tafel, einer stimmt, einer ist erfunden. Die Klasse stimmt ab und begründet."
+    },
+    {
+     "t": 9.44,
+     "d": 2.96,
+     "text": "Sie merkt: Am Klang erkennt man es nicht."
+    },
+    {
+     "t": 12.7,
+     "d": 2.56,
+     "text": "Die Stunde baut auf KI 2 auf."
+    }
+   ]
+  },
+  {
+   "id": "drei-schritte",
+   "kapitel": "Drei Schritte",
+   "start": 16.16,
+   "dauer": 18.16,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.16,
+     "text": "In 20 Minuten gibt es drei Schritte: eine erfundene Frage im Chat, das Risiko-Spiel und das Prüfen einer Antwort."
+    },
+    {
+     "t": 8.96,
+     "d": 4.8,
+     "text": "Der Chat braucht das Sprachmodell. Die Gruppen fragen deshalb zeitlich versetzt."
+    },
+    {
+     "t": 14.06,
+     "d": 3.2,
+     "text": "Zu jeder Aufgabe gibt es zwei gestufte Tipps."
+    }
+   ]
+  },
+  {
+   "id": "was-die-klasse-sieht",
+   "kapitel": "Was die Klasse sieht",
+   "start": 34.32,
+   "dauer": 16.74,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.84,
+     "text": "Erfindet das Modell Autor und Jahr, ist das eine Halluzination. Sagt es kenne ich nicht, hat es richtig reagiert."
+    },
+    {
+     "t": 8.64,
+     "d": 7.2,
+     "text": "Beides lehrt etwas. Prüfen heißt: Quelle nennen, zweite Quelle suchen, Datum ansehen."
+    }
+   ]
+  },
+  {
+   "id": "reflexion",
+   "kapitel": "Reflexion",
+   "start": 51.06,
+   "dauer": 21.38,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.92,
+     "text": "Zum Schluss geht es um den Alltag. Wann hast du etwas geglaubt, ohne es zu prüfen? Was ist fair bei Hausaufgaben? Was tippst du nie in einen Chat?"
+    },
+    {
+     "t": 10.72,
+     "d": 4.88,
+     "text": "Der Merksatz: Je wichtiger die Antwort, desto genauer prüfst du sie."
+    },
+    {
+     "t": 15.9,
+     "d": 3.68,
+     "text": "Das Modell zu fragen, ob es stimmt, ersetzt keine Prüfung."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "id": "objekterkennung",
+ "titel": "Objekterkennung",
+ "untertitel": "Rahmen, Klasse, Sicherheit",
+ "gesamt": 71.92,
+ "szenen": [
+  {
+   "id": "ein-blick-reicht",
+   "kapitel": "Ein Blick reicht",
+   "start": 0,
+   "dauer": 13.76,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 6,
+     "text": "Der Jetson schaut sich ein Bild einmal an und sagt zugleich, wo etwas ist und was es ist."
+    },
+    {
+     "t": 7.2,
+     "d": 2.8,
+     "text": "Darum ist das Verfahren schnell genug für Video."
+    },
+    {
+     "t": 10.3,
+     "d": 2.56,
+     "text": "Das Verfahren gehört zur YOLO-Familie."
+    }
+   ]
+  },
+  {
+   "id": "rahmen-klasse-sicherheit",
+   "kapitel": "Rahmen, Klasse, Sicherheit",
+   "start": 13.76,
+   "dauer": 13.86,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.28,
+     "text": "Jedes Objekt bekommt drei Dinge: einen Rahmen, eine von achtzig Alltagsklassen und eine Konfidenz."
+    },
+    {
+     "t": 8.08,
+     "d": 4.88,
+     "text": "Die Konfidenz sagt, wie sicher sich das Netz ist, zwischen null und eins."
+    }
+   ]
+  },
+  {
+   "id": "die-schwelle",
+   "kapitel": "Die Schwelle",
+   "start": 27.62,
+   "dauer": 17.52,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.96,
+     "text": "Mit dem Regler Schwelle legst du fest, ab welcher Konfidenz ein Rahmen erscheint."
+    },
+    {
+     "t": 5.76,
+     "d": 7.36,
+     "text": "Niedrig findest du mehr, aber mit mehr Fehlalarmen. Hoch irrt das Netz weniger, übersieht aber Dinge."
+    },
+    {
+     "t": 13.42,
+     "d": 3.2,
+     "text": "Diese Abwägung gibt es bei jedem Erkennungssystem."
+    }
+   ]
+  },
+  {
+   "id": "doppelte-rahmen",
+   "kapitel": "Doppelte Rahmen",
+   "start": 45.14,
+   "dauer": 11.46,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.8,
+     "text": "Das Netz meldet dasselbe Objekt oft mehrfach, mit leicht versetzten Rahmen."
+    },
+    {
+     "t": 5.6,
+     "d": 4.96,
+     "text": "Ein Aufräumschritt behält nur den sichersten Rahmen und wirft die überlappenden weg."
+    }
+   ]
+  },
+  {
+   "id": "wo-die-zeit-bleibt",
+   "kapitel": "Wo die Zeit bleibt",
+   "start": 56.6,
+   "dauer": 15.32,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 8.64,
+     "text": "Hier rechnet der Prozessor mit einem einfachen Verfahren. Der Streifen über dem Bild zeigt, dass das Erkennen den größten Teil der Zeit braucht."
+    },
+    {
+     "t": 9.44,
+     "d": 4.08,
+     "text": "Probier verschiedene Schwellen aus und beobachte, was sich ändert."
+    }
+   ]
+  }
+ ]
+}

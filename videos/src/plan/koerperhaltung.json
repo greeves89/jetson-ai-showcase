@@ -1,0 +1,108 @@
+{
+ "id": "koerperhaltung",
+ "titel": "Körperhaltung",
+ "untertitel": "Ein Skelett aus Zahlen",
+ "gesamt": 72.56,
+ "szenen": [
+  {
+   "id": "ein-strichmaennchen-aus-zahlen",
+   "kapitel": "Ein Strichmännchen aus Zahlen",
+   "start": 0,
+   "dauer": 14,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 3.84,
+     "text": "Der Jetson legt ein Skelett aus 33 Punkten über dich."
+    },
+    {
+     "t": 5.04,
+     "d": 5.44,
+     "text": "Jeder Punkt ist ein Zahlenpaar im Bild. Das ist eine Schätzung, keine Diagnose."
+    },
+    {
+     "t": 10.78,
+     "d": 2.32,
+     "text": "Du siehst die Winkel live im Bild."
+    }
+   ]
+  },
+  {
+   "id": "drei-punkte-ein-winkel",
+   "kapitel": "Drei Punkte, ein Winkel",
+   "start": 14,
+   "dauer": 15.38,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 9.84,
+     "text": "Aus drei Punkten wird ein Winkel. Hüfte, Knie, Knöchel: 180 Grad heißt gestreckt, 90 Grad ist ein rechter Winkel."
+    },
+    {
+     "t": 10.64,
+     "d": 3.84,
+     "text": "So rechnet der Jetson auch am Ellbogen und an der Hüfte."
+    }
+   ]
+  },
+  {
+   "id": "zaehler-mit-zwei-schwellen",
+   "kapitel": "Zähler mit zwei Schwellen",
+   "start": 29.38,
+   "dauer": 11.06,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.92,
+     "text": "Ein Zähler mit zwei Schwellen macht aus Winkeln Wiederholungen."
+    },
+    {
+     "t": 4.72,
+     "d": 5.44,
+     "text": "Beugst du tief genug, zählt er eine Kniebeuge, und erst nach dem Aufrichten die nächste."
+    }
+   ]
+  },
+  {
+   "id": "wo-es-danebenliegt",
+   "kapitel": "Wo es danebenliegt",
+   "start": 40.44,
+   "dauer": 17.76,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.6,
+     "text": "Verdeckte Punkte rät das Modell. Blasse Punkte zeigen: Hier ist es unsicher."
+    },
+    {
+     "t": 6.4,
+     "d": 3.28,
+     "text": "Wer ihnen trotzdem folgt, folgt einer Vermutung."
+    },
+    {
+     "t": 9.98,
+     "d": 6.88,
+     "text": "Von der Seite zeigt das Bild, ob der Kopf vorsteht. Von vorn sieht man das nicht, denn dem Bild fehlt die Tiefe."
+    }
+   ]
+  },
+  {
+   "id": "kein-gesicht-trotzdem-persoenlich",
+   "kapitel": "Kein Gesicht, trotzdem persönlich",
+   "start": 58.2,
+   "dauer": 14.36,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6,
+     "text": "Ein Skelett zeigt kein Gesicht. Trotzdem können Haltung und Gang eine Person verraten."
+    },
+    {
+     "t": 6.8,
+     "d": 5.76,
+     "text": "Kein Gesicht heißt nicht anonym. Frag darum immer, wer das auswertet und wozu."
+    }
+   ]
+  }
+ ]
+}

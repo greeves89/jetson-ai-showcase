@@ -1,0 +1,95 @@
+{
+ "id": "schule-eltern",
+ "titel": "Information für Eltern",
+ "untertitel": "Das KI-Labor im Unterricht",
+ "gesamt": 73.24,
+ "szenen": [
+  {
+   "id": "worum-es-geht",
+   "kapitel": "Worum es geht",
+   "start": 0,
+   "dauer": 14.56,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 6,
+     "text": "Ihre Klasse arbeitet im Unterricht mit dem KI-Labor. Das ist ein kostenloses Lernangebot."
+    },
+    {
+     "t": 7.2,
+     "d": 3.6,
+     "text": "Ihr Kind lernt, wie künstliche Intelligenz funktioniert."
+    },
+    {
+     "t": 11.1,
+     "d": 2.56,
+     "text": "Für zu Hause gibt es eine eigene Seite."
+    }
+   ]
+  },
+  {
+   "id": "was-ihr-kind-tut",
+   "kapitel": "Was Ihr Kind tut",
+   "start": 14.56,
+   "dauer": 25.68,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.52,
+     "text": "Ihr Kind setzt Punkte, lässt ein kleines Netz lernen und stellt Fragen an ein Sprachmodell."
+    },
+    {
+     "t": 6.32,
+     "d": 6.8,
+     "text": "Vor allem lernt es, dass KI Fehler macht und erfindet, und prüft Antworten, statt ihnen blind zu glauben."
+    },
+    {
+     "t": 13.42,
+     "d": 11.36,
+     "text": "Die Klasse arbeitet in Vierergruppen an einem Gerät. Im Chat gilt der Hinweis: Unter 16 bitte gemeinsam mit einer erwachsenen Person. Im Unterricht ist das die Lehrkraft."
+    }
+   ]
+  },
+  {
+   "id": "daten-kamera-mikrofon",
+   "kapitel": "Daten, Kamera, Mikrofon",
+   "start": 40.24,
+   "dauer": 18.64,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.84,
+     "text": "Es gibt kein Konto, keine Namensabfrage und keine dauerhafte Speicherung der Eingaben."
+    },
+    {
+     "t": 6.64,
+     "d": 5.12,
+     "text": "Im Unterricht werden weder Kamera noch Mikrofon noch Gesichtserkennung benutzt."
+    },
+    {
+     "t": 12.06,
+     "d": 5.68,
+     "text": "Technisch nötig sind ein kleines Sitzungs-Cookie und die üblichen Verbindungsdaten des Servers."
+    }
+   ]
+  },
+  {
+   "id": "fragen",
+   "kapitel": "Fragen",
+   "start": 58.88,
+   "dauer": 14.36,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.08,
+     "text": "Ob und wie das Labor eingesetzt wird, entscheidet die Schule. Bei Fragen hilft die Lehrkraft."
+    },
+    {
+     "t": 6.88,
+     "d": 5.68,
+     "text": "Fragen zum Labor beantwortet der Betreiber. Seine Kontaktdaten stehen im Impressum."
+    }
+   ]
+  }
+ ]
+}

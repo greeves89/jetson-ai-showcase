@@ -1,0 +1,108 @@
+{
+ "id": "betrieb-sicherheit-labor",
+ "titel": "Betrieb und Sicherheit",
+ "untertitel": "So ist das Referenzgerät eingestellt",
+ "gesamt": 78,
+ "szenen": [
+  {
+   "id": "nur-ein-geraet-getestet",
+   "kapitel": "Nur ein Gerät getestet",
+   "start": 0,
+   "dauer": 11.46,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 4.8,
+     "text": "Alles auf dieser Seite beschreibt ein einziges Gerät und den Code im Repo."
+    },
+    {
+     "t": 6,
+     "d": 4.56,
+     "text": "Prüfe jede Angabe auf deinem eigenen Gerät nach, statt sie zu übernehmen."
+    }
+   ]
+  },
+  {
+   "id": "ports",
+   "kapitel": "Ports",
+   "start": 11.46,
+   "dauer": 15.78,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 5.6,
+     "text": "Nach außen braucht das Labor nur einen Port. Leite ihn nicht im Router ins Internet weiter."
+    },
+    {
+     "t": 6.4,
+     "d": 8.48,
+     "text": "Ollama soll nur lokal hören. Prüfe das mit ss -tlnp. Am Referenzgerät tut es das noch nicht."
+    }
+   ]
+  },
+  {
+   "id": "datenort-und-logs",
+   "kapitel": "Datenort und Logs",
+   "start": 27.24,
+   "dauer": 24.32,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.68,
+     "text": "Alles liegt auf dem Jetson, die Modelle auf der SSD. Sitzungen leben im Arbeitsspeicher, es gibt keine Datenbank."
+    },
+    {
+     "t": 8.48,
+     "d": 7.52,
+     "text": "Im Zugriffsprotokoll stehen Adresse, Methode, Pfad und Status. Eingabetexte stehen nicht darin."
+    },
+    {
+     "t": 16.3,
+     "d": 7.12,
+     "text": "Eine feste Frist für die Aufbewahrung ist nicht eingestellt. Das Journal liegt am Referenzgerät im Arbeitsspeicher."
+    }
+   ]
+  },
+  {
+   "id": "schutz-der-app",
+   "kapitel": "Schutz der App",
+   "start": 51.56,
+   "dauer": 17.28,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.2,
+     "text": "Die App schützt sich an mehreren Stellen, zum Beispiel mit einer Herkunftsprüfung und einer Erlaubnisliste für Hostnamen."
+    },
+    {
+     "t": 8,
+     "d": 6,
+     "text": "Für den Firmenbetrieb ergänzt du Zugriffsbeschränkung im Netz oder einen Proxy mit Anmeldung."
+    },
+    {
+     "t": 14.3,
+     "d": 2.08,
+     "text": "Es gibt keine Nutzerverwaltung."
+    }
+   ]
+  },
+  {
+   "id": "updates",
+   "kapitel": "Updates",
+   "start": 68.84,
+   "dauer": 9.16,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 3.52,
+     "text": "Ein Neustart beendet laufende Chats und Verbindungen."
+    },
+    {
+     "t": 4.32,
+     "d": 3.04,
+     "text": "Prüfe danach mit dem Check-Skript, ob alles läuft."
+    }
+   ]
+  }
+ ]
+}

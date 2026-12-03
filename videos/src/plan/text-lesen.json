@@ -1,0 +1,103 @@
+{
+ "id": "text-lesen",
+ "titel": "Text auf Papier lesen",
+ "untertitel": "Finden, raten, zusammensetzen",
+ "gesamt": 75.22,
+ "szenen": [
+  {
+   "id": "der-computer-liest-anders",
+   "kapitel": "Der Computer liest anders",
+   "start": 0,
+   "dauer": 13.14,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 6.4,
+     "text": "Für den Computer ist dein Blatt eine Tabelle aus Helligkeitswerten. Er weiß nicht, dass dort Wörter stehen."
+    },
+    {
+     "t": 7.6,
+     "d": 4.64,
+     "text": "Lesen heißt für ihn: finden, raten, zusammensetzen."
+    }
+   ]
+  },
+  {
+   "id": "blatt-finden-gerade-ziehen",
+   "kapitel": "Blatt finden, gerade ziehen",
+   "start": 13.14,
+   "dauer": 12.74,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.48,
+     "text": "Zuerst sucht der Jetson ein großes helles Viereck mit vier Ecken."
+    },
+    {
+     "t": 5.28,
+     "d": 6.56,
+     "text": "Dann rechnet er die Perspektive heraus. Das schräge Blatt wird gerade, als würdest du von oben darauf schauen."
+    }
+   ]
+  },
+  {
+   "id": "zeilen-und-zeichen",
+   "kapitel": "Zeilen und Zeichen",
+   "start": 25.88,
+   "dauer": 18.32,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6,
+     "text": "Ein kleines Netz markiert alle Zeilen. Ein zweites rät für jeden Streifen ein Zeichen."
+    },
+    {
+     "t": 6.8,
+     "d": 5.68,
+     "text": "Alles danach, von der Reihenfolge der Zeilen bis zur Silbentrennung, sind feste Regeln."
+    },
+    {
+     "t": 12.78,
+     "d": 4.64,
+     "text": "Das Ergebnis zeigt dir den Text, die Beträge und die Termine darin."
+    }
+   ]
+  },
+  {
+   "id": "warum-es-sich-irrt",
+   "kapitel": "Warum es sich irrt",
+   "start": 44.2,
+   "dauer": 15.06,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.6,
+     "text": "Manche Zeichen sehen für das Netz fast gleich aus: null und O, eins und l, rn und m."
+    },
+    {
+     "t": 8.4,
+     "d": 5.76,
+     "text": "Schlechtes Licht und kleine Schrift machen es schlimmer. Handschrift ist besonders schwer."
+    }
+   ]
+  },
+  {
+   "id": "nachpruefen-vor-allem-zahlen",
+   "kapitel": "Nachprüfen, vor allem Zahlen",
+   "start": 59.26,
+   "dauer": 15.96,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.12,
+     "text": "Hohe Sicherheit heißt nicht, dass der Text stimmt. Zahlen, Beträge und Termine prüft immer ein Mensch am Papier."
+    },
+    {
+     "t": 7.92,
+     "d": 6.24,
+     "text": "Das Vorlesen hilft Menschen, die schlecht sehen. Und frag bei jeder Scanner-App, wohin das Bild geht."
+    }
+   ]
+  }
+ ]
+}

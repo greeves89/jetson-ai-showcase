@@ -2095,6 +2095,902 @@
           "titel": "Heimnetz oder öffentlich"
         }
       ]
+    },
+    {
+      "id": "sprache-zu-text",
+      "titel": "Sprache zu Text",
+      "untertitel": "Wie ein Netz aus Ton Wörter macht",
+      "dauer_s": 74.8,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Du sprichst, er schreibt"
+        },
+        {
+          "t": 12.2,
+          "titel": "Der Weg des Tons"
+        },
+        {
+          "t": 26.7,
+          "titel": "Fenster und Frequenzbild"
+        },
+        {
+          "t": 37.6,
+          "titel": "Das Netz rät Wörter"
+        },
+        {
+          "t": 56.5,
+          "titel": "Schneller als Echtzeit?"
+        }
+      ]
+    },
+    {
+      "id": "objekterkennung",
+      "titel": "Objekterkennung",
+      "untertitel": "Rahmen, Klasse, Sicherheit",
+      "dauer_s": 71.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Blick reicht"
+        },
+        {
+          "t": 13.8,
+          "titel": "Rahmen, Klasse, Sicherheit"
+        },
+        {
+          "t": 27.6,
+          "titel": "Die Schwelle"
+        },
+        {
+          "t": 45.1,
+          "titel": "Doppelte Rahmen"
+        },
+        {
+          "t": 56.6,
+          "titel": "Wo die Zeit bleibt"
+        }
+      ]
+    },
+    {
+      "id": "text-lesen",
+      "titel": "Text auf Papier lesen",
+      "untertitel": "Finden, raten, zusammensetzen",
+      "dauer_s": 75.2,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Der Computer liest anders"
+        },
+        {
+          "t": 13.1,
+          "titel": "Blatt finden, gerade ziehen"
+        },
+        {
+          "t": 25.9,
+          "titel": "Zeilen und Zeichen"
+        },
+        {
+          "t": 44.2,
+          "titel": "Warum es sich irrt"
+        },
+        {
+          "t": 59.3,
+          "titel": "Nachprüfen, vor allem Zahlen"
+        }
+      ]
+    },
+    {
+      "id": "bild-schuetzen",
+      "titel": "Bild schützen",
+      "untertitel": "Freistellen und verpixeln",
+      "dauer_s": 79.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Zwei Aufgaben"
+        },
+        {
+          "t": 13.6,
+          "titel": "Die Maske"
+        },
+        {
+          "t": 35.5,
+          "titel": "Gesichter finden"
+        },
+        {
+          "t": 47.4,
+          "titel": "Mosaik schützt weniger"
+        },
+        {
+          "t": 61,
+          "titel": "Recht am eigenen Bild"
+        }
+      ]
+    },
+    {
+      "id": "ist-das-sicher",
+      "titel": "Ist das sicher?",
+      "untertitel": "Was das Labor speichert und was du nirgends eintippst",
+      "dauer_s": 75.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Die kurze Antwort"
+        },
+        {
+          "t": 13.9,
+          "titel": "Kamera und Mikrofon"
+        },
+        {
+          "t": 28.8,
+          "titel": "Was du eintippst"
+        },
+        {
+          "t": 43.9,
+          "titel": "Kein Echtdaten-Labor"
+        },
+        {
+          "t": 61,
+          "titel": "Was bleibt im Browser"
+        }
+      ]
+    },
+    {
+      "id": "prompts-schulaufgaben",
+      "titel": "Gute Fragen, drei Schulaufgaben",
+      "untertitel": "Aus einer schwachen Frage wird eine gute",
+      "dauer_s": 70.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Was ist ein Prompt?"
+        },
+        {
+          "t": 12.8,
+          "titel": "Aufgabe 1: Referat"
+        },
+        {
+          "t": 27.2,
+          "titel": "Aufgabe 2: Vokabeln"
+        },
+        {
+          "t": 41.2,
+          "titel": "Aufgabe 3: Lernplan"
+        },
+        {
+          "t": 51.6,
+          "titel": "Prüfen, dann nutzen"
+        }
+      ]
+    },
+    {
+      "id": "ki-im-schueleralltag",
+      "titel": "KI in deinem Alltag",
+      "untertitel": "Wo sie überall steckt",
+      "dauer_s": 72.4,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Eine Liste, die du kennst"
+        },
+        {
+          "t": 15.1,
+          "titel": "Wie ein Feed entscheidet"
+        },
+        {
+          "t": 29.6,
+          "titel": "Musik und Kamera"
+        },
+        {
+          "t": 45.7,
+          "titel": "Du lenkst mit"
+        },
+        {
+          "t": 57.6,
+          "titel": "Dein Feed ist kein Schicksal"
+        }
+      ]
+    },
+    {
+      "id": "referat-ki",
+      "titel": "Dein Referat über KI",
+      "untertitel": "Gliederung, Quellen, Zitieren",
+      "dauer_s": 75.7,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Sechs Teile"
+        },
+        {
+          "t": 16.7,
+          "titel": "Mit einem Beispiel anfangen"
+        },
+        {
+          "t": 26.5,
+          "titel": "Jeder Teil mit Quelle"
+        },
+        {
+          "t": 45.8,
+          "titel": "So gibst du Quellen an"
+        },
+        {
+          "t": 59.8,
+          "titel": "Checkliste"
+        }
+      ]
+    },
+    {
+      "id": "praxis-gesundheit",
+      "titel": "KI in der Arztpraxis",
+      "untertitel": "Was geht, was nicht",
+      "dauer_s": 82.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Texte ohne Patienten"
+        },
+        {
+          "t": 17.1,
+          "titel": "Was nicht hineingehört"
+        },
+        {
+          "t": 35.6,
+          "titel": "Schweigepflicht"
+        },
+        {
+          "t": 52.6,
+          "titel": "Verträge"
+        },
+        {
+          "t": 65.7,
+          "titel": "Der nächste Schritt"
+        }
+      ]
+    },
+    {
+      "id": "kamera-grenzen",
+      "titel": "Kameraprüfung: Grenzen",
+      "untertitel": "Licht, Haftung, Taktzeit, Datenschutz",
+      "dauer_s": 77.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Wo die Kamera scheitert"
+        },
+        {
+          "t": 19.6,
+          "titel": "Wer haftet?"
+        },
+        {
+          "t": 34.1,
+          "titel": "Passt es in den Takt?"
+        },
+        {
+          "t": 51.3,
+          "titel": "Bilder von Beschäftigten"
+        },
+        {
+          "t": 62.9,
+          "titel": "Kosten"
+        }
+      ]
+    },
+    {
+      "id": "betrieb-entscheidung",
+      "titel": "Sechs Fragen vor dem Start",
+      "untertitel": "Starten, nachbessern oder lassen",
+      "dauer_s": 74.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Das Ende des Pfads"
+        },
+        {
+          "t": 13.6,
+          "titel": "Sechs Fragen"
+        },
+        {
+          "t": 29.5,
+          "titel": "Jedes Nein ist eine Aufgabe"
+        },
+        {
+          "t": 49.8,
+          "titel": "Lassen ist erlaubt"
+        },
+        {
+          "t": 56.5,
+          "titel": "Zum Mitnehmen"
+        }
+      ]
+    },
+    {
+      "id": "klassenmodus",
+      "titel": "Klassenmodus",
+      "untertitel": "Gemeinsam abstimmen, ohne Namen",
+      "dauer_s": 76.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Eine Sitzung starten"
+        },
+        {
+          "t": 13.4,
+          "titel": "Nur Auswahlwerte"
+        },
+        {
+          "t": 28,
+          "titel": "Die Wand zeigt Summen"
+        },
+        {
+          "t": 43.2,
+          "titel": "Nichts bleibt liegen"
+        },
+        {
+          "t": 62.9,
+          "titel": "Für die Schulleitung"
+        }
+      ]
+    },
+    {
+      "id": "schule-faecher",
+      "titel": "Welche Fächer passen?",
+      "untertitel": "Anknüpfungen für sechs Fächer",
+      "dauer_s": 76.5,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Vorschlag, kein Lehrplan"
+        },
+        {
+          "t": 13.9,
+          "titel": "Mathe und Informatik"
+        },
+        {
+          "t": 34.5,
+          "titel": "Biologie"
+        },
+        {
+          "t": 45.1,
+          "titel": "Deutsch, Ethik, Geschichte"
+        },
+        {
+          "t": 63,
+          "titel": "Die zehn Einheiten"
+        }
+      ]
+    },
+    {
+      "id": "schule-start",
+      "titel": "KI im Unterricht",
+      "untertitel": "Einstieg für Klassen und Lehrkräfte",
+      "dauer_s": 80.2,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Was das Labor ist"
+        },
+        {
+          "t": 21.3,
+          "titel": "Drei Stunden"
+        },
+        {
+          "t": 34.1,
+          "titel": "Der Klassenlink"
+        },
+        {
+          "t": 49.6,
+          "titel": "Wie viele Geräte gehen"
+        },
+        {
+          "t": 65.6,
+          "titel": "Daten und Kamera"
+        }
+      ]
+    },
+    {
+      "id": "alltag-chat",
+      "titel": "Chatbot nutzen, Antwort prüfen",
+      "untertitel": "Erst fragen, dann nachsehen",
+      "dauer_s": 73.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Eine Frage stellen"
+        },
+        {
+          "t": 23,
+          "titel": "Geduld"
+        },
+        {
+          "t": 33.2,
+          "titel": "Die Antwort prüfen"
+        },
+        {
+          "t": 50,
+          "titel": "Je größer die Folgen"
+        },
+        {
+          "t": 61.9,
+          "titel": "Mehr dazu"
+        }
+      ]
+    },
+    {
+      "id": "alltag-betrug",
+      "titel": "Betrug am Telefon und mit KI",
+      "untertitel": "Die Kurzfassung",
+      "dauer_s": 70.8,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Drei Schritte"
+        },
+        {
+          "t": 14,
+          "titel": "Nummer im Display"
+        },
+        {
+          "t": 29.9,
+          "titel": "KI-Stimmen"
+        },
+        {
+          "t": 44.8,
+          "titel": "Das Codewort"
+        },
+        {
+          "t": 57.4,
+          "titel": "Wenn es passiert ist"
+        }
+      ]
+    },
+    {
+      "id": "prompts-alltag",
+      "titel": "Gute Fragen an die KI",
+      "untertitel": "Wer, Was, Wie",
+      "dauer_s": 77,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Drei Bausteine"
+        },
+        {
+          "t": 16.6,
+          "titel": "Beispiel Einkauf"
+        },
+        {
+          "t": 30.1,
+          "titel": "Beispiel Brief"
+        },
+        {
+          "t": 49.3,
+          "titel": "Dann prüfen"
+        },
+        {
+          "t": 64,
+          "titel": "Zum Mitnehmen"
+        }
+      ]
+    },
+    {
+      "id": "alltag-sicher",
+      "titel": "Ist das sicher?",
+      "untertitel": "Die Kurzfassung",
+      "dauer_s": 76,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Was das Labor tut"
+        },
+        {
+          "t": 17,
+          "titel": "Was Sie nirgends eintippen"
+        },
+        {
+          "t": 33,
+          "titel": "Bei anderen Diensten"
+        },
+        {
+          "t": 51.2,
+          "titel": "Kamera und Mikrofon"
+        },
+        {
+          "t": 61.6,
+          "titel": "Was auf dem Gerät bleibt"
+        }
+      ]
+    },
+    {
+      "id": "chat-irrt",
+      "titel": "Das kleine Modell irrt",
+      "untertitel": "Drei geprüfte Fälle",
+      "dauer_s": 82.4,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Klingt sicher, stimmt nicht"
+        },
+        {
+          "t": 15.1,
+          "titel": "Fall 1: Lenkzeiten"
+        },
+        {
+          "t": 32.4,
+          "titel": "Fall 2: Enkeltrick"
+        },
+        {
+          "t": 52.8,
+          "titel": "Fall 3: Eine Rechnung"
+        },
+        {
+          "t": 67.8,
+          "titel": "Drei Schritte"
+        }
+      ]
+    },
+    {
+      "id": "hausaufgaben-familie",
+      "titel": "Hausaufgaben und KI zu Hause",
+      "untertitel": "Eine Vereinbarung",
+      "dauer_s": 75.1,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Warum aufschreiben?"
+        },
+        {
+          "t": 14.8,
+          "titel": "Gemeinsam aushandeln"
+        },
+        {
+          "t": 32.4,
+          "titel": "Sätze zum Übernehmen"
+        },
+        {
+          "t": 48,
+          "titel": "Die Schule geht vor"
+        },
+        {
+          "t": 62.9,
+          "titel": "Zum Aufhängen"
+        }
+      ]
+    },
+    {
+      "id": "bildschirmzeit",
+      "titel": "Bildschirmzeit",
+      "untertitel": "Kurz und ehrlich",
+      "dauer_s": 75.4,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Keine Zahl für alle"
+        },
+        {
+          "t": 13.9,
+          "titel": "Richtwerte"
+        },
+        {
+          "t": 29.3,
+          "titel": "Regeln gemeinsam"
+        },
+        {
+          "t": 46.1,
+          "titel": "Gespräch statt Verbot"
+        },
+        {
+          "t": 59.4,
+          "titel": "Wenn Sie sich sorgen"
+        }
+      ]
+    },
+    {
+      "id": "labor-architektur",
+      "titel": "Wie das Labor aufgebaut ist",
+      "untertitel": "Vom Browser zum Sprachmodell",
+      "dauer_s": 79.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Der Weg einer Anfrage"
+        },
+        {
+          "t": 23.5,
+          "titel": "Im Heimnetz"
+        },
+        {
+          "t": 30,
+          "titel": "Die Bausteine"
+        },
+        {
+          "t": 46.8,
+          "titel": "Wohin die Daten gehen"
+        },
+        {
+          "t": 66.4,
+          "titel": "Wo du weiterliest"
+        }
+      ]
+    },
+    {
+      "id": "betrieb-sicherheit-labor",
+      "titel": "Betrieb und Sicherheit",
+      "untertitel": "So ist das Referenzgerät eingestellt",
+      "dauer_s": 78,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Nur ein Gerät getestet"
+        },
+        {
+          "t": 11.5,
+          "titel": "Ports"
+        },
+        {
+          "t": 27.2,
+          "titel": "Datenort und Logs"
+        },
+        {
+          "t": 51.6,
+          "titel": "Schutz der App"
+        },
+        {
+          "t": 68.8,
+          "titel": "Updates"
+        }
+      ]
+    },
+    {
+      "id": "jetson-hardware",
+      "titel": "Der Jetson",
+      "untertitel": "Ein kleiner Computer für KI am Gerät",
+      "dauer_s": 82.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Computer im Kartenformat"
+        },
+        {
+          "t": 18.2,
+          "titel": "Gemeinsamer Speicher"
+        },
+        {
+          "t": 32.8,
+          "titel": "Die Anzeigen"
+        },
+        {
+          "t": 50.4,
+          "titel": "Das Modell"
+        },
+        {
+          "t": 64.2,
+          "titel": "Warum Edge"
+        }
+      ]
+    },
+    {
+      "id": "fingeralphabet",
+      "titel": "Fingeralphabet",
+      "untertitel": "Buchstaben mit der Hand und was Technik dabei kann",
+      "dauer_s": 83.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Buchstaben auf der Hand"
+        },
+        {
+          "t": 18.8,
+          "titel": "Nicht dasselbe wie Gebärdensprache"
+        },
+        {
+          "t": 33,
+          "titel": "Wie das Labor liest"
+        },
+        {
+          "t": 49.6,
+          "titel": "Ehrlich unsicher"
+        },
+        {
+          "t": 67.1,
+          "titel": "Brücke, kein Ersatz"
+        }
+      ]
+    },
+    {
+      "id": "koerperhaltung",
+      "titel": "Körperhaltung",
+      "untertitel": "Ein Skelett aus Zahlen",
+      "dauer_s": 72.6,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Strichmännchen aus Zahlen"
+        },
+        {
+          "t": 14,
+          "titel": "Drei Punkte, ein Winkel"
+        },
+        {
+          "t": 29.4,
+          "titel": "Zähler mit zwei Schwellen"
+        },
+        {
+          "t": 40.4,
+          "titel": "Wo es danebenliegt"
+        },
+        {
+          "t": 58.2,
+          "titel": "Kein Gesicht, trotzdem persönlich"
+        }
+      ]
+    },
+    {
+      "id": "schule-stunde-1",
+      "titel": "KI 1: Was ist KI?",
+      "untertitel": "So läuft die Stunde",
+      "dauer_s": 77.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Einstieg"
+        },
+        {
+          "t": 17.1,
+          "titel": "Zwei Stationen"
+        },
+        {
+          "t": 34,
+          "titel": "Das Tafelbild"
+        },
+        {
+          "t": 50.3,
+          "titel": "Reflexion"
+        }
+      ]
+    },
+    {
+      "id": "schule-stunde-2",
+      "titel": "KI 2: Wie lernt ein Computer?",
+      "untertitel": "So läuft die Stunde",
+      "dauer_s": 77.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Einstieg"
+        },
+        {
+          "t": 17.7,
+          "titel": "Zwei Stationen"
+        },
+        {
+          "t": 35.5,
+          "titel": "Das Tafelbild"
+        },
+        {
+          "t": 57.1,
+          "titel": "Reflexion"
+        }
+      ]
+    },
+    {
+      "id": "schule-stunde-3",
+      "titel": "KI 3: Echt oder erfunden?",
+      "untertitel": "So läuft die Stunde",
+      "dauer_s": 72.4,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Einstieg"
+        },
+        {
+          "t": 16.2,
+          "titel": "Drei Schritte"
+        },
+        {
+          "t": 34.3,
+          "titel": "Was die Klasse sieht"
+        },
+        {
+          "t": 51.1,
+          "titel": "Reflexion"
+        }
+      ]
+    },
+    {
+      "id": "lizenzen",
+      "titel": "Lizenzen und Quellen",
+      "untertitel": "Was im Labor von anderen stammt",
+      "dauer_s": 78.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Was eine Lizenz ist"
+        },
+        {
+          "t": 21,
+          "titel": "Built with Llama"
+        },
+        {
+          "t": 38.6,
+          "titel": "KI-Inhalte erkennen"
+        },
+        {
+          "t": 55.4,
+          "titel": "Stimmen, Videos, Fotos"
+        }
+      ]
+    },
+    {
+      "id": "schule-schulleitung",
+      "titel": "Information für die Schulleitung",
+      "untertitel": "Was Ihre Schule entscheidet",
+      "dauer_s": 79.8,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Das Angebot"
+        },
+        {
+          "t": 20.2,
+          "titel": "Welche Daten"
+        },
+        {
+          "t": 40.1,
+          "titel": "Wer verantwortlich ist"
+        },
+        {
+          "t": 54.1,
+          "titel": "Das entscheidet die Schule"
+        }
+      ]
+    },
+    {
+      "id": "schule-eltern",
+      "titel": "Information für Eltern",
+      "untertitel": "Das KI-Labor im Unterricht",
+      "dauer_s": 73.2,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Worum es geht"
+        },
+        {
+          "t": 14.6,
+          "titel": "Was Ihr Kind tut"
+        },
+        {
+          "t": 40.2,
+          "titel": "Daten, Kamera, Mikrofon"
+        },
+        {
+          "t": 58.9,
+          "titel": "Fragen"
+        }
+      ]
+    },
+    {
+      "id": "elternabend",
+      "titel": "Elternabend",
+      "untertitel": "Info-Blatt und Gesprächsleitfaden",
+      "dauer_s": 72.2,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Drei Bausteine"
+        },
+        {
+          "t": 15.3,
+          "titel": "Das Info-Blatt"
+        },
+        {
+          "t": 36.4,
+          "titel": "Zehn Minuten"
+        },
+        {
+          "t": 57.9,
+          "titel": "Fragen und Antworten"
+        }
+      ]
     }
   ]
 }

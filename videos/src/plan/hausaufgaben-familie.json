@@ -1,0 +1,98 @@
+{
+ "id": "hausaufgaben-familie",
+ "titel": "Hausaufgaben und KI zu Hause",
+ "untertitel": "Eine Vereinbarung",
+ "gesamt": 75.08,
+ "szenen": [
+  {
+   "id": "warum-aufschreiben",
+   "kapitel": "Warum aufschreiben?",
+   "start": 0,
+   "dauer": 14.82,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.76,
+     "text": "Die Schule legt fest, was bei Hausaufgaben mit KI gilt. Zu Hause bleibt die Frage, wie Ihr Kind mit der Hilfe umgeht."
+    },
+    {
+     "t": 8.96,
+     "d": 4.96,
+     "text": "Eine kurze Vereinbarung nimmt Streit aus dem Alltag, weil jeder weiß, was gilt."
+    }
+   ]
+  },
+  {
+   "id": "gemeinsam-aushandeln",
+   "kapitel": "Gemeinsam aushandeln",
+   "start": 14.82,
+   "dauer": 17.54,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.88,
+     "text": "Regeln, die Ihr Kind mit aushandelt, werden eher eingehalten als verordnete."
+    },
+    {
+     "t": 5.68,
+     "d": 10.96,
+     "text": "Es gibt sechs Bausteine: wann KI erlaubt ist, wann nicht, wie gekennzeichnet wird, wie geprüft wird, welche Zeiten gelten und was bei Streit passiert."
+    }
+   ]
+  },
+  {
+   "id": "saetze-zum-uebernehmen",
+   "kapitel": "Sätze zum Übernehmen",
+   "start": 32.36,
+   "dauer": 15.62,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.96,
+     "text": "Ein Satz, der trägt: Wir versuchen zuerst selbst, dann fragen wir die KI, dann prüfen wir."
+    },
+    {
+     "t": 7.76,
+     "d": 6.96,
+     "text": "Und: Was du abgibst, erklärst du in eigenen Worten. Kannst du es nicht, hast du es noch nicht verstanden."
+    }
+   ]
+  },
+  {
+   "id": "die-schule-geht-vor",
+   "kapitel": "Die Schule geht vor",
+   "start": 47.98,
+   "dauer": 14.9,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.92,
+     "text": "Das sind Vorschläge, kein Regelwerk. Mit zwölf führen Sie etwas enger, mit fünfzehn gibt es mehr Eigenverantwortung."
+    },
+    {
+     "t": 8.72,
+     "d": 5.28,
+     "text": "Wenn die Lehrkraft etwas anderes sagt, gilt die Schule. Fragen Sie im Zweifel nach."
+    }
+   ]
+  },
+  {
+   "id": "zum-aufhaengen",
+   "kapitel": "Zum Aufhängen",
+   "start": 62.88,
+   "dauer": 12.2,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.72,
+     "text": "Zum Ausfüllen gibt es ein Blatt, getrennt für zwölf und fünfzehn Jahre."
+    },
+    {
+     "t": 5.52,
+     "d": 4.88,
+     "text": "Hängen Sie es sichtbar auf und legen Sie ein Datum fest, an dem Sie es überprüfen."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "referat-ki",
+ "titel": "Dein Referat über KI",
+ "untertitel": "Gliederung, Quellen, Zitieren",
+ "gesamt": 75.7,
+ "szenen": [
+  {
+   "id": "sechs-teile",
+   "kapitel": "Sechs Teile",
+   "start": 0,
+   "dauer": 16.74,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 7.52,
+     "text": "Ein Referat über KI dauert fünf bis zehn Minuten. Teile es in sechs Teile, je etwa eine Minute."
+    },
+    {
+     "t": 8.72,
+     "d": 7.12,
+     "text": "Einstieg, Was ist KI, wie sie lernt, Beispiele aus dem Alltag, Grenzen und Fazit."
+    }
+   ]
+  },
+  {
+   "id": "mit-einem-beispiel-anfangen",
+   "kapitel": "Mit einem Beispiel anfangen",
+   "start": 16.74,
+   "dauer": 9.78,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 4.72,
+     "text": "Beginne mit etwas, das alle kennen, etwa dem Wortvorschlag auf dem Handy."
+    },
+    {
+     "t": 5.52,
+     "d": 3.36,
+     "text": "Dann erklärst du in zwei Sätzen, was KI ist."
+    }
+   ]
+  },
+  {
+   "id": "jeder-teil-mit-quelle",
+   "kapitel": "Jeder Teil mit Quelle",
+   "start": 26.52,
+   "dauer": 19.28,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.56,
+     "text": "Belege jeden Teil mit einer Quelle. Gute Startpunkte sind deutsche Seiten mit erkennbarem Betreiber."
+    },
+    {
+     "t": 7.36,
+     "d": 4.64,
+     "text": "Das Labor hilft dir beim Verstehen. Als einzige Quelle reicht es nicht."
+    },
+    {
+     "t": 12.3,
+     "d": 6.08,
+     "text": "Gute deutsche Quellen sind zum Beispiel klicksafe und die Bundeszentrale für politische Bildung."
+    }
+   ]
+  },
+  {
+   "id": "so-gibst-du-quellen-an",
+   "kapitel": "So gibst du Quellen an",
+   "start": 45.8,
+   "dauer": 14.02,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.44,
+     "text": "Zu jeder Quelle gehören Betreiber, Titel, Jahr, Adresse und das Datum, an dem du die Seite gelesen hast."
+    },
+    {
+     "t": 8.24,
+     "d": 4.88,
+     "text": "Auf Webseiten ändert sich der Inhalt. Darum ist das Abrufdatum wichtig."
+    }
+   ]
+  },
+  {
+   "id": "checkliste",
+   "kapitel": "Checkliste",
+   "start": 59.82,
+   "dauer": 15.88,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.68,
+     "text": "Vor dem Vortrag prüfst du: Ist jeder Teil belegt? Habe ich Zahlen und Namen in einer zweiten Quelle nachgeprüft?"
+    },
+    {
+     "t": 8.48,
+     "d": 5.6,
+     "text": "Und: Kann ich jeden Satz mit eigenen Worten erklären? Wenn ja, bist du bereit."
+    }
+   ]
+  }
+ ]
+}

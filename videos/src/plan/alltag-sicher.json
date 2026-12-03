@@ -1,0 +1,113 @@
+{
+ "id": "alltag-sicher",
+ "titel": "Ist das sicher?",
+ "untertitel": "Die Kurzfassung",
+ "gesamt": 75.98,
+ "szenen": [
+  {
+   "id": "was-das-labor-tut",
+   "kapitel": "Was das Labor tut",
+   "start": 0,
+   "dauer": 17.04,
+   "saetze": [
+    {
+     "t": 0.9,
+     "d": 4.88,
+     "text": "Sie brauchen kein Konto. Kamerabilder und Aufnahmen werden nicht gespeichert."
+    },
+    {
+     "t": 6.08,
+     "d": 5.36,
+     "text": "Eingefügte Texte bleiben im Arbeitsspeicher und verfallen nach 30 Minuten Ruhe."
+    },
+    {
+     "t": 11.74,
+     "d": 4.4,
+     "text": "Das Labor ist ein Lernangebot ohne Bezahlung und ohne Werbung."
+    }
+   ]
+  },
+  {
+   "id": "was-sie-nirgends-eintippen",
+   "kapitel": "Was Sie nirgends eintippen",
+   "start": 17.04,
+   "dauer": 16,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 7.76,
+     "text": "Geben Sie in keinen Chatbot Passwörter, PINs, Kontodaten oder Gesundheitsdaten ein. Auch nicht die anderer Menschen."
+    },
+    {
+     "t": 8.56,
+     "d": 2.72,
+     "text": "Im Labor genügen erfundene Beispiele."
+    },
+    {
+     "t": 11.58,
+     "d": 3.52,
+     "text": "Das gilt für jeden Chatbot, nicht nur für dieses Labor."
+    }
+   ]
+  },
+  {
+   "id": "bei-anderen-diensten",
+   "kapitel": "Bei anderen Diensten",
+   "start": 33.04,
+   "dauer": 18.16,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.56,
+     "text": "Bei anderen Diensten lesen Sie vorher, ob Eingaben zum Training verwendet werden und wo die Daten liegen."
+    },
+    {
+     "t": 7.36,
+     "d": 5.12,
+     "text": "Die ganze Antwort mit allen Einzelheiten steht auf der Seite Ist das sicher."
+    },
+    {
+     "t": 12.78,
+     "d": 4.48,
+     "text": "Tipps für den Alltag finden Sie auf der Seite Datenschutz im Alltag."
+    }
+   ]
+  },
+  {
+   "id": "kamera-und-mikrofon",
+   "kapitel": "Kamera und Mikrofon",
+   "start": 51.2,
+   "dauer": 10.42,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.24,
+     "text": "Kamera und Mikrofon schalten sich nie von allein ein. Erst fragt die Seite, dann Ihr Browser."
+    },
+    {
+     "t": 7.04,
+     "d": 2.48,
+     "text": "Sie können beides jederzeit stoppen."
+    }
+   ]
+  },
+  {
+   "id": "was-auf-dem-geraet-bleibt",
+   "kapitel": "Was auf dem Gerät bleibt",
+   "start": 61.62,
+   "dauer": 14.36,
+   "saetze": [
+    {
+     "t": 0.5,
+     "d": 6.24,
+     "text": "Auf Ihrem Gerät liegen ein Cookie und ein paar kleine Merkzettel, damit die Seite sich Ihre Einstellungen merkt."
+    },
+    {
+     "t": 7.04,
+     "d": 5.52,
+     "text": "Keine Werbung, keine Verfolgung. Sie können alles in den Browser-Einstellungen löschen."
+    }
+   ]
+  }
+ ]
+}
