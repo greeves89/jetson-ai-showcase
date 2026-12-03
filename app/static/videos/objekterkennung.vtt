@@ -1,0 +1,48 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:07.050
+Der Jetson schaut sich ein Bild einmal an und
+sagt zugleich, wo etwas ist und was es ist.
+
+00:00:07.200 --> 00:00:10.150
+Darum ist das Verfahren
+schnell genug für Video.
+
+00:00:10.300 --> 00:00:13.010
+Das Verfahren gehört zur YOLO-Familie.
+
+00:00:14.260 --> 00:00:21.690
+Jedes Objekt bekommt drei Dinge: einen Rahmen, eine
+von achtzig Alltagsklassen und eine Konfidenz.
+
+00:00:21.840 --> 00:00:26.870
+Die Konfidenz sagt, wie sicher sich
+das Netz ist, zwischen null und eins.
+
+00:00:28.120 --> 00:00:33.230
+Mit dem Regler Schwelle legst du fest, ab
+welcher Konfidenz ein Rahmen erscheint.
+
+00:00:33.380 --> 00:00:40.890
+Niedrig findest du mehr, aber mit mehr Fehlalarmen.
+Hoch irrt das Netz weniger, übersieht aber Dinge.
+
+00:00:41.040 --> 00:00:44.390
+Diese Abwägung gibt es bei
+jedem Erkennungssystem.
+
+00:00:45.640 --> 00:00:50.590
+Das Netz meldet dasselbe Objekt oft
+mehrfach, mit leicht versetzten Rahmen.
+
+00:00:50.740 --> 00:00:55.850
+Ein Aufräumschritt behält nur den sichersten
+Rahmen und wirft die überlappenden weg.
+
+00:00:57.100 --> 00:01:05.890
+Hier rechnet der Prozessor mit einem einfachen Verfahren. Der Streifen
+über dem Bild zeigt, dass das Erkennen den größten Teil der Zeit braucht.
+
+00:01:06.040 --> 00:01:10.270
+Probier verschiedene Schwellen aus
+und beobachte, was sich ändert.

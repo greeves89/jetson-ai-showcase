@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:08.090
+Der Jetson Orin Nano ist ein Computer im Kartenformat.
+Er hat sechs Prozessorkerne und eine GPU.
+
+00:00:08.240 --> 00:00:17.430
+Die GPU führt viele einfache Rechnungen gleichzeitig aus. Genau
+das brauchen neuronale Netze. Dabei nimmt er nur wenige Watt auf.
+
+00:00:18.680 --> 00:00:24.670
+CPU und GPU teilen sich denselben
+Arbeitsspeicher von acht Gigabyte.
+
+00:00:24.820 --> 00:00:32.090
+Ein Modell, das fünf Gigabyte braucht, lässt kaum Platz für
+das Betriebssystem. Deshalb laufen hier kleine Modelle.
+
+00:00:33.340 --> 00:00:42.930
+Fünf Werte zeigen, wie ausgelastet der Jetson ist:
+GPU, Arbeitsspeicher, CPU, Leistung und Temperatur.
+
+00:00:43.080 --> 00:00:49.630
+Der GPU-Wert steigt, wenn ein Modell rechnet.
+So siehst du live, wie viel Spielraum bleibt.
+
+00:00:50.880 --> 00:00:56.150
+Hier läuft Llama 3.2 mit
+3,2 Milliarden Parametern.
+
+00:00:56.300 --> 00:01:03.490
+Es ist quantisiert, also mit etwa vier Bit je Zahl
+gespeichert. Darum passt es in rund zwei Gigabyte.
+
+00:01:04.740 --> 00:01:12.090
+Wer Bilder, Sprache oder Maschinendaten direkt am
+Entstehungsort auswertet, spart Netzwerk und Wartezeit.
+
+00:01:12.240 --> 00:01:17.510
+Und sensible Daten bleiben vor Ort. Das
+ist die Idee hinter Edge-Computing.
+
+00:01:17.660 --> 00:01:20.610
+Sieh auf der Seite live, was er gerade tut.

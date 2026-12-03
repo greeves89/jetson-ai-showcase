@@ -2566,6 +2566,11 @@
         "name": "ChatGPT"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/ki-in-zwei-minuten#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -2590,6 +2595,63 @@
         "item": "__BASIS__/alltag-ki-kurz"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/ki-in-zwei-minuten#video",
+      "name": "KI in zwei Minuten",
+      "description": "Was KI ist, wo sie Ihnen begegnet und wo sie danebenliegt. Kapitel: Was ist KI?, Eine Sache gut, Wo Sie ihr begegnen, Wo sie danebenliegt, Der Merksatz.",
+      "thumbnailUrl": "__BASIS__/static/videos/ki-in-zwei-minuten.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M19S",
+      "contentUrl": "__BASIS__/static/videos/ki-in-zwei-minuten.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Künstliche Intelligenz ist Software, die Aufgaben löst, für die wir sonst Denken brauchen. Sie lernt aus sehr vielen Beispielen. Niemand schreibt jede Regel einzeln auf. Sie sortiert zum Beispiel Fotos, übersetzt Sprache oder beantwortet Fragen. Die meiste KI kann genau eine Sache gut. Ein Programm, das Fotos sortiert, schreibt keine Briefe. Sie begegnet Ihnen öfter, als Sie denken: im Übersetzer, im Sprachassistenten, in Chatbots. Ein Chatbot wählt Wort für Wort, was wahrscheinlich als Nächstes kommt. Deshalb kann er erklären, zusammenfassen und formulieren. Wie das im Einzelnen geht, erfahren Sie auf den nächsten Seiten des Pfads. Das Modell kennt Muster in Texten, keine Wahrheit. Es erfindet manchmal Zahlen, Namen und Quellen. Und es schreibt sie im selben ruhigen Ton wie richtige Antworten. Klingt sicher heißt nicht: stimmt. Bei allem, was Folgen hat, prüfen Sie nach. Drei Sätze zum Mitnehmen: KI löst Aufgaben, für die sonst Denken nötig ist. Ein Chatbot wählt Wort für Wort. Wichtiges prüfen Sie nach.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Was ist KI?",
+        "startOffset": 0,
+        "endOffset": 19,
+        "url": "__BASIS__/static/videos/ki-in-zwei-minuten.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Eine Sache gut",
+        "startOffset": 18,
+        "endOffset": 27,
+        "url": "__BASIS__/static/videos/ki-in-zwei-minuten.mp4#t=18"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wo Sie ihr begegnen",
+        "startOffset": 26,
+        "endOffset": 48,
+        "url": "__BASIS__/static/videos/ki-in-zwei-minuten.mp4#t=26"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wo sie danebenliegt",
+        "startOffset": 47,
+        "endOffset": 60,
+        "url": "__BASIS__/static/videos/ki-in-zwei-minuten.mp4#t=47"
+       },
+       {
+        "@type": "Clip",
+        "name": "Der Merksatz",
+        "startOffset": 59,
+        "endOffset": 79,
+        "url": "__BASIS__/static/videos/ki-in-zwei-minuten.mp4#t=59"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -2675,6 +2737,11 @@
        "Zahlen, Namen und Fristen prüfst du gegen eine zweite Quelle.",
        "Bei Regeln mit Folgen fragst du die zuständige Stelle."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/alltag-chat#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -2699,6 +2766,63 @@
         "item": "__BASIS__/alltag-chat"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/alltag-chat#video",
+      "name": "Chatbot nutzen, Antwort prüfen",
+      "description": "Erst fragen, dann nachsehen. Kapitel: Eine Frage stellen, Geduld, Die Antwort prüfen, Je größer die Folgen, Mehr dazu.",
+      "thumbnailUrl": "__BASIS__/static/videos/alltag-chat.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M14S",
+      "contentUrl": "__BASIS__/static/videos/alltag-chat.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Öffnen Sie den Chat und stellen Sie eine Alltagsfrage. Zum Beispiel: Drei Ideen für ein schnelles Abendessen mit Kartoffeln. Beim ersten Mal lädt das Modell, das dauert bis zu einer Minute. Das Labor hat dafür einen eigenen Chat. Eine Frage stellen und die Antwort prüfen, bevor man ihr traut: Das ist der ganze Trick. Der Chat läuft auf einem kleinen Rechner. Ist viel los, warten Sie in einer Schlange. Die Antwort kann dann bis zu zwei Minuten dauern. Merken Sie sich, was die Antwort behauptet: Zahlen, Namen, Fristen. Dann suchen Sie eine zweite Quelle, am besten die Seite der Behörde, des Herstellers oder der Verbraucherzentrale. Stimmen beide überein, ist das ein gutes Zeichen. Je größer die Folgen, desto weniger reicht ein Chatbot allein. Bei Arbeitszeiten, Fristen oder der Dosierung eines Medikaments fragen Sie die zuständige Stelle. Drei geprüfte Fälle zeigen, wie ein Chat danebenliegt, zum Beispiel bei Lenkzeiten. Wie Sie Quellen prüfen, steht auf der Seite Quellen prüfen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Eine Frage stellen",
+        "startOffset": 0,
+        "endOffset": 23,
+        "url": "__BASIS__/static/videos/alltag-chat.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Geduld",
+        "startOffset": 23,
+        "endOffset": 34,
+        "url": "__BASIS__/static/videos/alltag-chat.mp4#t=23"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Antwort prüfen",
+        "startOffset": 33,
+        "endOffset": 50,
+        "url": "__BASIS__/static/videos/alltag-chat.mp4#t=33"
+       },
+       {
+        "@type": "Clip",
+        "name": "Je größer die Folgen",
+        "startOffset": 50,
+        "endOffset": 62,
+        "url": "__BASIS__/static/videos/alltag-chat.mp4#t=50"
+       },
+       {
+        "@type": "Clip",
+        "name": "Mehr dazu",
+        "startOffset": 61,
+        "endOffset": 74,
+        "url": "__BASIS__/static/videos/alltag-chat.mp4#t=61"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -2784,6 +2908,11 @@
        "Eine vertraute Stimme beweist nichts.",
        "Ein Codewort in der Familie schützt auch gegen gute Fälschungen."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/alltag-betrug#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -2808,6 +2937,63 @@
         "item": "__BASIS__/alltag-betrug"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/alltag-betrug#video",
+      "name": "Betrug am Telefon und mit KI",
+      "description": "Die Kurzfassung. Kapitel: Drei Schritte, Nummer im Display, KI-Stimmen, Das Codewort, Wenn es passiert ist.",
+      "thumbnailUrl": "__BASIS__/static/videos/alltag-betrug.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M11S",
+      "contentUrl": "__BASIS__/static/videos/alltag-betrug.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Die Polizei rät: Legen Sie sofort auf. Das ist nicht unhöflich. Dann rufen Sie die Person selbst an, unter einer Nummer, die Sie schon hatten. Bei Verdacht wählen Sie die 110. Die Nummer im Display kann gefälscht sein. Nutzen Sie weder die Wahlwiederholung noch die Nummer, die der Anrufer nennt. Geben Sie niemals Geld oder Wertsachen an Unbekannte. Das Muster der Täter ist immer Druck und Angst. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen. Das Bundesamt für Sicherheit in der Informationstechnik warnt vor solchen Anrufen. Eine bekannte Stimme beweist darum nichts. Der Rückruf klärt es. Vereinbaren Sie in der Familie ein Codewort. Eines, das nicht im Internet steht, und sagen Sie es sich persönlich. Wer in Not anruft und es nicht kennt, ist nicht die Person. Und wenn es schon passiert ist? Schämen Sie sich nicht. Informieren Sie die Polizei und erstatten Sie Anzeige. Die ganze Seite mit Quiz und Quellen heißt Falscher Anruf.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Drei Schritte",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/alltag-betrug.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Nummer im Display",
+        "startOffset": 14,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/alltag-betrug.mp4#t=14"
+       },
+       {
+        "@type": "Clip",
+        "name": "KI-Stimmen",
+        "startOffset": 29,
+        "endOffset": 45,
+        "url": "__BASIS__/static/videos/alltag-betrug.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Codewort",
+        "startOffset": 44,
+        "endOffset": 58,
+        "url": "__BASIS__/static/videos/alltag-betrug.mp4#t=44"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wenn es passiert ist",
+        "startOffset": 57,
+        "endOffset": 71,
+        "url": "__BASIS__/static/videos/alltag-betrug.mp4#t=57"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -2893,6 +3079,11 @@
        "Erfundene Beispiele reichen zum Üben. Gib keine privaten Daten ein.",
        "Antworten prüfst du immer selbst."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/prompts-alltag#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -2917,6 +3108,63 @@
         "item": "__BASIS__/prompts-alltag"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/prompts-alltag#video",
+      "name": "Gute Fragen an die KI",
+      "description": "Wer, Was, Wie. Kapitel: Drei Bausteine, Beispiel Einkauf, Beispiel Brief, Dann prüfen, Zum Mitnehmen.",
+      "thumbnailUrl": "__BASIS__/static/videos/prompts-alltag.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M17S",
+      "contentUrl": "__BASIS__/static/videos/prompts-alltag.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Eine gute Frage an die KI hat drei Bausteine: Wer, Was, Wie. Wer antwortet, zum Beispiel ein Reiseberater? Was soll sie tun? Und wie soll es aussehen, als Liste oder in drei Sätzen? Ein Beispiel: Du bist Ernährungsberaterin. Plane fünf günstige Abendessen für zwei Erwachsene und zwei Kinder. Schreibe die Einkaufsliste dazu, sortiert nach Supermarktabteilung. Oder ein Brief: Schreibe einen höflichen, sachlichen Brief an meine Vermieterin. Je genauer Sie das Problem beschreiben, desto besser passt der Text. Ersetzen Sie die Angaben durch Ihre. Und ein Urlaubsplan: Nennen Sie Ziel, Dauer und was Ihnen wichtig ist. Hängen Sie an jede Frage an: Sag mir am Ende, was du nicht sicher weißt und was ich selbst nachprüfen sollte. Das erinnert Sie ans Prüfen, aber es ersetzt es nicht. Das Modell kann sich auch dann irren. Wer, Was, Wie, dann prüfen. Mehr braucht es für den Anfang nicht. Geben Sie keine privaten Daten ein. Erfundene Beispiele reichen zum Üben.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Drei Bausteine",
+        "startOffset": 0,
+        "endOffset": 17,
+        "url": "__BASIS__/static/videos/prompts-alltag.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Beispiel Einkauf",
+        "startOffset": 16,
+        "endOffset": 31,
+        "url": "__BASIS__/static/videos/prompts-alltag.mp4#t=16"
+       },
+       {
+        "@type": "Clip",
+        "name": "Beispiel Brief",
+        "startOffset": 30,
+        "endOffset": 50,
+        "url": "__BASIS__/static/videos/prompts-alltag.mp4#t=30"
+       },
+       {
+        "@type": "Clip",
+        "name": "Dann prüfen",
+        "startOffset": 49,
+        "endOffset": 64,
+        "url": "__BASIS__/static/videos/prompts-alltag.mp4#t=49"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zum Mitnehmen",
+        "startOffset": 64,
+        "endOffset": 77,
+        "url": "__BASIS__/static/videos/prompts-alltag.mp4#t=64"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -3002,6 +3250,11 @@
        "Passwörter, Kontodaten und Gesundheitsdaten gehören in keinen Chatbot.",
        "Die ganze Antwort steht auf der Seite Ist das sicher?"
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/alltag-sicher#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -3026,6 +3279,63 @@
         "item": "__BASIS__/alltag-sicher"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/alltag-sicher#video",
+      "name": "Ist das sicher?",
+      "description": "Die Kurzfassung. Kapitel: Was das Labor tut, Was Sie nirgends eintippen, Bei anderen Diensten, Kamera und Mikrofon, Was auf dem Gerät bleibt.",
+      "thumbnailUrl": "__BASIS__/static/videos/alltag-sicher.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M16S",
+      "contentUrl": "__BASIS__/static/videos/alltag-sicher.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Sie brauchen kein Konto. Kamerabilder und Aufnahmen werden nicht gespeichert. Eingefügte Texte bleiben im Arbeitsspeicher und verfallen nach 30 Minuten Ruhe. Das Labor ist ein Lernangebot ohne Bezahlung und ohne Werbung. Geben Sie in keinen Chatbot Passwörter, PINs, Kontodaten oder Gesundheitsdaten ein. Auch nicht die anderer Menschen. Im Labor genügen erfundene Beispiele. Das gilt für jeden Chatbot, nicht nur für dieses Labor. Bei anderen Diensten lesen Sie vorher, ob Eingaben zum Training verwendet werden und wo die Daten liegen. Die ganze Antwort mit allen Einzelheiten steht auf der Seite Ist das sicher. Tipps für den Alltag finden Sie auf der Seite Datenschutz im Alltag. Kamera und Mikrofon schalten sich nie von allein ein. Erst fragt die Seite, dann Ihr Browser. Sie können beides jederzeit stoppen. Auf Ihrem Gerät liegen ein Cookie und ein paar kleine Merkzettel, damit die Seite sich Ihre Einstellungen merkt. Keine Werbung, keine Verfolgung. Sie können alles in den Browser-Einstellungen löschen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Was das Labor tut",
+        "startOffset": 0,
+        "endOffset": 17,
+        "url": "__BASIS__/static/videos/alltag-sicher.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Was Sie nirgends eintippen",
+        "startOffset": 17,
+        "endOffset": 33,
+        "url": "__BASIS__/static/videos/alltag-sicher.mp4#t=17"
+       },
+       {
+        "@type": "Clip",
+        "name": "Bei anderen Diensten",
+        "startOffset": 33,
+        "endOffset": 52,
+        "url": "__BASIS__/static/videos/alltag-sicher.mp4#t=33"
+       },
+       {
+        "@type": "Clip",
+        "name": "Kamera und Mikrofon",
+        "startOffset": 51,
+        "endOffset": 62,
+        "url": "__BASIS__/static/videos/alltag-sicher.mp4#t=51"
+       },
+       {
+        "@type": "Clip",
+        "name": "Was auf dem Gerät bleibt",
+        "startOffset": 61,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/alltag-sicher.mp4#t=61"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -3111,6 +3421,11 @@
        "Zum Verstehen hilft Ausprobieren mehr als Lesen.",
        "Antworten einer KI prüfst du nach."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/experimente-ausprobieren#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -3135,6 +3450,63 @@
         "item": "__BASIS__/experimente"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/experimente-ausprobieren#video",
+      "name": "Experimente, leicht erklärt",
+      "description": "So probierst du aus, wie KI arbeitet. Kapitel: Ausprobieren statt lesen, Zwei Minuten reichen, Keine Anmeldung, Der Chat braucht Geduld, Erfundene Beispiele.",
+      "thumbnailUrl": "__BASIS__/static/videos/experimente-ausprobieren.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M17S",
+      "contentUrl": "__BASIS__/static/videos/experimente-ausprobieren.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Wie arbeitet eine KI? Am besten findest du es selbst heraus. Im Labor tippst du ein Experiment an und siehst sofort, was passiert. Es gibt zwei Gruppen: Sprache, Daten und Agenten auf der einen Seite, Sehen und Hören auf der anderen. Such dir ein Experiment aus und probiere es zwei Minuten aus. Danach beschreibst du in einem Satz, was passiert ist. Das merkst du dir besser als jeden Text. Die meisten Experimente haben oben das Labor zum Ausprobieren und darunter eine kurze Erklärung. Du musst nichts installieren und dich nirgends anmelden. Öffne die Seite und leg los. Der Chat läuft auf einem kleinen Rechner und braucht manchmal einen Moment. Wenn viel los ist, wartest du kurz oder probierst es gleich noch einmal. Tippe keine echten Namen, Passwörter oder privaten Daten ein. Zum Üben reichen erfundene Beispiele. Und prüfe Antworten nach. Eine KI kann sich irren. Drei Dinge nimmst du mit: Eine KI lernt aus Beispielen, nicht aus Regeln. Ausprobieren hilft mehr als Lesen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ausprobieren statt lesen",
+        "startOffset": 0,
+        "endOffset": 19,
+        "url": "__BASIS__/static/videos/experimente-ausprobieren.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zwei Minuten reichen",
+        "startOffset": 18,
+        "endOffset": 37,
+        "url": "__BASIS__/static/videos/experimente-ausprobieren.mp4#t=18"
+       },
+       {
+        "@type": "Clip",
+        "name": "Keine Anmeldung",
+        "startOffset": 37,
+        "endOffset": 44,
+        "url": "__BASIS__/static/videos/experimente-ausprobieren.mp4#t=37"
+       },
+       {
+        "@type": "Clip",
+        "name": "Der Chat braucht Geduld",
+        "startOffset": 44,
+        "endOffset": 55,
+        "url": "__BASIS__/static/videos/experimente-ausprobieren.mp4#t=44"
+       },
+       {
+        "@type": "Clip",
+        "name": "Erfundene Beispiele",
+        "startOffset": 54,
+        "endOffset": 77,
+        "url": "__BASIS__/static/videos/experimente-ausprobieren.mp4#t=54"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -6903,6 +7275,11 @@
         "name": "Greenscreen"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/bild-schuetzen#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -6927,6 +7304,63 @@
         "item": "__BASIS__/bild-schuetzen"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/bild-schuetzen#video",
+      "name": "Bild schützen",
+      "description": "Freistellen und verpixeln. Kapitel: Zwei Aufgaben, Die Maske, Gesichter finden, Mosaik schützt weniger, Recht am eigenen Bild.",
+      "thumbnailUrl": "__BASIS__/static/videos/bild-schuetzen.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M20S",
+      "contentUrl": "__BASIS__/static/videos/bild-schuetzen.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Aus einem Kamerabild lassen sich zwei Dinge machen: die Person freistellen oder Gesichter unkenntlich machen. Beides läuft hier am selben Bild. Beides kannst du selbst ausprobieren. Beim Freistellen entsteht eine Maske, ein Graustufenbild. Weiß heißt: Hier ist sicher die Person. Schwarz heißt Hintergrund. Alles dazwischen ist eine Schätzung. Darum franst der Rand bei Haaren und Glas aus. Glas, Haare und ähnliche Farben sind die drei klassischen Fehlerquellen. Zum Unkenntlichmachen findet der Jetson erst jedes Gesicht und verdeckt es dann. Was er nicht findet, bleibt sichtbar. Prüfe das Ergebnis also immer selbst. Ein Mosaik und ein Weichzeichner verstecken ein Gesicht für dein Auge. Für ein Programm bleibt oft etwas übrig. Sicher ist, was nicht mehr im Bild steht. Ein deckender Balken ist besser. Fotos von anderen darfst du in der Regel nur ins Netz stellen, wenn die Person eingewilligt hat. Bei Minderjährigen gilt das für die Sorgeberechtigten. Verpixeln ersetzt keine Einwilligung. Das ist keine Rechtsberatung, aber eine gute Regel: Frag erst.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Zwei Aufgaben",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/bild-schuetzen.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Maske",
+        "startOffset": 13,
+        "endOffset": 36,
+        "url": "__BASIS__/static/videos/bild-schuetzen.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Gesichter finden",
+        "startOffset": 35,
+        "endOffset": 48,
+        "url": "__BASIS__/static/videos/bild-schuetzen.mp4#t=35"
+       },
+       {
+        "@type": "Clip",
+        "name": "Mosaik schützt weniger",
+        "startOffset": 47,
+        "endOffset": 61,
+        "url": "__BASIS__/static/videos/bild-schuetzen.mp4#t=47"
+       },
+       {
+        "@type": "Clip",
+        "name": "Recht am eigenen Bild",
+        "startOffset": 61,
+        "endOffset": 80,
+        "url": "__BASIS__/static/videos/bild-schuetzen.mp4#t=61"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -7084,6 +7518,11 @@
         "name": "Merkmalsabstand"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/fingeralphabet#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -7108,6 +7547,63 @@
         "item": "__BASIS__/fingeralphabet"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/fingeralphabet#video",
+      "name": "Fingeralphabet",
+      "description": "Buchstaben mit der Hand und was Technik dabei kann. Kapitel: Buchstaben auf der Hand, Nicht dasselbe wie Gebärdensprache, Wie das Labor liest, Ehrlich unsicher, Brücke, kein Ersatz.",
+      "thumbnailUrl": "__BASIS__/static/videos/fingeralphabet.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M23S",
+      "contentUrl": "__BASIS__/static/videos/fingeralphabet.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das Fingeralphabet gibt jedem Buchstaben eine Handform. Wer Lena buchstabiert, zeigt nacheinander L, E, N und A. Im deutschen Alphabet sind es etwa dreißig Formen: die 26 Buchstaben und einige Sonderzeichen. Fingeralphabet und Gebärdensprache sind nicht dasselbe. Die Deutsche Gebärdensprache hat eigenen Wortschatz und eigene Grammatik. Das Fingeralphabet ist ein Werkzeug für Namen und Fremdwörter. Zuerst findet ein Netz die Hand und setzt 21 Punkte. Danach arbeitet kein Netz mehr. Das Labor rechnet Merkmale aus den Punkten und vergleicht sie mit Vorlagen. Besucherdaten dienen nie als Trainingsmaterial. Unter sechzig Prozent Sicherheit sagt das Labor: nicht sicher. Das ist keine Panne. Verdeckte Finger und ähnliche Handformen sind schwer, und dann ist Zweifeln die richtige Antwort. Ob deine Hand erkannt wird, siehst du selbst im Labor. Wer das Fingeralphabet kann, kann einen Namen auch ohne Stift klären. Das ist ein kleiner, echter Gewinn. Technik ersetzt aber weder Dolmetscher noch den Kontakt zu Gehörlosen. Und dein Bild wird nicht gespeichert.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Buchstaben auf der Hand",
+        "startOffset": 0,
+        "endOffset": 19,
+        "url": "__BASIS__/static/videos/fingeralphabet.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Nicht dasselbe wie Gebärdensprache",
+        "startOffset": 18,
+        "endOffset": 33,
+        "url": "__BASIS__/static/videos/fingeralphabet.mp4#t=18"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wie das Labor liest",
+        "startOffset": 33,
+        "endOffset": 50,
+        "url": "__BASIS__/static/videos/fingeralphabet.mp4#t=33"
+       },
+       {
+        "@type": "Clip",
+        "name": "Ehrlich unsicher",
+        "startOffset": 49,
+        "endOffset": 68,
+        "url": "__BASIS__/static/videos/fingeralphabet.mp4#t=49"
+       },
+       {
+        "@type": "Clip",
+        "name": "Brücke, kein Ersatz",
+        "startOffset": 67,
+        "endOffset": 84,
+        "url": "__BASIS__/static/videos/fingeralphabet.mp4#t=67"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -7270,6 +7766,11 @@
         "name": "Hysterese"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/koerperhaltung#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -7294,6 +7795,63 @@
         "item": "__BASIS__/koerperhaltung"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/koerperhaltung#video",
+      "name": "Körperhaltung",
+      "description": "Ein Skelett aus Zahlen. Kapitel: Ein Strichmännchen aus Zahlen, Drei Punkte, ein Winkel, Zähler mit zwei Schwellen, Wo es danebenliegt, Kein Gesicht, trotzdem persönlich.",
+      "thumbnailUrl": "__BASIS__/static/videos/koerperhaltung.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M13S",
+      "contentUrl": "__BASIS__/static/videos/koerperhaltung.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Der Jetson legt ein Skelett aus 33 Punkten über dich. Jeder Punkt ist ein Zahlenpaar im Bild. Das ist eine Schätzung, keine Diagnose. Du siehst die Winkel live im Bild. Aus drei Punkten wird ein Winkel. Hüfte, Knie, Knöchel: 180 Grad heißt gestreckt, 90 Grad ist ein rechter Winkel. So rechnet der Jetson auch am Ellbogen und an der Hüfte. Ein Zähler mit zwei Schwellen macht aus Winkeln Wiederholungen. Beugst du tief genug, zählt er eine Kniebeuge, und erst nach dem Aufrichten die nächste. Verdeckte Punkte rät das Modell. Blasse Punkte zeigen: Hier ist es unsicher. Wer ihnen trotzdem folgt, folgt einer Vermutung. Von der Seite zeigt das Bild, ob der Kopf vorsteht. Von vorn sieht man das nicht, denn dem Bild fehlt die Tiefe. Ein Skelett zeigt kein Gesicht. Trotzdem können Haltung und Gang eine Person verraten. Kein Gesicht heißt nicht anonym. Frag darum immer, wer das auswertet und wozu.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ein Strichmännchen aus Zahlen",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/koerperhaltung.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Drei Punkte, ein Winkel",
+        "startOffset": 14,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/koerperhaltung.mp4#t=14"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zähler mit zwei Schwellen",
+        "startOffset": 29,
+        "endOffset": 41,
+        "url": "__BASIS__/static/videos/koerperhaltung.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wo es danebenliegt",
+        "startOffset": 40,
+        "endOffset": 59,
+        "url": "__BASIS__/static/videos/koerperhaltung.mp4#t=40"
+       },
+       {
+        "@type": "Clip",
+        "name": "Kein Gesicht, trotzdem persönlich",
+        "startOffset": 58,
+        "endOffset": 73,
+        "url": "__BASIS__/static/videos/koerperhaltung.mp4#t=58"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -7456,6 +8014,11 @@
         "name": "Personenbezogene Daten"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/text-lesen#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -7480,6 +8043,63 @@
         "item": "__BASIS__/text-lesen"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/text-lesen#video",
+      "name": "Text auf Papier lesen",
+      "description": "Finden, raten, zusammensetzen. Kapitel: Der Computer liest anders, Blatt finden, gerade ziehen, Zeilen und Zeichen, Warum es sich irrt, Nachprüfen, vor allem Zahlen.",
+      "thumbnailUrl": "__BASIS__/static/videos/text-lesen.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/text-lesen.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Für den Computer ist dein Blatt eine Tabelle aus Helligkeitswerten. Er weiß nicht, dass dort Wörter stehen. Lesen heißt für ihn: finden, raten, zusammensetzen. Zuerst sucht der Jetson ein großes helles Viereck mit vier Ecken. Dann rechnet er die Perspektive heraus. Das schräge Blatt wird gerade, als würdest du von oben darauf schauen. Ein kleines Netz markiert alle Zeilen. Ein zweites rät für jeden Streifen ein Zeichen. Alles danach, von der Reihenfolge der Zeilen bis zur Silbentrennung, sind feste Regeln. Das Ergebnis zeigt dir den Text, die Beträge und die Termine darin. Manche Zeichen sehen für das Netz fast gleich aus: null und O, eins und l, rn und m. Schlechtes Licht und kleine Schrift machen es schlimmer. Handschrift ist besonders schwer. Hohe Sicherheit heißt nicht, dass der Text stimmt. Zahlen, Beträge und Termine prüft immer ein Mensch am Papier. Das Vorlesen hilft Menschen, die schlecht sehen. Und frag bei jeder Scanner-App, wohin das Bild geht.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Der Computer liest anders",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/text-lesen.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Blatt finden, gerade ziehen",
+        "startOffset": 13,
+        "endOffset": 26,
+        "url": "__BASIS__/static/videos/text-lesen.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zeilen und Zeichen",
+        "startOffset": 25,
+        "endOffset": 45,
+        "url": "__BASIS__/static/videos/text-lesen.mp4#t=25"
+       },
+       {
+        "@type": "Clip",
+        "name": "Warum es sich irrt",
+        "startOffset": 44,
+        "endOffset": 60,
+        "url": "__BASIS__/static/videos/text-lesen.mp4#t=44"
+       },
+       {
+        "@type": "Clip",
+        "name": "Nachprüfen, vor allem Zahlen",
+        "startOffset": 59,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/text-lesen.mp4#t=59"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -7632,6 +8252,11 @@
         "name": "Non-Maximum Suppression"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/objekterkennung#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -7656,6 +8281,63 @@
         "item": "__BASIS__/objekt"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/objekterkennung#video",
+      "name": "Objekterkennung",
+      "description": "Rahmen, Klasse, Sicherheit. Kapitel: Ein Blick reicht, Rahmen, Klasse, Sicherheit, Die Schwelle, Doppelte Rahmen, Wo die Zeit bleibt.",
+      "thumbnailUrl": "__BASIS__/static/videos/objekterkennung.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M12S",
+      "contentUrl": "__BASIS__/static/videos/objekterkennung.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Der Jetson schaut sich ein Bild einmal an und sagt zugleich, wo etwas ist und was es ist. Darum ist das Verfahren schnell genug für Video. Das Verfahren gehört zur YOLO-Familie. Jedes Objekt bekommt drei Dinge: einen Rahmen, eine von achtzig Alltagsklassen und eine Konfidenz. Die Konfidenz sagt, wie sicher sich das Netz ist, zwischen null und eins. Mit dem Regler Schwelle legst du fest, ab welcher Konfidenz ein Rahmen erscheint. Niedrig findest du mehr, aber mit mehr Fehlalarmen. Hoch irrt das Netz weniger, übersieht aber Dinge. Diese Abwägung gibt es bei jedem Erkennungssystem. Das Netz meldet dasselbe Objekt oft mehrfach, mit leicht versetzten Rahmen. Ein Aufräumschritt behält nur den sichersten Rahmen und wirft die überlappenden weg. Hier rechnet der Prozessor mit einem einfachen Verfahren. Der Streifen über dem Bild zeigt, dass das Erkennen den größten Teil der Zeit braucht. Probier verschiedene Schwellen aus und beobachte, was sich ändert.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ein Blick reicht",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/objekterkennung.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Rahmen, Klasse, Sicherheit",
+        "startOffset": 13,
+        "endOffset": 28,
+        "url": "__BASIS__/static/videos/objekterkennung.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Schwelle",
+        "startOffset": 27,
+        "endOffset": 46,
+        "url": "__BASIS__/static/videos/objekterkennung.mp4#t=27"
+       },
+       {
+        "@type": "Clip",
+        "name": "Doppelte Rahmen",
+        "startOffset": 45,
+        "endOffset": 57,
+        "url": "__BASIS__/static/videos/objekterkennung.mp4#t=45"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wo die Zeit bleibt",
+        "startOffset": 56,
+        "endOffset": 72,
+        "url": "__BASIS__/static/videos/objekterkennung.mp4#t=56"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -8123,6 +8805,11 @@
       "breadcrumb": {
        "@id": "__BASIS__/whisper#breadcrumb"
       },
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/sprache-zu-text#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -8147,6 +8834,63 @@
         "item": "__BASIS__/whisper"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/sprache-zu-text#video",
+      "name": "Sprache zu Text",
+      "description": "Wie ein Netz aus Ton Wörter macht. Kapitel: Du sprichst, er schreibt, Der Weg des Tons, Fenster und Frequenzbild, Das Netz rät Wörter, Schneller als Echtzeit?.",
+      "thumbnailUrl": "__BASIS__/static/videos/sprache-zu-text.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/sprache-zu-text.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Du sprichst in dein Mikrofon, und der Jetson schreibt mit. Ganz ohne Cloud. Wie macht er aus Ton Text? Das Modell dahinter heißt Whisper. Dein Browser nimmt den Ton auf und schickt ihn an den Jetson. Dort läuft das Modell Whisper. Es arbeitet lokal, ohne Cloud. Es gibt keine Cloud, die mithört, und die Aufnahme wird nicht gespeichert. Whisper zerlegt den Ton in kurze Fenster. Aus jedem Fenster wird ein Bild der Frequenzen, ein Spektrogramm. So sieht ein Netz Töne. Ein neuronales Netz übersetzt dieses Bild in Text. Dabei kann es sich irren. Prüfe, ob das Geschriebene zu dem passt, was du gesagt hast. Probiere es aus: Sprich langsam, sprich schnell, sprich mit Hintergrundgeräusch, und vergleiche das Ergebnis. Die Anzeige trennt Aufnahmedauer und Rechenzeit. Ist die Rechenzeit kürzer als die Aufnahme, ist das Modell schneller als Echtzeit. Dann reicht es für Live-Untertitel. So kannst du selbst beurteilen, ob das Modell für Live-Untertitel mithalten kann.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Du sprichst, er schreibt",
+        "startOffset": 0,
+        "endOffset": 13,
+        "url": "__BASIS__/static/videos/sprache-zu-text.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Der Weg des Tons",
+        "startOffset": 12,
+        "endOffset": 27,
+        "url": "__BASIS__/static/videos/sprache-zu-text.mp4#t=12"
+       },
+       {
+        "@type": "Clip",
+        "name": "Fenster und Frequenzbild",
+        "startOffset": 26,
+        "endOffset": 38,
+        "url": "__BASIS__/static/videos/sprache-zu-text.mp4#t=26"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Netz rät Wörter",
+        "startOffset": 37,
+        "endOffset": 57,
+        "url": "__BASIS__/static/videos/sprache-zu-text.mp4#t=37"
+       },
+       {
+        "@type": "Clip",
+        "name": "Schneller als Echtzeit?",
+        "startOffset": 56,
+        "endOffset": 75,
+        "url": "__BASIS__/static/videos/sprache-zu-text.mp4#t=56"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -14151,6 +14895,11 @@
        "Jedes Nein ist eine Aufgabe, kein Grund zum Aufgeben.",
        "Starten, nachbessern und lassen sind gleichwertige Ergebnisse."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/betrieb-entscheidung#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -14175,6 +14924,63 @@
         "item": "__BASIS__/betrieb-entscheidung"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/betrieb-entscheidung#video",
+      "name": "Sechs Fragen vor dem Start",
+      "description": "Starten, nachbessern oder lassen. Kapitel: Das Ende des Pfads, Sechs Fragen, Jedes Nein ist eine Aufgabe, Lassen ist erlaubt, Zum Mitnehmen.",
+      "thumbnailUrl": "__BASIS__/static/videos/betrieb-entscheidung.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/betrieb-entscheidung.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Am Ende steht Ihre Entscheidung. Starten, nachbessern oder lassen: Alle drei sind gute Ergebnisse, wenn Sie sie begründen können. Das ist der letzte Schritt des Betriebspfads. Sechs Fragen genügen: Welches Problem lösen Sie? Was ist das Ziel? Welche Daten brauchen Sie, und dürfen Sie sie nutzen? Wer ist verantwortlich? Wer ist betroffen? Und was tun Sie, wenn es nicht klappt? Bei einzelnen Nein erledigen Sie zuerst diese Aufgaben. Ein Nein ist kein Grund aufzugeben. Bei lauter Ja starten Sie klein: mit einem Pilot, einem Ausgangswert, einem Ziel und einer Abbruchregel. Jedes Nein ist eine Aufgabe, kein Grund zum Aufgeben. Wenn Sie den Nutzen nicht in einem Satz begründen können, ist Lassen die richtige Entscheidung. Die Entscheidungshilfe gibt es als Blatt mit Kästchen und Notizfeld zum Ausdrucken. Wer einem Berufsgeheimnis unterliegt, klärt Frage drei mit besonderer Sorgfalt. Wer ein konkretes Vorhaben besprechen möchte, findet den Betreiber über die Kontaktseite.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Das Ende des Pfads",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/betrieb-entscheidung.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Sechs Fragen",
+        "startOffset": 13,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/betrieb-entscheidung.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Jedes Nein ist eine Aufgabe",
+        "startOffset": 29,
+        "endOffset": 50,
+        "url": "__BASIS__/static/videos/betrieb-entscheidung.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Lassen ist erlaubt",
+        "startOffset": 49,
+        "endOffset": 57,
+        "url": "__BASIS__/static/videos/betrieb-entscheidung.mp4#t=49"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zum Mitnehmen",
+        "startOffset": 56,
+        "endOffset": 75,
+        "url": "__BASIS__/static/videos/betrieb-entscheidung.mp4#t=56"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -14260,6 +15066,11 @@
        "Zur Haftung fragst du Versicherung, Hersteller und Kunden schriftlich. Diese Seite beurteilt sie nicht.",
        "Aufnahme, Auswertung und Aussortieren müssen in den Takt passen. Bilder von Beschäftigten klärst du mit Datenschutz und Betriebsrat."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/kamera-grenzen#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -14284,6 +15095,63 @@
         "item": "__BASIS__/kamera-grenzen"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/kamera-grenzen#video",
+      "name": "Kameraprüfung: Grenzen",
+      "description": "Licht, Haftung, Taktzeit, Datenschutz. Kapitel: Wo die Kamera scheitert, Wer haftet?, Passt es in den Takt?, Bilder von Beschäftigten, Kosten.",
+      "thumbnailUrl": "__BASIS__/static/videos/kamera-grenzen.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M18S",
+      "contentUrl": "__BASIS__/static/videos/kamera-grenzen.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Echte Teile glänzen, spiegeln und haben Fehler an beliebiger Stelle. Ändert sich das Licht, ändert sich das Bild. Ob die Kamera für Ihre Teile reicht, zeigt nur ein Pilot mit Ihren Teilen am echten Platz. Die Beispiele im Labor sind gezeichnet, echte Teile sind schwieriger. Rutscht ein Fehlteil durch, hängt die Haftung vom Vertrag und vom Einzelfall ab. Das beurteilt dieses Video nicht. Klären Sie vor dem Einsatz schriftlich mit Versicherung, Hersteller und Kunden, was gilt. Aufnahme, Auswertung und Aussortieren müssen zusammen kürzer sein als der Takt. Ein Beispiel mit erfundenen Zahlen: Dauert alles zwei Sekunden und kommt alle sechs Sekunden ein Teil, bleibt Reserve. Wird der Takt schneller, schrumpft sie. Am besten zeigen die Bilder nur Teile. Sind Beschäftigte erkennbar, sind das personenbezogene Daten. Klären Sie das früh mit Datenschutz und Betriebsrat. Rechnen Sie ehrlich: Kamera, Licht, Halterung, Einrichtung und Pflege gegen die Handprüfung. Eine Beispielrechnung mit erfundenen Zahlen steht auf der Seite Kosten und Energie.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Wo die Kamera scheitert",
+        "startOffset": 0,
+        "endOffset": 20,
+        "url": "__BASIS__/static/videos/kamera-grenzen.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wer haftet?",
+        "startOffset": 19,
+        "endOffset": 35,
+        "url": "__BASIS__/static/videos/kamera-grenzen.mp4#t=19"
+       },
+       {
+        "@type": "Clip",
+        "name": "Passt es in den Takt?",
+        "startOffset": 34,
+        "endOffset": 52,
+        "url": "__BASIS__/static/videos/kamera-grenzen.mp4#t=34"
+       },
+       {
+        "@type": "Clip",
+        "name": "Bilder von Beschäftigten",
+        "startOffset": 51,
+        "endOffset": 63,
+        "url": "__BASIS__/static/videos/kamera-grenzen.mp4#t=51"
+       },
+       {
+        "@type": "Clip",
+        "name": "Kosten",
+        "startOffset": 62,
+        "endOffset": 78,
+        "url": "__BASIS__/static/videos/kamera-grenzen.mp4#t=62"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -14400,6 +15268,11 @@
        "Patientendaten gehören nicht in eine Cloud-KI und nicht in dieses Labor. Schweigepflicht (§ 203 StGB), Art. 9 und Art. 28 DSGVO setzen die Grenze.",
        "Ob ein Einsatz mit echten Daten möglich ist, klären Datenschutzbeauftragte und Kammer vorher. Diese Seite ist kein Rechtsrat."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/praxis-gesundheit#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -14424,6 +15297,63 @@
         "item": "__BASIS__/praxis-gesundheit"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/praxis-gesundheit#video",
+      "name": "KI in der Arztpraxis",
+      "description": "Was geht, was nicht. Kapitel: Texte ohne Patienten, Was nicht hineingehört, Schweigepflicht, Verträge, Der nächste Schritt.",
+      "thumbnailUrl": "__BASIS__/static/videos/praxis-gesundheit.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M23S",
+      "contentUrl": "__BASIS__/static/videos/praxis-gesundheit.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Ein Sprachmodell schreibt Entwürfe. In der Praxis hilft es dort, wo der Text ohne einen echten Patienten auskommt. Zum Beispiel eine Terminerinnerung mit Platzhaltern. Die echten Namen setzt Ihre Praxissoftware ein, nicht die KI. Alles, was auf einen Patienten schließen lässt, behandeln Sie wie ein anvertrautes Geheimnis: Name, Befund, Anamnese, Bilder. Das gehört nicht in eine Cloud-KI und nicht in dieses Labor. Im Zweifel: erfundener Fall statt echtem Fall. Wer als Ärztin oder Arzt ein anvertrautes Geheimnis unbefugt offenbart, kann nach Paragraph 203 des Strafgesetzbuchs bestraft werden. Auch die Datenschutz-Grundverordnung zieht Grenzen: Gesundheitsdaten sind besonders geschützt. Verarbeitet ein Dienstleister Daten in Ihrem Auftrag, braucht es einen Vertrag zur Auftragsverarbeitung. Bei umfangreicher Verarbeitung kann zusätzlich eine Folgenabschätzung nötig sein. Ob ein Einsatz mit echten Daten möglich ist, klären Datenschutzbeauftragte und Kammer vorher. Dieses Video ist kein Rechtsrat. Als Hilfe gibt es sechs Fragen zum Abhaken. Frage drei steht für Daten und Rechtsgrundlage.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Texte ohne Patienten",
+        "startOffset": 0,
+        "endOffset": 18,
+        "url": "__BASIS__/static/videos/praxis-gesundheit.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Was nicht hineingehört",
+        "startOffset": 17,
+        "endOffset": 36,
+        "url": "__BASIS__/static/videos/praxis-gesundheit.mp4#t=17"
+       },
+       {
+        "@type": "Clip",
+        "name": "Schweigepflicht",
+        "startOffset": 35,
+        "endOffset": 53,
+        "url": "__BASIS__/static/videos/praxis-gesundheit.mp4#t=35"
+       },
+       {
+        "@type": "Clip",
+        "name": "Verträge",
+        "startOffset": 52,
+        "endOffset": 66,
+        "url": "__BASIS__/static/videos/praxis-gesundheit.mp4#t=52"
+       },
+       {
+        "@type": "Clip",
+        "name": "Der nächste Schritt",
+        "startOffset": 65,
+        "endOffset": 83,
+        "url": "__BASIS__/static/videos/praxis-gesundheit.mp4#t=65"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -16916,6 +17846,11 @@
         "name": "Texterkennung (OCR)"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/uc-handwerk#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -16940,6 +17875,63 @@
         "item": "__BASIS__/uc-handwerk"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/uc-handwerk#video",
+      "name": "KI im Handwerk",
+      "description": "Angebot, Baustellenfoto, Rechnungen: Was bleibt bei Ihnen. Kapitel: Drei Aufgaben, Das Angebot, Das Foto, Die Rechnungen, Die KI irrt.",
+      "thumbnailUrl": "__BASIS__/static/videos/uc-handwerk.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M17S",
+      "contentUrl": "__BASIS__/static/videos/uc-handwerk.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Nach dem Aufmaß liegt ein Zettel da. Auf dem Handy ein Baustellenfoto. Im Büro ein Stapel Rechnungen. Was davon kann eine KI abnehmen? Und was bleibt bei Ihnen? Aus Stichworten kann ein Sprachmodell einen lesbaren Angebotstext formulieren. Preise und Mengen geben Sie vor und prüfen sie selbst. Rechnen Sie jede Zahl nach. Ein Erkennungsmodell findet im Foto Personen, Fahrzeuge und viele Alltagsgegenstände und markiert sie. Ob eine Arbeit fachgerecht ist, beurteilt es nicht. Das bleibt bei der Fachkraft. Bei Rechnungen liest das System zuerst den Text aus dem Scan und sortiert dann nach Art des Dokuments. Die Ablage bleibt, die Vorarbeit wird kürzer. Beträge und Steuerliches prüfen Sie selbst. Bei einer Prüfung erklärte das kleine Modell im Labor den FI-Schalter als Fusionsschalter und erfand Heizelemente dazu. Eine Fachkraft sieht den Fehler sofort. Ein Kunde nicht. Darum gilt: erst Fachwissen, dann der Kunde. Vorsortieren darf die KI, entscheiden bleibt bei Ihnen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Drei Aufgaben",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/uc-handwerk.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Angebot",
+        "startOffset": 13,
+        "endOffset": 27,
+        "url": "__BASIS__/static/videos/uc-handwerk.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Foto",
+        "startOffset": 26,
+        "endOffset": 40,
+        "url": "__BASIS__/static/videos/uc-handwerk.mp4#t=26"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Rechnungen",
+        "startOffset": 39,
+        "endOffset": 55,
+        "url": "__BASIS__/static/videos/uc-handwerk.mp4#t=39"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die KI irrt",
+        "startOffset": 54,
+        "endOffset": 77,
+        "url": "__BASIS__/static/videos/uc-handwerk.mp4#t=54"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -17091,6 +18083,11 @@
         "name": "Edge-Computing"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/jetson-hardware#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17115,6 +18112,63 @@
         "item": "__BASIS__/hardware"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/jetson-hardware#video",
+      "name": "Der Jetson",
+      "description": "Ein kleiner Computer für KI am Gerät. Kapitel: Ein Computer im Kartenformat, Gemeinsamer Speicher, Die Anzeigen, Das Modell, Warum Edge.",
+      "thumbnailUrl": "__BASIS__/static/videos/jetson-hardware.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M22S",
+      "contentUrl": "__BASIS__/static/videos/jetson-hardware.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Der Jetson Orin Nano ist ein Computer im Kartenformat. Er hat sechs Prozessorkerne und eine GPU. Die GPU führt viele einfache Rechnungen gleichzeitig aus. Genau das brauchen neuronale Netze. Dabei nimmt er nur wenige Watt auf. CPU und GPU teilen sich denselben Arbeitsspeicher von acht Gigabyte. Ein Modell, das fünf Gigabyte braucht, lässt kaum Platz für das Betriebssystem. Deshalb laufen hier kleine Modelle. Fünf Werte zeigen, wie ausgelastet der Jetson ist: GPU, Arbeitsspeicher, CPU, Leistung und Temperatur. Der GPU-Wert steigt, wenn ein Modell rechnet. So siehst du live, wie viel Spielraum bleibt. Hier läuft Llama 3.2 mit 3,2 Milliarden Parametern. Es ist quantisiert, also mit etwa vier Bit je Zahl gespeichert. Darum passt es in rund zwei Gigabyte. Wer Bilder, Sprache oder Maschinendaten direkt am Entstehungsort auswertet, spart Netzwerk und Wartezeit. Und sensible Daten bleiben vor Ort. Das ist die Idee hinter Edge-Computing. Sieh auf der Seite live, was er gerade tut.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ein Computer im Kartenformat",
+        "startOffset": 0,
+        "endOffset": 19,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Gemeinsamer Speicher",
+        "startOffset": 18,
+        "endOffset": 33,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=18"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Anzeigen",
+        "startOffset": 32,
+        "endOffset": 51,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=32"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Modell",
+        "startOffset": 50,
+        "endOffset": 65,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=50"
+       },
+       {
+        "@type": "Clip",
+        "name": "Warum Edge",
+        "startOffset": 64,
+        "endOffset": 83,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=64"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -17200,6 +18254,11 @@
        "Nach außen braucht das Labor nur 8443. Ollama soll nur lokal hören (prüfen mit ss -tlnp), am Referenzgerät hört es aktuell auf allen Schnittstellen.",
        "Daten bleiben auf dem Jetson, im Journal stehen Adresse, Pfad und Status. Die Aufbewahrung legt der Betreiber fest."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/betrieb-sicherheit-labor#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17224,6 +18283,63 @@
         "item": "__BASIS__/betrieb-sicherheit"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/betrieb-sicherheit-labor#video",
+      "name": "Betrieb und Sicherheit",
+      "description": "So ist das Referenzgerät eingestellt. Kapitel: Nur ein Gerät getestet, Ports, Datenort und Logs, Schutz der App, Updates.",
+      "thumbnailUrl": "__BASIS__/static/videos/betrieb-sicherheit-labor.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M18S",
+      "contentUrl": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Alles auf dieser Seite beschreibt ein einziges Gerät und den Code im Repo. Prüfe jede Angabe auf deinem eigenen Gerät nach, statt sie zu übernehmen. Nach außen braucht das Labor nur einen Port. Leite ihn nicht im Router ins Internet weiter. Ollama soll nur lokal hören. Prüfe das mit ss -tlnp. Am Referenzgerät tut es das noch nicht. Alles liegt auf dem Jetson, die Modelle auf der SSD. Sitzungen leben im Arbeitsspeicher, es gibt keine Datenbank. Im Zugriffsprotokoll stehen Adresse, Methode, Pfad und Status. Eingabetexte stehen nicht darin. Eine feste Frist für die Aufbewahrung ist nicht eingestellt. Das Journal liegt am Referenzgerät im Arbeitsspeicher. Die App schützt sich an mehreren Stellen, zum Beispiel mit einer Herkunftsprüfung und einer Erlaubnisliste für Hostnamen. Für den Firmenbetrieb ergänzt du Zugriffsbeschränkung im Netz oder einen Proxy mit Anmeldung. Es gibt keine Nutzerverwaltung. Ein Neustart beendet laufende Chats und Verbindungen. Prüfe danach mit dem Check-Skript, ob alles läuft.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Nur ein Gerät getestet",
+        "startOffset": 0,
+        "endOffset": 12,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Ports",
+        "startOffset": 11,
+        "endOffset": 28,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=11"
+       },
+       {
+        "@type": "Clip",
+        "name": "Datenort und Logs",
+        "startOffset": 27,
+        "endOffset": 52,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=27"
+       },
+       {
+        "@type": "Clip",
+        "name": "Schutz der App",
+        "startOffset": 51,
+        "endOffset": 69,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=51"
+       },
+       {
+        "@type": "Clip",
+        "name": "Updates",
+        "startOffset": 68,
+        "endOffset": 78,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=68"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -17321,6 +18437,11 @@
         "name": "Lokaler Speicher"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/ist-das-sicher#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17345,6 +18466,63 @@
         "item": "__BASIS__/sicherheit-einfach"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/ist-das-sicher#video",
+      "name": "Ist das sicher?",
+      "description": "Was das Labor speichert und was du nirgends eintippst. Kapitel: Die kurze Antwort, Kamera und Mikrofon, Was du eintippst, Kein Echtdaten-Labor, Was bleibt im Browser.",
+      "thumbnailUrl": "__BASIS__/static/videos/ist-das-sicher.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M16S",
+      "contentUrl": "__BASIS__/static/videos/ist-das-sicher.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das KI-Labor ist ein Lernangebot. Du brauchst kein Konto, bezahlst nichts und siehst keine Werbung. Was du aufnimmst oder eintippst, wird auf dem Rechner dahinter nicht dauerhaft abgelegt. Kamera und Mikrofon schalten sich nie von allein ein. Erst musst du ausdrücklich zustimmen, dann fragt noch dein Browser. Bilder und Aufnahmen werden nicht gespeichert. Beides ist ab 16 Jahren gedacht. Texte, die du im Chat oder in der RAG-Werkstatt eintippst, werden auf dem kleinen Rechner hinter der Seite verarbeitet. Sitzungen verfallen nach 30 Minuten Ruhe. Ein KI-Dienst in der Cloud ist nicht beteiligt. Echte Kundendaten, Personaldaten und Gesundheitsdaten gehören nicht ins Labor. Es ist ein Lernangebot ohne Vertrag zur Auftragsverarbeitung. Nimm erfundene Beispiele. Wer eine Schweigepflicht hat, gibt keine Mandantendaten ein. Auf deinem Gerät legt die Seite ein Cookie und ein paar kleine Merkzettel ab, damit sie sich deine Einstellungen merkt. Du kannst alles jederzeit in den Browser-Einstellungen unter Websitedaten selbst löschen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Die kurze Antwort",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/ist-das-sicher.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Kamera und Mikrofon",
+        "startOffset": 13,
+        "endOffset": 29,
+        "url": "__BASIS__/static/videos/ist-das-sicher.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Was du eintippst",
+        "startOffset": 28,
+        "endOffset": 44,
+        "url": "__BASIS__/static/videos/ist-das-sicher.mp4#t=28"
+       },
+       {
+        "@type": "Clip",
+        "name": "Kein Echtdaten-Labor",
+        "startOffset": 43,
+        "endOffset": 61,
+        "url": "__BASIS__/static/videos/ist-das-sicher.mp4#t=43"
+       },
+       {
+        "@type": "Clip",
+        "name": "Was bleibt im Browser",
+        "startOffset": 61,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/ist-das-sicher.mp4#t=61"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -17568,6 +18746,11 @@
        "Der Weg: JetPack 6, Vorab-Check, Ollama 0.12.3 mit zwei Modellen, zwei Skripte, Browser. Mit sudo laufen nur Ollama und der Leistungsmodus.",
        "Die meisten Fehler sind Speicherfragen. Die Anleitung im Repo hat eine Tabelle dafür."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/selbst-bauen-jetson#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17592,6 +18775,63 @@
         "item": "__BASIS__/selbst-bauen"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/selbst-bauen-jetson#video",
+      "name": "Selbst auf einem Jetson aufbauen",
+      "description": "Vom leeren Gerät zum laufenden Labor. Kapitel: Das Ziel, Das brauchst du, Sechs Schritte, Wenn etwas nicht klappt, Heimnetz oder öffentlich.",
+      "thumbnailUrl": "__BASIS__/static/videos/selbst-bauen-jetson.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M18S",
+      "contentUrl": "__BASIS__/static/videos/selbst-bauen-jetson.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das Labor ist frei verfügbar. So bringst du es auf deinen eigenen Jetson Orin Nano. Aufgebaut ist es bisher nur auf einem einzigen Gerät. Ein Nachbau durch Dritte steht noch aus. Du brauchst einen Jetson Orin Nano mit 8 Gigabyte, eine SSD und einen zweiten Rechner. Kamera und Mikrofon kommen aus dem Browser deines Rechners, nicht vom Jetson. Programmieren musst du nicht. Zuerst kommt das Betriebssystem JetPack 6 auf das Gerät. Dann prüfst du den Leistungsmodus und lässt den Vorab-Check laufen. Er liest nur und ändert nichts. Danach installierst du Ollama und lädst die Modelle. Zwei Skripte richten das Labor und den Autostart ein. Die meisten Fehler sind Speicherfragen. CPU und GPU teilen sich denselben Speicher. Lass zuerst den Check laufen, dann schau in die Fehlersuche der Anleitung. Erst Platz schaffen, dann weitersuchen. Standardmäßig ist das Labor nur in deinem Heimnetz erreichbar. Das ist der einfache Weg. Leite den Port nicht im Router ins Internet weiter. Öffentlich zu betreiben ist ein eigenes Projekt.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Das Ziel",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/selbst-bauen-jetson.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das brauchst du",
+        "startOffset": 13,
+        "endOffset": 29,
+        "url": "__BASIS__/static/videos/selbst-bauen-jetson.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Sechs Schritte",
+        "startOffset": 28,
+        "endOffset": 48,
+        "url": "__BASIS__/static/videos/selbst-bauen-jetson.mp4#t=28"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wenn etwas nicht klappt",
+        "startOffset": 47,
+        "endOffset": 64,
+        "url": "__BASIS__/static/videos/selbst-bauen-jetson.mp4#t=47"
+       },
+       {
+        "@type": "Clip",
+        "name": "Heimnetz oder öffentlich",
+        "startOffset": 63,
+        "endOffset": 78,
+        "url": "__BASIS__/static/videos/selbst-bauen-jetson.mp4#t=63"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -17711,6 +18951,11 @@
       "breadcrumb": {
        "@id": "__BASIS__/lizenzen#breadcrumb"
       },
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/lizenzen#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17735,6 +18980,56 @@
         "item": "__BASIS__/lizenzen"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/lizenzen#video",
+      "name": "Lizenzen und Quellen",
+      "description": "Was im Labor von anderen stammt. Kapitel: Was eine Lizenz ist, Built with Llama, KI-Inhalte erkennen, Stimmen, Videos, Fotos.",
+      "thumbnailUrl": "__BASIS__/static/videos/lizenzen.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M18S",
+      "contentUrl": "__BASIS__/static/videos/lizenzen.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das Labor nutzt fremde Modelle, Programme, Stimmen und Fotos. Eine Lizenz ist die Erlaubnis der Urheber, ihr Werk zu nutzen. Oft verlangt sie wenig: den Namen nennen, den Lizenztext mitgeben oder einen Satz anzeigen. Diese Seite ist ein Überblick, keine Rechtsberatung. Das Sprachmodell ist Llama 3.2 von Meta. Die Lizenz verlangt den gut sichtbaren Hinweis Built with Llama und eine Kopie der Lizenz. Den Hinweis findest du in der Fußzeile. Die Lizenz erlaubt den Einsatz hier ausdrücklich. Die europäische KI-Verordnung verlangt, dass Menschen erkennen, wann ein Text, ein Bild oder eine Stimme von einer KI stammt. Antworten im Chat tragen einen Hinweis, Stimmen sind markiert, und auch die Erklärvideos sind gekennzeichnet. Die Stimme Thorsten stammt aus freien Aufnahmen. Die Sprecherstimme der Erklärvideos ist KI-erzeugt, Bilder und Musik entstehen aus Programmcode. Die Beispielfotos sind gemeinfrei oder frei lizenziert und tragen keine versteckten Angaben wie den Aufnahmeort. Verbindlich ist immer der Lizenztext an der Quelle.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Was eine Lizenz ist",
+        "startOffset": 0,
+        "endOffset": 21,
+        "url": "__BASIS__/static/videos/lizenzen.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Built with Llama",
+        "startOffset": 21,
+        "endOffset": 39,
+        "url": "__BASIS__/static/videos/lizenzen.mp4#t=21"
+       },
+       {
+        "@type": "Clip",
+        "name": "KI-Inhalte erkennen",
+        "startOffset": 38,
+        "endOffset": 56,
+        "url": "__BASIS__/static/videos/lizenzen.mp4#t=38"
+       },
+       {
+        "@type": "Clip",
+        "name": "Stimmen, Videos, Fotos",
+        "startOffset": 55,
+        "endOffset": 79,
+        "url": "__BASIS__/static/videos/lizenzen.mp4#t=55"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -17820,6 +19115,11 @@
        "Auf dem Jetson arbeiten die App (Port 8443), Ollama (Sprachmodell und Einbettung), Whisper (Sprache zu Text) und Piper (Text zu Sprache).",
        "Sitzungen liegen im Arbeitsspeicher, es gibt keine Datenbank, Aufnahmen und Kamerabilder werden nicht gespeichert."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/labor-architektur#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17844,6 +19144,63 @@
         "item": "__BASIS__/architektur"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/labor-architektur#video",
+      "name": "Wie das Labor aufgebaut ist",
+      "description": "Vom Browser zum Sprachmodell. Kapitel: Der Weg einer Anfrage, Im Heimnetz, Die Bausteine, Wohin die Daten gehen, Wo du weiterliest.",
+      "thumbnailUrl": "__BASIS__/static/videos/labor-architektur.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M20S",
+      "contentUrl": "__BASIS__/static/videos/labor-architektur.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Eine Anfrage nimmt im öffentlichen Betrieb zwei Vermittler. Einen Proxy-Server mit nginx und den Tunneldienst von Cloudflare. Der Tunnel endet am Jetson. Der Jetson öffnet dafür keinen Port im Router, der Tunnel verbindet nur ausgehend. Vermittler im öffentlichen Betrieb sind also ein Proxy-Server und Cloudflare. Im Heimnetz entfallen die Vermittler. Dann spricht dein Browser direkt mit dem Jetson. Auf dem Jetson nimmt die App alles entgegen. Ollama rechnet Sprachmodell und Einbettung. Whisper hört, Piper spricht. Jeder Baustein hat genau eine Aufgabe. Die Kamera geht über eine WebSocket-Verbindung zur App. Chat und Dokumentenfragen gehen zu Ollama, Aufnahmen zu Whisper, Texte zu Piper. Sitzungen liegen im Arbeitsspeicher und verfallen nach 30 Minuten. Es gibt keine Datenbank. Die Modelle liegen auf der SSD. Aufnahmen und Kamerabilder werden nicht gespeichert. Welche Ports lauschen und was geloggt wird, steht auf der Seite Betrieb und Sicherheit. Die Schritte zum Nachbau stehen auf Selbst aufbauen, die Messwerte auf der Hardware-Seite.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Der Weg einer Anfrage",
+        "startOffset": 0,
+        "endOffset": 24,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Im Heimnetz",
+        "startOffset": 23,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=23"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Bausteine",
+        "startOffset": 30,
+        "endOffset": 47,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=30"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wohin die Daten gehen",
+        "startOffset": 46,
+        "endOffset": 67,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=46"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wo du weiterliest",
+        "startOffset": 66,
+        "endOffset": 80,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=66"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -17967,6 +19324,11 @@
         "name": "Künstliche Intelligenz"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-start#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17991,6 +19353,63 @@
         "item": "__BASIS__/schule-start"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-start#video",
+      "name": "KI im Unterricht",
+      "description": "Einstieg für Klassen und Lehrkräfte. Kapitel: Was das Labor ist, Drei Stunden, Der Klassenlink, Wie viele Geräte gehen, Daten und Kamera.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-start.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M20S",
+      "contentUrl": "__BASIS__/static/videos/schule-start.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das KI-Labor ist kostenlos und braucht kein Konto. Ihre Klasse probiert aus, wie künstliche Intelligenz funktioniert. Es ist ein Lernprojekt. Es zeigt, wie KI arbeitet, und ist kein Werkzeug für Hausaufgaben. Alles läuft auf einem einzigen kleinen Rechner, ohne externe KI-Dienste. Es gibt drei Stunden zu je 45 Minuten für Klasse 8. Jede hat Einstieg, Erarbeitung, Sicherung und Reflexion. Dazu kommen sieben Medien-Einheiten. Mit dem Klassenlink öffnet das Labor im Schulweg und speichert nichts. Geben Sie ihn an der Tafel, über die Lernplattform oder als QR-Code weiter. Arbeiten Sie in Vierergruppen mit einem Gerät je Gruppe. Der kleine Rechner beantwortet nur wenige Sprachmodell-Anfragen gleichzeitig. Weitere warten, dann erscheint ein Hinweis mit der Platznummer. Planen Sie höchstens sieben Geräte gleichzeitig ein und lassen Sie die Gruppen versetzt starten. Es gibt kein Konto, keine Namensabfrage und keine dauerhafte Speicherung der Eingaben. Kamera, Mikrofon und Gesichtserkennung bleiben im Unterricht aus. Die Aufgaben brauchen sie nicht.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Was das Labor ist",
+        "startOffset": 0,
+        "endOffset": 22,
+        "url": "__BASIS__/static/videos/schule-start.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Drei Stunden",
+        "startOffset": 21,
+        "endOffset": 35,
+        "url": "__BASIS__/static/videos/schule-start.mp4#t=21"
+       },
+       {
+        "@type": "Clip",
+        "name": "Der Klassenlink",
+        "startOffset": 34,
+        "endOffset": 50,
+        "url": "__BASIS__/static/videos/schule-start.mp4#t=34"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wie viele Geräte gehen",
+        "startOffset": 49,
+        "endOffset": 66,
+        "url": "__BASIS__/static/videos/schule-start.mp4#t=49"
+       },
+       {
+        "@type": "Clip",
+        "name": "Daten und Kamera",
+        "startOffset": 65,
+        "endOffset": 81,
+        "url": "__BASIS__/static/videos/schule-start.mp4#t=65"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -18076,6 +19495,11 @@
        "Mit den Beispielen ändert sich die Entscheidung. Wenige oder schiefe Beispiele führen zu falschen Entscheidungen.",
        "Ein Sprachmodell rät, was fehlt. Ein genauer Prompt lässt weniger Raum zum Raten."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-stunde-1#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18100,6 +19524,56 @@
         "item": "__BASIS__/schule-stunde-1"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-stunde-1#video",
+      "name": "KI 1: Was ist KI?",
+      "description": "So läuft die Stunde. Kapitel: Einstieg, Zwei Stationen, Das Tafelbild, Reflexion.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-stunde-1.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M18S",
+      "contentUrl": "__BASIS__/static/videos/schule-stunde-1.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Fünf Minuten Einstieg: Die Klasse sortiert Beispiele in drei Spalten: erkennen, lernen, entscheiden. Fragen Sie: Woher weiß das Programm, was es tun soll? Das Wort programmiert greifen Sie in der Sicherung wieder auf. In 20 Minuten arbeiten die Gruppen an zwei Stationen: dem Punkte-Labor und der Prompt-Werkstatt. Die Werkstatt braucht das Sprachmodell. Lassen Sie die Gruppen darum versetzt starten. Die Stichpunkte der Gruppen sammeln Sie für die Sicherung. In der Sicherung ordnen die Gruppen ihre Notizen einem Kreis zu: Beispiele sammeln, Muster nutzen, Entscheidung. Hat jemand dem Labor die Regel links ist blau gesagt? Nein. Das Programm hat sie aus Beispielen gefunden. Zehn Minuten Reflexion mit drei Fragen. Wo hat KI schon über dich entschieden? Was passiert, wenn alle Beispiele aus einer Ecke kommen? Der Merksatz: Ein Modell lernt Muster aus Beispielen. Wer die Beispiele auswählt, bestimmt, was es lernt. Für schnelle und für unsichere Gruppen gibt es leichtere und schwerere Wege, dazu zu jeder Aufgabe zwei gestufte Tipps.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Einstieg",
+        "startOffset": 0,
+        "endOffset": 18,
+        "url": "__BASIS__/static/videos/schule-stunde-1.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zwei Stationen",
+        "startOffset": 17,
+        "endOffset": 34,
+        "url": "__BASIS__/static/videos/schule-stunde-1.mp4#t=17"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Tafelbild",
+        "startOffset": 34,
+        "endOffset": 51,
+        "url": "__BASIS__/static/videos/schule-stunde-1.mp4#t=34"
+       },
+       {
+        "@type": "Clip",
+        "name": "Reflexion",
+        "startOffset": 50,
+        "endOffset": 78,
+        "url": "__BASIS__/static/videos/schule-stunde-1.mp4#t=50"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -18233,6 +19707,11 @@
         "name": "Überanpassung"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-stunde-2#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18257,6 +19736,56 @@
         "item": "__BASIS__/schule-stunde-2"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-stunde-2#video",
+      "name": "KI 2: Wie lernt ein Computer?",
+      "description": "So läuft die Stunde. Kapitel: Einstieg, Zwei Stationen, Das Tafelbild, Reflexion.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-stunde-2.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M17S",
+      "contentUrl": "__BASIS__/static/videos/schule-stunde-2.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Kleine Kinder lernen durch Zeigen: Das ist ein Hund. Ein Computer bekommt viele Beispiele mit Etikett und stellt sich selbst ein. Schreiben Sie an die Tafel: Daten, Training, Fehler. Die Stunde baut auf KI 1 auf. Die Gruppen arbeiten im Punkte-Labor und im Netz-Spielplatz. Beide Labore rechnen im Browser, die Gruppen können gleichzeitig arbeiten. Sie sehen: Falsche Beispiele schaden bei kleinem k stark. Und schwierige Muster brauchen Zwischenschichten. In der Sicherung heißt Fehler messen im Netz Verlust. Nachjustieren verändert die Gewichte der Verbindungen. Verbinden Sie mit Stunde 1: Die Beispiele sind die Daten. Mit schlechten Beispielen lernt auch das beste Netz Falsches. Das Arbeitsblatt hat drei Aufgaben zu Daten, Netz und Lernrate. Drei Fragen für zehn Minuten. Woran merkst du, dass Trainingsdaten schief sind? Ein Netz stimmt zu 95 Prozent: Reicht dir das bei deiner Gesundheit? Und bei der Auswahl eines Videos? Wer ist verantwortlich, wenn ein Modell wegen schiefer Beispiele falsch entscheidet?",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Einstieg",
+        "startOffset": 0,
+        "endOffset": 18,
+        "url": "__BASIS__/static/videos/schule-stunde-2.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zwei Stationen",
+        "startOffset": 17,
+        "endOffset": 36,
+        "url": "__BASIS__/static/videos/schule-stunde-2.mp4#t=17"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Tafelbild",
+        "startOffset": 35,
+        "endOffset": 58,
+        "url": "__BASIS__/static/videos/schule-stunde-2.mp4#t=35"
+       },
+       {
+        "@type": "Clip",
+        "name": "Reflexion",
+        "startOffset": 57,
+        "endOffset": 78,
+        "url": "__BASIS__/static/videos/schule-stunde-2.mp4#t=57"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -18385,6 +19914,11 @@
         "name": "Deepfake"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-stunde-3#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18409,6 +19943,56 @@
         "item": "__BASIS__/schule-stunde-3"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-stunde-3#video",
+      "name": "KI 3: Echt oder erfunden?",
+      "description": "So läuft die Stunde. Kapitel: Einstieg, Drei Schritte, Was die Klasse sieht, Reflexion.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-stunde-3.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M12S",
+      "contentUrl": "__BASIS__/static/videos/schule-stunde-3.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Schreiben Sie zwei gleich gebaute Sätze an die Tafel, einer stimmt, einer ist erfunden. Die Klasse stimmt ab und begründet. Sie merkt: Am Klang erkennt man es nicht. Die Stunde baut auf KI 2 auf. In 20 Minuten gibt es drei Schritte: eine erfundene Frage im Chat, das Risiko-Spiel und das Prüfen einer Antwort. Der Chat braucht das Sprachmodell. Die Gruppen fragen deshalb zeitlich versetzt. Zu jeder Aufgabe gibt es zwei gestufte Tipps. Erfindet das Modell Autor und Jahr, ist das eine Halluzination. Sagt es kenne ich nicht, hat es richtig reagiert. Beides lehrt etwas. Prüfen heißt: Quelle nennen, zweite Quelle suchen, Datum ansehen. Zum Schluss geht es um den Alltag. Wann hast du etwas geglaubt, ohne es zu prüfen? Was ist fair bei Hausaufgaben? Was tippst du nie in einen Chat? Der Merksatz: Je wichtiger die Antwort, desto genauer prüfst du sie. Das Modell zu fragen, ob es stimmt, ersetzt keine Prüfung.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Einstieg",
+        "startOffset": 0,
+        "endOffset": 17,
+        "url": "__BASIS__/static/videos/schule-stunde-3.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Drei Schritte",
+        "startOffset": 16,
+        "endOffset": 35,
+        "url": "__BASIS__/static/videos/schule-stunde-3.mp4#t=16"
+       },
+       {
+        "@type": "Clip",
+        "name": "Was die Klasse sieht",
+        "startOffset": 34,
+        "endOffset": 52,
+        "url": "__BASIS__/static/videos/schule-stunde-3.mp4#t=34"
+       },
+       {
+        "@type": "Clip",
+        "name": "Reflexion",
+        "startOffset": 51,
+        "endOffset": 73,
+        "url": "__BASIS__/static/videos/schule-stunde-3.mp4#t=51"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -18577,6 +20161,11 @@
         "name": "Halluzination"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-lehrkraefte#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18601,6 +20190,63 @@
         "item": "__BASIS__/schule-lehrkraefte"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-lehrkraefte#video",
+      "name": "Handreichung für Lehrkräfte",
+      "description": "So sind die KI-Einheiten gebaut. Kapitel: Zehn Einheiten, Das Arbeitsblatt, Einzel- oder Doppelstunde, Vorbereitung in zehn Minuten, Grenzen und Kamera.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-lehrkraefte.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M25S",
+      "contentUrl": "__BASIS__/static/videos/schule-lehrkraefte.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das Labor bietet drei KI-Stunden und sieben Medien-Einheiten für Klasse 8. Jede läuft nach demselben Schema: Einstieg, Erarbeitung, Sicherung, Reflexion. Am Ende kann die Klasse verstehen, anwenden, erstellen und bewerten, und das ganz ohne Kamera. Das Arbeitsblatt hat vier Seiten und ist schwarzweiß druckbar. Zuerst kommen Ziele und Aufgaben, danach Quiz und Nachdenken. Jede Aufgabe beginnt mit einem Operator wie Beschreibe. Das Kürzel zeigt den Anforderungsbereich. Die Aufgaben sind gestaffelt: nennen und beschreiben, erklären und vergleichen, beurteilen. Dasselbe Material, zwei Pläne. In der Einzelstunde bleiben Quiz und Nachdenken als Hausaufgabe. Das Lösungsblatt enthält beide Pläne mit allen Schritten. Testen Sie den Klassenlink und probieren Sie die Labore der Stunde aus. Bilden Sie Vierergruppen, ein Gerät je Gruppe, und kopieren Sie das Arbeitsblatt. Kamera und Mikrofon schalten sich nie von allein ein. Sie können beides für die Seite sperren. Der Lehrplanbezug ist ein Vorschlag, keine amtliche Zuordnung. Bewerten Sie die Begründung der Klasse, nicht den Wortlaut.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Zehn Einheiten",
+        "startOffset": 0,
+        "endOffset": 21,
+        "url": "__BASIS__/static/videos/schule-lehrkraefte.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Arbeitsblatt",
+        "startOffset": 20,
+        "endOffset": 45,
+        "url": "__BASIS__/static/videos/schule-lehrkraefte.mp4#t=20"
+       },
+       {
+        "@type": "Clip",
+        "name": "Einzel- oder Doppelstunde",
+        "startOffset": 44,
+        "endOffset": 57,
+        "url": "__BASIS__/static/videos/schule-lehrkraefte.mp4#t=44"
+       },
+       {
+        "@type": "Clip",
+        "name": "Vorbereitung in zehn Minuten",
+        "startOffset": 57,
+        "endOffset": 69,
+        "url": "__BASIS__/static/videos/schule-lehrkraefte.mp4#t=57"
+       },
+       {
+        "@type": "Clip",
+        "name": "Grenzen und Kamera",
+        "startOffset": 68,
+        "endOffset": 85,
+        "url": "__BASIS__/static/videos/schule-lehrkraefte.mp4#t=68"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -18686,6 +20332,11 @@
        "Verantwortlicher ist Daniel Alisch. Impressum und Datenschutzerklärung sind verlinkt. Stand: 22.11.2026.",
        "Kamera und Mikrofon sind im Unterricht nicht vorgesehen. Die Schule entscheidet über den Einsatz und klärt die Rechtsgrundlage."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-schulleitung#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18710,6 +20361,56 @@
         "item": "__BASIS__/schule-schulleitung"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-schulleitung#video",
+      "name": "Information für die Schulleitung",
+      "description": "Was Ihre Schule entscheidet. Kapitel: Das Angebot, Welche Daten, Wer verantwortlich ist, Das entscheidet die Schule.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-schulleitung.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M20S",
+      "contentUrl": "__BASIS__/static/videos/schule-schulleitung.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das KI-Labor ist ein kostenloses Lernprojekt: drei Unterrichtsstunden zu je 45 Minuten für Klasse 8. Es braucht weder Kamera noch Mikrofon, kein Konto und keine Namen. Diese Seite ist kein Rechtsrat. Verbindlich sind Impressum und Datenschutzerklärung. Wie bei jeder Webseite sieht der Server Verbindungsdaten wie Internetadresse und Uhrzeit. Es gibt keine Profile und keine Werbung. Einzelheiten stehen in der Datenschutzerklärung des Betreibers. Alle Berechnungen laufen auf einem kleinen Rechner des Betreibers, ohne externe KI-Dienste. Verantwortlich ist der Betreiber des Labors. Impressum und Datenschutzerklärung sind in jeder Fußzeile verlinkt. Das Angebot ist kostenlos, ohne Vertrag und ohne Zusage zur Verfügbarkeit. Ob und wie das Labor im Unterricht läuft, entscheidet Ihre Schule. Dazu gehört die Rechtsgrundlage nach Datenschutz-Grundverordnung und Landesvorgaben. Klären Sie sie im Zweifel mit Ihrer Datenschutzbeauftragten. Dieses Video ist kein Rechtsrat. Sollen die Eltern vorab informiert werden? Dafür liegt eine Kurzinfo vor. Und wie dokumentieren Sie die Nutzung?",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Das Angebot",
+        "startOffset": 0,
+        "endOffset": 21,
+        "url": "__BASIS__/static/videos/schule-schulleitung.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Welche Daten",
+        "startOffset": 20,
+        "endOffset": 41,
+        "url": "__BASIS__/static/videos/schule-schulleitung.mp4#t=20"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wer verantwortlich ist",
+        "startOffset": 40,
+        "endOffset": 55,
+        "url": "__BASIS__/static/videos/schule-schulleitung.mp4#t=40"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das entscheidet die Schule",
+        "startOffset": 54,
+        "endOffset": 80,
+        "url": "__BASIS__/static/videos/schule-schulleitung.mp4#t=54"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -18795,6 +20496,11 @@
        "Im Unterricht werden keine Kamera, kein Mikrofon und keine Gesichtserkennung benutzt.",
        "Eingaben werden nicht dauerhaft gespeichert. Details stehen in der Datenschutzerklärung des Betreibers, Stand 22.11.2026."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-eltern#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18819,6 +20525,56 @@
         "item": "__BASIS__/schule-eltern"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-eltern#video",
+      "name": "Information für Eltern",
+      "description": "Das KI-Labor im Unterricht. Kapitel: Worum es geht, Was Ihr Kind tut, Daten, Kamera, Mikrofon, Fragen.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-eltern.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M13S",
+      "contentUrl": "__BASIS__/static/videos/schule-eltern.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Ihre Klasse arbeitet im Unterricht mit dem KI-Labor. Das ist ein kostenloses Lernangebot. Ihr Kind lernt, wie künstliche Intelligenz funktioniert. Für zu Hause gibt es eine eigene Seite. Ihr Kind setzt Punkte, lässt ein kleines Netz lernen und stellt Fragen an ein Sprachmodell. Vor allem lernt es, dass KI Fehler macht und erfindet, und prüft Antworten, statt ihnen blind zu glauben. Die Klasse arbeitet in Vierergruppen an einem Gerät. Im Chat gilt der Hinweis: Unter 16 bitte gemeinsam mit einer erwachsenen Person. Im Unterricht ist das die Lehrkraft. Es gibt kein Konto, keine Namensabfrage und keine dauerhafte Speicherung der Eingaben. Im Unterricht werden weder Kamera noch Mikrofon noch Gesichtserkennung benutzt. Technisch nötig sind ein kleines Sitzungs-Cookie und die üblichen Verbindungsdaten des Servers. Ob und wie das Labor eingesetzt wird, entscheidet die Schule. Bei Fragen hilft die Lehrkraft. Fragen zum Labor beantwortet der Betreiber. Seine Kontaktdaten stehen im Impressum.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Worum es geht",
+        "startOffset": 0,
+        "endOffset": 15,
+        "url": "__BASIS__/static/videos/schule-eltern.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Was Ihr Kind tut",
+        "startOffset": 14,
+        "endOffset": 41,
+        "url": "__BASIS__/static/videos/schule-eltern.mp4#t=14"
+       },
+       {
+        "@type": "Clip",
+        "name": "Daten, Kamera, Mikrofon",
+        "startOffset": 40,
+        "endOffset": 59,
+        "url": "__BASIS__/static/videos/schule-eltern.mp4#t=40"
+       },
+       {
+        "@type": "Clip",
+        "name": "Fragen",
+        "startOffset": 58,
+        "endOffset": 74,
+        "url": "__BASIS__/static/videos/schule-eltern.mp4#t=58"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -20291,6 +22047,11 @@
        "Ein Feed rät, was dich festhält, nicht, was gut für dich ist.",
        "Du kannst Empfehlungen lenken: Nicht interessiert wählen, Themen filtern, Verlauf zurücksetzen."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/ki-im-schueleralltag#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -20315,6 +22076,63 @@
         "item": "__BASIS__/medien-stunde-7"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/ki-im-schueleralltag#video",
+      "name": "KI in deinem Alltag",
+      "description": "Wo sie überall steckt. Kapitel: Eine Liste, die du kennst, Wie ein Feed entscheidet, Musik und Kamera, Du lenkst mit, Dein Feed ist kein Schicksal.",
+      "thumbnailUrl": "__BASIS__/static/videos/ki-im-schueleralltag.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M12S",
+      "contentUrl": "__BASIS__/static/videos/ki-im-schueleralltag.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Feed, Playlist, Filter, Übersetzer: KI ist schon da, auch wenn niemand KI draufschreibt. Meist ist es kein Roboter, sondern ein Programm, das aus Daten Muster gelernt hat. Ein Feed zählt, was du ansiehst, likest, teilst und kommentierst. Daraus schätzt ein Modell, was dich als Nächstes interessieren könnte. Es rät, was dich festhält, nicht, was gut für dich ist. Bei der Playlist vergleicht ein Dienst, was du hörst, mit dem, was andere mit ähnlichem Geschmack hören. Ein Kamerafilter muss erst finden, wo im Bild dein Gesicht ist und wo Augen und Mund sitzen. Das passiert viele Male pro Sekunde. Du kannst dem Feed beibringen, was du nicht sehen willst. Meist gibt es dafür einen Knopf wie Nicht interessiert. Auch den Verlauf kannst du in den Einstellungen zurücksetzen. Nicht alles, was schlau wirkt, ist KI. Manche Spielgegner folgen festen Regeln. Und dein Feed ist kein Schicksal. Du kannst ihn beeinflussen, durch dein Verhalten und durch Einstellungen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Eine Liste, die du kennst",
+        "startOffset": 0,
+        "endOffset": 16,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wie ein Feed entscheidet",
+        "startOffset": 15,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=15"
+       },
+       {
+        "@type": "Clip",
+        "name": "Musik und Kamera",
+        "startOffset": 29,
+        "endOffset": 46,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Du lenkst mit",
+        "startOffset": 45,
+        "endOffset": 58,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=45"
+       },
+       {
+        "@type": "Clip",
+        "name": "Dein Feed ist kein Schicksal",
+        "startOffset": 57,
+        "endOffset": 73,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=57"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -20431,6 +22249,11 @@
        "Sichere Erkennung von KI-Bildern gibt es nicht. Darum üben die Kinder das Prüfen.",
        "Kein Rechtsrat: Die Schule entscheidet über den Einsatz, die Datenschutzerklärung des Betreibers ist verbindlich."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/elternabend#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -20455,6 +22278,56 @@
         "item": "__BASIS__/elternabend"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/elternabend#video",
+      "name": "Elternabend",
+      "description": "Info-Blatt und Gesprächsleitfaden. Kapitel: Drei Bausteine, Das Info-Blatt, Zehn Minuten, Fragen und Antworten.",
+      "thumbnailUrl": "__BASIS__/static/videos/elternabend.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M12S",
+      "contentUrl": "__BASIS__/static/videos/elternabend.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Für den Elternabend gibt es drei Bausteine: ein Info-Blatt zum Austeilen, einen Gesprächsleitfaden und Antworten auf typische Elternfragen. Das Material nennt nur, was die Seiten des Labors belegen. Das Info-Blatt passt auf eine Seite. Es sagt, worum es geht, was das Kind tut, welche Daten anfallen und was zu Hause hilft. Es verspricht nicht mehr, als die Seiten des Labors belegen. Die Kinder lernen in sieben Einheiten, KI zu erkennen, Quellen zu prüfen und KI fair zu nutzen. Der Leitfaden dauert zehn Minuten: Begrüßung, ein Beispiel, Datenfragen, Fragen, Abschluss. Zeigen Sie zwei Bildkarten und lassen Sie die Eltern raten. Sie merken: Sichere Erkennung von KI-Bildern gibt es nicht. Die Eltern üben so selbst, was die Kinder üben: das Prüfen. Acht typische Elternfragen haben eine Kurzantwort aus den Seiten des Labors. Sagen Sie klar: Die Schule entscheidet über den Einsatz, verbindlich ist die Datenschutzerklärung des Betreibers.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Drei Bausteine",
+        "startOffset": 0,
+        "endOffset": 16,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Info-Blatt",
+        "startOffset": 15,
+        "endOffset": 37,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=15"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zehn Minuten",
+        "startOffset": 36,
+        "endOffset": 58,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=36"
+       },
+       {
+        "@type": "Clip",
+        "name": "Fragen und Antworten",
+        "startOffset": 57,
+        "endOffset": 73,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=57"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -20820,6 +22693,11 @@
        "Die Zuordnung ist ein Vorschlag, kein Lehrplan, und für kein Bundesland geprüft.",
        "Die zehn Einheiten (drei KI-Stunden, sieben Medien-Einheiten) liefern Arbeitsblatt, Lösungen und Plan für Einzel- und Doppelstunde."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/schule-faecher#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -20844,6 +22722,63 @@
         "item": "__BASIS__/schule-faecher"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/schule-faecher#video",
+      "name": "Welche Fächer passen?",
+      "description": "Anknüpfungen für sechs Fächer. Kapitel: Ein Vorschlag, kein Lehrplan, Mathe und Informatik, Biologie, Deutsch, Ethik, Geschichte, Die zehn Einheiten.",
+      "thumbnailUrl": "__BASIS__/static/videos/schule-faecher.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M17S",
+      "contentUrl": "__BASIS__/static/videos/schule-faecher.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Die Seite sammelt Ideen, in welchen Fächern KI vorkommen kann. Sie ist ein Vorschlag, kein Lehrplan und für kein Bundesland geprüft. Was in Ihr Fach passt, entscheiden Sie. In Mathe messen die Schülerinnen und Schüler im Punkte-Labor Abstände und zählen Mehrheiten. Eine Fehlerrechnung zeigt, warum eine Quote von 99 Prozent nicht immer gut ist. In Informatik geht es um Daten, Training, Test und darum, wie ein Sprachmodell Text in Token zerlegt. In Biologie lässt sich Mustererkennung beim Sehen mit der bei Netzen vergleichen. Wichtig ist, mit der Klasse zu benennen, wo der Vergleich endet. In Deutsch prüft die Klasse Textqualität und übt das Zitieren. In Ethik geht es um Verzerrung und um das Dilemma bei Deepfakes. In Geschichte gelten dieselben Fragen wie bei historischen Quellen: Wer hat das wann und mit welchem Interesse veröffentlicht? Zehn Einheiten liefern Arbeitsblatt, Lösungen und je einen Plan für Einzel- und Doppelstunde. Wählen Sie, was zu Ihrem Fach passt, und probieren Sie es zuerst selbst aus.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ein Vorschlag, kein Lehrplan",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/schule-faecher.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Mathe und Informatik",
+        "startOffset": 13,
+        "endOffset": 35,
+        "url": "__BASIS__/static/videos/schule-faecher.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Biologie",
+        "startOffset": 34,
+        "endOffset": 46,
+        "url": "__BASIS__/static/videos/schule-faecher.mp4#t=34"
+       },
+       {
+        "@type": "Clip",
+        "name": "Deutsch, Ethik, Geschichte",
+        "startOffset": 45,
+        "endOffset": 63,
+        "url": "__BASIS__/static/videos/schule-faecher.mp4#t=45"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die zehn Einheiten",
+        "startOffset": 63,
+        "endOffset": 77,
+        "url": "__BASIS__/static/videos/schule-faecher.mp4#t=63"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -20930,6 +22865,11 @@
        "Alles liegt nur im Arbeitsspeicher und endet nach höchstens zwei Stunden oder sofort per Knopf.",
        "Das Löschprotokoll belegt die Löschung in der Anwendung. IP-Adressen in Zugriffsprotokollen bleiben außen vor und gehören in die Abstimmung mit der Schulleitung."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/klassenmodus#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -20954,6 +22894,63 @@
         "item": "__BASIS__/klassenmodus"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/klassenmodus#video",
+      "name": "Klassenmodus",
+      "description": "Gemeinsam abstimmen, ohne Namen. Kapitel: Eine Sitzung starten, Nur Auswahlwerte, Die Wand zeigt Summen, Nichts bleibt liegen, Für die Schulleitung.",
+      "thumbnailUrl": "__BASIS__/static/videos/klassenmodus.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M17S",
+      "contentUrl": "__BASIS__/static/videos/klassenmodus.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Sie starten eine Sitzung. Es erscheint ein Code mit acht Zeichen, den Sie an die Tafel schreiben. Die Klasse gibt den Code auf dem eigenen Gerät ein. Ohne Konto und ohne Namen. Die Klasse schickt nur Auswahlwerte, nie Text. Darum braucht der Klassenmodus keine Moderation. Die Aufgaben stammen aus den Lektionen dieses Labors. Sieben Arten von Aufgaben stehen zur Auswahl. Vor dem Ergebnis sehen alle nur, wie viele geantwortet haben. Erst nach Ihrem Knopfdruck erscheint die Verteilung. Kleine Felder bleiben verdeckt. Je kleiner die Gruppe, desto weniger Schutz bietet jede Zusammenfassung. Alles liegt nur im Arbeitsspeicher. Die Sitzung endet nach höchstens zwei Stunden oder sofort auf Knopfdruck. Ein Löschprotokoll belegt die Löschung. Es gilt für die Anwendung, nicht für Zugriffsprotokolle des Webservers. Der Klassenmodus ist für Klassen gedacht, nicht für Dreiergruppen. Für Schulleitung und Datenschutzbeauftragte gibt es die Einzelheiten und einen Muster-Satz für den Elternbrief. Das Löschprotokoll können Sie auf einer öffentlichen Prüfseite prüfen lassen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Eine Sitzung starten",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/klassenmodus.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Nur Auswahlwerte",
+        "startOffset": 13,
+        "endOffset": 28,
+        "url": "__BASIS__/static/videos/klassenmodus.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Wand zeigt Summen",
+        "startOffset": 28,
+        "endOffset": 44,
+        "url": "__BASIS__/static/videos/klassenmodus.mp4#t=28"
+       },
+       {
+        "@type": "Clip",
+        "name": "Nichts bleibt liegen",
+        "startOffset": 43,
+        "endOffset": 63,
+        "url": "__BASIS__/static/videos/klassenmodus.mp4#t=43"
+       },
+       {
+        "@type": "Clip",
+        "name": "Für die Schulleitung",
+        "startOffset": 62,
+        "endOffset": 77,
+        "url": "__BASIS__/static/videos/klassenmodus.mp4#t=62"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -22761,6 +24758,11 @@
        "Ein Feed rät, was dich festhält, nicht, was gut für dich ist.",
        "Du kannst Empfehlungen lenken: Nicht interessiert wählen, Themen filtern, Einstellungen und Verlauf prüfen."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/ki-im-schueleralltag#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -22785,6 +24787,63 @@
         "item": "__BASIS__/schueler-alltag-ki"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/ki-im-schueleralltag#video",
+      "name": "KI in deinem Alltag",
+      "description": "Wo sie überall steckt. Kapitel: Eine Liste, die du kennst, Wie ein Feed entscheidet, Musik und Kamera, Du lenkst mit, Dein Feed ist kein Schicksal.",
+      "thumbnailUrl": "__BASIS__/static/videos/ki-im-schueleralltag.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M12S",
+      "contentUrl": "__BASIS__/static/videos/ki-im-schueleralltag.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Feed, Playlist, Filter, Übersetzer: KI ist schon da, auch wenn niemand KI draufschreibt. Meist ist es kein Roboter, sondern ein Programm, das aus Daten Muster gelernt hat. Ein Feed zählt, was du ansiehst, likest, teilst und kommentierst. Daraus schätzt ein Modell, was dich als Nächstes interessieren könnte. Es rät, was dich festhält, nicht, was gut für dich ist. Bei der Playlist vergleicht ein Dienst, was du hörst, mit dem, was andere mit ähnlichem Geschmack hören. Ein Kamerafilter muss erst finden, wo im Bild dein Gesicht ist und wo Augen und Mund sitzen. Das passiert viele Male pro Sekunde. Du kannst dem Feed beibringen, was du nicht sehen willst. Meist gibt es dafür einen Knopf wie Nicht interessiert. Auch den Verlauf kannst du in den Einstellungen zurücksetzen. Nicht alles, was schlau wirkt, ist KI. Manche Spielgegner folgen festen Regeln. Und dein Feed ist kein Schicksal. Du kannst ihn beeinflussen, durch dein Verhalten und durch Einstellungen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Eine Liste, die du kennst",
+        "startOffset": 0,
+        "endOffset": 16,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wie ein Feed entscheidet",
+        "startOffset": 15,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=15"
+       },
+       {
+        "@type": "Clip",
+        "name": "Musik und Kamera",
+        "startOffset": 29,
+        "endOffset": 46,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Du lenkst mit",
+        "startOffset": 45,
+        "endOffset": 58,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=45"
+       },
+       {
+        "@type": "Clip",
+        "name": "Dein Feed ist kein Schicksal",
+        "startOffset": 57,
+        "endOffset": 73,
+        "url": "__BASIS__/static/videos/ki-im-schueleralltag.mp4#t=57"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -22909,6 +24968,11 @@
        "Eine vertraute Stimme beweist nichts, denn Stimmen lassen sich mit KI nachbauen.",
        "Ein Codewort in der Familie schützt auch dann, wenn die Stimme echt klingt."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/falscher-anruf#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -22933,6 +24997,70 @@
         "item": "__BASIS__/falscher-anruf"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/falscher-anruf#video",
+      "name": "Falscher Anruf",
+      "description": "Drei Schritte gegen Enkeltrick und Schockanruf. Kapitel: Das Telefon klingelt, Das Muster, Drei Schritte, KI-Stimmen, Das Codewort, Wenn es passiert ist.",
+      "thumbnailUrl": "__BASIS__/static/videos/falscher-anruf.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M36S",
+      "contentUrl": "__BASIS__/static/videos/falscher-anruf.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das Telefon klingelt. Eine aufgeregte Stimme sagt: Ich hatte einen Unfall, ich brauche heute noch Geld, sag keinem etwas. Die Stimme klingt wie Ihr Enkel. Genau darauf bauen die Täter. Enkeltrick, Schockanruf, falscher Polizist: Die Geschichten sind verschieden, das Muster ist gleich. Es gibt Eile, ein Geheimnis und Bargeld. Die Täter wollen, dass Sie nicht nachdenken. Dagegen helfen drei Schritte. Erstens: Legen Sie auf. Das ist nicht unhöflich. Zweitens: Rufen Sie die Person selbst an, unter einer Nummer, die Sie kennen. Nicht über die Wahlwiederholung und nicht über die Nummer im Display. Drittens: Bei Verdacht wählen Sie die 110. Heute lassen sich Stimmen mit KI nachbauen. Laut dem Bundesamt für Sicherheit in der Informationstechnik reichen dafür mitunter wenige Sekunden Aufnahme. Eine vertraute Stimme beweist darum nichts. Der Rückruf klärt es, nicht der Klang. Vereinbaren Sie mit Ihrer Familie ein Codewort. Eines, das niemand erraten kann und das nicht im Internet steht. Wer in Not anruft und das Wort nicht kennt, ist nicht die Person. Dann legen Sie auf und rufen zurück. Und wenn es schon passiert ist? Schämen Sie sich nicht. Die Täter sind geübt. Gehen Sie zur Polizei und erstatten Sie Anzeige. Haben Sie Geld überwiesen, rufen Sie sofort Ihre Bank an.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Das Telefon klingelt",
+        "startOffset": 0,
+        "endOffset": 15,
+        "url": "__BASIS__/static/videos/falscher-anruf.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Muster",
+        "startOffset": 14,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/falscher-anruf.mp4#t=14"
+       },
+       {
+        "@type": "Clip",
+        "name": "Drei Schritte",
+        "startOffset": 29,
+        "endOffset": 50,
+        "url": "__BASIS__/static/videos/falscher-anruf.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "KI-Stimmen",
+        "startOffset": 49,
+        "endOffset": 67,
+        "url": "__BASIS__/static/videos/falscher-anruf.mp4#t=49"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Codewort",
+        "startOffset": 66,
+        "endOffset": 82,
+        "url": "__BASIS__/static/videos/falscher-anruf.mp4#t=66"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wenn es passiert ist",
+        "startOffset": 81,
+        "endOffset": 97,
+        "url": "__BASIS__/static/videos/falscher-anruf.mp4#t=81"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -23049,6 +25177,11 @@
        "Gib Betreiber, Titel, Jahr, Adresse und Abrufdatum an.",
        "Das Labor ist zum Verstehen da. Als einzige Quelle reicht es nicht."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/referat-ki#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -23073,6 +25206,63 @@
         "item": "__BASIS__/referat"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/referat-ki#video",
+      "name": "Dein Referat über KI",
+      "description": "Gliederung, Quellen, Zitieren. Kapitel: Sechs Teile, Mit einem Beispiel anfangen, Jeder Teil mit Quelle, So gibst du Quellen an, Checkliste.",
+      "thumbnailUrl": "__BASIS__/static/videos/referat-ki.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M16S",
+      "contentUrl": "__BASIS__/static/videos/referat-ki.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Ein Referat über KI dauert fünf bis zehn Minuten. Teile es in sechs Teile, je etwa eine Minute. Einstieg, Was ist KI, wie sie lernt, Beispiele aus dem Alltag, Grenzen und Fazit. Beginne mit etwas, das alle kennen, etwa dem Wortvorschlag auf dem Handy. Dann erklärst du in zwei Sätzen, was KI ist. Belege jeden Teil mit einer Quelle. Gute Startpunkte sind deutsche Seiten mit erkennbarem Betreiber. Das Labor hilft dir beim Verstehen. Als einzige Quelle reicht es nicht. Gute deutsche Quellen sind zum Beispiel klicksafe und die Bundeszentrale für politische Bildung. Zu jeder Quelle gehören Betreiber, Titel, Jahr, Adresse und das Datum, an dem du die Seite gelesen hast. Auf Webseiten ändert sich der Inhalt. Darum ist das Abrufdatum wichtig. Vor dem Vortrag prüfst du: Ist jeder Teil belegt? Habe ich Zahlen und Namen in einer zweiten Quelle nachgeprüft? Und: Kann ich jeden Satz mit eigenen Worten erklären? Wenn ja, bist du bereit.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Sechs Teile",
+        "startOffset": 0,
+        "endOffset": 17,
+        "url": "__BASIS__/static/videos/referat-ki.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Mit einem Beispiel anfangen",
+        "startOffset": 16,
+        "endOffset": 27,
+        "url": "__BASIS__/static/videos/referat-ki.mp4#t=16"
+       },
+       {
+        "@type": "Clip",
+        "name": "Jeder Teil mit Quelle",
+        "startOffset": 26,
+        "endOffset": 46,
+        "url": "__BASIS__/static/videos/referat-ki.mp4#t=26"
+       },
+       {
+        "@type": "Clip",
+        "name": "So gibst du Quellen an",
+        "startOffset": 45,
+        "endOffset": 60,
+        "url": "__BASIS__/static/videos/referat-ki.mp4#t=45"
+       },
+       {
+        "@type": "Clip",
+        "name": "Checkliste",
+        "startOffset": 59,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/referat-ki.mp4#t=59"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -23158,6 +25348,11 @@
        "Lass dich erklären und abfragen, statt die Arbeit abzugeben.",
        "Prüfe jede Antwort, bevor du sie benutzt."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/prompts-schulaufgaben#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -23182,6 +25377,63 @@
         "item": "__BASIS__/prompts-schule"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/prompts-schulaufgaben#video",
+      "name": "Gute Fragen, drei Schulaufgaben",
+      "description": "Aus einer schwachen Frage wird eine gute. Kapitel: Was ist ein Prompt?, Aufgabe 1: Referat, Aufgabe 2: Vokabeln, Aufgabe 3: Lernplan, Prüfen, dann nutzen.",
+      "thumbnailUrl": "__BASIS__/static/videos/prompts-schulaufgaben.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M10S",
+      "contentUrl": "__BASIS__/static/videos/prompts-schulaufgaben.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Ein Prompt ist deine Frage an die KI. Sie kennt nur, was du schreibst, und ergänzt den Rest mit dem Üblichen. Nennst du Klasse, Länge und Ziel, passt die Antwort besser. Schlecht: Die KI soll das Referat schreiben. Dann hast du nichts gelernt und gibst etwas ab, das nicht von dir ist. Besser: Du bittest nur um Ideen für eine Gliederung und schreibst selbst. Schlecht: Du bekommst eine lange Liste und liest sie nur durch. Besser: Die KI fragt dich ab, eine Vokabel nach der anderen, und wartet auf deine Antwort. So übst du aktiv. Schlecht: Der Plan passt nicht zu deiner Woche. Besser: Du sagst, an welchen Tagen du wie viel Zeit hast und was du schon kannst. Gute Prompts nennen Aufgabe, Niveau, Zeit und Format. Probiere sie im Chat aus. Und prüfe jede Antwort. Die KI klingt sicher, auch wenn sie irrt. Ob du sie für Hausaufgaben nutzen darfst, entscheiden Schule und Lehrkraft.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Was ist ein Prompt?",
+        "startOffset": 0,
+        "endOffset": 13,
+        "url": "__BASIS__/static/videos/prompts-schulaufgaben.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Aufgabe 1: Referat",
+        "startOffset": 12,
+        "endOffset": 28,
+        "url": "__BASIS__/static/videos/prompts-schulaufgaben.mp4#t=12"
+       },
+       {
+        "@type": "Clip",
+        "name": "Aufgabe 2: Vokabeln",
+        "startOffset": 27,
+        "endOffset": 42,
+        "url": "__BASIS__/static/videos/prompts-schulaufgaben.mp4#t=27"
+       },
+       {
+        "@type": "Clip",
+        "name": "Aufgabe 3: Lernplan",
+        "startOffset": 41,
+        "endOffset": 52,
+        "url": "__BASIS__/static/videos/prompts-schulaufgaben.mp4#t=41"
+       },
+       {
+        "@type": "Clip",
+        "name": "Prüfen, dann nutzen",
+        "startOffset": 51,
+        "endOffset": 71,
+        "url": "__BASIS__/static/videos/prompts-schulaufgaben.mp4#t=51"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -23298,6 +25550,11 @@
        "Kamera, Mikrofon und Gesicht sind ab 16 gedacht. Die Seite prüft das Alter nicht, Sie begleiten Jüngere.",
        "Das Sprachmodell erfindet manchmal Antworten und hat keinen Filter, auf den Sie sich verlassen können. Kinder unter 16 nutzen den Chat mit einer erwachsenen Person."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/eltern-ki-zuhause#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -23322,6 +25579,63 @@
         "item": "__BASIS__/eltern-zuhause"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/eltern-ki-zuhause#video",
+      "name": "KI zu Hause",
+      "description": "Was Eltern wissen sollten. Kapitel: Ist das sicher?, Sicher heißt nicht fehlerfrei, Kamera und Alter, Drei Gespräche, Ohne Kamera anfangen.",
+      "thumbnailUrl": "__BASIS__/static/videos/eltern-ki-zuhause.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M17S",
+      "contentUrl": "__BASIS__/static/videos/eltern-ki-zuhause.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Ist das KI-Labor sicher für Kinder? Zum Lernen und Ausprobieren ja. Ihr Kind braucht kein Konto, es gibt keine Werbung, und Eingaben werden nicht dauerhaft gespeichert. Sicher heißt hier: wenig Daten, keine Werbung. Es heißt nicht, dass jede Antwort passt. Das Sprachmodell erfindet manchmal Antworten, und einen Jugendschutzfilter, auf den Sie sich verlassen können, gibt es nicht. Kamera, Mikrofon und Gesicht sind ab 16 gedacht. Die Seite prüft das Alter nicht. Kein Alterscheck heißt: Sie sind der Alterscheck. Kinder unter 16 nutzen den Chat mit einer erwachsenen Person. Fangen Sie mit Fragen an, nicht mit Verboten. Echt oder KI? Woher weißt du das? Und: Wie machen wir es bei den Hausaufgaben? Gespräche wirken besser als Regeln, die jemand verordnet. Der einfachste sichere Anfang: ein Gerät, zwei Personen, ohne Kamera. Setzen Sie sich dazu, tippen Sie nur erfundene Beispiele ein und sagen Sie Ihrem Kind: Wenn dir etwas komisch vorkommt, sag es mir. Du bekommst keinen Ärger.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ist das sicher?",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/eltern-ki-zuhause.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Sicher heißt nicht fehlerfrei",
+        "startOffset": 13,
+        "endOffset": 29,
+        "url": "__BASIS__/static/videos/eltern-ki-zuhause.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Kamera und Alter",
+        "startOffset": 28,
+        "endOffset": 44,
+        "url": "__BASIS__/static/videos/eltern-ki-zuhause.mp4#t=28"
+       },
+       {
+        "@type": "Clip",
+        "name": "Drei Gespräche",
+        "startOffset": 43,
+        "endOffset": 59,
+        "url": "__BASIS__/static/videos/eltern-ki-zuhause.mp4#t=43"
+       },
+       {
+        "@type": "Clip",
+        "name": "Ohne Kamera anfangen",
+        "startOffset": 58,
+        "endOffset": 77,
+        "url": "__BASIS__/static/videos/eltern-ki-zuhause.mp4#t=58"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -23438,6 +25752,11 @@
        "Ein Computer lernt aus Beispielen. Zeigen Sie wenige oder einseitige, und er irrt sich.",
        "Das Gespräch danach ist wichtiger als das Ergebnis."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/zusammen-ausprobieren#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -23462,6 +25781,63 @@
         "item": "__BASIS__/zusammen-ausprobieren"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/zusammen-ausprobieren#video",
+      "name": "Zusammen ausprobieren",
+      "description": "Drei Experimente für zwei. Kapitel: Ein Gerät, zwei Stühle, Das Punkte-Labor, Eine Antwort prüfen, Echt oder KI?, Druck herausnehmen.",
+      "thumbnailUrl": "__BASIS__/static/videos/zusammen-ausprobieren.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/zusammen-ausprobieren.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Drei Experimente, je etwa zehn Minuten, ein Gerät, zwei Personen. Sie brauchen keine Anmeldung und keine Kamera. Erstes Experiment: Sie setzen abwechselnd Punkte in zwei Farben. Stellen Sie sich vor, eine Farbe sind Katzen, die andere Hunde. Dann sehen Sie, wie der Computer neue Punkte einordnet. Fragen Sie: Was wäre, wenn wir nur Katzen mit langen Ohren zeigen? Zweites Experiment: Das Kind fragt den Chat nach etwas, das es gut kennt, zum Beispiel seinem Hobby. Sie prüfen die Antwort gemeinsam gegen eine zweite Quelle. Wo lag der Chat falsch, und wie habt ihr es gemerkt? Drittes Experiment: Drucken Sie das Kartenset aus und sortieren Sie die Karten gemeinsam in echt und KI. Jeder begründet laut. Danach fragen Sie: War das verlässlich? Drei Sätze nehmen den Druck heraus: Wir probieren etwas aus. Die KI darf sich irren. Du darfst widersprechen. Und danach reicht eine offene Frage. Was hat dich überrascht? Hören Sie einfach zu.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ein Gerät, zwei Stühle",
+        "startOffset": 0,
+        "endOffset": 11,
+        "url": "__BASIS__/static/videos/zusammen-ausprobieren.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Punkte-Labor",
+        "startOffset": 10,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/zusammen-ausprobieren.mp4#t=10"
+       },
+       {
+        "@type": "Clip",
+        "name": "Eine Antwort prüfen",
+        "startOffset": 29,
+        "endOffset": 46,
+        "url": "__BASIS__/static/videos/zusammen-ausprobieren.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Echt oder KI?",
+        "startOffset": 45,
+        "endOffset": 60,
+        "url": "__BASIS__/static/videos/zusammen-ausprobieren.mp4#t=45"
+       },
+       {
+        "@type": "Clip",
+        "name": "Druck herausnehmen",
+        "startOffset": 59,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/zusammen-ausprobieren.mp4#t=59"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -23578,6 +25954,11 @@
        "Vereinbaren Sie Regeln gemeinsam und halten Sie sie schriftlich fest.",
        "Bei Sorgen: Kinderarzt oder Beratungsstelle fragen, nicht diese Seite."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/bildschirmzeit#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -23602,6 +25983,63 @@
         "item": "__BASIS__/bildschirmzeit"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/bildschirmzeit#video",
+      "name": "Bildschirmzeit",
+      "description": "Kurz und ehrlich. Kapitel: Keine Zahl für alle, Richtwerte, Regeln gemeinsam, Gespräch statt Verbot, Wenn Sie sich sorgen.",
+      "thumbnailUrl": "__BASIS__/static/videos/bildschirmzeit.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/bildschirmzeit.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Wie viel Bildschirm ist in Ordnung? Eine Zahl für alle gibt es nicht. Alter, Inhalt und Begleitung zählen mehr als die Stoppuhr. Wichtig ist auch, was für die Zeit am Gerät ausfällt. Als Richtwert nennt klicksafe für zwölf bis sechzehn Jahre ein bis zwei Stunden freie Bildschirmzeit am Tag. Das sind Anregungen, kein Regelwerk. Beide Stellen betonen: Auch der Inhalt ist entscheidend. Setzen Sie sich zusammen und legen Sie fest: Wann sind Geräte aus, zum Beispiel beim Essen und vor dem Schlafen? Welche Apps sind erlaubt? Was passiert bei Verstößen? Halten Sie es schriftlich fest und schauen Sie nach ein paar Wochen, ob es passt. Fragen Sie: Was machst du gerade am liebsten am Handy? Zeig es mir. Und sagen Sie: Wenn dich etwas online ärgert oder erschreckt, komm zu mir. Du bekommst keinen Ärger. Zieht sich Ihr Kind stark zurück, schläft schlecht oder dreht sich alles um Streit ums Gerät, sprechen Sie mit der Kinderärztin, dem Kinderarzt oder einer Beratungsstelle. Diese Seite ist keine medizinische Beratung.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Keine Zahl für alle",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Richtwerte",
+        "startOffset": 13,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Regeln gemeinsam",
+        "startOffset": 29,
+        "endOffset": 47,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Gespräch statt Verbot",
+        "startOffset": 46,
+        "endOffset": 60,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=46"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wenn Sie sich sorgen",
+        "startOffset": 59,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=59"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -23718,6 +26156,11 @@
        "Prüfen in drei Schritten: Behauptung notieren, zuständige Stelle suchen, vergleichen.",
        "Bei Regeln mit Folgen und bei Geldforderungen gilt die Quelle oder die Polizei, nicht der Chat."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/chat-irrt#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -23742,6 +26185,63 @@
         "item": "__BASIS__/chat-irrt"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/chat-irrt#video",
+      "name": "Das kleine Modell irrt",
+      "description": "Drei geprüfte Fälle. Kapitel: Klingt sicher, stimmt nicht, Fall 1: Lenkzeiten, Fall 2: Enkeltrick, Fall 3: Eine Rechnung, Drei Schritte.",
+      "thumbnailUrl": "__BASIS__/static/videos/chat-irrt.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M22S",
+      "contentUrl": "__BASIS__/static/videos/chat-irrt.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Das Modell im Labor ist klein. Es ist schnell und privat, weiß aber weniger und erfindet öfter. Darum steht unter den Antworten ein Hinweis zum Prüfen. Drei typische Fehler zeigen, warum. Fall eins: Wie lange darf ein Berufsfahrer am Stück fahren? Das Modell behauptet gern, es gebe keine feste Vorgabe, und nennt Stellen, die sich nicht belegen lassen. Bei Arbeits-, Lenk- und Ruhezeiten zählt der Gesetzestext, nicht der Chat. Fall zwei: Ein angeblicher Enkel braucht Geld. Das Modell hält es für möglich, dass der Anrufer echt ist, und lässt Auflegen, Zurückrufen und die 110 weg. Bei Geldforderungen am Telefon braucht es keinen Chat. Auflegen, zurückrufen, bei Verdacht 110. Fall drei: Das Modell soll die Ausgabe eines Neurons ausrechnen. Es nennt eine glatte Zahl, die nicht aus der Rechnung folgt. Kleine Modelle rechnen schlecht. Zahlen aus dem Chat rechnest du selbst nach. So prüfst du: Erstens schreibst du auf, was die Antwort behauptet. Zweitens suchst du die zuständige Stelle. Drittens vergleichst du. Weichen beide ab, gilt die Quelle.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Klingt sicher, stimmt nicht",
+        "startOffset": 0,
+        "endOffset": 16,
+        "url": "__BASIS__/static/videos/chat-irrt.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Fall 1: Lenkzeiten",
+        "startOffset": 15,
+        "endOffset": 33,
+        "url": "__BASIS__/static/videos/chat-irrt.mp4#t=15"
+       },
+       {
+        "@type": "Clip",
+        "name": "Fall 2: Enkeltrick",
+        "startOffset": 32,
+        "endOffset": 53,
+        "url": "__BASIS__/static/videos/chat-irrt.mp4#t=32"
+       },
+       {
+        "@type": "Clip",
+        "name": "Fall 3: Eine Rechnung",
+        "startOffset": 52,
+        "endOffset": 68,
+        "url": "__BASIS__/static/videos/chat-irrt.mp4#t=52"
+       },
+       {
+        "@type": "Clip",
+        "name": "Drei Schritte",
+        "startOffset": 67,
+        "endOffset": 83,
+        "url": "__BASIS__/static/videos/chat-irrt.mp4#t=67"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -23858,6 +26358,11 @@
        "Sechs Bausteine: erlaubt, nicht erlaubt, kennzeichnen, prüfen, Zeiten, Streit. Mit 12 etwas enger geführt, mit 15 mit mehr Eigenverantwortung.",
        "Die Regeln der Schule gehen vor. Fragen Sie im Zweifel die Lehrkraft."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/hausaufgaben-familie#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -23882,6 +26387,63 @@
         "item": "__BASIS__/hausaufgaben-familie"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/hausaufgaben-familie#video",
+      "name": "Hausaufgaben und KI zu Hause",
+      "description": "Eine Vereinbarung. Kapitel: Warum aufschreiben?, Gemeinsam aushandeln, Sätze zum Übernehmen, Die Schule geht vor, Zum Aufhängen.",
+      "thumbnailUrl": "__BASIS__/static/videos/hausaufgaben-familie.jpg",
+      "uploadDate": "2026-12-03T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/hausaufgaben-familie.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Die Schule legt fest, was bei Hausaufgaben mit KI gilt. Zu Hause bleibt die Frage, wie Ihr Kind mit der Hilfe umgeht. Eine kurze Vereinbarung nimmt Streit aus dem Alltag, weil jeder weiß, was gilt. Regeln, die Ihr Kind mit aushandelt, werden eher eingehalten als verordnete. Es gibt sechs Bausteine: wann KI erlaubt ist, wann nicht, wie gekennzeichnet wird, wie geprüft wird, welche Zeiten gelten und was bei Streit passiert. Ein Satz, der trägt: Wir versuchen zuerst selbst, dann fragen wir die KI, dann prüfen wir. Und: Was du abgibst, erklärst du in eigenen Worten. Kannst du es nicht, hast du es noch nicht verstanden. Das sind Vorschläge, kein Regelwerk. Mit zwölf führen Sie etwas enger, mit fünfzehn gibt es mehr Eigenverantwortung. Wenn die Lehrkraft etwas anderes sagt, gilt die Schule. Fragen Sie im Zweifel nach. Zum Ausfüllen gibt es ein Blatt, getrennt für zwölf und fünfzehn Jahre. Hängen Sie es sichtbar auf und legen Sie ein Datum fest, an dem Sie es überprüfen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Warum aufschreiben?",
+        "startOffset": 0,
+        "endOffset": 15,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Gemeinsam aushandeln",
+        "startOffset": 14,
+        "endOffset": 33,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=14"
+       },
+       {
+        "@type": "Clip",
+        "name": "Sätze zum Übernehmen",
+        "startOffset": 32,
+        "endOffset": 48,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=32"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Schule geht vor",
+        "startOffset": 48,
+        "endOffset": 63,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=48"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zum Aufhängen",
+        "startOffset": 62,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=62"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",

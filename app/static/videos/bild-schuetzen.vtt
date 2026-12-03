@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:08.090
+Aus einem Kamerabild lassen sich zwei Dinge machen: die
+Person freistellen oder Gesichter unkenntlich machen.
+
+00:00:08.240 --> 00:00:10.390
+Beides läuft hier am selben Bild.
+
+00:00:10.540 --> 00:00:12.850
+Beides kannst du selbst ausprobieren.
+
+00:00:14.100 --> 00:00:23.690
+Beim Freistellen entsteht eine Maske, ein Graustufenbild. Weiß
+heißt: Hier ist sicher die Person. Schwarz heißt Hintergrund.
+
+00:00:23.840 --> 00:00:29.350
+Alles dazwischen ist eine Schätzung. Darum
+franst der Rand bei Haaren und Glas aus.
+
+00:00:29.500 --> 00:00:34.770
+Glas, Haare und ähnliche Farben sind
+die drei klassischen Fehlerquellen.
+
+00:00:36.020 --> 00:00:41.210
+Zum Unkenntlichmachen findet der Jetson
+erst jedes Gesicht und verdeckt es dann.
+
+00:00:41.360 --> 00:00:46.630
+Was er nicht findet, bleibt sichtbar.
+Prüfe das Ergebnis also immer selbst.
+
+00:00:47.880 --> 00:00:55.230
+Ein Mosaik und ein Weichzeichner verstecken ein Gesicht
+für dein Auge. Für ein Programm bleibt oft etwas übrig.
+
+00:00:55.380 --> 00:01:00.250
+Sicher ist, was nicht mehr im Bild
+steht. Ein deckender Balken ist besser.
+
+00:01:01.500 --> 00:01:10.450
+Fotos von anderen darfst du in der Regel nur ins Netz stellen, wenn die Person
+eingewilligt hat. Bei Minderjährigen gilt das für die Sorgeberechtigten.
+
+00:01:10.600 --> 00:01:17.870
+Verpixeln ersetzt keine Einwilligung. Das ist keine
+Rechtsberatung, aber eine gute Regel: Frag erst.

@@ -35,6 +35,8 @@ Merke: Klingt sicher heißt nicht: stimmt. Bei allem mit Folgen prüfst du nach.
 - Ein Chatbot wählt Wort für Wort und klingt auch bei Fehlern sicher.
 - Wichtiges prüfst du immer gegen eine zweite Quelle.
 
+Erklärvideo: KI in zwei Minuten (1.3 Minuten), __BASIS__/static/videos/ki-in-zwei-minuten.mp4, Untertitel: __BASIS__/static/videos/ki-in-zwei-minuten.vtt
+
 # Einen Chatbot nutzen und die Antwort prüfen
 
 Adresse: __BASIS__/alltag-chat
@@ -63,6 +65,8 @@ Drei geprüfte Fälle: Das kleine Modell irrt. Wie du Quellen prüfst: Quellen p
 - Eine Alltagsfrage reicht für den Anfang. Geduld: bis zu zwei Minuten bei viel Betrieb.
 - Zahlen, Namen und Fristen prüfst du gegen eine zweite Quelle.
 - Bei Regeln mit Folgen fragst du die zuständige Stelle.
+
+Erklärvideo: Chatbot nutzen, Antwort prüfen (1.2 Minuten), __BASIS__/static/videos/alltag-chat.mp4, Untertitel: __BASIS__/static/videos/alltag-chat.vtt
 
 # Betrug am Telefon und mit KI: das Wichtigste
 
@@ -93,6 +97,8 @@ Vereinbart in der Familie ein Kennwort. Wer in Not anruft und es nicht kennt, is
 - Eine vertraute Stimme beweist nichts.
 - Ein Codewort in der Familie schützt auch gegen gute Fälschungen.
 
+Erklärvideo: Betrug am Telefon und mit KI (1.2 Minuten), __BASIS__/static/videos/alltag-betrug.mp4, Untertitel: __BASIS__/static/videos/alltag-betrug.vtt
+
 # Gute Fragen an die KI: die Alltagskarte
 
 Adresse: __BASIS__/prompts-alltag
@@ -119,6 +125,8 @@ Lass die KI am Ende ihre Unsicherheiten nennen, und prüfe trotzdem selbst.
 - Wer, Was, Wie: Rolle, Aufgabe, Form.
 - Erfundene Beispiele reichen zum Üben. Gib keine privaten Daten ein.
 - Antworten prüfst du immer selbst.
+
+Erklärvideo: Gute Fragen an die KI (1.3 Minuten), __BASIS__/static/videos/prompts-alltag.mp4, Untertitel: __BASIS__/static/videos/prompts-alltag.vtt
 
 # Ist das sicher? Die Kurzfassung
 
@@ -149,6 +157,8 @@ Alle Einträge im Browser, Kamera, Mikrofon und was der Server sieht: Ist das si
 - Passwörter, Kontodaten und Gesundheitsdaten gehören in keinen Chatbot.
 - Die ganze Antwort steht auf der Seite Ist das sicher?
 
+Erklärvideo: Ist das sicher? (1.3 Minuten), __BASIS__/static/videos/alltag-sicher.mp4, Untertitel: __BASIS__/static/videos/alltag-sicher.vtt
+
 # Experimente, leicht erklärt
 
 Adresse: __BASIS__/experimente
@@ -171,6 +181,8 @@ Gib keine echten Namen, Passwörter oder privaten Daten ein. Zum Üben reichen e
 - Eine KI lernt aus Beispielen, nicht aus Regeln.
 - Zum Verstehen hilft Ausprobieren mehr als Lesen.
 - Antworten einer KI prüfst du nach.
+
+Erklärvideo: Experimente, leicht erklärt (1.3 Minuten), __BASIS__/static/videos/experimente-ausprobieren.mp4, Untertitel: __BASIS__/static/videos/experimente-ausprobieren.vtt
 
 # Was ist KI?
 
@@ -1164,6 +1176,8 @@ Antwort: Vorher die Einwilligung der Sorgeberechtigten einholen oder das Foto ni
 Frage: Der Jetson findet ein Gesicht im Bild nicht. Was passiert mit ihm?
 Antwort: Es bleibt sichtbar. Verdeckt wird nur, was gefunden wird. Seitlich gedrehte, sehr kleine oder verdeckte Gesichter werden schlechter gefunden. Schau dir das Ergebnis immer selbst an.
 
+Erklärvideo: Bild schützen (1.3 Minuten), __BASIS__/static/videos/bild-schuetzen.mp4, Untertitel: __BASIS__/static/videos/bild-schuetzen.vtt
+
 # Fingeralphabet: Buchstaben mit der Hand
 
 Adresse: __BASIS__/fingeralphabet
@@ -1249,6 +1263,8 @@ Antwort: Sie werden ausgewertet und verworfen, nichts wird gespeichert. Jedes Bi
 Frage: Du buchstabierst mit der linken Hand. Was gilt?
 Antwort: Das Labor liest beide Hände, und die Zeichnungen lassen sich spiegeln. Die Merkmale ändern sich beim Spiegeln nicht. Für die Zeichnungen gibt es den Schalter für Linkshänder.
 
+Erklärvideo: Fingeralphabet (1.4 Minuten), __BASIS__/static/videos/fingeralphabet.mp4, Untertitel: __BASIS__/static/videos/fingeralphabet.vtt
+
 # Körperhaltung: Skelett im Kamerabild
 
 Adresse: __BASIS__/koerperhaltung
@@ -1328,6 +1344,8 @@ Antwort: Wie nah die Richtungen deiner Arme und Beine an der Zielpose liegen. De
 Frage: Ein Programm soll Kindern im Sportunterricht eine Haltungsnote aus dem Kamerabild geben. Was ist die beste Antwort?
 Antwort: Besser nicht: Das Modell ist für kindliche Körper nicht belegt, Bewertung von Lernenden gehört in Menschenhand. Ein Skelett kann bei Kindern danebenliegen, und die Bewertung von Lernenden durch KI ist heikel. Eine Beobachtung ersetzt kein Urteil.
 
+Erklärvideo: Körperhaltung (1.2 Minuten), __BASIS__/static/videos/koerperhaltung.mp4, Untertitel: __BASIS__/static/videos/koerperhaltung.vtt
+
 # Text auf Papier lesen
 
 Adresse: __BASIS__/text-lesen
@@ -1403,6 +1421,8 @@ Antwort: Das Bild verlässt dein Gerät, du musst wissen, was der Anbieter damit
 Frage: Eine blinde Person nutzt eine App, die Medikamentenpackungen vorliest. Was ist die größte Gefahr?
 Antwort: Ein Lesefehler fällt nicht auf, weil sie den Text nicht prüfen kann. Ein Fehler wie 0,5 statt 5 wird mit vorgelesen. Gute Hilfsmittel sagen an, wenn sie unsicher sind, und es bleibt wichtig, Wichtiges von einem Menschen prüfen zu lassen.
 
+Erklärvideo: Text auf Papier lesen (1.3 Minuten), __BASIS__/static/videos/text-lesen.mp4, Untertitel: __BASIS__/static/videos/text-lesen.vtt
+
 # Objekterkennung
 
 Adresse: __BASIS__/objekt
@@ -1435,6 +1455,8 @@ Hier rechnet der Prozessor mit OpenCV. Das Erkennen braucht den größten Teil d
 ## Quiz zu diesem Labor
 
 Teste, was du hier gelernt hast: 5 Quizfragen auf der Seite Fünf Fragen an ein Bild.
+
+Erklärvideo: Objekterkennung (1.2 Minuten), __BASIS__/static/videos/objekterkennung.mp4, Untertitel: __BASIS__/static/videos/objekterkennung.vtt
 
 # Bildmodell anlernen
 
@@ -1506,6 +1528,8 @@ Ton wird in kurze Fenster zerlegt, zu einem Frequenzbild und von einem Netz in T
 ## Was du beobachten kannst
 
 Ist die Rechenzeit kürzer als die Aufnahme, hält das Modell mit Live-Untertiteln mit.
+
+Erklärvideo: Sprache zu Text (1.2 Minuten), __BASIS__/static/videos/sprache-zu-text.mp4, Untertitel: __BASIS__/static/videos/sprache-zu-text.vtt
 
 # Wie ein Sprachmodell gebaut ist
 
@@ -3146,6 +3170,8 @@ Bei Fragen zum Labor und zur Einführung hilft die Kontaktseite des Betreibers.
 - Jedes Nein ist eine Aufgabe, kein Grund zum Aufgeben.
 - Starten, nachbessern und lassen sind gleichwertige Ergebnisse.
 
+Erklärvideo: Sechs Fragen vor dem Start (1.2 Minuten), __BASIS__/static/videos/betrieb-entscheidung.mp4, Untertitel: __BASIS__/static/videos/betrieb-entscheidung.vtt
+
 # Kameraprüfung: Grenzen, Haftung, Taktzeit, Datenschutz
 
 Adresse: __BASIS__/kamera-grenzen
@@ -3193,6 +3219,8 @@ Antwort: Es gibt keine Reserve, du brauchst Tempo oder Stichproben. Die Prüfung
 
 Frage: Auf den Bildern sind Hände der Prüfenden zu sehen. Was tust du?
 Antwort: Mit Datenschutz und Betriebsrat klären, ob das zulässig ist, oder den Bildausschnitt auf die Teile begrenzen. Erkennbare Beschäftigte machen Bilder zu personenbezogenen Daten. Am besten zeigen die Bilder nur Teile, sonst wird früh geklärt.
+
+Erklärvideo: Kameraprüfung: Grenzen (1.3 Minuten), __BASIS__/static/videos/kamera-grenzen.mp4, Untertitel: __BASIS__/static/videos/kamera-grenzen.vtt
 
 # KI in der Arztpraxis: was geht, was nicht
 
@@ -3255,6 +3283,8 @@ Antwort: Er erlaubt mitwirkende Personen, wenn sie zur Geheimhaltung verpflichte
 
 Frage: Warum reicht ein kostenloses Konto bei einem KI-Dienst für Patientendaten nicht aus?
 Antwort: Gesundheitsdaten sind besonders geschützt, und ein Dienstleister braucht einen Vertrag. Art. 9 DSGVO schützt Gesundheitsdaten besonders, und Art. 28 verlangt für die Verarbeitung im Auftrag einen Vertrag. Ein Konto allein ist keiner.
+
+Erklärvideo: KI in der Arztpraxis (1.4 Minuten), __BASIS__/static/videos/praxis-gesundheit.mp4, Untertitel: __BASIS__/static/videos/praxis-gesundheit.vtt
 
 # Sichtprüfung: Gutteil oder Ausschuss
 
@@ -4013,6 +4043,8 @@ Antwort: Sie findet und zählt Personen und Gegenstände im Bild. Erkennungsmode
 Frage: Womit übst du die Angebots-Aufgabe im Labor?
 Antwort: Mit einer erfundenen Notiz ohne echte Namen und Preise. Im Labor gehören keine echten Kunden- oder Personaldaten hinein. Eine erfundene Notiz reicht zum Üben.
 
+Erklärvideo: KI im Handwerk (1.3 Minuten), __BASIS__/static/videos/uc-handwerk.mp4, Untertitel: __BASIS__/static/videos/uc-handwerk.vtt
+
 # Der Jetson und seine Hardware
 
 Adresse: __BASIS__/hardware
@@ -4047,6 +4079,8 @@ Wer Daten am Entstehungsort auswertet, spart Netz und Wartezeit und hält Sensib
 - Der Jetson rechnet das Sprachmodell größtenteils auf einer GPU, andere Modelle laufen auf dem Prozessor.
 - Der gemeinsame Speicher von 8 GB begrenzt die Modellgröße.
 - Lokal bedeutet: keine Cloud, kurze Wege, Daten bleiben vor Ort.
+
+Erklärvideo: Der Jetson (1.4 Minuten), __BASIS__/static/videos/jetson-hardware.mp4, Untertitel: __BASIS__/static/videos/jetson-hardware.vtt
 
 # Betrieb und Sicherheit des Labors
 
@@ -4100,6 +4134,8 @@ Repo aktualisieren, setup.sh ausführen, Dienst neu starten. Ein Neustart beende
 - Nur ein Gerät ist getestet. Prüfe jede Angabe auf deinem Gerät.
 - Nach außen braucht das Labor nur 8443. Ollama soll nur lokal hören (prüfen mit ss -tlnp), am Referenzgerät hört es aktuell auf allen Schnittstellen.
 - Daten bleiben auf dem Jetson, im Journal stehen Adresse, Pfad und Status. Die Aufbewahrung legt der Betreiber fest.
+
+Erklärvideo: Betrieb und Sicherheit (1.3 Minuten), __BASIS__/static/videos/betrieb-sicherheit-labor.mp4, Untertitel: __BASIS__/static/videos/betrieb-sicherheit-labor.vtt
 
 # Ist das sicher? Was wird gespeichert?
 
@@ -4155,6 +4191,8 @@ Diese Seite ist eine Erklärung in Alltagssprache. Verbindlich sind Impressum un
 - Kein Konto, keine Bezahlung, keine Werbung.
 - Kamera und Mikrofon starten nur, wenn du ausdrücklich zustimmst, und lassen sich jederzeit stoppen.
 - Bilder und Aufnahmen werden nicht gespeichert. Texte verfallen nach 30 Minuten Ruhe.
+
+Erklärvideo: Ist das sicher? (1.3 Minuten), __BASIS__/static/videos/ist-das-sicher.mp4, Untertitel: __BASIS__/static/videos/ist-das-sicher.vtt
 
 # Über das KI-Labor
 
@@ -4270,6 +4308,8 @@ Antwort: Den Dateicache freigeben. CPU und GPU teilen sich den Speicher, und der
 Frage: Was verlangt die Llama 3.2 Community License vom Labor?
 Antwort: Den sichtbaren Hinweis „Built with Llama“. Der Hinweis steht in der Fußzeile jeder Seite. Wer das Labor weitergibt, behält ihn bei.
 
+Erklärvideo: Selbst auf einem Jetson aufbauen (1.3 Minuten), __BASIS__/static/videos/selbst-bauen-jetson.mp4, Untertitel: __BASIS__/static/videos/selbst-bauen-jetson.vtt
+
 # Lizenzen und Quellen
 
 Adresse: __BASIS__/lizenzen
@@ -4306,6 +4346,8 @@ Die Sprecherstimme ist KI-erzeugt. Bilder und Musik entstehen aus Programmcode.
 ## Beispielfotos und Beispieldaten
 
 Die Fotos stammen aus Wikimedia Commons und sind gemeinfrei oder CC0. Alles andere ist selbst erzeugt oder erfunden.
+
+Erklärvideo: Lizenzen und Quellen (1.3 Minuten), __BASIS__/static/videos/lizenzen.mp4, Untertitel: __BASIS__/static/videos/lizenzen.vtt
 
 # Wie das Labor aufgebaut ist
 
@@ -4351,6 +4393,8 @@ Antwort: Die Verschlüsselung endet bei ihnen, der Jetson speichert die Eingaben
 Frage: Wohin geht eine Aufnahme bei Sprache zu Text?
 Antwort: Über die App zu Whisper, das sie in Text umwandelt. Die App reicht die Aufnahme an Whisper weiter und schickt den Text zurück. Die Aufnahme wird nicht gespeichert.
 
+Erklärvideo: Wie das Labor aufgebaut ist (1.3 Minuten), __BASIS__/static/videos/labor-architektur.mp4, Untertitel: __BASIS__/static/videos/labor-architektur.vtt
+
 # KI im Unterricht: Einstieg für Klassen und Lehrkräfte
 
 Adresse: __BASIS__/schule-start
@@ -4393,6 +4437,8 @@ Kamera, Mikrofon und Gesichtserkennung sind im Unterricht nicht nötig und nicht
 - Das Labor ist kostenlos, braucht kein Konto und speichert keine Eingaben dauerhaft.
 - Vierergruppen, höchstens 7 Geräte gleichzeitig, kurze Wartezeiten einplanen.
 - Kamera, Mikrofon und Gesichtserkennung bleiben im Unterricht aus. Die Aufgaben brauchen sie nicht.
+
+Erklärvideo: KI im Unterricht (1.3 Minuten), __BASIS__/static/videos/schule-start.mp4, Untertitel: __BASIS__/static/videos/schule-start.vtt
 
 # KI 1: Was ist KI? Erkennen, Lernen, Entscheiden
 
@@ -4466,6 +4512,8 @@ Antwort: Es ist unsicher, weil Schnee in seinen Beispielen fehlt. Ein Modell ken
 Frage: Dein Prompt lautet nur „Schreib was über Wale“. Die Antwort ist zu lang und zu schwer. Was ist der beste nächste Schritt?
 Antwort: Ziel, Ton und Form nennen, etwa: in fünf Sätzen für Klasse 8. Das Modell rät, was im Prompt fehlt. Wer Ziel, Ton und Form nennt, lässt weniger Raum zum Raten.
 
+Erklärvideo: KI 1: Was ist KI? (1.3 Minuten), __BASIS__/static/videos/schule-stunde-1.mp4, Untertitel: __BASIS__/static/videos/schule-stunde-1.vtt
+
 # KI 2: Wie lernt ein Computer? Daten, Training, Fehler
 
 Adresse: __BASIS__/schule-stunde-2
@@ -4537,6 +4585,8 @@ Antwort: Die Vorhersagen liegen näher am richtigen Ergebnis. Der Verlust misst 
 
 Frage: Beim Beschriften hat jemand einen Punkt mitten in der anderen Gruppe falsch gefärbt. Was kann passieren?
 Antwort: Bei kleinem k kann es dort falsch entscheiden, der Punkt zählt voll. Das Modell kann nicht wissen, dass der Punkt ein Fehler ist. Bei k gleich 1 zählt er voll.
+
+Erklärvideo: KI 2: Wie lernt ein Computer? (1.3 Minuten), __BASIS__/static/videos/schule-stunde-2.mp4, Untertitel: __BASIS__/static/videos/schule-stunde-2.vtt
 
 # KI 3: Echt oder erfunden? KI prüfen
 
@@ -4610,6 +4660,8 @@ Antwort: Der bestätigten, weil unabhängige Quellen dasselbe sagen. Unabhängig
 Frage: Das Modell nennt dir ein Buch mit Autor und Jahr, das du im Referat angeben willst. Was tust du zuerst?
 Antwort: Ich suche das Buch in einem Katalog oder bei einem Verlag. Ein Katalog ist eine unabhängige Quelle. Das Modell bestätigt oft nur seine eigene Antwort.
 
+Erklärvideo: KI 3: Echt oder erfunden? (1.2 Minuten), __BASIS__/static/videos/schule-stunde-3.mp4, Untertitel: __BASIS__/static/videos/schule-stunde-3.vtt
+
 # Handreichung für Lehrkräfte
 
 Adresse: __BASIS__/schule-lehrkraefte
@@ -4681,6 +4733,8 @@ Quellen zu Kompetenzrahmen, Datenschutz in der Schule und Sprachmodellen im Unte
 - Gruppen von vier, höchstens 7 Geräte, versetzt starten: So bleibt die Wartezeit kurz.
 - Antworten des Modells sind Vorschläge. Bewerten Sie die Begründung der Klasse, nicht den Wortlaut.
 
+Erklärvideo: Handreichung für Lehrkräfte (1.4 Minuten), __BASIS__/static/videos/schule-lehrkraefte.mp4, Untertitel: __BASIS__/static/videos/schule-lehrkraefte.vtt
+
 # Information für die Schulleitung
 
 Adresse: __BASIS__/schule-schulleitung
@@ -4730,6 +4784,8 @@ Ob und wie das Labor eingesetzt wird und welche Rechtsgrundlage gilt, entscheide
 - Verantwortlicher ist Daniel Alisch. Impressum und Datenschutzerklärung sind verlinkt. Stand: 22.11.2026.
 - Kamera und Mikrofon sind im Unterricht nicht vorgesehen. Die Schule entscheidet über den Einsatz und klärt die Rechtsgrundlage.
 
+Erklärvideo: Information für die Schulleitung (1.3 Minuten), __BASIS__/static/videos/schule-schulleitung.mp4, Untertitel: __BASIS__/static/videos/schule-schulleitung.vtt
+
 # Information für Eltern
 
 Adresse: __BASIS__/schule-eltern
@@ -4770,6 +4826,8 @@ Merke: Ihr Kind kann das Labor auch zu Hause kostenlos nutzen. Die Seite Ist das
 - Das Labor ist kostenlos und braucht kein Konto.
 - Im Unterricht werden keine Kamera, kein Mikrofon und keine Gesichtserkennung benutzt.
 - Eingaben werden nicht dauerhaft gespeichert. Details stehen in der Datenschutzerklärung des Betreibers, Stand 22.11.2026.
+
+Erklärvideo: Information für Eltern (1.2 Minuten), __BASIS__/static/videos/schule-eltern.mp4, Untertitel: __BASIS__/static/videos/schule-eltern.vtt
 
 # Medien-Einheit 1: Echt oder KI? Bilder sortieren und begründen
 
@@ -5287,6 +5345,8 @@ Antwort: Danach, was du ansiehst, likest und wie lange du bleibst. Der Feed rät
 Frage: Du willst ein Thema im Feed nicht mehr sehen. Was hilft am meisten?
 Antwort: Nicht interessiert wählen und bewusst anders klicken. Du kannst dem Feed beibringen, was du nicht sehen willst.
 
+Erklärvideo: KI in deinem Alltag (1.2 Minuten), __BASIS__/static/videos/ki-im-schueleralltag.mp4, Untertitel: __BASIS__/static/videos/ki-im-schueleralltag.vtt
+
 # Elternabend: Info-Blatt, Gesprächsleitfaden, Fragen und Antworten
 
 Adresse: __BASIS__/elternabend
@@ -5313,6 +5373,8 @@ Acht Fragen von Eltern, jeweils mit einer Kurzantwort aus den Seiten des Labors.
 - Das Info-Blatt passt auf eine Seite und verspricht nicht mehr, als die Seiten des Labors belegen.
 - Sichere Erkennung von KI-Bildern gibt es nicht. Darum üben die Kinder das Prüfen.
 - Kein Rechtsrat: Die Schule entscheidet über den Einsatz, die Datenschutzerklärung des Betreibers ist verbindlich.
+
+Erklärvideo: Elternabend (1.2 Minuten), __BASIS__/static/videos/elternabend.mp4, Untertitel: __BASIS__/static/videos/elternabend.vtt
 
 # KI für Schulen: Was gibt es und wie fange ich an?
 
@@ -5505,6 +5567,8 @@ Vier Labore beschreiben eine Unterrichtsidee für 45 Minuten. Sie brauchen eine 
 - Die Zuordnung ist ein Vorschlag, kein Lehrplan, und für kein Bundesland geprüft.
 - Die zehn Einheiten (drei KI-Stunden, sieben Medien-Einheiten) liefern Arbeitsblatt, Lösungen und Plan für Einzel- und Doppelstunde.
 
+Erklärvideo: Welche Fächer passen? (1.3 Minuten), __BASIS__/static/videos/schule-faecher.mp4, Untertitel: __BASIS__/static/videos/schule-faecher.vtt
+
 # Klassenmodus: gemeinsam abstimmen, ohne Namen
 
 Adresse: __BASIS__/klassenmodus
@@ -5577,6 +5641,8 @@ Antwort: Dass der Dienst das Protokoll ausgestellt hat und es nicht verändert w
 
 Frage: Was gehört trotz Klassenmodus in die Abstimmung mit der Schulleitung?
 Antwort: Dass IP-Adressen im Zugriffsprotokoll des Webservers anfallen und wie lange. Der Dienst selbst speichert keine Namen. Die IP-Adresse fällt aber bei jedem Aufruf im Zugriffsprotokoll an. Das gehört ehrlich in die Abstimmung.
+
+Erklärvideo: Klassenmodus (1.3 Minuten), __BASIS__/static/videos/klassenmodus.mp4, Untertitel: __BASIS__/static/videos/klassenmodus.vtt
 
 # Mitmachen: Code eingeben und abstimmen
 
@@ -6090,6 +6156,8 @@ Antwort: Nicht interessiert wählen, Einstellungen prüfen. Plattformen bieten m
 Frage: Wie arbeitet ein Kamerafilter, der dir Hasenohren aufsetzt, grob?
 Antwort: Er findet erst dein Gesicht und setzt den Effekt dann dazu. Zuerst wird das Gesicht samt Augen und Mund erkannt, dann sitzt der Effekt passend, und das viele Male pro Sekunde.
 
+Erklärvideo: KI in deinem Alltag (1.2 Minuten), __BASIS__/static/videos/ki-im-schueleralltag.mp4, Untertitel: __BASIS__/static/videos/ki-im-schueleralltag.vtt
+
 # Falscher Anruf, Enkeltrick, Schockanruf: so schützen Sie sich
 
 Adresse: __BASIS__/falscher-anruf
@@ -6148,6 +6216,8 @@ Antwort: Nichts Sicheres, denn Stimmen lassen sich mit KI nachbauen. Laut BSI re
 Frage: Ein angeblicher Polizist will Ihre Wertsachen zur Sicherheit abholen. Was ist richtig?
 Antwort: Ich gebe nichts heraus, lege auf und wähle selbst die 110. Die Polizei bittet niemals telefonisch um Wertsachen. Eine genannte Dienstnummer lässt sich ebenso erfinden. Wählen Sie die 110 selbst.
 
+Erklärvideo: Falscher Anruf (1.6 Minuten), __BASIS__/static/videos/falscher-anruf.mp4, Untertitel: __BASIS__/static/videos/falscher-anruf.vtt
+
 # Für dein Referat über KI
 
 Adresse: __BASIS__/referat
@@ -6190,6 +6260,8 @@ Sechs Fragen, bevor du das Referat abgibst oder hältst.
 - Gliedere in sechs Teile und belege jeden mit einer Quelle.
 - Gib Betreiber, Titel, Jahr, Adresse und Abrufdatum an.
 - Das Labor ist zum Verstehen da. Als einzige Quelle reicht es nicht.
+
+Erklärvideo: Dein Referat über KI (1.3 Minuten), __BASIS__/static/videos/referat-ki.mp4, Untertitel: __BASIS__/static/videos/referat-ki.vtt
 
 # Gute Fragen stellen, mit Schulbeispielen
 
@@ -6242,6 +6314,8 @@ Antwort: Frag mich zehn Vokabeln ab, immer nur eine, und warte. Beim Abfragen mu
 
 Frage: Die KI nennt für dein Referat ein Buch mit Autor und Jahr. Was tust du?
 Antwort: Ich suche das Buch selbst, bevor ich es angebe. Genaue Angaben können erfunden sein. Nur die eigene Suche klärt, ob es das Buch gibt.
+
+Erklärvideo: Gute Fragen, drei Schulaufgaben (1.2 Minuten), __BASIS__/static/videos/prompts-schulaufgaben.mp4, Untertitel: __BASIS__/static/videos/prompts-schulaufgaben.vtt
 
 # KI zu Hause: Was Eltern wissen sollten
 
@@ -6307,6 +6381,8 @@ Antwort: Weil Antworten erfunden sein können und kein Filter sie prüft. Das Mo
 Frage: Was ist ein guter Einstieg, wenn Ihr Kind keine Kamera nutzen soll?
 Antwort: Die Experimente, sie laufen ohne Kamera und Mikrofon. Alle Experimente kommen ohne Kamera und Mikrofon aus. Ihr Kind lernt dort, wie KI arbeitet und wo sie danebenliegt.
 
+Erklärvideo: KI zu Hause (1.3 Minuten), __BASIS__/static/videos/eltern-ki-zuhause.mp4, Untertitel: __BASIS__/static/videos/eltern-ki-zuhause.vtt
+
 # Zusammen ausprobieren: Anleitung für zwei
 
 Adresse: __BASIS__/zusammen-ausprobieren
@@ -6356,6 +6432,8 @@ Antwort: Eine zweite Quelle suchen und die Zahl vergleichen. Ein Sprachmodell kl
 
 Frage: Warum begründen Sie beim Kartenset Ihre Entscheidung laut?
 Antwort: Damit Sie merken, woran Sie Ihre Entscheidung festmachen und ob das verlässlich ist. Im Begründen zeigt sich, ob Sie auf Hinweise oder auf ein Bauchgefühl vertrauen. Das ist der Lerneffekt.
+
+Erklärvideo: Zusammen ausprobieren (1.3 Minuten), __BASIS__/static/videos/zusammen-ausprobieren.mp4, Untertitel: __BASIS__/static/videos/zusammen-ausprobieren.vtt
 
 # Bildschirmzeit: kurz und ehrlich
 
@@ -6410,6 +6488,8 @@ Antwort: Gemeinsam vereinbaren, aufschreiben und nach einigen Wochen prüfen. Re
 
 Frage: Ihr Kind schläft schlecht und zieht sich zurück. Was ist sinnvoll?
 Antwort: Mit Kinderärztin, Kinderarzt oder Beratungsstelle sprechen. Die Seite kann keinen Einzelfall beurteilen. Bei solchen Anzeichen helfen Fachleute weiter.
+
+Erklärvideo: Bildschirmzeit (1.3 Minuten), __BASIS__/static/videos/bildschirmzeit.mp4, Untertitel: __BASIS__/static/videos/bildschirmzeit.vtt
 
 # Das kleine Modell irrt: drei geprüfte Fälle
 
@@ -6469,6 +6549,8 @@ Antwort: Auflegen und unter der bekannten Nummer zurückrufen. Die Polizei rät,
 Frage: Das Modell nennt 0,855 als Ergebnis einer Rechnung. Was ist ein guter nächster Schritt?
 Antwort: Die Rechnung selbst nachrechnen, am besten Schritt für Schritt. Kleine Modelle raten Zahlen Stück für Stück. Nachrechnen zeigt, ob sie stimmt. Im Beispiel ergibt die Rechnung etwa 0,634.
 
+Erklärvideo: Das kleine Modell irrt (1.4 Minuten), __BASIS__/static/videos/chat-irrt.mp4, Untertitel: __BASIS__/static/videos/chat-irrt.vtt
+
 # Hausaufgaben und KI zu Hause: eine Vereinbarung
 
 Adresse: __BASIS__/hausaufgaben-familie
@@ -6516,6 +6598,8 @@ Antwort: Die Regel der Schule gilt, die Vereinbarung wird entsprechend ergänzt.
 
 Frage: Ihr Sohn ist 15 und will eine Regel ändern. Was ist ein guter Weg?
 Antwort: Er nennt seine Gründe, und Sie passen die Regel gemeinsam an. Regeln, die das Kind mit aushandelt, halten länger. Mit 15 wächst die Eigenverantwortung, und die Vereinbarung wächst mit.
+
+Erklärvideo: Hausaufgaben und KI zu Hause (1.3 Minuten), __BASIS__/static/videos/hausaufgaben-familie.mp4, Untertitel: __BASIS__/static/videos/hausaufgaben-familie.vtt
 
 # Glossar
 

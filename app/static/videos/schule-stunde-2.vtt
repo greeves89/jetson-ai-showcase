@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:09.610
+Kleine Kinder lernen durch Zeigen: Das ist ein Hund. Ein Computer
+bekommt viele Beispiele mit Etikett und stellt sich selbst ein.
+
+00:00:09.760 --> 00:00:13.910
+Schreiben Sie an die Tafel:
+Daten, Training, Fehler.
+
+00:00:14.060 --> 00:00:16.930
+Die Stunde baut auf KI 1 auf.
+
+00:00:18.180 --> 00:00:27.050
+Die Gruppen arbeiten im Punkte-Labor und im Netz-Spielplatz. Beide
+Labore rechnen im Browser, die Gruppen können gleichzeitig arbeiten.
+
+00:00:27.200 --> 00:00:34.710
+Sie sehen: Falsche Beispiele schaden bei kleinem k
+stark. Und schwierige Muster brauchen Zwischenschichten.
+
+00:00:35.960 --> 00:00:43.150
+In der Sicherung heißt Fehler messen im Netz Verlust.
+Nachjustieren verändert die Gewichte der Verbindungen.
+
+00:00:43.300 --> 00:00:51.290
+Verbinden Sie mit Stunde 1: Die Beispiele sind die Daten. Mit
+schlechten Beispielen lernt auch das beste Netz Falsches.
+
+00:00:51.440 --> 00:00:56.390
+Das Arbeitsblatt hat drei Aufgaben
+zu Daten, Netz und Lernrate.
+
+00:00:57.640 --> 00:01:10.510
+Drei Fragen für zehn Minuten. Woran merkst du, dass Trainingsdaten schief sind? Ein Netz
+stimmt zu 95 Prozent: Reicht dir das bei deiner Gesundheit? Und bei der Auswahl eines Videos?
+
+00:01:10.660 --> 00:01:15.690
+Wer ist verantwortlich, wenn ein Modell
+wegen schiefer Beispiele falsch entscheidet?
