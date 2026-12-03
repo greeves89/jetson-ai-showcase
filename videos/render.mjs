@@ -32,7 +32,7 @@ const mux = (crf) => {
     "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", ziel], { stdio: "inherit" });
 };
 mux(23);
-const MAXB = 8_000_000; // Dezimal-MB: höchstens 8 MB
+const MAXB = 16_000_000; // Dezimal-MB: höchstens 16 MB (Studio-Stil, feine Schrift braucht Bitrate)
 let mb = statSync(ziel).size / 1e6;
 let crfNutz = 23;
 for (const crf of [25, 27, 29, 31, 33, 35]) { if (statSync(ziel).size <= MAXB) break; mux(crf); crfNutz = crf; mb = statSync(ziel).size / 1e6; }
