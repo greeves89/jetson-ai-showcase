@@ -41,6 +41,12 @@ const ZUORDNUNG = {
   "schule-schulleitung": "schule-schulleitung",
   "schule-start": "schule-start",
   "text-lesen": "text-lesen",
+  "elternabend": "elternabend",
+  "architektur": "labor-architektur",
+  "betrieb-sicherheit": "betrieb-sicherheit-labor",
+  "hardware": "jetson-hardware",
+  "hausaufgaben-familie": "hausaufgaben-familie",
+  "bildschirmzeit": "bildschirmzeit",
 };
 for (const [seite, video] of Object.entries(ZUORDNUNG)) {
   const s = INHALT.seiten[seite];
