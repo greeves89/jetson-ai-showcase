@@ -2005,8 +2005,10 @@
       h("summary", null, icon("chevron"), h("span", null, "Alle Pfade und Bereiche"), h("small", null, "Pfade, Bereiche, Hinweise")),
       h("div", { class: "weitere-in" }, weiterKarte(), ...(R.bloecke || []).map((b) => startBlock(b, w, R, seite)), sPfade, sAnfangen, sEntscheider, sBereiche, fuss));
     return h("div", { class: "seitenbreite breit start" },
-      hero({ ueber: w ? "KI-Labor · " + WEGE[w].name : "KI-Labor", titel: R.h1 || seite.titel, leadMd: R.satz || seite.kurz, lead: klar(R.satz || seite.kurz), gross: true, ohneIcon: true,
-        kennzahlen: [kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung")], unten: h("div", { class: "hero-aktionen" }, chip) }),
+      hero({ ueber: w ? "KI-Labor · " + WEGE[w].name : "KI-Labor", titel: R.h1 || seite.titel, gross: true, ohneIcon: true,
+        // Mit Rolle: nur der erste Satz und keine Abzeichen, damit Weiter und Direkt zu ohne Scrollen sichtbar sind (Entscheidung Navigation, 03.12.)
+        ...(w ? { lead: ersterSatz(klar(R.satz || seite.kurz)) } : { leadMd: R.satz || seite.kurz, lead: klar(R.satz || seite.kurz),
+          kennzahlen: [kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung")] }), unten: h("div", { class: "hero-aktionen" }, chip) }),
       rollenZeile,
       einstiege,
       rp ? pfadKopfBlock(rp) : null,
