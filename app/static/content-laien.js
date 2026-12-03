@@ -489,47 +489,99 @@ for (const id of ["karte", "ml", "genki", "business", "gesicht", "objekt", "chat
 /* ---------- Lernplattform: Lernpfade, Wege, Hinweise (gelesen von app.js) ----------
    lernpfade   benannte Pfade. stufe 1 bis 4 (Verstehen, Anwenden, Erstellen, Bewerten, Kompetenzrahmen in docs/jugendpaedagogik.md)
                oder rolle ("schule", "lehrende", "erwachsene", "technik", "beruf", "eltern"). Seiten-IDs, die es (noch) nicht gibt, werden still übergangen.
+   kapitel       (optional) [{name, seiten}], höchstens 5 Seiten je Kapitel; ersetzt "seiten" (wird daraus abgeleitet)
    vorn          (optional) Wege, bei denen dieser Pfad auf der Startseite unter "Weitere Wege" zuerst steht (Oberstufe bei "schule")
    kameraSeiten  Labore mit Kamera, Mikrofon oder Gesicht: im Weg "schule" im Menü und in Pfaden gekennzeichnet, nie im Schulpfad empfohlen.
    alterHinweis  der Satz zu 16+ (Startseite, Seite "Ist das sicher?"); die Seite prüft kein Alter.
    lernzieleErgaenzung  Lernziele für Seiten aus Dateien, in denen kein Feld "lernziele" steht (Seitenfeld hat Vorrang). */
 INHALT.lernpfade = [
   {id: "verstehen", stufe: 1, name: "Verstehen", kurz: "Was KI ist, wie sie lernt und woran sie scheitert. Ohne Vorkenntnisse.",
-   seiten: ["karte", "ml", "genki", "daten", "neuronale-netze", "training", "tokens-sprachmodelle", "bild-als-zahlen", "cnn-intuition"]},
+   kapitel: [
+     {name: "Grundlagen", seiten: ["karte", "ml", "genki", "daten", "neuronale-netze"]},
+     {name: "Training, Sprache und Bilder", seiten: ["training", "tokens-sprachmodelle", "bild-als-zahlen", "cnn-intuition"]},
+   ]},
   {id: "anwenden", stufe: 2, name: "Anwenden", kurz: "KI selbst benutzen: fragen, hören, sehen, nachschlagen, Aufgaben abgeben.",
-   seiten: ["chat", "prompting", "prompts-fuer-schueler", "prompts-schule", "whisper", "objekt", "text-lesen", "rag-ueberblick", "agenten-grundlagen", "finetuning-oder-rag", "empfehlungen"]},
+   kapitel: [
+     {name: "Fragen und gut fragen", seiten: ["chat", "prompting", "prompts-fuer-schueler", "prompts-schule"]},
+     {name: "Hören, sehen, lesen", seiten: ["whisper", "objekt", "text-lesen"]},
+     {name: "Dokumente, Agenten, Empfehlungen", seiten: ["rag-ueberblick", "agenten-grundlagen", "finetuning-oder-rag", "empfehlungen"]},
+   ]},
   {id: "erstellen", stufe: 3, name: "Erstellen", kurz: "Eigene Bausteine bauen: Bildmodell anlernen, Dokumente durchsuchen, Agenten planen.",
-   seiten: ["anlernen", "tabellen-ml", "zeitreihen", "rag-embedding", "rag-chunking", "rag-suche", "rag-reranking", "agenten-planung", "mcp-werkzeuge", "mlops"]},
+   kapitel: [
+     {name: "Eigene Modelle", seiten: ["anlernen", "tabellen-ml", "zeitreihen"]},
+     {name: "Dokumentensuche bauen", seiten: ["rag-embedding", "rag-chunking", "rag-suche", "rag-reranking"]},
+     {name: "Agenten und Betrieb", seiten: ["agenten-planung", "mcp-werkzeuge", "mlops"]},
+   ]},
   {id: "bewerten", stufe: 4, name: "Bewerten", kurz: "Grenzen erkennen, Ergebnisse prüfen, Verantwortung tragen.",
-   seiten: ["llm-grenzen", "echt-oder-ki", "falscher-anruf", "quellen-pruefen", "fake-news-deepfakes", "bewertung", "verzerrung-ethik", "anomalien", "agenten-sicherheit", "rag-bewertung", "recht", "datenschutz-im-alltag", "bild-schuetzen", "sicherheit-einfach", "kosten-energie"]},
+   kapitel: [
+     {name: "Grenzen erkennen", seiten: ["llm-grenzen", "echt-oder-ki", "falscher-anruf", "quellen-pruefen", "fake-news-deepfakes"]},
+     {name: "Fair und sicher bewerten", seiten: ["bewertung", "verzerrung-ethik", "anomalien", "agenten-sicherheit", "rag-bewertung"]},
+     {name: "Recht, Daten und Kosten", seiten: ["recht", "datenschutz-im-alltag", "bild-schuetzen", "sicherheit-einfach", "kosten-energie"]},
+   ]},
   {id: "erwachsene", rolle: "erwachsene", name: "KI verstehen, Schritt für Schritt", kurz: "Zuerst der Schutz vor Betrug am Telefon, dann die Grundlagen: Daten, Lernen, Netze, Sprachmodelle und Dokumentensuche. Danach Fälschungen erkennen und zum Schluss: Ist das sicher? Ohne Vorwissen.",
-   seiten: ["falscher-anruf", "karte", "ml", "daten", "neuronale-netze", "training", "tokens-sprachmodelle", "rag-ueberblick", "echt-oder-ki", "fake-news-deepfakes", "sicherheit-einfach"]},
+   kapitel: [
+     {name: "Schutz und Überblick", seiten: ["falscher-anruf", "karte", "ml"]},
+     {name: "Wie KI lernt", seiten: ["daten", "neuronale-netze", "training"]},
+     {name: "Sprache und Dokumente", seiten: ["tokens-sprachmodelle", "rag-ueberblick"]},
+     {name: "Fälschungen und Sicherheit", seiten: ["echt-oder-ki", "fake-news-deepfakes", "sicherheit-einfach"]},
+   ]},
   {id: "schule-einstieg", rolle: "schule", name: "Schule: Einstieg", kurz: "Erst ausprobieren, dann prüfen und fair nutzen. Alles ohne Kamera und Mikrofon.",
-   seiten: ["experimente", "echt-oder-ki", "ki-hausaufgaben-fair", "prompts-fuer-schueler", "prompts-schule", "schueler-alltag-ki", "ml", "quellen-pruefen", "referat", "datenschutz-im-alltag"]},
+   kapitel: [
+     {name: "Ausprobieren und prüfen", seiten: ["experimente", "echt-oder-ki", "ki-hausaufgaben-fair"]},
+     {name: "Gut fragen", seiten: ["prompts-fuer-schueler", "prompts-schule", "schueler-alltag-ki"]},
+     {name: "Verstehen und belegen", seiten: ["ml", "quellen-pruefen", "referat", "datenschutz-im-alltag"]},
+   ]},
   {id: "schule-vertiefung", rolle: "schule", name: "Schule: Vertiefung", kurz: "Wie Daten, Netze und Training zusammenspielen, mit Rechnen und Ausprobieren.",
-   seiten: ["daten", "neuronale-netze", "training", "bewertung", "bild-als-zahlen", "cnn-intuition", "verzerrung-ethik"]},
+   kapitel: [
+     {name: "Daten, Netze, Training", seiten: ["daten", "neuronale-netze", "training", "bewertung"]},
+     {name: "Bilder und Fairness", seiten: ["bild-als-zahlen", "cnn-intuition", "verzerrung-ethik"]},
+   ]},
   {id: "beruf", rolle: "beruf", name: "KI im Betrieb: In 15 Minuten", kurz: "Vier Seiten für alle, die entscheiden müssen: Was ist KI in zwei Minuten, selbst ausprobieren, wo sie im Betrieb hilft und wie du den Einstieg planst. Danach geht es mit der Praxis weiter.",
    seiten: ["alltag-ki-kurz", "chat", "business", "ki-einfuehrung"]},
   {id: "beruf-praxis", rolle: "beruf", name: "KI im Betrieb: Praxis und Entscheidung", kurz: "Beispiele aus Handwerk, Fertigung und Büro, gut fragen, Kosten, Recht und Datenschutz. Am Ende steht deine Entscheidung mit sechs Fragen zum Abhaken.",
-   seiten: ["uc-handwerk", "uc-fertigung-sichtpruefung", "uc-buero-dokumente", "text-lesen", "kamera-grenzen", "praxis-gesundheit", "prompting", "kosten-energie", "recht", "sicherheit-einfach", "betrieb-entscheidung"]},
+   kapitel: [
+     {name: "Beispiele aus der Praxis", seiten: ["uc-handwerk", "uc-fertigung-sichtpruefung", "uc-buero-dokumente", "praxis-gesundheit"]},
+     {name: "Grenzen und gutes Fragen", seiten: ["text-lesen", "kamera-grenzen", "prompting"]},
+     {name: "Kosten, Recht, Entscheidung", seiten: ["kosten-energie", "recht", "sicherheit-einfach", "betrieb-entscheidung"]},
+   ]},
   {id: "lehrende", rolle: "lehrende", name: "Unterricht vorbereiten", kurz: "Handreichung, drei KI-Stunden, sieben Medien-Einheiten und Informationen für Schulleitung und Eltern.",
-   seiten: ["schule-lehrkraefte", "klassenmodus", "schule-faecher", "schule-start", "schule-stunde-1", "schule-stunde-2", "schule-stunde-3", "medien-stunde-1", "medien-stunde-2", "medien-stunde-3", "medien-stunde-4", "medien-stunde-5", "medien-stunde-6", "medien-stunde-7", "schule-schulleitung", "schule-eltern", "elternabend", "sicherheit-einfach", "recht"]},
+   kapitel: [
+     {name: "Vorbereiten", seiten: ["schule-lehrkraefte", "klassenmodus", "schule-faecher", "schule-start"]},
+     {name: "Drei KI-Stunden", seiten: ["schule-stunde-1", "schule-stunde-2", "schule-stunde-3"]},
+     {name: "Medienkompetenz 1 bis 4", seiten: ["medien-stunde-1", "medien-stunde-2", "medien-stunde-3", "medien-stunde-4"]},
+     {name: "Medienkompetenz 5 bis 7", seiten: ["medien-stunde-5", "medien-stunde-6", "medien-stunde-7"]},
+     {name: "Schulleitung und Eltern", seiten: ["schule-schulleitung", "schule-eltern", "elternabend", "sicherheit-einfach", "recht"]},
+   ]},
 ];
 INHALT.lernpfade.push(
   {id: "alltag-15", rolle: "erwachsene", name: "In 15 Minuten: das Wichtigste", get kurz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause, ohne Video und Labor: was KI ist, einen Chat nutzen und prüfen, Betrug erkennen, besser fragen, ist das sicher? Für Berufstätige und alle ohne Vorwissen."; },
    seiten: ["alltag-ki-kurz", "alltag-chat", "alltag-betrug", "prompts-alltag", "alltag-sicher"],
    vorn: ["erwachsene"]},
   {id: "eltern", rolle: "eltern", name: "Für Eltern", kurz: "Wie KI im Alltag von Kindern vorkommt, was mit Daten passiert und wie Sie darüber sprechen. Zum Ausprobieren zusammen, ohne Kamera.",
-   seiten: ["eltern-zuhause", "falscher-anruf", "karte", "experimente", "quellen-pruefen", "chat-irrt", "ki-hausaufgaben-fair", "hausaufgaben-familie", "bildschirmzeit", "datenschutz-im-alltag", "sicherheit-einfach"]},
+   kapitel: [
+     {name: "KI zu Hause", seiten: ["eltern-zuhause", "falscher-anruf", "karte"]},
+     {name: "Prüfen und ausprobieren", seiten: ["experimente", "quellen-pruefen", "chat-irrt"]},
+     {name: "Schule und Familie", seiten: ["ki-hausaufgaben-fair", "hausaufgaben-familie", "bildschirmzeit"]},
+     {name: "Daten und Sicherheit", seiten: ["datenschutz-im-alltag", "sicherheit-einfach"]},
+   ]},
   {id: "eltern-zusammen", rolle: "eltern", name: "Zusammen ausprobieren", kurz: "Eine Anleitung für zwei, mit drei Experimenten von je zehn Minuten und Gesprächsfragen. Ohne Kamera.",
    seiten: ["zusammen-ausprobieren", "ml", "chat", "echt-oder-ki"]},
   {id: "technik", rolle: "technik", name: "Selbst tüfteln", kurz: "Vom Rechner dahinter über Lernen und Netze bis zu Dokumentensuche und Agenten.",
-   seiten: ["selbst-bauen", "architektur", "betrieb-sicherheit", "hardware", "lizenzen", "ml", "neuronale-netze", "rag-ueberblick", "agenten-grundlagen", "sicherheit-einfach"]},
+   kapitel: [
+     {name: "Aufbau und Rechner", seiten: ["selbst-bauen", "architektur", "betrieb-sicherheit", "hardware", "lizenzen"]},
+     {name: "Modelle und Agenten", seiten: ["ml", "neuronale-netze", "rag-ueberblick", "agenten-grundlagen", "sicherheit-einfach"]},
+   ]},
   {id: "oberstufe", rolle: "oberstufe", name: "Oberstufe und Abitur", kurz: "Neuronale Netze, Training, Bewertung, Embeddings und Verzerrung mit Formeln (Schalter „Mit Mathe“) und mit Quellen zum Weiterlesen. Für Abitur, Referat, Facharbeit, Seminararbeit und Informatikkurs.",
    suchwoerter: ["Abitur", "Oberstufe", "Abi", "Klasse 11", "Klasse 12", "Klasse 13", "Facharbeit", "Seminararbeit"],
-   seiten: ["neuronale-netze", "training", "bewertung", "rag-embedding", "tokens-sprachmodelle", "verzerrung-ethik", "quellen-pruefen", "referat"],
+   kapitel: [
+     {name: "Netze und Training", seiten: ["neuronale-netze", "training", "bewertung", "rag-embedding"]},
+     {name: "Sprache, Fairness, Quellen", seiten: ["tokens-sprachmodelle", "verzerrung-ethik", "quellen-pruefen", "referat"]},
+   ],
    vorn: ["schule"]},
 );
+/* kapitel (Entscheidung 03.12.2026, Abschnitt A): Pfade mit mehr als 5 Schritten stehen in Kapiteln [{name, seiten}] mit höchstens 5 Schritten. Die flache Liste
+   "seiten" wird daraus abgeleitet (Suche, SEO und die Seiten, die später Schritte einfügen, lesen weiter "seiten"); Pfade ohne "kapitel" sind ein Kapitel. */
+for (const p of INHALT.lernpfade) if (p.kapitel) p.seiten = p.kapitel.flatMap((k) => k.seiten);
 INHALT.kameraSeiten = ["gesicht", "hand-gesicht", "bild-schuetzen", "text-lesen", "objekt", "anlernen", "whisper", "faceswap", "uc-sicherheit-zutritt"];
 /* Menü und Startseite je Rolle (gelesen von app.js, nur Darstellung im Browser).
    menue.fuerDich     je Rolle höchstens zwölf Seiten (meist sechs): der Block "Für dich" im Menü, aufgeklappt.

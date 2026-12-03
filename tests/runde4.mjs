@@ -50,11 +50,11 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(/pfad=oberstufe/.test(page.url()), "Start des Pfads legt ?pfad=oberstufe in die Adresse (" + page.url() + ")");
   const info = async () => page.textContent(".pfad-weiter-info");
   let text = await info();
-  pruefe(/Oberstufe und Abitur/.test(text) && new RegExp("Schritt 1 von " + n + "\\.").test(text), "Pfadfuss nennt den gewählten Pfad: " + text);
+  pruefe(/Oberstufe und Abitur/.test(text) && /Kapitel 1 von 2 · Schritt 1 von 4\./.test(text) && n === 8, "Pfadfuss nennt den gewählten Pfad mit Kapitel und Schritt (Navigation Schritt 2): " + text);
   await page.click(".pfad-weiter a");
   await page.waitForSelector("#inhalt h1");
   text = await info();
-  pruefe(/Oberstufe und Abitur/.test(text) && new RegExp("Schritt 2 von " + n + "\\.").test(text), "Nächste Seite bleibt im Pfad: " + text);
+  pruefe(/Oberstufe und Abitur/.test(text) && /Kapitel 1 von 2 · Schritt 2 von 4\./.test(text), "Nächste Seite bleibt im Pfad: " + text);
   await page.click(".pfad-weiter a");
   await page.waitForSelector("#inhalt h1");
   pruefe(/pfad=oberstufe/.test(page.url()), "Adresse behält ?pfad nach dem zweiten Schritt");
@@ -70,7 +70,8 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await page.goto(URL_LABOR + "/echt-oder-ki?weg=erwachsene&pfad=erwachsene", { waitUntil: "load" });
   await page.waitForSelector(".pfad-weiter-info");
   const tr = await page.textContent(".pfad-weiter-info");
-  pruefe(new RegExp("Schritt \\d+ von " + nr + "\\.").test(tr) && /KI verstehen/.test(tr), "Rolle erwachsene: Pfadfuß zählt wie die Karte (" + nr + "): " + tr);
+  const summe = await page.evaluate(() => window.KL.kapitel().find((p) => p.id === "erwachsene").kap.reduce((n, k) => n + k.ids.length, 0));
+  pruefe(/Kapitel 4 von 4 · Schritt 1 von 3\./.test(tr) && /KI verstehen/.test(tr) && summe === nr, "Rolle erwachsene: Pfadfuß nennt Kapitel und Schritt, die Kapitel ergeben die Karte (" + nr + "): " + tr);
   await t.schliessen();
 }
 
