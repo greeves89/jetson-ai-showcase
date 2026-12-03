@@ -15,13 +15,19 @@ mkdirSync("../app/static/videos", { recursive: true });
 let letzte = -1;
 const stumm = `arbeit/${id}-stumm.mp4`;
 await renderMedia({
-  composition: comp, serveUrl, codec: "h264", outputLocation: stumm, concurrency: Number(process.env.CONCURRENCY ?? 2), crf: 14, pixelFormat: "yuv420p",
+  composition: comp, serveUrl, codec: "h264", outputLocation: stumm, concurrency: Number(process.env.CONCURRENCY ?? 2), crf: 14, pixelFormat: "yuv420p", audioBitrate: "192k",
   onProgress: ({ progress }) => { const p = Math.floor(progress * 10) * 10; if (p > letzte) { letzte = p; process.stdout.write(`${id} ${p}% `); } },
 });
 console.log();
 const ziel = `out/${id}.mp4`;
+// Hat das Bildvideo einen Tonkanal, sind das die Soundeffekte (Baustein Ton in src/studio.jsx). Sie werden unter die
+// Stimme gemischt; die Pegel stehen in studio.jsx (Spitze etwa -24 dBFS), die Stimme bleibt unverändert.
+const hatSfx = spawnSync("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", stumm], { encoding: "utf8" }).stdout.trim() !== "";
 const mux = (crf) => {
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", stumm, "-i", `ton/${id}.wav`, "-map", "0:v:0", "-map", "1:a:0",
+  const ton = hatSfx
+    ? ["-filter_complex", "[0:a]aresample=48000[s];[1:a]aresample=48000[v];[v][s]amix=inputs=2:duration=first:normalize=0:dropout_transition=0[a]", "-map", "0:v:0", "-map", "[a]"]
+    : ["-map", "0:v:0", "-map", "1:a:0"];
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", stumm, "-i", `ton/${id}.wav`, ...ton,
     "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", String(crf), "-pix_fmt", "yuv420p", "-r", "30",
     "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", ziel], { stdio: "inherit" });
 };
