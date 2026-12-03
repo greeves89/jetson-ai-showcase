@@ -1946,8 +1946,8 @@
       rollenZeile,
       einstiege,
       weiterKarte(),
-      sPfade,
       ...(w ? (R.bloecke || []).map((b) => startBlock(b, w, R, seite)) : []),
+      sPfade,          // nach den Bloecken der Rolle: mit gewaehlter Rolle steht ihr Inhalt zuerst
       weitere,
       fuss);
   }
