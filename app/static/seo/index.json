@@ -18083,6 +18083,11 @@
         "name": "Edge-Computing"
        }
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/jetson-hardware#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18107,6 +18112,63 @@
         "item": "__BASIS__/hardware"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/jetson-hardware#video",
+      "name": "Der Jetson",
+      "description": "Ein kleiner Computer für KI am Gerät. Kapitel: Ein Computer im Kartenformat, Gemeinsamer Speicher, Die Anzeigen, Das Modell, Warum Edge.",
+      "thumbnailUrl": "__BASIS__/static/videos/jetson-hardware.jpg",
+      "uploadDate": "2026-12-04T12:00:00+01:00",
+      "duration": "PT1M22S",
+      "contentUrl": "__BASIS__/static/videos/jetson-hardware.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Der Jetson Orin Nano ist ein Computer im Kartenformat. Er hat sechs Prozessorkerne und eine GPU. Die GPU führt viele einfache Rechnungen gleichzeitig aus. Genau das brauchen neuronale Netze. Dabei nimmt er nur wenige Watt auf. CPU und GPU teilen sich denselben Arbeitsspeicher von acht Gigabyte. Ein Modell, das fünf Gigabyte braucht, lässt kaum Platz für das Betriebssystem. Deshalb laufen hier kleine Modelle. Fünf Werte zeigen, wie ausgelastet der Jetson ist: GPU, Arbeitsspeicher, CPU, Leistung und Temperatur. Der GPU-Wert steigt, wenn ein Modell rechnet. So siehst du live, wie viel Spielraum bleibt. Hier läuft Llama 3.2 mit 3,2 Milliarden Parametern. Es ist quantisiert, also mit etwa vier Bit je Zahl gespeichert. Darum passt es in rund zwei Gigabyte. Wer Bilder, Sprache oder Maschinendaten direkt am Entstehungsort auswertet, spart Netzwerk und Wartezeit. Und sensible Daten bleiben vor Ort. Das ist die Idee hinter Edge-Computing. Sieh auf der Seite live, was er gerade tut.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Ein Computer im Kartenformat",
+        "startOffset": 0,
+        "endOffset": 19,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Gemeinsamer Speicher",
+        "startOffset": 18,
+        "endOffset": 33,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=18"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Anzeigen",
+        "startOffset": 32,
+        "endOffset": 51,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=32"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Modell",
+        "startOffset": 50,
+        "endOffset": 65,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=50"
+       },
+       {
+        "@type": "Clip",
+        "name": "Warum Edge",
+        "startOffset": 64,
+        "endOffset": 83,
+        "url": "__BASIS__/static/videos/jetson-hardware.mp4#t=64"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -18192,6 +18254,11 @@
        "Nach außen braucht das Labor nur 8443. Ollama soll nur lokal hören (prüfen mit ss -tlnp), am Referenzgerät hört es aktuell auf allen Schnittstellen.",
        "Daten bleiben auf dem Jetson, im Journal stehen Adresse, Pfad und Status. Die Aufbewahrung legt der Betreiber fest."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/betrieb-sicherheit-labor#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18216,6 +18283,63 @@
         "item": "__BASIS__/betrieb-sicherheit"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/betrieb-sicherheit-labor#video",
+      "name": "Betrieb und Sicherheit",
+      "description": "So ist das Referenzgerät eingestellt. Kapitel: Nur ein Gerät getestet, Ports, Datenort und Logs, Schutz der App, Updates.",
+      "thumbnailUrl": "__BASIS__/static/videos/betrieb-sicherheit-labor.jpg",
+      "uploadDate": "2026-12-04T12:00:00+01:00",
+      "duration": "PT1M18S",
+      "contentUrl": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Alles auf dieser Seite beschreibt ein einziges Gerät und den Code im Repo. Prüfe jede Angabe auf deinem eigenen Gerät nach, statt sie zu übernehmen. Nach außen braucht das Labor nur einen Port. Leite ihn nicht im Router ins Internet weiter. Ollama soll nur lokal hören. Prüfe das mit ss -tlnp. Am Referenzgerät tut es das noch nicht. Alles liegt auf dem Jetson, die Modelle auf der SSD. Sitzungen leben im Arbeitsspeicher, es gibt keine Datenbank. Im Zugriffsprotokoll stehen Adresse, Methode, Pfad und Status. Eingabetexte stehen nicht darin. Eine feste Frist für die Aufbewahrung ist nicht eingestellt. Das Journal liegt am Referenzgerät im Arbeitsspeicher. Die App schützt sich an mehreren Stellen, zum Beispiel mit einer Herkunftsprüfung und einer Erlaubnisliste für Hostnamen. Für den Firmenbetrieb ergänzt du Zugriffsbeschränkung im Netz oder einen Proxy mit Anmeldung. Es gibt keine Nutzerverwaltung. Ein Neustart beendet laufende Chats und Verbindungen. Prüfe danach mit dem Check-Skript, ob alles läuft.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Nur ein Gerät getestet",
+        "startOffset": 0,
+        "endOffset": 12,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Ports",
+        "startOffset": 11,
+        "endOffset": 28,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=11"
+       },
+       {
+        "@type": "Clip",
+        "name": "Datenort und Logs",
+        "startOffset": 27,
+        "endOffset": 52,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=27"
+       },
+       {
+        "@type": "Clip",
+        "name": "Schutz der App",
+        "startOffset": 51,
+        "endOffset": 69,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=51"
+       },
+       {
+        "@type": "Clip",
+        "name": "Updates",
+        "startOffset": 68,
+        "endOffset": 78,
+        "url": "__BASIS__/static/videos/betrieb-sicherheit-labor.mp4#t=68"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -18991,6 +19115,11 @@
        "Auf dem Jetson arbeiten die App (Port 8443), Ollama (Sprachmodell und Einbettung), Whisper (Sprache zu Text) und Piper (Text zu Sprache).",
        "Sitzungen liegen im Arbeitsspeicher, es gibt keine Datenbank, Aufnahmen und Kamerabilder werden nicht gespeichert."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/labor-architektur#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -19015,6 +19144,63 @@
         "item": "__BASIS__/architektur"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/labor-architektur#video",
+      "name": "Wie das Labor aufgebaut ist",
+      "description": "Vom Browser zum Sprachmodell. Kapitel: Der Weg einer Anfrage, Im Heimnetz, Die Bausteine, Wohin die Daten gehen, Wo du weiterliest.",
+      "thumbnailUrl": "__BASIS__/static/videos/labor-architektur.jpg",
+      "uploadDate": "2026-12-04T12:00:00+01:00",
+      "duration": "PT1M20S",
+      "contentUrl": "__BASIS__/static/videos/labor-architektur.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Eine Anfrage nimmt im öffentlichen Betrieb zwei Vermittler. Einen Proxy-Server mit nginx und den Tunneldienst von Cloudflare. Der Tunnel endet am Jetson. Der Jetson öffnet dafür keinen Port im Router, der Tunnel verbindet nur ausgehend. Vermittler im öffentlichen Betrieb sind also ein Proxy-Server und Cloudflare. Im Heimnetz entfallen die Vermittler. Dann spricht dein Browser direkt mit dem Jetson. Auf dem Jetson nimmt die App alles entgegen. Ollama rechnet Sprachmodell und Einbettung. Whisper hört, Piper spricht. Jeder Baustein hat genau eine Aufgabe. Die Kamera geht über eine WebSocket-Verbindung zur App. Chat und Dokumentenfragen gehen zu Ollama, Aufnahmen zu Whisper, Texte zu Piper. Sitzungen liegen im Arbeitsspeicher und verfallen nach 30 Minuten. Es gibt keine Datenbank. Die Modelle liegen auf der SSD. Aufnahmen und Kamerabilder werden nicht gespeichert. Welche Ports lauschen und was geloggt wird, steht auf der Seite Betrieb und Sicherheit. Die Schritte zum Nachbau stehen auf Selbst aufbauen, die Messwerte auf der Hardware-Seite.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Der Weg einer Anfrage",
+        "startOffset": 0,
+        "endOffset": 24,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Im Heimnetz",
+        "startOffset": 23,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=23"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Bausteine",
+        "startOffset": 30,
+        "endOffset": 47,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=30"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wohin die Daten gehen",
+        "startOffset": 46,
+        "endOffset": 67,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=46"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wo du weiterliest",
+        "startOffset": 66,
+        "endOffset": 80,
+        "url": "__BASIS__/static/videos/labor-architektur.mp4#t=66"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -22063,6 +22249,11 @@
        "Sichere Erkennung von KI-Bildern gibt es nicht. Darum üben die Kinder das Prüfen.",
        "Kein Rechtsrat: Die Schule entscheidet über den Einsatz, die Datenschutzerklärung des Betreibers ist verbindlich."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/elternabend#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -22087,6 +22278,56 @@
         "item": "__BASIS__/elternabend"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/elternabend#video",
+      "name": "Elternabend",
+      "description": "Info-Blatt und Gesprächsleitfaden. Kapitel: Drei Bausteine, Das Info-Blatt, Zehn Minuten, Fragen und Antworten.",
+      "thumbnailUrl": "__BASIS__/static/videos/elternabend.jpg",
+      "uploadDate": "2026-12-04T12:00:00+01:00",
+      "duration": "PT1M12S",
+      "contentUrl": "__BASIS__/static/videos/elternabend.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Für den Elternabend gibt es drei Bausteine: ein Info-Blatt zum Austeilen, einen Gesprächsleitfaden und Antworten auf typische Elternfragen. Das Material nennt nur, was die Seiten des Labors belegen. Das Info-Blatt passt auf eine Seite. Es sagt, worum es geht, was das Kind tut, welche Daten anfallen und was zu Hause hilft. Es verspricht nicht mehr, als die Seiten des Labors belegen. Die Kinder lernen in sieben Einheiten, KI zu erkennen, Quellen zu prüfen und KI fair zu nutzen. Der Leitfaden dauert zehn Minuten: Begrüßung, ein Beispiel, Datenfragen, Fragen, Abschluss. Zeigen Sie zwei Bildkarten und lassen Sie die Eltern raten. Sie merken: Sichere Erkennung von KI-Bildern gibt es nicht. Die Eltern üben so selbst, was die Kinder üben: das Prüfen. Acht typische Elternfragen haben eine Kurzantwort aus den Seiten des Labors. Sagen Sie klar: Die Schule entscheidet über den Einsatz, verbindlich ist die Datenschutzerklärung des Betreibers.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Drei Bausteine",
+        "startOffset": 0,
+        "endOffset": 16,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Das Info-Blatt",
+        "startOffset": 15,
+        "endOffset": 37,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=15"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zehn Minuten",
+        "startOffset": 36,
+        "endOffset": 58,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=36"
+       },
+       {
+        "@type": "Clip",
+        "name": "Fragen und Antworten",
+        "startOffset": 57,
+        "endOffset": 73,
+        "url": "__BASIS__/static/videos/elternabend.mp4#t=57"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      }
     ]
    }
@@ -25713,6 +25954,11 @@
        "Vereinbaren Sie Regeln gemeinsam und halten Sie sie schriftlich fest.",
        "Bei Sorgen: Kinderarzt oder Beratungsstelle fragen, nicht diese Seite."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/bildschirmzeit#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -25737,6 +25983,63 @@
         "item": "__BASIS__/bildschirmzeit"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/bildschirmzeit#video",
+      "name": "Bildschirmzeit",
+      "description": "Kurz und ehrlich. Kapitel: Keine Zahl für alle, Richtwerte, Regeln gemeinsam, Gespräch statt Verbot, Wenn Sie sich sorgen.",
+      "thumbnailUrl": "__BASIS__/static/videos/bildschirmzeit.jpg",
+      "uploadDate": "2026-12-04T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/bildschirmzeit.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Wie viel Bildschirm ist in Ordnung? Eine Zahl für alle gibt es nicht. Alter, Inhalt und Begleitung zählen mehr als die Stoppuhr. Wichtig ist auch, was für die Zeit am Gerät ausfällt. Als Richtwert nennt klicksafe für zwölf bis sechzehn Jahre ein bis zwei Stunden freie Bildschirmzeit am Tag. Das sind Anregungen, kein Regelwerk. Beide Stellen betonen: Auch der Inhalt ist entscheidend. Setzen Sie sich zusammen und legen Sie fest: Wann sind Geräte aus, zum Beispiel beim Essen und vor dem Schlafen? Welche Apps sind erlaubt? Was passiert bei Verstößen? Halten Sie es schriftlich fest und schauen Sie nach ein paar Wochen, ob es passt. Fragen Sie: Was machst du gerade am liebsten am Handy? Zeig es mir. Und sagen Sie: Wenn dich etwas online ärgert oder erschreckt, komm zu mir. Du bekommst keinen Ärger. Zieht sich Ihr Kind stark zurück, schläft schlecht oder dreht sich alles um Streit ums Gerät, sprechen Sie mit der Kinderärztin, dem Kinderarzt oder einer Beratungsstelle. Diese Seite ist keine medizinische Beratung.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Keine Zahl für alle",
+        "startOffset": 0,
+        "endOffset": 14,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Richtwerte",
+        "startOffset": 13,
+        "endOffset": 30,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=13"
+       },
+       {
+        "@type": "Clip",
+        "name": "Regeln gemeinsam",
+        "startOffset": 29,
+        "endOffset": 47,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=29"
+       },
+       {
+        "@type": "Clip",
+        "name": "Gespräch statt Verbot",
+        "startOffset": 46,
+        "endOffset": 60,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=46"
+       },
+       {
+        "@type": "Clip",
+        "name": "Wenn Sie sich sorgen",
+        "startOffset": 59,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/bildschirmzeit.mp4#t=59"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",
@@ -26055,6 +26358,11 @@
        "Sechs Bausteine: erlaubt, nicht erlaubt, kennzeichnen, prüfen, Zeiten, Streit. Mit 12 etwas enger geführt, mit 15 mit mehr Eigenverantwortung.",
        "Die Regeln der Schule gehen vor. Fragen Sie im Zweifel die Lehrkraft."
       ],
+      "video": [
+       {
+        "@id": "__BASIS__/static/videos/hausaufgaben-familie#video"
+       }
+      ],
       "author": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -26079,6 +26387,63 @@
         "item": "__BASIS__/hausaufgaben-familie"
        }
       ]
+     },
+     {
+      "@type": "VideoObject",
+      "@id": "__BASIS__/static/videos/hausaufgaben-familie#video",
+      "name": "Hausaufgaben und KI zu Hause",
+      "description": "Eine Vereinbarung. Kapitel: Warum aufschreiben?, Gemeinsam aushandeln, Sätze zum Übernehmen, Die Schule geht vor, Zum Aufhängen.",
+      "thumbnailUrl": "__BASIS__/static/videos/hausaufgaben-familie.jpg",
+      "uploadDate": "2026-12-04T12:00:00+01:00",
+      "duration": "PT1M15S",
+      "contentUrl": "__BASIS__/static/videos/hausaufgaben-familie.mp4",
+      "encodingFormat": "video/mp4",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "transcript": "Die Schule legt fest, was bei Hausaufgaben mit KI gilt. Zu Hause bleibt die Frage, wie Ihr Kind mit der Hilfe umgeht. Eine kurze Vereinbarung nimmt Streit aus dem Alltag, weil jeder weiß, was gilt. Regeln, die Ihr Kind mit aushandelt, werden eher eingehalten als verordnete. Es gibt sechs Bausteine: wann KI erlaubt ist, wann nicht, wie gekennzeichnet wird, wie geprüft wird, welche Zeiten gelten und was bei Streit passiert. Ein Satz, der trägt: Wir versuchen zuerst selbst, dann fragen wir die KI, dann prüfen wir. Und: Was du abgibst, erklärst du in eigenen Worten. Kannst du es nicht, hast du es noch nicht verstanden. Das sind Vorschläge, kein Regelwerk. Mit zwölf führen Sie etwas enger, mit fünfzehn gibt es mehr Eigenverantwortung. Wenn die Lehrkraft etwas anderes sagt, gilt die Schule. Fragen Sie im Zweifel nach. Zum Ausfüllen gibt es ein Blatt, getrennt für zwölf und fünfzehn Jahre. Hängen Sie es sichtbar auf und legen Sie ein Datum fest, an dem Sie es überprüfen.",
+      "hasPart": [
+       {
+        "@type": "Clip",
+        "name": "Warum aufschreiben?",
+        "startOffset": 0,
+        "endOffset": 15,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=0"
+       },
+       {
+        "@type": "Clip",
+        "name": "Gemeinsam aushandeln",
+        "startOffset": 14,
+        "endOffset": 33,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=14"
+       },
+       {
+        "@type": "Clip",
+        "name": "Sätze zum Übernehmen",
+        "startOffset": 32,
+        "endOffset": 48,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=32"
+       },
+       {
+        "@type": "Clip",
+        "name": "Die Schule geht vor",
+        "startOffset": 48,
+        "endOffset": 63,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=48"
+       },
+       {
+        "@type": "Clip",
+        "name": "Zum Aufhängen",
+        "startOffset": 62,
+        "endOffset": 76,
+        "url": "__BASIS__/static/videos/hausaufgaben-familie.mp4#t=62"
+       }
+      ],
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
      },
      {
       "@type": "FAQPage",

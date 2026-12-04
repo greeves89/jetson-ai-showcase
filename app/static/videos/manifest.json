@@ -2827,6 +2827,170 @@
           "titel": "Nachprüfen, vor allem Zahlen"
         }
       ]
+    },
+    {
+      "id": "hausaufgaben-familie",
+      "titel": "Hausaufgaben und KI zu Hause",
+      "untertitel": "Eine Vereinbarung",
+      "dauer_s": 75.1,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Warum aufschreiben?"
+        },
+        {
+          "t": 14.8,
+          "titel": "Gemeinsam aushandeln"
+        },
+        {
+          "t": 32.4,
+          "titel": "Sätze zum Übernehmen"
+        },
+        {
+          "t": 48,
+          "titel": "Die Schule geht vor"
+        },
+        {
+          "t": 62.9,
+          "titel": "Zum Aufhängen"
+        }
+      ]
+    },
+    {
+      "id": "bildschirmzeit",
+      "titel": "Bildschirmzeit",
+      "untertitel": "Kurz und ehrlich",
+      "dauer_s": 75.4,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Keine Zahl für alle"
+        },
+        {
+          "t": 13.9,
+          "titel": "Richtwerte"
+        },
+        {
+          "t": 29.3,
+          "titel": "Regeln gemeinsam"
+        },
+        {
+          "t": 46.1,
+          "titel": "Gespräch statt Verbot"
+        },
+        {
+          "t": 59.4,
+          "titel": "Wenn Sie sich sorgen"
+        }
+      ]
+    },
+    {
+      "id": "labor-architektur",
+      "titel": "Wie das Labor aufgebaut ist",
+      "untertitel": "Vom Browser zum Sprachmodell",
+      "dauer_s": 79.9,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Der Weg einer Anfrage"
+        },
+        {
+          "t": 23.5,
+          "titel": "Im Heimnetz"
+        },
+        {
+          "t": 30,
+          "titel": "Die Bausteine"
+        },
+        {
+          "t": 46.8,
+          "titel": "Wohin die Daten gehen"
+        },
+        {
+          "t": 66.4,
+          "titel": "Wo du weiterliest"
+        }
+      ]
+    },
+    {
+      "id": "betrieb-sicherheit-labor",
+      "titel": "Betrieb und Sicherheit",
+      "untertitel": "So ist das Referenzgerät eingestellt",
+      "dauer_s": 78,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Nur ein Gerät getestet"
+        },
+        {
+          "t": 11.5,
+          "titel": "Ports"
+        },
+        {
+          "t": 27.2,
+          "titel": "Datenort und Logs"
+        },
+        {
+          "t": 51.6,
+          "titel": "Schutz der App"
+        },
+        {
+          "t": 68.8,
+          "titel": "Updates"
+        }
+      ]
+    },
+    {
+      "id": "jetson-hardware",
+      "titel": "Der Jetson",
+      "untertitel": "Ein kleiner Computer für KI am Gerät",
+      "dauer_s": 82.3,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Ein Computer im Kartenformat"
+        },
+        {
+          "t": 18.2,
+          "titel": "Gemeinsamer Speicher"
+        },
+        {
+          "t": 32.8,
+          "titel": "Die Anzeigen"
+        },
+        {
+          "t": 50.4,
+          "titel": "Das Modell"
+        },
+        {
+          "t": 64.2,
+          "titel": "Warum Edge"
+        }
+      ]
+    },
+    {
+      "id": "elternabend",
+      "titel": "Elternabend",
+      "untertitel": "Info-Blatt und Gesprächsleitfaden",
+      "dauer_s": 72.2,
+      "kapitel": [
+        {
+          "t": 0,
+          "titel": "Drei Bausteine"
+        },
+        {
+          "t": 15.3,
+          "titel": "Das Info-Blatt"
+        },
+        {
+          "t": 36.4,
+          "titel": "Zehn Minuten"
+        },
+        {
+          "t": 57.9,
+          "titel": "Fragen und Antworten"
+        }
+      ]
     }
   ]
 }
