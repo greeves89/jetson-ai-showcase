@@ -607,6 +607,13 @@ body.video-gross .video .kapitel-box{min-height:0}
 .msg .ki-warn p{margin:0;min-width:0;overflow-wrap:anywhere}
 .msg .ki-warn a{text-decoration:underline;font-weight:600}
 .msg.ki:has(.ki-warn){max-width:100%}
+.msg .ki-geprueft{display:flex;gap:10px;align-items:flex-start;margin:10px -4px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gruen,#34c759) 12%,var(--fuell));font-size:.9375rem;line-height:1.5;white-space:normal}
+.msg .ki-geprueft .ic{flex:none;width:18px;height:18px;margin-top:3px;color:var(--gruen,#34c759)}
+.msg .ki-geprueft p{margin:0 0 4px;min-width:0;overflow-wrap:anywhere}
+.msg .ki-geprueft p:last-child{margin:0}
+.msg .ki-geprueft a{text-decoration:underline;font-weight:600}
+.msg.ki:has(.ki-geprueft){max-width:100%}
+.msg.ki{scroll-margin-top:calc(var(--kopfhoehe,0px) + 12px)}
 /* Einstellungen unter dem Chat: Beschriftung mit Abstand, damit sie nicht an den Beispielfragen klebt */
 .d-einst{margin-top:24px}
 .d-einst .g-kopf{font-size:.875rem;font-weight:600;color:var(--text)}

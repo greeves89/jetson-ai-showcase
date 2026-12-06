@@ -63,7 +63,7 @@ for (const [weg, erwartet] of [["schule", true], ["eltern", true], ["erwachsene"
   await page.waitForSelector('[data-testid="chat-antwort"] .d-text');
   await page.waitForTimeout(300);
   pruefe(body && body.kurz === erwartet, `Rolle ${weg}: Body enthält kurz: ${body && body.kurz}`);
-  const anredeErwartet = ["erwachsene", "beruf"].includes(weg) ? "sie" : "du";
+  const anredeErwartet = weg === "schule" ? "du" : "sie";       // Anrede an die Rolle gebunden: nur Schule duzt
   pruefe(body && body.anrede === anredeErwartet, `Rolle ${weg}: Body enthält anrede: ${body && body.anrede} (erwartet ${anredeErwartet})`);
   if (weg === "schule") {
     // Schalter umlegen: danach kurz false
@@ -91,7 +91,7 @@ for (const [weg, erwartet] of [["schule", true], ["eltern", true], ["erwachsene"
   const vorAntwort = await page.evaluate(() => !document.querySelector('[data-testid="chat-antwort"] .d-text').textContent.includes("Antwort des Modells"));
   pruefe(vorAntwort, "Kasten steht sofort da, bevor das Modell antwortet");
   const kt = await page.textContent('[data-testid="chat-betrug"]');
-  pruefe(/Auflegen/.test(kt) && /Selbst zurückrufen unter einer Nummer, die du kennst/.test(kt) && /Notruf 110 bei Verdacht/.test(kt) && /Mehr:\s*Falscher Anruf/.test(kt), "Wortlaut: " + kt.replace(/\s+/g, " ").trim().slice(0, 140));
+  pruefe(/Auflegen/.test(kt) && /Selbst zurückrufen unter einer Nummer, die Sie kennen/.test(kt) && /Notruf 110 bei Verdacht/.test(kt) && /Mehr:\s*Falscher Anruf/.test(kt), "Wortlaut: " + kt.replace(/\s+/g, " ").trim().slice(0, 140));
   pruefe(await page.locator('[data-testid="chat-betrug"] a[href="/falscher-anruf"]').count() === 1, "Link auf die Seite falscher-anruf");
   const reihe = await page.evaluate(() => { const v = document.querySelector(".verlauf"); const k = [...v.children].map((c) => c.dataset.testid || c.className.split(" ")[0]); return k; });
   pruefe(reihe.indexOf("chat-betrug") < reihe.indexOf("chat-antwort"), "Reihenfolge im Verlauf: " + reihe.join(", "));
@@ -114,8 +114,8 @@ for (const [weg, erwartet] of [["schule", true], ["eltern", true], ["erwachsene"
   const { page } = t;
   await oeffneSeite(page, "chat");
   const r = await page.evaluate(() => [...document.querySelectorAll('[data-testid="daten-hinweis"]')].map((e) => ({ text: e.textContent, px: parseFloat(getComputedStyle(e.querySelector("p")).fontSize), kopf: !!e.closest(".seitenbreite") && !e.closest(".d-eingabeblock"), feld: !!e.closest(".d-eingabeblock"), sicht: e.getBoundingClientRect().height > 0 })));
-  pruefe(r.length === 2 && r.some((x) => x.kopf) && r.some((x) => x.feld), "Hinweis steht im Seitenkopf und am Feld (" + r.length + ")");
-  pruefe(r.every((x) => /Gib keine Patienten-, Mandanten-, Kunden- oder Personendaten ein\./.test(x.text) && /Unter 16: bitte gemeinsam mit einer erwachsenen Person\./.test(x.text)), "beide Sätze an beiden Stellen");
+  pruefe(r.length === 1 && r.every((x) => x.feld && !x.kopf), "EINE Warnung, am Feld (" + r.length + ")");
+  pruefe(r.every((x) => /Keine Patienten-, Mandanten-, Kunden- oder Personendaten eingeben\./.test(x.text) && /Unter 16: bitte gemeinsam mit einer erwachsenen Person\./.test(x.text)), "Datenregel und Altersregel in der einen Warnung");
   pruefe(r.every((x) => x.px >= 15 && x.sicht), "immer sichtbar, mindestens 15 px");
   await t.schliessen();
 }

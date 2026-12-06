@@ -237,7 +237,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   // Sicherheitsseite
   await oeffneSeite(page, "sicherheit-einfach");
   const si = await page.textContent("#inhalt");
-  pruefe(/kl_s/.test(si) && /kl-einwilligung/.test(si) && /Kamera und Mikrofon/.test(si) && /Texte, die du eintippst/.test(si), "Sicherheitsseite nennt Cookie, localStorage, Kamera, Mikro, Texte");
+  pruefe(/kl_s/.test(si) && /kl-einwilligung/.test(si) && /Kamera und Mikrofon/.test(si) && /Texte, die Sie eintippen/.test(si), "Sicherheitsseite nennt Cookie, localStorage, Kamera, Mikro, Texte");
   pruefe(await page.locator("#inhalt a[href^='https://daniel-alisch.site']").count() === 2, "Links zu Datenschutzerklaerung und Impressum");
   await page.evaluate(() => localStorage.setItem("kl-einwilligung", JSON.stringify({ kamera: "x" })));
   await oeffneSeite(page, "sicherheit-einfach");

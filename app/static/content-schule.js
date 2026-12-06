@@ -679,7 +679,7 @@ S["schule-lehrkraefte"] = {
     {h: "So sind die Arbeitsblätter aufgebaut",
      kurz: "Vier Seiten DIN A4, schwarzweiß druckbar: zuerst Ziele und Aufgaben mit Schreibzeilen, danach Quiz, Nachdenken, Zusatz und Legende, dazu QR-Code.",
      visual: {typ: "raster", spalten: 3, zellen: [
-      {icon: "target", text: "Ziele", sub: "Heute kannst du"},
+      {icon: "target", text: "Ziele", sub: "„Heute kannst du“"},
       {icon: "layers", text: "Niveau", sub: "Basis bis Herausforderung"},
       {icon: "lightbulb", text: "Tipps", sub: "Hilfekarten bei Ihnen"}]},
      liste: [

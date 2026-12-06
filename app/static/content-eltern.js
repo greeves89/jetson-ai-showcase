@@ -61,9 +61,9 @@ S["eltern-zuhause"] = {
       {icon: "search", text: "Quellen prüfen", sub: "stimmt das wirklich"},
       {icon: "book-open", text: "Hausaufgaben", sub: "was war von Ihrem Kind"}]},
      p: [
-      "**Echt oder KI?** Schauen Sie zusammen ein Bild oder einen Clip an und fragen Sie: Woran würdest du das prüfen? Die Seite {{echt-oder-ki|Echt oder KI?}} zeigt Warnzeichen und Prüfwege, das Kartenset für zwei oben eignet sich zum gemeinsamen Raten. Vereinbaren Sie auch ein Codewort für Notfallanrufe. Stimmen lassen sich nachbauen, ein Codewort hilft gegen jede Fälschung. Was bei falschen Anrufen gilt, steht auf {{falscher-anruf|Falscher Anruf, Enkeltrick, Schockanruf}}. Das ist auch für die Großeltern wichtig.",
+      "**Echt oder KI?** Schauen Sie zusammen ein Bild oder einen Clip an und fragen Sie: „Woran würdest du das prüfen?“ Die Seite {{echt-oder-ki|Echt oder KI?}} zeigt Warnzeichen und Prüfwege, das Kartenset für zwei oben eignet sich zum gemeinsamen Raten. Vereinbaren Sie auch ein Codewort für Notfallanrufe. Stimmen lassen sich nachbauen, ein Codewort hilft gegen jede Fälschung. Was bei falschen Anrufen gilt, steht auf {{falscher-anruf|Falscher Anruf, Enkeltrick, Schockanruf}}. Das ist auch für die Großeltern wichtig.",
       "**Quellen prüfen.** Lassen Sie Ihr Kind den Chat etwas fragen, das es gut kennt, zum Beispiel sein Hobby. Wo liegt der Chat daneben? Drei Beispiele mit richtiger Antwort und Quelle zeigt {{chat-irrt|Das kleine Modell irrt}}. Mehr dazu auf der Seite {{quellen-pruefen|Quellen prüfen}}.",
-      "**Hausaufgaben fair.** Fragen Sie: Was hast du selbst gemacht, was die KI? Wie schreibst du das auf? Die Seite {{ki-hausaufgaben-fair|KI bei Hausaufgaben}} erklärt den Unterschied zwischen Helfen und Abnehmen und hat einen eigenen Abschnitt für Eltern. Für zu Hause gibt es eine {{hausaufgaben-familie|Vereinbarung zum Ausfüllen}}, getrennt für 12 und 15 Jahre.",
+      "**Hausaufgaben fair.** Fragen Sie: „Was hast du selbst gemacht, was die KI? Wie schreibst du das auf?“ Die Seite {{ki-hausaufgaben-fair|KI bei Hausaufgaben}} erklärt den Unterschied zwischen Helfen und Abnehmen und hat einen eigenen Abschnitt für Eltern. Für zu Hause gibt es eine {{hausaufgaben-familie|Vereinbarung zum Ausfüllen}}, getrennt für 12 und 15 Jahre.",
       "Alle drei Gespräche als Anleitung für zwei, mit Gesprächsfragen: {{zusammen-ausprobieren|Zusammen ausprobieren}}. Zum Thema Handy und Bildschirm: {{bildschirmzeit|Bildschirmzeit}}.",
      ]},
     {h: "Was Sie Ihrem Kind sagen können",
@@ -198,7 +198,7 @@ S["zusammen-ausprobieren"] = {
     {h: "Danach reden",
      kurz: "Eine offene Frage zum Schluss reicht. Nicht belehren, zuhören.",
      p: [
-      "Fragen Sie zum Abschluss: Was hat dich überrascht? Was würdest du anderen erzählen? Wann hilft dir KI, und wann lässt du sie lieber weg? Hören Sie zu und lassen Sie Antworten stehen. Mehr Gesprächsanlässe finden Sie auf {{eltern-zuhause|KI zu Hause}}. Regeln für die Hausaufgaben mit KI halten Sie in der {{hausaufgaben-familie|Vereinbarung zum Ausfüllen}} fest.",
+      "Fragen Sie zum Abschluss: „Was hat dich überrascht? Was würdest du anderen erzählen? Wann hilft dir KI, und wann lässt du sie lieber weg?“ Hören Sie zu und lassen Sie Antworten stehen. Mehr Gesprächsanlässe finden Sie auf {{eltern-zuhause|KI zu Hause}}. Regeln für die Hausaufgaben mit KI halten Sie in der {{hausaufgaben-familie|Vereinbarung zum Ausfüllen}} fest.",
      ]},
   ],
   mitnehmen: [

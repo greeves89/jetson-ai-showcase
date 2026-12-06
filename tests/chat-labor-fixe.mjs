@@ -26,8 +26,9 @@ pruefe(true, "Sprunglink setzt den Cursor ins Eingabefeld");
 
 // Hinweis vor dem Chat
 const hinweis = await page.locator('[data-testid="daten-hinweis"]').first().textContent();
-pruefe(/Kleines Modell zum Verstehen/.test(hinweis) && /Antworten können falsch sein/.test(hinweis) && /Nichts davon ungeprüft verwenden/.test(hinweis), "Hinweis: kleines Modell, Antworten können falsch sein, nichts ungeprüft");
-pruefe(/Unter 16: bitte gemeinsam mit einer erwachsenen Person\./.test(hinweis) && /braucht keine Kamera/.test(hinweis), "Hinweis Unter 16: Chat gemeinsam mit Erwachsenen, ohne Kamera");
+pruefe(/Kleines Modell zum Verstehen/.test(hinweis) && /Antworten eines KI-Modells können falsch sein/.test(hinweis) && /nichts davon ungeprüft verwenden/.test(hinweis), "Hinweis: kleines Modell, Antworten können falsch sein, nichts ungeprüft");
+pruefe(await page.locator('[data-testid="daten-hinweis"]').count() === 1, "genau EINE Warnung am Chat (kein Doppelblock im Seitenkopf)");
+pruefe(/Unter 16: bitte gemeinsam mit einer erwachsenen Person\./.test(hinweis) && /Personendaten eingeben/.test(hinweis) && /Built with Llama/.test(hinweis), "Hinweis: Altersregel, keine Personendaten, Kennzeichnung (Built with Llama)");
 
 // Antwort an der Laengengrenze: mitten im Wort gekappt, Server meldet "gekuerzt"
 antwortText = wort("Ein Dach muss gedämmt werden. Das spart Heizkosten. Bei einem Steildach wird zwischen den Sparren gedämmt, oft auch darüber. Für Flachdächer gilt Dachzie") + meta(", gekuerzt");
