@@ -33,7 +33,7 @@ S["praxis-gesundheit"] = {
       "**Abrechnung vorbereiten, mit erfundenen Daten:** Du lässt dir an ausgedachten Fällen ein Prüfschema oder eine Checkliste entwerfen. Echte Fälle bleiben in der Abrechnungssoftware.",
       "**Texte für die Website:** Eine Leistungsbeschreibung oder Antworten auf häufige Fragen. Fachlich prüfst du jeden Satz selbst, denn das Modell erfindet manchmal Angaben.",
      ],
-     code: [{prompt: true, titel: "Beispiel: Erinnerungstext mit Platzhaltern (ohne Patientendaten)", text: "Schreibe eine freundliche, kurze Erinnerung für Patientinnen und Patienten einer Zahnarztpraxis, die länger als ein Jahr nicht zur Kontrolle waren. Verwende die Platzhalter [NAME] und [TERMIN]. Keine medizinischen Aussagen, maximal 60 Wörter, Sie-Form."}],
+     code: [{prompt: true, titel: "Beispiel: Erinnerungstext mit Platzhaltern (ohne Patientendaten)", text: "Schreibe eine freundliche, kurze Erinnerung für Patientinnen und Patienten einer Zahnarztpraxis, die länger als ein Jahr nicht zur Kontrolle waren. Verwende die Platzhalter [NAME] und [TERMIN]. Keine medizinischen Aussagen, maximal 60 Wörter, Sie-Form. Beginne sachlich mit „Guten Tag [NAME],“, ohne „Sehr geehrte“ und ohne Einleitungssatz."}],
      alltag: "Eine Zahnarztpraxis lässt sich einmal einen Erinnerungstext mit Platzhaltern schreiben. Die Praxissoftware setzt Name und Termin ein und versendet. Die KI hat nie einen Namen gesehen. Der Entwurf wird gelesen, gekürzt und freigegeben, bevor er rausgeht.",
      merke: "In allen vier Aufgaben kommt kein Patient im Text vor. Das ist die Bedingung."},
     {h: "Was nicht hineingehört",

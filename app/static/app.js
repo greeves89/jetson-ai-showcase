@@ -79,7 +79,9 @@
      KL.promptBlock(titel, text)       Beispiel-Prompt mit Kopieren und "Im Chat ausprobieren" (sessionStorage kl-chat-vorlage, der Chat fuellt nur sein Feld).
                                        Auf prompts-schule, prompts-alltag, prompting und prompts-fuer-schueler werden Abschnittsfelder code, beispiel (Text oder {titel,text}),
                                        Listenpunkte der Form **Titel:** „Text“ und alltag-Saetze "Beispiel: ..." so dargestellt; code mit prompt: true auch auf anderen Seiten.
-     Chat /api/chat Body: {nachricht, temperatur, kurz}: kurz true haengt "Antworte in hoechstens 5 Saetzen in einfacher Sprache." an und begrenzt num_predict auf 300.
+     KL.chatAnrede()                   "du" oder "sie" fuer die Antworten des Chats: Seitenfeld anrede, sonst Rolle (beruf, erwachsene: sie). promptBlock merkt sie in kl-chat-anrede.
+     Chat /api/chat Body: {nachricht, temperatur, kurz, anrede}: anrede ("du" oder "sie", sonst ignoriert) setzt den Systemprompt (Anrede fest, Deutsch, sachlich, Betrug: auflegen/zurueckrufen/110,
+     keine erfundenen Preise); kurz true fuegt "hoechstens 5 Saetze oder 6 Stichpunkte" hinzu und begrenzt num_predict (KURZ_MAX_TOKEN, 120, etwa 30 Sekunden).
      Suche: Pfeiltasten (aria-activedescendant), Enter oeffnet den ersten Treffer, Escape schliesst; passende INHALT.lernpfade erscheinen als Karte "Lernpfad" vor den Seiten.
      SPRUNGMARKEN: Seiten mit mehr als 5 Abschnitten oder mehr als 3 Bildschirmen zeigen den aufklappbaren Block "Auf dieser Seite" (nicht im Druck).
      DRUCK: Mehr-dazu-Teile werden gedruckt, Quiz nur mit seite.typ "arbeitsblatt" oder seite.quizDruck, Downloads als Hinweis "Als PDF: Dateiname", Kopf mit oeffentlicher Adresse.
@@ -1443,6 +1445,8 @@
   }
   /* Beispiel-Prompt: bricht um (auch am Handy), Knoepfe "Kopieren" und "Im Chat ausprobieren". Der Chat bekommt den Text ueber sessionStorage
      kl-chat-vorlage, fuellt nur sein Feld und fokussiert es, es wird nichts gesendet. */
+  /* Anrede fuer die Antworten des Chats ("du" oder "sie"): Seitenfeld anrede "sie" gilt, sonst die Rolle (Beruf und Betrieb, KI verstehen: Sie). Der Server erlaubt nur diese zwei Werte. */
+  const chatAnrede = () => (seitenSie || ["beruf", "erwachsene"].includes(aktiverWeg()) ? "sie" : "du");
   const PROMPT_SEITEN = new Set(["prompts-schule", "prompts-alltag", "prompting", "prompts-fuer-schueler"]);
   function promptBlock(titel, text) {
     const status = h("span", { class: "pb-status", role: "status", "aria-live": "polite" });
@@ -1452,7 +1456,7 @@
       clearTimeout(zurueck); zurueck = setTimeout(() => { status.textContent = ""; }, 2500);
     } }, icon("copy"), "Kopieren");
     const chatKnopf = h("button", { type: "button", class: "btn klein primary pb-knopf", dataset: { testid: "prompt-im-chat" }, onclick: () => {
-      try { sessionStorage.setItem("kl-chat-vorlage", text); } catch (e) { /* ohne Speicher: Chat bleibt leer */ }
+      try { sessionStorage.setItem("kl-chat-vorlage", text); sessionStorage.setItem("kl-chat-anrede", chatAnrede()); } catch (e) { /* ohne Speicher: Chat bleibt leer */ }
       navigiere({ id: "chat", query: "" });
     } }, icon("message-square"), "Im Chat ausprobieren");
     return h("div", { class: "prompt-block", dataset: { testid: "prompt-block" } },
@@ -2622,7 +2626,7 @@
     return h("div", { class: "g-zeile" + (stapel ? " g-stapel" : "") }, h(id ? "label" : "span", { class: "g-name", for: id || null }, beschriftung), h("div", { class: "g-steuer" }, steuer));
   }
 
-  window.KL = { $, $$, h, md, mdAntwort, kopieren, datenHinweis, promptBlock, gruppe, zeile, icon, hatIcon, post, stats, zeit, beispiele, widgets: {}, demos: {}, INHALT,
+  window.KL = { $, $$, h, md, mdAntwort, kopieren, datenHinweis, promptBlock, chatAnrede, gruppe, zeile, icon, hatIcon, post, stats, zeit, beispiele, widgets: {}, demos: {}, INHALT,
     /** Haengt ein Objekt mit destroy() an die aktuelle Seite: wird beim Seitenwechsel aufgeraeumt (wie ein Baustein). */
     montiere(m) { montiert.push(m); return m; },
     ersterSatz, klar,

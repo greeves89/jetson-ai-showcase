@@ -291,7 +291,7 @@
     /** Ansage vor dem Start: was ist zu erwarten? */
     ansage() {
       const mit = KL.last.mittlere();
-      if (mit == null) return "Das erste Wort kommt meist nach wenigen Sekunden, die ganze Antwort kann bis zu einer Minute dauern.";
+      if (mit == null) return "Die Antwort dauert meist 20 bis 60 Sekunden, das erste Wort kommt oft früher.";
       const e = KL.last.ersteMittel();
       const erst = e == null || e <= 5 ? "nach wenigen Sekunden" : "nach etwa " + (e < 60 ? Math.round(e / 5) * 5 + " Sekunden" : "einer Minute");
       return "Das erste Wort kam zuletzt " + erst + ", die ganze Antwort dauerte " + KL.last.sekundenText(mit) + ".";
@@ -305,11 +305,12 @@
     },
     ersteMittel() { const m = KL.last.erste; return m.length ? m.reduce((a, b) => a + b, 0) / m.length : null; },
     /** Satz zur Platznummer mit geschaetzter Wartezeit, z. B. "Du bist Nr. 2 in der Warteschlange. Geschätzte Wartezeit: etwa 40 Sekunden." */
-    platzText(info) {
+    platzText(info, anrede) {
       const n = info && info.position;
       if (!n) return "";
       const w = KL.last.wartezeitText(n);
-      return (n === 1 ? "Du bist als Nächster dran." : "Du bist Nr. " + n + " in der Warteschlange.") + (/^kann/.test(w) ? " Das " + w + "." : " Geschätzte Wartezeit: " + w + ".");
+      const sie = anrede === "sie";
+      return (n === 1 ? (sie ? "Sie sind als Nächster dran." : "Du bist als Nächster dran.") : (sie ? "Sie sind Nr. " : "Du bist Nr. ") + n + " in der Warteschlange.") + (/^kann/.test(w) ? " Das " + w + "." : " Geschätzte Wartezeit: " + w + ".");
     },
     /** Satz zum automatischen Wiederholen, z. B. "Neuer Versuch in 20 s (einmal automatisch)." */
     warteText(info) {

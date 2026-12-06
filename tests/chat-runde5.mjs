@@ -63,6 +63,8 @@ for (const [weg, erwartet] of [["schule", true], ["eltern", true], ["erwachsene"
   await page.waitForSelector('[data-testid="chat-antwort"] .d-text');
   await page.waitForTimeout(300);
   pruefe(body && body.kurz === erwartet, `Rolle ${weg}: Body enthält kurz: ${body && body.kurz}`);
+  const anredeErwartet = ["erwachsene", "beruf"].includes(weg) ? "sie" : "du";
+  pruefe(body && body.anrede === anredeErwartet, `Rolle ${weg}: Body enthält anrede: ${body && body.anrede} (erwartet ${anredeErwartet})`);
   if (weg === "schule") {
     // Schalter umlegen: danach kurz false
     await page.locator('label[for="d-kurz"]').click();

@@ -1993,7 +1993,7 @@ S["uc-handwerk"] = {
       p: [
         "Mit „Im Chat ausprobieren“ öffnet sich der {{chat|Chat}}, die erfundene Notiz steht schon im Eingabefeld. Senden Sie sie ab und lesen Sie das Ergebnis. Rechnen Sie jede Zahl nach: Stimmen Mengen, Einzelpreise und Summe? Das Modell im Labor ist klein. Es liefert einen Entwurf im Stil eines Angebots, nicht mehr, und füllt manchmal mit Floskeln. Für einen echten Betrieb nehmen Sie ein stärkeres Werkzeug und Ihre eigenen Preise.",
       ],
-      code: [{prompt: true, titel: "Erfundene Notiz (Beispiel, keine echten Daten)", text: "Schreibe aus dieser Notiz ein kurzes Angebot mit Einleitung, Positionen und Schluss. Rechne die Summen nach.\n\nKunde: Muster GmbH\nBad im Erdgeschoss, 6 qm\nAlte Fliesen entfernen: 6 qm zu 25 EUR\nNeue Fliesen verlegen: 6 qm zu 55 EUR\nSilikonfugen erneuern: pauschal 80 EUR\nTermin in zwei Wochen, Zahlung 14 Tage netto"}]},
+      code: [{prompt: true, titel: "Erfundene Notiz (Beispiel, keine echten Daten)", text: "Schreibe aus dieser Notiz ein kurzes Angebot mit Einleitung, Positionen und Schluss. Rechne die Summen nach. Schreibe sachlich und beginne ohne Anrede wie „Sehr geehrte“. Nutze nur die Zahlen aus der Notiz.\n\nKunde: Muster GmbH\nBad im Erdgeschoss, 6 qm\nAlte Fliesen entfernen: 6 qm zu 25 EUR\nNeue Fliesen verlegen: 6 qm zu 55 EUR\nSilikonfugen erneuern: pauschal 80 EUR\nTermin in zwei Wochen, Zahlung 14 Tage netto"}]},
     {h: "Die KI irrt: Prüfen Sie immer",
       id: "ki-irrt",
       kurz: "Ein kleines Modell verwechselte den FI-Schalter mit einem Fusionsschalter. Fachwissen prüft, bevor etwas den Kunden erreicht.",

@@ -402,8 +402,36 @@ def models():
 
 
 # ---------- LLM-Chat ueber lokales Ollama ----------
-KURZ_PROMPT = "Antworte in höchstens 5 Sätzen in einfacher Sprache."
-KURZ_MAX_TOKEN = 300
+# Systemprompt des Chats: Anrede fest, Deutsch, sachlich, Betrugsfragen zuerst mit den drei Schritten, keine erfundenen Preise.
+# Die Anrede kommt vom Client (Seitenfeld anrede oder gewaehlte Rolle); erlaubt sind nur "du" und "sie".
+ANREDEN = ("du", "sie")
+KURZ_SATZ = "Antworte kurz: höchstens 5 Sätze oder 6 Stichpunkte, in einfacher Sprache."
+KURZ_MAX_TOKEN = 120      # etwa 30 Sekunden bei rund 4 Token pro Sekunde (live gemessen), reicht fuer 5 kurze Saetze; an der Grenze kuerzt der Client am Satzende
+
+
+# Zusatzregeln nur, wenn die Frage dazu passt: ein kleines Modell wendet sonst jede Regel auf jede Frage an.
+_BETRUG_FRAGE = re.compile(r"anruf|angerufen|anrufer|enkel|schockanruf|polizei|konto|überweis|ueberweis|gewinn|bank|betrug|betrüg|\bsms\b|\blink\b|paket", re.I)
+_PREIS_FRAGE = re.compile(r"rechnung|angebot|preis|kosten|euro|\beur\b|€|summe|zahlung", re.I)
+
+
+def systemprompt(anrede, kurz, frage=""):
+    """Baut den Systemprompt. Ohne Anrede (aeltere Clients) und ohne `kurz` gibt es keinen, das Modell antwortet dann unveraendert."""
+    teile = []
+    if anrede in ANREDEN:
+        teile.append("Antworte immer auf Deutsch. "
+                     + ("Sprich die Person durchgehend mit „Sie“ an und verwende nie „du“. " if anrede == "sie"
+                        else "Sprich die Person durchgehend mit „du“ an und verwende nie „Sie“. ")
+                     + "Beginne direkt mit der Antwort, ohne Briefanrede wie „Sehr geehrte“ oder „Liebe“ und ohne Grußformel am Ende.")
+        if _BETRUG_FRAGE.search(frage or ""):
+            teile.append("Beginne die Antwort mit diesen drei Schritten in dieser Reihenfolge: "
+                         "1. Auflegen. 2. Selbst unter einer bekannten Nummer zurückrufen. 3. Bei Verdacht die Polizei unter 110 rufen. Erkläre erst danach kurz.")
+        if _PREIS_FRAGE.search(frage or ""):
+            teile.append("Erfinde keine Preise oder Beträge. Nutze nur Zahlen aus der Frage, sonst Platzhalter wie [BETRAG].")
+    if kurz:
+        teile.append(KURZ_SATZ)
+    return " ".join(teile)
+
+
 @app.post("/api/chat")
 async def chat(req: Request):
     if not _origin_ok(req.headers):
@@ -435,6 +463,10 @@ async def chat(req: Request):
 
     # "Kurz antworten" (Schalter am Chat-Feld): nur der Wert true zaehlt, alles andere gilt als aus. Begrenzt Saetze und Laenge.
     kurz = daten.get("kurz") is True
+    # Anrede: nur "du" oder "sie", alles andere gilt als nicht angegeben (kein Systemprompt zur Anrede)
+    anrede = daten.get("anrede")
+    anrede = anrede.strip().lower() if isinstance(anrede, str) else None
+    system = systemprompt(anrede, kurz, nachricht)
 
     async def strom_innen():
         await _speicher_bereit(modell)
@@ -442,7 +474,7 @@ async def chat(req: Request):
         tokens = 0
         payload = {
             "model": modell,
-            "messages": ([{"role": "system", "content": KURZ_PROMPT}] if kurz else []) + [{"role": "user", "content": nachricht}],
+            "messages": ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": nachricht}],
             "stream": True,
             "options": {"temperature": temperatur, "num_gpu": speicher.gpu_schichten(), "num_batch": speicher.LLM_BATCH, **({"num_predict": KURZ_MAX_TOKEN} if kurz else {})},
         }

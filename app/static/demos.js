@@ -1073,10 +1073,16 @@
       "Das Modell hält etwa 4096 Token im Kopf (ein bis zwei Seiten Text). ", h("a", { href: "/hardware" }, "Mehr dazu"));
     // "Kurz antworten": Standard an fuer Schule, Eltern und Erwachsene, aus fuer Technik; der Server begrenzt dann Saetze und Laenge
     let kurzAn = ["schule", "eltern", "erwachsene"].includes(KL.weg);
+    // Anrede der Antworten: von der Seite mit dem Beispiel-Prompt ("Im Chat ausprobieren"), sonst nach Seite und Rolle
+    let anredeVorlage = null;
+    try { const a = sessionStorage.getItem("kl-chat-anrede"); sessionStorage.removeItem("kl-chat-anrede"); if (a === "du" || a === "sie") anredeVorlage = a; } catch (e) { /* ohne Speicher */ }
+    const anredeJetzt = () => anredeVorlage || KL.chatAnrede();
     const kurzBox = h("input", { type: "checkbox", id: "d-kurz", role: "switch", checked: kurzAn, dataset: { testid: "chat-kurz" } });
     kurzBox.addEventListener("change", () => { kurzAn = kurzBox.checked; });
     const kurzSchalter = h("label", { class: "d-schalter d-kurz", for: "d-kurz" }, kurzBox, h("span", { class: "d-sw-bahn", "aria-hidden": "true" }, h("i")), "Kurz antworten");
-    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, wartePanel, feldHinweis, kurzSchalter, KL.datenHinweis(), tastenHinweis, kontextHinweis);
+    // Ehrliche Erwartung vor dem Absenden (Anrede-neutral formuliert)
+    const erwartung = h("p", { class: "d-hinweis d-erwartung", dataset: { testid: "chat-erwartung" } }, "Eine Antwort dauert meist 20 bis 60 Sekunden.");
+    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, erwartung, wartePanel, feldHinweis, kurzSchalter, KL.datenHinweis(), tastenHinweis, kontextHinweis);
     /* Leeres Senden: kurze, freundliche Rückmeldung, der Cursor springt ins Feld */
     function ausFeldSenden() {
       if (busy) return;
@@ -1241,9 +1247,9 @@
     const AUSFALL_NACH_S = 90, AUTO_NACH_S = 20;
     /* Lernmoment unter jeder Antwort: Ein Sprachmodell erfindet Dinge, auch zu Alltagsfragen. Darum immer, nicht nur bei KI-Themen. */
     function pruefKasten() {
+      const sie = anredeJetzt() === "sie";
       return h("div", { class: "ki-pruefen", role: "note", dataset: { testid: "chat-pruefen" } }, ic("search"),
-        h("div", null, h("p", null, h("b", null, "Stimmt das? Prüfe es: "), h("a", { href: "/quellen-pruefen" }, "Quellen prüfen")),
-          h("p", null, "Woran würdest du merken, dass das falsch ist?")));
+        h("p", null, "Kann falsch sein. ", h("a", { href: "/quellen-pruefen" }, sie ? "So prüfen Sie das" : "So prüfst du das")));
     }
     /* Was inzwischen hilft, wenn der Jetson ausgelastet ist: etwas lesen oder das Quiz machen. */
     function hilfeLinks() {
@@ -1300,7 +1306,7 @@
       const wartenEnde = () => { wartePanel.hidden = true; wartePanel.replaceChildren(); };
       // Wartezustand in Klartext: Platznummer in der Warteschlange, Zaehler beim automatischen Wiederholen
       const wartehinweis = (t) => { if (s.tErst) return; m.platz = t; fuelle(m); live.text(t); };
-      const stoppePlatz = KL.last.beobachten((i) => wartehinweis(KL.last.platzText(i)));
+      const stoppePlatz = KL.last.beobachten((i) => wartehinweis(KL.last.platzText(i, anredeJetzt())));
       // Ansage ehrlich: aus den letzten Antworten dieser Sitzung, ohne Messwert "kann bis zu einer Minute dauern"
       const ANSAGE = KL.last.ansage();
       const WARTE = warMitSpeicher ? "Der Jetson rechnet" : "Das Modell wird geladen, das dauert beim ersten Mal bis zu einer Minute";
@@ -1316,7 +1322,7 @@
         if (e >= AUSFALL_NACH_S && ctrl) { zeitlimit = true; ctrl.abort(); }          // kein erstes Wort nach 90 Sekunden: Karte statt endlosem Warten
       }, 1000);
       try {
-        const r = await postLast("/api/chat", { nachricht: text, temperatur, kurz: kurzAn }, sig, (i) => wartehinweis(KL.last.warteText(i)),
+        const r = await postLast("/api/chat", { nachricht: text, temperatur, kurz: kurzAn, anrede: anredeJetzt() }, sig, (i) => wartehinweis(KL.last.warteText(i)),
           { max: 1, sek: AUTO_NACH_S });    // einmal automatisch nach 20 s, nicht dreimal. Rolle Schule: der Server haengt "kurz und einfach" an
         if (!r.ok) throw new Error(await antwortFehler(r));
         await streamLesen(r, (gesamt) => {
