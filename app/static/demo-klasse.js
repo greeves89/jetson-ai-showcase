@@ -261,7 +261,7 @@
         };
         const zeigen = () => {
           const q = ((I().seiten[selS.value] || {}).quiz || [])[Number(selF.value)];
-          vorschau.replaceChildren(q ? h("div", null, h("p", { class: "kl-frage" }, q.frage), h("ol", { type: "A" }, q.optionen.map((o) => h("li", null, o)))) : "");
+          vorschau.replaceChildren(q ? h("div", { dataset: { anrede: "aus" } }, h("p", { class: "kl-frage" }, q.frage), h("ol", { type: "A" }, q.optionen.map((o) => h("li", null, o)))) : "");
         };
         selS.addEventListener("change", fuellen); selF.addEventListener("change", zeigen);
         box.append(h("label", { for: "kl-qs" }, "Seite"), selS, h("label", { for: "kl-qf" }, "Frage"), selF, vorschau,
@@ -580,7 +580,7 @@
 
   /* ---------------------------------------------------------------- Wand */
   KL.widgets["klasse-wand"] = function (root) {
-    const wurzel = h("div", { class: "kl kl-wand" });
+    const wurzel = h("div", { class: "kl kl-wand", dataset: { anrede: "aus" } });       // die Wand spricht die Klasse an: Wortlaut nie umschreiben
     root.append(wurzel);
     let verb = null, st = null, ende = false, status = "aus", fehler = "", codeAnzeige = "", gestartet = false;
     const lesen = () => sp.lesen(LEHRER_SP);
