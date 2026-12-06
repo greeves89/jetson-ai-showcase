@@ -243,7 +243,36 @@
     const muster = [f.antwort_enthaelt].concat(f.oder || []).filter(Boolean).map((x) => String(x).toLowerCase());
     return muster.length ? muster.some((x) => t.includes(x)) : null;
   }
-  KL.beispiel = { url: bspUrl, bildLaden, textLaden, kopf: beispielKopf, start: beispielStart, antwortPasst, hervor };
+  /* "Ohne Kamera": ein Vorschaubild je Beispiel des Katalogs fuer dieses Labor (Eintraege mit Bildern, ohne "live"). Jede Karte ist ein Link auf
+     /<lab>?beispiel=<id>; das Labor laedt das Beispiel dann wie gewohnt. Steht dauerhaft neben "Kamera starten" und im Zustimmungsfenster, damit der Weg
+     ohne Kamera nach einem Nein nicht erst gesucht werden muss. Loest mit null auf, wenn es fuer das Labor nichts gibt.
+     opt: { bei: Funktion beim Klick (Zustimmungsfenster schliessen), klasse: zusaetzliche Klasse }. Alle Texte kommen nur per textContent ins DOM. */
+  function beispielGalerie(lab, opt) {
+    const o = opt || {};
+    return KL.beispiele().then((m) => {
+      const karten = (m.usecases || []).filter((u) => u.lab === lab && !u.live).map((u) => {
+        const d = u.daten || {};
+        const b0 = (d.bilder || [])[0], t0 = (d.test || [])[0], k0 = ((d.klassen || [])[0] || {}).bilder;
+        const datei = b0 ? b0.datei : t0 ? t0.bild : k0 && k0[0];
+        if (!datei) return null;
+        const alt = b0 ? "Beispielbild: " + b0.titel + (b0.erwartet ? ". " + b0.erwartet : "")
+          : "Beispielbild zum Fall " + u.titel + (t0 && t0.erwartet ? ", erwartet: " + t0.erwartet : "");
+        return h("a", { class: "d-ohne-karte", href: "/" + lab + "?beispiel=" + encodeURIComponent(u.id), onclick: o.bei || null },
+          h("img", { src: bspUrl(datei), alt, loading: "lazy", width: 160, height: 120 }),
+          h("span", null, h("b", null, u.titel), h("small", null, u.bereich || "")));
+      }).filter(Boolean);
+      if (!karten.length) return null;
+      return h("section", { class: "d-ohne" + (o.klasse ? " " + o.klasse : ""), "aria-label": "Ohne Kamera ausprobieren" },
+        h("p", { class: "d-ohne-kopf" }, ic("images"), h("b", null, "Ohne Kamera: Beispielbilder"), h("span", null, "Ein Klick wertet ein Beispiel auf dem Jetson aus.")),
+        h("div", { class: "d-ohne-liste" }, karten));
+    }).catch(() => null);
+  }
+  /* Beispiele ohne Kamera dauerhaft unter "Kamera starten" (Zeile .d-steuer) einhaengen, ausser das Labor laeuft schon in einem Beispiel (dort steht die Bilderleiste). */
+  function ohneKameraZeigen(root, seite, L) {
+    if (!seite || (seite.query && seite.query.beispiel)) return;
+    beispielGalerie(seite.id, {}).then((g) => { const z = g && !L.weg && root.querySelector(".d-steuer"); if (z) z.after(g); });
+  }
+  KL.beispiel = { url: bspUrl, bildLaden, textLaden, kopf: beispielKopf, start: beispielStart, antwortPasst, hervor, galerie: beispielGalerie };
 
   /* Kennzeichnung nach KI-Verordnung (Art. 50) und Llama-Lizenz (Abschnitt 1.b.i): kurzer, sichtbarer Hinweis am
      Ausgabebereich jeder Sprachmodell-Antwort. Gemeinsam fuer Chat, RAG, Agent und die Bausteine mit echtem Modell. */
@@ -439,6 +468,7 @@
       meld.el, kameras, hg ? KL.kiHinweis({ text: "Alles hier sind Schätzungen eines KI-Modells. Gesten, Kopfhaltung und vor allem der Gesichtsausdruck können falsch sein. Es wird nichts gespeichert." }) : konf && konf.hinweis ? KL.kiHinweis({ text: konf.hinweis }) : null,
       konf && konf.extra ? konf.extra(kameraApi) : null,
       regler, messwerte, live.el].filter(Boolean));
+    ohneKameraZeigen(root, seite, L);
 
     /* Zustand */
     let stream = null, ws = null, laeuft = false, startet = false, wartet = false;
@@ -792,6 +822,7 @@
       meld.el, kopf,
       h("div", { class: "d-klassenkopf" }, h("h3", null, "Klassen"), h("div", { class: "zeile" }, addBtn, resetBtn, resetFrage)),
       liste, hinweisKlasse, tipp, live.el);
+    ohneKameraZeigen(root, seite, L);
 
     function streifen() {
       const segs = klassen.map((k, i) => ({ k: "k" + i, farbe: FARBEN[i], wert: counts[k.name] || 0, text: (counts[k.name] || 0) > 0 ? kurz(k.name, 12) + " " + counts[k.name] : "", name: k.name + ": " + (counts[k.name] != null ? counts[k.name] : 0) }));
@@ -1641,7 +1672,7 @@
           { k: "w", cls: "s6", wert: warte, text: sekText(warte), name: "Warten auf das erste Wort" },
           { k: "s", cls: "s5", wert: Math.max(1, schreib), text: sekText(schreib), name: "Antwort schreiben" },
         ], "Zeit je Schritt");
-        live.text(fett("Fertig. "), "Suchen: " + msText(tSuche) + ". Bis zum ersten Wort der Antwort: " + sekText(warte) + ". Schreiben: " + sekText(schreib) + ". Fahre mit der Maus über einen Verweis wie [1], dann siehst du, auf welchen Treffer er zeigt.");
+        live.text(fett("Fertig. "), "Suchen: " + msText(tSuche) + ". Bis zum ersten Wort der Antwort: " + sekText(warte) + ". Schreiben: " + sekText(schreib) + ". " + (KL.zeigerFein() ? "Fahre mit der Maus über einen Verweis wie [1]" : "Tippe einen Verweis wie [1] an") + ", dann siehst du, auf welchen Treffer er zeigt.");
       } catch (e) {
         const m = netzFehler(e);
         if (m) {

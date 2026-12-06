@@ -358,7 +358,7 @@
     const BREITE = 640, HOEHE = 400, RAND = 30, MAXEIGENE = 6;
     const status = h("p", { class: "w-hinweis rr-status", "aria-live": "polite" }, icon("info"), h("span", null, "Beispielsätze laden …"));
     const statusText = () => status.lastChild;
-    const info = h("p", { class: "rr-info", "aria-live": "off" }, "Fahre mit der Maus über einen Punkt oder tippe ihn an.");
+    const info = h("p", { class: "rr-info", "aria-live": "off" }, (KL.zeigerFein() ? "Fahre mit der Maus über einen Punkt oder tippe ihn an." : "Tippe einen Punkt an."));
     const karte = svgEl("svg", { class: "rr-karte", viewBox: "0 0 " + BREITE + " " + HOEHE, role: "group", "aria-label": "Karte der Beispielsätze. Jeder Punkt ist ein Satz." });
     const legende = h("ul", { class: "rr-legende", "aria-label": "Themen der Sätze" });
     const liste = h("ol", { class: "rr-nachbarn", "aria-label": "Nächste Nachbarn" });

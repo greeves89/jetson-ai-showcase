@@ -4,6 +4,8 @@
 //      Weiter hakt ab (nicht Scrollen), Kapitelende mit drei Merksaetzen, Merkblatt, Weiter mit Kapitel 2, Haken zuruecknehmen, Neuladen behaelt den Stand.
 //   3. Nein zum Merken: Streifen kommt nicht wieder, nach dem Neuladen ist der Fortschritt weg, Fusszeile sagt "aus".
 //   4. Rolle schule (du) am Handy 390x844: Weiter-Knopf fest unten, deckt Fusszeile nicht, Anrede "du"; Rolle erwachsene sagt "Sie".
+//   5. Abschluss (/pfad-geschafft): drei Merksaetze, Quizstand nur lokal (mit Ja localStorage, sonst sessionStorage), Frage, Folgepfad bzw. Ziel (Betrieb: Entscheidungshilfe),
+//      Merkblatt drucken, Startseite danach mit Folgepfad als Hauptaktion.
 //   Mit LABOR_URL=http://localhost:8765 gegen einen Static-Server oder gegen die Labor-Adresse.
 import { starte, URL_LABOR } from "./browser.mjs";
 let schlecht = 0;
@@ -167,6 +169,102 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
   l = await leiste();
   pruefe(l.pos === "sticky" && l.unten >= 0 && l.unten <= 2 && /Weiter mit Kapitel 2/.test(await page.textContent(".pfad-leiste")), "Kapitelende: Knopf Weiter mit Kapitel 2 fest unten " + JSON.stringify(l));
+  pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
+  await t.schliessen();
+}
+
+/* ---- 5. Abschluss des Pfades (/pfad-geschafft): Merksaetze, Quizstand nur lokal, Frage, Folgepfad, Merkblatt; Startseite danach */
+/** Geht den Pfad der Rolle bis zur Abschlussseite durch; beantwortet das erste Quiz mit der ersten Option und meldet dessen Ergebnis. */
+async function pfadBisAbschluss(page, weg) {
+  await page.goto(URL_LABOR + "/?weg=" + weg, { waitUntil: "load" });
+  await page.waitForSelector("#mein-pfad");
+  await page.click("#mein-pfad a.pfad-start");
+  await page.waitForSelector(".pfad-weiter a");
+  let quiz = null, schritte = 0;
+  while (!/\/pfad-geschafft/.test(page.url()) && schritte++ < 40) {
+    const fs = await page.$$(".quiz fieldset.quiz-frage");
+    if (fs.length && !quiz) {
+      for (const f of fs) { const l = await f.$("label"); if (l) await l.click(); }
+      await page.waitForSelector(".quiz-ergebnis:not(:empty)");
+      const m = norm(await page.textContent(".quiz-ergebnis")).match(/^(\d+) von (\d+) richtig/);
+      quiz = { id: await page.evaluate(() => location.pathname.slice(1)), r: Number(m[1]), n: Number(m[2]) };
+    }
+    const von = await page.evaluate(() => location.pathname);
+    await page.evaluate(() => document.querySelector(".pfad-weiter a").scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.click(".pfad-weiter a");
+    await page.waitForFunction((v) => location.pathname !== v, von, { timeout: 8000 });
+    await page.waitForSelector("#inhalt h1");
+  }
+  return quiz;
+}
+{
+  const t = await starte({ kamera: false, dunkel: false });
+  const { page } = t;
+  await t.kontext.addInitScript(() => { try { localStorage.setItem("kl-merken", "1"); } catch (e) { /* egal */ } });
+  const quiz = await pfadBisAbschluss(page, "schule");
+  pruefe(/\/pfad-geschafft\?pfad=schule-einstieg$/.test(page.url()) && !!quiz, "letzter Schritt führt auf /pfad-geschafft?pfad=schule-einstieg (" + page.url() + ")");
+  pruefe(norm(await page.textContent("#inhalt h1")) === "Geschafft", "Titel Geschafft");
+  const posts = [];
+  page.on("request", (r) => { if (r.method() !== "GET" && r.method() !== "HEAD") posts.push(r.method() + " " + r.url()); });
+  const saetze = await page.locator(".abschluss-blatt .merk-saetze li").allTextContents();
+  pruefe(saetze.length === 3 && new Set(saetze).size === 3 && saetze.every((x) => x.length > 15 && x.length <= 175 && !/…$/.test(x)), "drei verschiedene Merksätze aus dem Pfad: " + saetze.map(norm).join(" / "));
+  const stand = norm(await page.textContent(".abschluss-quiz"));
+  pruefe(new RegExp(quiz.r + " von " + quiz.n + " richtig").test(stand) && /noch nicht gemacht/.test(stand), "Quizstand zeigt das eigene Ergebnis (" + quiz.r + " von " + quiz.n + ") und offene Quizze");
+  pruefe(await page.evaluate((id) => !!JSON.parse(localStorage.getItem("kl-quiz-" + id) || "null"), quiz.id), "mit Ja im lokalen Speicher abgelegt (kl-quiz-" + quiz.id + ")");
+  const frage = await page.locator(".abschluss-frage p").textContent();
+  pruefe(frage.length > 40 && /\bdu\b|\bdich\b|\bdeine/.test(frage), "Frage zum Nachdenken, Rolle schule spricht du");
+  const gross = page.locator("a[data-ziel=weiter]");
+  pruefe(/Schule: Vertiefung/.test(await gross.textContent()) && /pfad=schule-vertiefung/.test(await gross.getAttribute("href")), "Hauptaktion ist der Folgepfad Schule: Vertiefung");
+  pruefe(!/von vorn/.test(norm(await gross.textContent())), "„noch einmal von vorn“ ist nicht die Hauptaktion");
+  // Merkblatt
+  await page.evaluate(() => { window.__gedruckt = 0; window.print = () => { window.__gedruckt++; window.__klasse = document.documentElement.classList.contains("druck-merkblatt"); }; });
+  await page.click("button[data-aktion=merkblatt]");
+  pruefe(await page.evaluate(() => window.__gedruckt === 1 && window.__klasse === true), "Merkblatt drucken ruft window.print mit Druckklasse auf");
+  await page.emulateMedia({ media: "print" });
+  const druck = await page.evaluate(() => {
+    const sichtbar = (e) => !!e && getComputedStyle(e).display !== "none";
+    const kinder = [...document.querySelector(".seitenbreite").children].filter(sichtbar);
+    return { n: kinder.length, blatt: sichtbar(document.querySelector(".abschluss-blatt")), kopf: sichtbar(document.querySelector(".abschluss-blatt .merk-kopf")), knopf: sichtbar(document.querySelector(".abschluss-weiter")) };
+  });
+  pruefe(druck.n === 1 && druck.blatt && druck.kopf && !druck.knopf, "Druck: nur das Merkblatt mit Kopfzeile " + JSON.stringify(druck));
+  await page.evaluate(() => document.documentElement.classList.remove("druck-merkblatt"));
+  const normal = await page.evaluate(() => getComputedStyle(document.querySelector(".abschluss-blatt")).display);
+  pruefe(normal !== "none", "auch der normale Seitendruck der Abschlussseite enthält das Merkblatt");
+  await page.emulateMedia({ media: "screen" });
+  pruefe(posts.length === 0, "es wird nichts gesendet (keine POST-Anfragen): " + posts.join(", "));
+  // Startseite danach: Folgepfad statt "noch einmal von vorn"
+  await page.click(".abschluss-links a[href='/']");
+  await page.waitForSelector("#mein-pfad a.pfad-start");
+  const sk = page.locator("#mein-pfad a.pfad-start");
+  pruefe(await sk.getAttribute("data-fertig") === "1" && /Schule: Vertiefung/.test(await sk.textContent()) && !/von vorn/.test(norm(await sk.textContent())), "Startseite nach Abschluss: Hauptaktion ist der Folgepfad (" + norm(await sk.textContent()).slice(0, 60) + ")");
+  const links = await page.textContent(".pfad-fertig-links");
+  pruefe(/Pfad noch einmal von vorn/.test(links) && /Rückblick und Merkblatt/.test(links), "„noch einmal von vorn“ nur als kleiner Link, dazu Rückblick");
+  pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
+  await t.schliessen();
+}
+{
+  // Betrieb: der Abschluss führt auf die Entscheidungshilfe; ohne Ja liegt der Quizstand nur in der Sitzung
+  const t = await starte({ kamera: false, dunkel: false });
+  const { page } = t;
+  const quiz = await pfadBisAbschluss(page, "beruf");
+  pruefe(/\/pfad-geschafft\?pfad=beruf$/.test(page.url()), "Betriebspfad endet auf /pfad-geschafft?pfad=beruf");
+  const gross = page.locator("a[data-ziel=weiter]");
+  pruefe(/\/betrieb-entscheidung$/.test(await gross.getAttribute("href")) && /Ihre Entscheidung: sechs Fragen/.test(await gross.textContent()), "Hauptaktion führt auf betrieb-entscheidung");
+  pruefe(/Sie haben den Pfad/.test(await page.textContent(".abschluss-seite")) && /Das nehmen Sie mit/.test(await page.textContent(".abschluss-blatt")), "Betrieb spricht Sie");
+  pruefe(await page.evaluate((id) => !Object.keys(localStorage).some((k) => k.startsWith("kl-quiz-")) && !!sessionStorage.getItem("kl-quiz-" + id), quiz.id), "ohne Ja nur in der Sitzung (sessionStorage), nichts im lokalen Speicher");
+  pruefe(/weg, wenn Sie den Tab schließen/.test(norm(await page.textContent(".abschluss-quiz-hinweis"))), "Hinweis nennt, dass der Stand mit dem Tab endet");
+  const folge = norm(await page.textContent(".abschluss-weiter .direkt-raster"));
+  pruefe(/Nächster Pfad: KI im Betrieb: Praxis und Entscheidung/.test(folge), "Folgepfad: KI im Betrieb, Praxis und Entscheidung");
+  await gross.click();
+  await page.waitForSelector("#inhalt h1");
+  pruefe(/\/betrieb-entscheidung$/.test(page.url()), "Klick öffnet die Entscheidungshilfe");
+  await page.goto(URL_LABOR + "/pfad-geschafft?pfad=gibt-es-nicht", { waitUntil: "load" });
+  await page.waitForSelector("#inhalt h1");
+  pruefe(/Welcher Pfad\?/.test(await page.textContent("#inhalt h1")), "unbekannter Pfad: freundlicher Hinweis statt leerer Seite");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(URL_LABOR + "/pfad-geschafft?pfad=beruf", { waitUntil: "load" });
+  await page.waitForSelector(".abschluss-blatt");
+  pruefe(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Abschluss am Handy ohne seitliches Scrollen");
   pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
   await t.schliessen();
 }

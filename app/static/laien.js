@@ -163,9 +163,8 @@
         h("p", { class: "einw-klein" }, "Danach fragt dich noch dein Browser. Das ersetzt deine Einwilligung hier nicht und umgekehrt. ",
           h("a", { href: "/sicherheit-einfach", onclick: () => schliessen(false) }, "Mehr dazu: Ist das sicher?"),
           /^https:\/\//.test(datenschutz) ? [" ", h("a", { href: datenschutz, rel: "noopener", target: "_blank" }, "Datenschutzerklärung")] : null),
-        h("div", { class: "einw-aktion" },
-          nein, ja),
-        beispiele].filter(Boolean));
+        h("div", { class: "einw-fuss" }, beispiele,
+          h("div", { class: "einw-aktion" }, nein, ja))].filter(Boolean));
       dlg.addEventListener("close", () => {
         if (dlg.parentNode) dlg.remove();
         offen = null;
@@ -177,12 +176,22 @@
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
       try { (kaestchen || nein).focus({ preventScroll: true }); } catch (e) { /* egal */ }
       dlg.scrollTop = 0;                                                                   // der Hinweis zu Alter und Eltern oben soll zuerst im Bild stehen      // Tastatur: Fokus startet im Dialog, Esc schliesst ihn
-      // Ohne Kamera: fertige Beispiele dieses Labors anbieten (aus dem Beispielkatalog)
+      // Ohne Kamera: fertige Beispiele dieses Labors mit Vorschaubild ueber den Knoepfen anbieten (aus dem Beispielkatalog, gleiche Karten wie auf der Seite)
+      const galerie = KL.beispiel && KL.beispiel.galerie;
+      if (typ !== "ton" && galerie) {
+        galerie(lab, { bei: () => schliessen(false) }).then((g) => {
+          if (!g || !dlg.isConnected) return;
+          beispiele.append(g);
+          beispiele.hidden = false;
+        });
+        return;
+      }
+      // Mikrofon: Beispiele sind Audiodateien ohne Vorschaubild, daher Textkarten
       KL.beispiele().then((m) => {
         const liste = (m.usecases || []).filter((u) => u.lab === lab && !u.live).slice(0, 3);
         if (!liste.length || !dlg.isConnected) return;
-        beispiele.append(h("p", { class: "einw-klein" }, "Ohne " + (typ === "ton" ? "Mikrofon" : "Kamera") + " ausprobieren:"),
-          h("div", { class: "einw-bsp" }, liste.map((u) => h("a", { class: "chip", href: "/" + lab + "?beispiel=" + u.id, onclick: () => schliessen(false) }, u.titel))));
+        beispiele.append(h("p", { class: "einw-klein" }, "Ohne Mikrofon ausprobieren:"),
+          h("div", { class: "einw-bsp" }, liste.map((u) => h("a", { class: "chip", href: "/" + lab + "?beispiel=" + encodeURIComponent(u.id), onclick: () => schliessen(false) }, u.titel))));
         beispiele.hidden = false;
       }).catch(() => { /* ohne Katalog bleibt der Dialog schlicht */ });
     });

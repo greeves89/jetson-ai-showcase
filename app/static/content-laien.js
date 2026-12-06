@@ -44,6 +44,7 @@ S["sicherheit-einfach"] = {
        ["`kl-willkommen`", "Merkt, dass Sie das Willkommens-Fenster schon gesehen haben, damit es nicht noch einmal kommt. Es enthält keine Angabe zu Ihnen.", "Bis Sie die Daten Ihres Browsers löschen."],
        ["`kl-gelesen`", "Nur mit Ihrem Ja (`kl-merken`): Merkt, welche Seiten Sie bis zum Ende gelesen oder deren Quiz Sie abgeschlossen haben (der grüne Haken im Menü, die Prozentanzeige).", "Bis Sie „Fortschritt merken“ ausschalten, auf der Startseite „Fortschritt löschen“ wählen oder die Daten Ihres Browsers löschen."],
        ["`kl-haken-<Seite>`", "Merkt, welche Punkte Sie in der Checkliste einer Seite abgehakt haben. Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Mit Ja: bis Sie die Daten Ihres Browsers löschen oder den Fortschritt löschen. Ohne Ja: bis Sie den Tab schließen."],
+       ["`kl-quiz-<Seite>`", "Merkt, wie viele Fragen Sie im Quiz einer Seite richtig hatten (zwei Zahlen). Die Abschlussseite eines Lernpfads zeigt daraus Ihren Quizstand. Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Mit Ja: bis Sie die Daten Ihres Browsers löschen oder den Fortschritt löschen. Ohne Ja: bis Sie den Tab schließen."],
        ["`kl-zuletzt`", "Nur mit Ihrem Ja (`kl-merken`): Merkt die Seite und die Stelle, an der Sie zuletzt gelesen haben (für „Weiter, wo Sie aufgehört haben“).", "Bis Sie die Daten Ihres Browsers löschen oder den Fortschritt löschen."],
        ["`kl-weg`", "Merkt, wenn Sie auf der Startseite einen Weg wählen (Schüler:in, Lehrende, KI verstehen, IT, Betrieb, Eltern): ein einziges Wort, das Sie selbst ausdrücklich wählen, kein Alter, keine Nummer. Ein Link wie `/?weg=schule` wirkt, ohne dass etwas gespeichert wird.", "Bis Sie die Auswahl aufheben oder die Daten Ihres Browsers löschen."],
        ["`kl-mathe`", "Merkt, ob Sie den Schalter „Mit Mathe“ eingeschaltet haben.", "Bis Sie die Daten Ihres Browsers löschen."],
@@ -583,6 +584,48 @@ INHALT.lernpfade.push(
 /* kapitel (Entscheidung 03.12.2026, Abschnitt A): Pfade mit mehr als 5 Schritten stehen in Kapiteln [{name, seiten}] mit höchstens 5 Schritten. Die flache Liste
    "seiten" wird daraus abgeleitet (Suche, SEO und die Seiten, die später Schritte einfügen, lesen weiter "seiten"); Pfade ohne "kapitel" sind ein Kapitel. */
 for (const p of INHALT.lernpfade) if (p.kapitel) p.seiten = p.kapitel.flatMap((k) => k.seiten);
+/* Abschluss eines Pfades (Seite /pfad-geschafft?pfad=<id>, gebaut von app.js abschlussSeite): je Pfad eine Frage zum Nachdenken (transfer: [du, Sie]),
+   der Folgepfad (folge: Pfad-ID; ist er schon geschafft, gilt dessen folge) und optional ein Ziel (ziel: Seiten-ID mit Beschriftung), das als Hauptknopf vor dem
+   Folgepfad steht. Pfade ohne Eintrag zeigen den Abschluss ohne Frage und mit den Einstiegen der Rolle. */
+INHALT.pfadAbschluss = {
+  verstehen: {folge: "anwenden", transfer: ["Nenne eine App, die lernt, zum Beispiel einen Spamfilter. Woher könnten ihre Beispiele stammen, und was passiert, wenn sie einseitig sind?",
+    "Nennen Sie eine App, die lernt, zum Beispiel einen Spamfilter. Woher könnten ihre Beispiele stammen, und was passiert, wenn sie einseitig sind?"]},
+  anwenden: {folge: "erstellen", transfer: ["Welche Aufgabe aus deinem Alltag würdest du der KI geben, und woran prüfst du, ob die Antwort stimmt?",
+    "Welche Aufgabe aus Ihrem Alltag würden Sie der KI geben, und woran prüfen Sie, ob die Antwort stimmt?"]},
+  erstellen: {folge: "bewerten", transfer: ["Wofür würdest du ein eigenes Modell anlernen, und welche Beispiele bräuchtest du, damit es nicht nur den Hintergrund lernt?",
+    "Wofür würden Sie ein eigenes Modell anlernen, und welche Beispiele bräuchten Sie, damit es nicht nur den Hintergrund lernt?"]},
+  bewerten: {folge: "technik", transfer: ["Wo in deinem Umfeld entscheidet eine KI mit, und wer kann ihr widersprechen?",
+    "Wo in Ihrem Umfeld entscheidet eine KI mit, und wer kann ihr widersprechen?"]},
+  erwachsene: {folge: "anwenden", transfer: ["Welche Nachricht oder welches Bild prüfst du ab jetzt anders als vorher? Was machst du als Erstes?",
+    "Welche Nachricht oder welches Bild prüfen Sie ab jetzt anders als vorher? Was machen Sie als Erstes?"]},
+  "alltag-15": {folge: "erwachsene", transfer: ["Was probierst du diese Woche mit der KI aus, und was gibst du ihr auf keinen Fall?",
+    "Was probieren Sie diese Woche mit der KI aus, und was geben Sie ihr auf keinen Fall?"]},
+  "schule-einstieg": {folge: "schule-vertiefung", transfer: ["Für welche Hausaufgabe darfst du KI nutzen, und wie machst du kenntlich, was von ihr stammt? Frag im Zweifel deine Lehrkraft.",
+    "Für welche Hausaufgabe darf KI genutzt werden, und wie wird kenntlich gemacht, was von ihr stammt? Das regelt die Schule."]},
+  "schule-vertiefung": {folge: "oberstufe", transfer: ["Wie erklärst du einer Freundin, warum ein Modell bei Bildern, die es nie gesehen hat, öfter danebenliegt?",
+    "Wie erklären Sie jemandem, warum ein Modell bei Bildern, die es nie gesehen hat, öfter danebenliegt?"]},
+  oberstufe: {folge: "bewerten", transfer: ["Wo in deinem Referat brauchst du eine Formel, und wo reicht ein Beispiel?",
+    "Wo in einem Referat braucht es eine Formel, und wo reicht ein Beispiel?"]},
+  beruf: {folge: "beruf-praxis", ziel: {id: "betrieb-entscheidung", titel: "Ihre Entscheidung: sechs Fragen", satz: "Die sechs Fragen zum Abhaken und Drucken, bevor Sie starten."},
+    transfer: ["Welche Schreibarbeit in deinem Betrieb kostet jede Woche am meisten Zeit, und wer prüft das Ergebnis vor dem Versand?",
+      "Welche Schreibarbeit in Ihrem Betrieb kostet jede Woche am meisten Zeit, und wer prüft das Ergebnis vor dem Versand?"]},
+  "beruf-praxis": {folge: "bewerten", transfer: ["Welcher Einsatzfall passt in deinem Betrieb zuerst, und welche Daten dürfen dafür nie das Haus verlassen?",
+    "Welcher Einsatzfall passt in Ihrem Betrieb zuerst, und welche Daten dürfen dafür nie das Haus verlassen?"]},
+  lehrende: {folge: "schule-einstieg", transfer: ["Welche Einheit setzt du als Erste in deiner Klasse ein, und welche Vereinbarung zur KI-Nutzung brauchen die Schüler:innen vorher?",
+    "Welche Einheit setzen Sie als Erste in Ihrer Klasse ein, und welche Vereinbarung zur KI-Nutzung brauchen die Schüler:innen vorher?"]},
+  eltern: {folge: "eltern-zusammen", transfer: ["Worüber sprichst du mit deinem Kind als Erstes, und welche Regel zur KI-Nutzung vereinbart ihr zu Hause?",
+    "Worüber sprechen Sie mit Ihrem Kind als Erstes, und welche Regel zur KI-Nutzung vereinbaren Sie zu Hause?"]},
+  "eltern-zusammen": {folge: "alltag-15", transfer: ["Was hat dich bei den drei Experimenten überrascht? Frag nach, warum dein Gegenüber das glaubt.",
+    "Was hat Sie bei den drei Experimenten überrascht? Fragen Sie nach, warum Ihr Gegenüber das glaubt."]},
+  technik: {folge: "erstellen", transfer: ["Welchen Teil des Aufbaus baust du zuerst selbst, und woran siehst du, dass er läuft?",
+    "Welchen Teil des Aufbaus bauen Sie zuerst selbst, und woran sehen Sie, dass er läuft?"]},
+};
+/* Abschlussseite eines Pfades: versteckt (nicht im Menü, nicht in der Suche, nicht in der Sitemap), erreichbar über den letzten Schritt jedes Pfades und die Startseite. */
+S["pfad-geschafft"] = {
+  versteckt: true, typ: "abschluss", gruppe: "Start", nav: "Pfad geschafft", titel: "Geschafft", symbol: "check",
+  kurz: "Rückblick auf einen Lernpfad: drei Merksätze, der eigene Quizstand, eine Frage zum Nachdenken und der nächste Pfad. Alles bleibt im Browser, nichts wird gesendet. Als Merkblatt zum Drucken.",
+  abschnitte: [],
+};
 INHALT.kameraSeiten = ["gesicht", "hand-gesicht", "bild-schuetzen", "text-lesen", "objekt", "anlernen", "whisper", "faceswap", "uc-sicherheit-zutritt"];
 /* Menü und Startseite je Rolle (gelesen von app.js, nur Darstellung im Browser).
    menue.fuerDich     je Rolle höchstens zwölf Seiten (meist sechs): der Block "Für dich" im Menü, aufgeklappt.

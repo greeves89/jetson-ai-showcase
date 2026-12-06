@@ -26794,6 +26794,110 @@
     ]
    },
    "versteckt": true
+  },
+  "pfad-geschafft": {
+   "titel": "Geschafft · KI-Labor",
+   "ueberschrift": "Geschafft",
+   "beschreibung": "Rückblick auf einen Lernpfad: drei Merksätze, der eigene Quizstand, eine Frage zum Nachdenken und der nächste Pfad. Als Merkblatt zum Drucken.",
+   "typ": "seite",
+   "datei": "content-laien.js",
+   "bild": "/static/og/standard.png",
+   "bild_alt": "KI-Labor: KI verstehen, indem du sie ausprobierst. Lernpfad, Labore und Erklärvideos zu künstlicher Intelligenz.",
+   "ld": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "Person",
+      "@id": "https://daniel-alisch.site/#person",
+      "name": "Daniel Alisch",
+      "url": "https://daniel-alisch.site",
+      "sameAs": [
+       "https://www.linkedin.com/in/daniel-alisch-81165a84",
+       "https://github.com/greeves89"
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "__BASIS__/#website",
+      "name": "KI-Labor",
+      "url": "__BASIS__/",
+      "inLanguage": "de",
+      "copyrightHolder": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
+     },
+     {
+      "@type": [
+       "Article",
+       "LearningResource"
+      ],
+      "@id": "__BASIS__/pfad-geschafft#artikel",
+      "headline": "Geschafft",
+      "name": "Geschafft",
+      "description": "Rückblick auf einen Lernpfad: drei Merksätze, der eigene Quizstand, eine Frage zum Nachdenken und der nächste Pfad. Als Merkblatt zum Drucken.",
+      "url": "__BASIS__/pfad-geschafft",
+      "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": "__BASIS__/pfad-geschafft"
+      },
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Einsteiger",
+      "learningResourceType": "Lektion",
+      "abstract": "Rückblick auf einen Lernpfad: drei Merksätze, der eigene Quizstand, eine Frage zum Nachdenken und der nächste Pfad. Alles bleibt im Browser, nichts wird gesendet.",
+      "copyrightHolder": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "image": [
+       "__BASIS__/static/og/standard.png"
+      ],
+      "datePublished": "2026-11-22",
+      "dateModified": "2026-12-06",
+      "isPartOf": [
+       {
+        "@id": "__BASIS__/#website"
+       },
+       {
+        "@id": "__BASIS__/#kurs"
+       }
+      ],
+      "breadcrumb": {
+       "@id": "__BASIS__/pfad-geschafft#breadcrumb"
+      },
+      "author": {
+       "@id": "https://daniel-alisch.site/#person"
+      },
+      "publisher": {
+       "@id": "https://daniel-alisch.site/#person"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "__BASIS__/pfad-geschafft#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "KI-Labor",
+        "item": "__BASIS__/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Geschafft",
+        "item": "__BASIS__/pfad-geschafft"
+       }
+      ]
+     }
+    ]
+   },
+   "versteckt": true
   }
  },
  "reihenfolge": [

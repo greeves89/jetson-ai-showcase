@@ -58,6 +58,11 @@ Ohne Rolle: Überschrift, Rollenwahl, drei Einstiegskarten, Lernpfade (Stufen), 
 - Kapitelende: "Geschafft", drei Merksätze, Blatt zum Drucken, nächster Vorschlag.
   Betrieb: Merkzettel mit Einsatzfall und offenen Punkten aus den sechs Fragen.
   Verstehen: Merkzettel fürs Telefon (Auflegen, zurückrufen, 110, Codewort).
+- Pfadende: Der letzte Schritt führt auf die Abschlussseite `/pfad-geschafft?pfad=<id>` ("Geschafft"): drei Merksätze aus dem ganzen Pfad,
+  eigener Quizstand (nur im Browser: mit Einwilligung `kl-quiz-<Seite>` im lokalen Speicher, sonst sessionStorage, nichts wird gesendet),
+  eine Frage zum Nachdenken, "Merkblatt drucken" (lokal, ohne Konto) und der Weg danach: Ziel des Pfades (Betrieb: "Ihre Entscheidung", sechs Fragen),
+  Folgepfad je Rolle und Stufe (`INHALT.pfadAbschluss` in content-laien.js), Einstiege der Rolle. Auf der Startseite ist nach dem Abschluss der Folgepfad
+  die Hauptaktion, "noch einmal von vorn" nur ein kleiner Link.
 
 ## Was wegfällt oder zuklappt
 - Vier Stufen und "Nach Rolle" als große Karten bei gewählter Rolle (unter "Alle Pfade").

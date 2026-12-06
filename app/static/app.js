@@ -93,7 +93,12 @@
        "Kapitel 2 von 4 · Schritt 3 von 5" (kapitelText), "Mein Pfad" als Kapitelliste (aktuelles offen, Zeit je Kapitel EINE Summe aus gesamtMinuten). Im Pfad hakt NUR der
        Weiter-Knopf ab (gelesenMerken beim Klick; Scrollen und Lesezeit zaehlen dort nicht), Haken in "Mein Pfad" sind Knoepfe mit aria-pressed (gelesenZurueck). Der
        Merken-Streifen (merkenStreifen) fragt beim ersten Pfadstart; Ja = merkenSetzen(true), Nein gilt nur fuer die Sitzung. Letzter Schritt eines Kapitels: kapitelEndeBlock
-       (drei Merksaetze, Merkblatt drucken, Weiter mit Kapitel n+1 bzw. Pfad geschafft mit zwei Vorschlaegen). Am Handy steht der Weiter-Knopf sticky unten (laien.css).
+       (drei Merksaetze, Merkblatt drucken, Weiter mit Kapitel n+1; im letzten Kapitel fuehrt der Weiter-Knopf auf die Abschlussseite). Am Handy steht der Weiter-Knopf sticky unten (laien.css).
+     PFADABSCHLUSS: Die versteckte Seite /pfad-geschafft?pfad=<id> (Typ "abschluss", content-laien.js, abschlussSeite) zeigt "Geschafft", drei Merksaetze ueber den ganzen Pfad (merkSaetze),
+       den eigenen Quizstand (quizStand: Schluessel kl-quiz-<seite>, nur im Browser, mit Einwilligung kl-merken dauerhaft, sonst sessionStorage; geschrieben beim Abschluss eines Quiz),
+       eine Frage zum Nachdenken (INHALT.pfadAbschluss[pfad].transfer), "Merkblatt drucken" (window.print, nur dieser Block) und den Weg danach (pfadWeiter: Ziel des Pfades,
+       Folgepfad, Einstiege der Rolle). Die Startseite zeigt nach dem Abschluss dasselbe Ziel als Hauptaktion, "noch einmal von vorn" nur als kleinen Link.
+     zeigerFein(): feiner Zeiger (Maus)? Am Touchgeraet sagen Hinweise "Tippe ..." und das Quiz nennt keine Pfeiltasten (KL.zeigerFein fuer die Bausteine).
      PFADANGABEN NUR IM AKTIVEN PFAD: pfadFuer(id) kennt nur den per ?pfad= oder pfadMerken gewaehlten Pfad, nie einen Rueckfall aus der Rolle. Im Pfad steht am
        Seitenende genau ein Knopf "Weiter: <naechste Seite>", andere Verweise liegen unter "Mehr Seiten".
    BILDER UND LESEMODUS (docs/visuals.md): KL.visual(spec) baut ein Bild (visuals.js), KL.montiere({destroy}) haengt Aufraeumer an die Seite,
@@ -604,7 +609,7 @@
     if (merken) { speicherSchreiben("kl-gelesen", JSON.stringify([...gelesen])); zuletztSpeichern(); }
     else { speicherSchreiben("kl-gelesen", null); speicherSchreiben("kl-zuletzt", null); }
     try { if (merken && pfadWahl) sessionStorage.setItem("kl-pfad", pfadWahl); else if (!merken) sessionStorage.removeItem("kl-pfad"); } catch (e) { /* egal */ }
-    if (!merken) haken.leeren();
+    if (!merken) { haken.leeren(); quizStand.leeren(); } else quizStand.uebernehmen();
     document.dispatchEvent(new CustomEvent("kl-merken-geaendert"));          // Checklisten schreiben ihren Stand neu (an: dauerhaft, aus: nur Sitzung)
     for (const b of $$(".merken-schalter")) { b.setAttribute("aria-checked", String(merken)); const t = $(".merken-zustand", b); if (t) t.textContent = merken ? "an" : "aus"; }
     if (aktuelleId === "start") route(window.scrollY);
@@ -636,8 +641,29 @@
       try { for (const k of Object.keys(localStorage)) if (k.startsWith("kl-haken-")) speicherSchreiben(k, null); } catch (e) { /* egal */ }
     },
   };
+  /** Quizstand je Seite (Schluessel kl-quiz-<seite>, {r, n}: richtig, Fragen): wie die Haken nur im Browser, mit Einwilligung (kl-merken) im lokalen Speicher, sonst in
+      dieser Sitzung (sessionStorage). Gelesen wird er von der Abschlussseite eines Pfades (abschlussSeite); gesendet wird nichts. */
+  const quizStand = {
+    lesen(k) {
+      try { const o = JSON.parse((merken ? localStorage : sessionStorage).getItem("kl-quiz-" + k) || "null"); return o && Number.isInteger(o.r) && Number.isInteger(o.n) && o.n > 0 && o.r >= 0 && o.r <= o.n ? { r: o.r, n: o.n } : null; } catch (e) { return null; }
+    },
+    schreiben(k, r, n) {
+      const t = JSON.stringify({ r, n });
+      try { if (merken) { localStorage.setItem("kl-quiz-" + k, t); sessionStorage.removeItem("kl-quiz-" + k); } else sessionStorage.setItem("kl-quiz-" + k, t); } catch (e) { /* ohne Speicher: nur auf dem Bildschirm */ }
+    },
+    leeren() {
+      try { for (const k of Object.keys(localStorage)) if (k.startsWith("kl-quiz-")) speicherSchreiben(k, null); } catch (e) { /* egal */ }
+    },
+    /** Beim Einschalten von "Fortschritt merken": die Staende dieser Sitzung wandern in den lokalen Speicher. */
+    uebernehmen() {
+      try { for (const k of Object.keys(sessionStorage)) if (k.startsWith("kl-quiz-")) { localStorage.setItem(k, sessionStorage.getItem(k)); sessionStorage.removeItem(k); } } catch (e) { /* egal */ }
+    },
+  };
+  /** Feiner Zeiger (Maus, Trackpad)? Am Touchgeraet gibt es kein Ueberfahren, dort heissen Hinweise "Tippe ...". */
+  const zeigerFein = () => !!(window.matchMedia && matchMedia("(pointer: fine)").matches);
   function fortschrittLoeschen() {
     gelesen = new Set(); zuletzt = null;
+    quizStand.leeren();
     speicherSchreiben("kl-gelesen", null); speicherSchreiben("kl-zuletzt", null);
     fortschrittZeigen();
     if (aktuelleId === "start") route(window.scrollY);
@@ -1567,7 +1593,7 @@
       const richtig = new Set(), beantwortet = new Set();
       const ergebnis = h("p", { class: "quiz-ergebnis", "aria-live": "polite" });
       const nochmal = h("button", { type: "button", class: "btn klein quiz-nochmal", hidden: true, onclick: () => { aufbauen(); const e = $("input", box); if (e) e.focus(); } }, icon("refresh-cw"), "Noch einmal");
-      const tipp = h("p", { class: "quiz-tipp" }, icon("info"), h("span", null, "Mit der Tastatur: Pfeiltasten wählen die Antwort, Enter bestätigt."));
+      const tipp = zeigerFein() ? h("p", { class: "quiz-tipp" }, icon("info"), h("span", null, "Mit der Tastatur: Pfeiltasten wählen die Antwort, Enter bestätigt.")) : null;      // am Touchgeraet ohne Tastaturhinweis
       const felder = fragen.map((f, i) => {
         const name = "q" + i + "-" + Math.random().toString(36).slice(2, 7);
         const rueck = h("p", { class: "quiz-rueck", "aria-live": "polite" });
@@ -1599,7 +1625,7 @@
           }
           if (beantwortet.size === fragen.length) {
             ergebnis.textContent = richtig.size + " von " + fragen.length + " richtig."; nochmal.hidden = false;
-            if (bei) bei();
+            if (bei) bei({ richtig: richtig.size, von: fragen.length });
           }
         };
         pruefen.addEventListener("click", () => { if (gewaehlt != null) bestaetigen(gewaehlt); });
@@ -1618,7 +1644,7 @@
         fs.append(pruefen, rueck);
         return fs;
       });
-      box.replaceChildren(tipp, ...felder, h("div", { class: "quiz-fuss" }, ergebnis, nochmal));
+      box.replaceChildren(...[tipp, ...felder, h("div", { class: "quiz-fuss" }, ergebnis, nochmal)].filter(Boolean));
     }
     aufbauen();
     return h("section", { class: "block quiz" }, h("h2", null, icon("check"), seitenSie ? "Testen Sie sich" : "Teste dich"), box);
@@ -2037,14 +2063,19 @@
     const next = pfadNaechste(rp);
     const gestartet = n > 0 || !!(zuletzt && rp.ids.includes(zuletzt.id));
     const sd = next && INHALT.seiten[next];
+    const weiter = !next ? pfadWeiter(rp)[0] : null;
     const knopf = !next
-      ? h("a", { class: "pfad-start pfad-fertig-knopf", href: adresse(rp.ids[0], pfadQuery(rp.id)) }, icon("check"),
-          h("span", { class: "pfad-start-text" }, h("b", null, "Pfad geschafft"), h("small", null, rp.name + ", noch einmal von vorn")), icon("arrow-right"))
+      ? h("a", { class: "pfad-start pfad-fertig-knopf", href: weiter ? weiter.href : adresse("pfad-geschafft", pfadQuery(rp.id)), dataset: { fertig: "1" } }, icon("check"),
+          h("span", { class: "pfad-start-text" }, h("b", null, weiter ? weiter.titel : "Pfad geschafft"),
+            h("small", null, "„" + rp.name + "“ ist geschafft" + (weiter && weiter.satz ? ". " + weiter.satz : ""))), icon("arrow-right"))
       : h("a", { class: "pfad-start", href: adresse(next, pfadQuery(rp.id)), dataset: { schritt: String(rp.ids.indexOf(next) + 1) } }, icon("route"),
           h("span", { class: "pfad-start-text" },
             h("b", null, gestartet ? "Weiter: " + (sd.nav || sd.titel) : "Mit Schritt 1 starten"),
             h("small", null, gestartet ? kapitelText(rp, next) + " · " + rp.name : (sd.nav || sd.titel) + " · " + kapitelText(rp, next) + " · " + rp.name)), icon("arrow-right"));
-    return h("section", { class: "block mein-pfad-block", id: "mein-pfad", "aria-label": "Mein Pfad" }, knopf,
+    const fertigLinks = next ? null : h("p", { class: "pfad-fertig-links" },
+      h("a", { class: "textlink", href: adresse("pfad-geschafft", pfadQuery(rp.id)) }, icon("book-open"), "Rückblick und Merkblatt"),
+      h("a", { class: "textlink", href: adresse(rp.ids[0], pfadQuery(rp.id)) }, icon("refresh-cw"), "Pfad noch einmal von vorn"));
+    return h("section", { class: "block mein-pfad-block", id: "mein-pfad", "aria-label": "Mein Pfad" }, knopf, fertigLinks,
       h("div", { class: "pfad-kopf-liste" }, h("h2", null, "Mein Pfad", h("small", null, n + " von " + m)), kapitelListe(rp, next || rp.ids[0], offen)));
   }
   /** "Direkt zu": die drei Einstiege der Rolle (INHALT.menue.einstiege) als Kacheln, gleiche Optik wie die Kacheln von "Alle Bereiche". */
@@ -2342,21 +2373,86 @@
     }
     return aus;
   }
-  /** Zwei Vorschlaege am Pfadende: weitere Pfade der Rolle bzw. die naechste Stufe, danach die Einstiege der Rolle. Nie ein automatischer Wechsel, nur Links. */
-  function pfadVorschlaege(pf, erledigt) {
+  /** Der Pfad id fuer die Abschlussseite und den Folgepfad, wie pfadFuer gebaut (im Weg Schule ohne Kamera-Labore), aber ohne Bindung an eine Seite. */
+  function pfadAnsicht(id) {
+    const p = id && pfadeListe().find((x) => x.id === id);
+    if (!p) return null;
     const w = aktiverWeg();
-    const offen = (q) => q.id !== pf.id && !q.ids.every((x) => gelesen.has(x));
-    const alle = pfadeListe().filter(offen);
-    const pfade = [...alle.filter((q) => pf.rolle && q.rolle === pf.rolle), ...alle.filter((q) => pf.stufe && q.stufe === pf.stufe + 1),
-      ...alle.filter((q) => w && q.rolle === w), ...alle.filter((q) => q.stufe === 1)];
-    const karten = pfade.map((q) => ({ symbol: "route", titel: q.name, satz: ersterSatz(q.kurz || "", 90), href: adresse(pfadNaechste(q) || q.ids[0], pfadQuery(q.id)) }));
-    for (const e of einstiegeFuer(w)) karten.push({ symbol: INHALT.seiten[e.id].symbol, titel: e.titel, satz: e.satz, href: adresse(e.id) });
-    const gesehen = new Set(), zwei = [];
-    for (const k of karten) if (!gesehen.has(k.href) && zwei.length < 2) { gesehen.add(k.href); zwei.push(k); }
-    return h("div", { class: "pfad-vorschlaege keine-druck" }, h("h3", null, anrede("Als Nächstes für dich", "Als Nächstes für Sie")),
-      h("div", { class: "direkt-raster" }, zwei.map((k) => h("a", { class: "bereich-kachel", href: k.href, onclick: erledigt },
-        h("span", { class: "bk-icon", "aria-hidden": "true" }, icon(k.symbol)),
-        h("span", { class: "bk-text" }, h("b", null, k.titel), k.satz ? h("small", null, k.satz) : null), icon("chevron")))));
+    return pfadBauen(rohPfad(p.id), (x) => zaehlbar(x) && !(w === "schule" && kameraSeiten().has(x)));
+  }
+  /** Folgepfad: INHALT.pfadAbschluss[pf.id].folge; ist er schon geschafft, gilt dessen Folgepfad (hoechstens vier Spruenge, nie der Pfad selbst). Sonst null. */
+  function folgePfad(pf) {
+    const A = INHALT.pfadAbschluss || {};
+    const gesehen = new Set([pf.id]);
+    let id = (A[pf.id] || {}).folge;
+    for (let i = 0; i < 4 && id && !gesehen.has(id); i++) {
+      gesehen.add(id);
+      const q = pfadAnsicht(id);
+      if (q && !q.ids.every((x) => gelesen.has(x))) return q;
+      id = (A[id] || {}).folge;
+    }
+    return null;
+  }
+  /** Wohin es nach einem Pfad weitergeht, in dieser Reihenfolge: das Ziel des Pfades (zum Beispiel "Ihre Entscheidung" im Betrieb), der Folgepfad, die Einstiege der Rolle.
+      Liste von { symbol, titel, satz, href }. Die Abschlussseite und die Startseite nach dem Abschluss lesen dieselbe Liste, damit "noch einmal von vorn" nie die Hauptaktion ist. */
+  function pfadWeiter(pf) {
+    const A = (INHALT.pfadAbschluss || {})[pf.id] || {};
+    const liste = [];
+    if (A.ziel && gibt(A.ziel.id)) liste.push({ symbol: INHALT.seiten[A.ziel.id].symbol, titel: A.ziel.titel, satz: A.ziel.satz, href: adresse(A.ziel.id) });
+    const q = folgePfad(pf);
+    if (q) liste.push({ symbol: "route", titel: "Nächster Pfad: " + q.name, satz: ersterSatz(q.kurz || "", 90), href: adresse(pfadNaechste(q) || q.ids[0], pfadQuery(q.id)) });
+    for (const e of einstiegeFuer(aktiverWeg())) liste.push({ symbol: INHALT.seiten[e.id].symbol, titel: e.titel, satz: e.satz, href: adresse(e.id) });
+    const gesehen = new Set();
+    return liste.filter((k) => !gesehen.has(k.href) && gesehen.add(k.href));
+  }
+  /** Abschlussseite eines Pfades (/pfad-geschafft?pfad=<id>, Seitentyp "abschluss"): Titel "Geschafft", drei Merksaetze (merkSaetze ueber den ganzen Pfad), der eigene Quizstand
+      (quizStand: nur im Browser, nichts wird gesendet), eine Frage zum Nachdenken (INHALT.pfadAbschluss), das Merkblatt zum Drucken und der Weg danach (pfadWeiter). */
+  function abschlussSeite(seite) {
+    seitenSie = false;
+    const pf = pfadAnsicht(aktuelleAbfrage.pfad) || pfadAnsicht(pfadWahl);
+    const kopf = [druckKopf(seite.titel), zurueckZeile()];
+    if (!pf) return h("div", { class: "seitenbreite abschluss-seite" }, ...kopf, hero({ symbol: "route", ueber: "KI-Labor", titel: "Welcher Pfad?",
+      lead: "Diese Seite zeigt den Abschluss eines Lernpfads. Öffne einen Pfad auf der Startseite und gehe ihn bis zum Ende.",
+      unten: h("div", { class: "hero-aktionen" }, h("a", { class: "btn primary", href: "/" }, icon("arrow-left"), "Zur Startseite")) }));
+    const A = (INHALT.pfadAbschluss || {})[pf.id] || {};
+    const n = pf.ids.filter((x) => gelesen.has(x)).length, m = pf.ids.length;
+    const du = anrede;
+    // Quizstand: nur Seiten des Pfades mit Quiz; der Stand liegt im Browser (quizStand), mit Einwilligung dauerhaft, sonst nur in dieser Sitzung
+    const staende = pf.ids.filter((x) => ((INHALT.seiten[x] || {}).quiz || []).length).map((x) => ({ id: x, titel: INHALT.seiten[x].nav || INHALT.seiten[x].titel, stand: quizStand.lesen(x) }));
+    const gemacht = staende.filter((e) => e.stand);
+    const richtig = gemacht.reduce((a, e) => a + e.stand.r, 0), fragen = gemacht.reduce((a, e) => a + e.stand.n, 0);
+    const quizTeil = !staende.length ? null : h("div", { class: "abschluss-quiz" },
+      h("h3", null, icon("check"), du("Dein Quizstand", "Ihr Quizstand")),
+      h("p", { class: "abschluss-quiz-summe" }, gemacht.length
+        ? richtig + " von " + fragen + " Quizfragen richtig, in " + gemacht.length + " von " + staende.length + " Quizzen dieses Pfades."
+        : du("Du hast noch kein Quiz dieses Pfades beantwortet.", "Sie haben noch kein Quiz dieses Pfades beantwortet.")),
+      h("ul", { class: "abschluss-quiz-liste" }, staende.map((e) => h("li", { class: e.stand && e.stand.r === e.stand.n ? "voll" : null },
+        h("a", { href: adresse(e.id, pfadQuery(pf.id)) }, e.titel),
+        h("span", null, e.stand ? e.stand.r + " von " + e.stand.n + " richtig" : "noch nicht gemacht")))),
+      h("p", { class: "abschluss-quiz-hinweis keine-druck" }, "Der Stand liegt nur in diesem Browser, nichts wird gesendet"
+        + (merken ? "." : du(" und ist weg, wenn du den Tab schließt. „Fortschritt merken“ in der Fußzeile behält ihn.", " und ist weg, wenn Sie den Tab schließen. „Fortschritt merken“ in der Fußzeile behält ihn."))));
+    const frage = A.transfer ? h("div", { class: "abschluss-frage" }, h("h3", null, icon("lightbulb"), "Zum Nachdenken"), h("p", null, du(A.transfer[0], A.transfer[1] || A.transfer[0]))) : null;
+    const blatt = h("section", { class: "block abschluss-blatt", "aria-label": "Merkblatt" },
+      h("p", { class: "merk-kopf" }, "KI-Labor · Merkblatt · Pfad „" + pf.name + "“"),
+      h("h2", null, icon("book-open"), du("Das nimmst du mit", "Das nehmen Sie mit")),
+      h("ul", { class: "merk-saetze" }, merkSaetze(pf.ids).map((t) => h("li", null, t))),
+      quizTeil, frage);
+    const weiter = pfadWeiter(pf);
+    const gross = weiter[0], rest = weiter.slice(1, 3);
+    const nach = h("section", { class: "block abschluss-weiter keine-druck", "aria-label": "Wie es weitergeht" },
+      h("div", { class: "kapitel-ende-aktionen" }, h("button", { type: "button", class: "btn", dataset: { aktion: "merkblatt" }, onclick: merkblattDrucken }, icon("printer"), "Merkblatt drucken")),
+      h("h3", null, "Wie geht es weiter?"),
+      gross ? h("a", { class: "pfad-start", href: gross.href, dataset: { ziel: "weiter" } }, icon(hatIcon(gross.symbol) ? gross.symbol : "route"),
+        h("span", { class: "pfad-start-text" }, h("b", null, gross.titel), gross.satz ? h("small", null, gross.satz) : null), icon("arrow-right")) : null,
+      rest.length ? h("div", { class: "direkt-raster" }, rest.map((k) => h("a", { class: "bereich-kachel", href: k.href },
+        h("span", { class: "bk-icon", "aria-hidden": "true" }, icon(hatIcon(k.symbol) ? k.symbol : "route")),
+        h("span", { class: "bk-text" }, h("b", null, k.titel), k.satz ? h("small", null, k.satz) : null), icon("chevron")))) : null,
+      h("p", { class: "abschluss-links" }, h("a", { class: "textlink", href: adresse(pf.ids[0], pfadQuery(pf.id)) }, icon("refresh-cw"), "Den Pfad noch einmal von vorn ansehen"),
+        h("a", { class: "textlink", href: "/" }, icon("arrow-left"), "Zur Startseite")));
+    return h("div", { class: "seitenbreite abschluss-seite" }, ...kopf,
+      hero({ symbol: "check", ueber: "KI-Labor · Pfad „" + pf.name + "“", titel: "Geschafft",
+        lead: du("Du hast den Pfad „" + pf.name + "“ bis zum Ende durchgearbeitet", "Sie haben den Pfad „" + pf.name + "“ bis zum Ende durchgearbeitet") + ". " + n + " von " + m + " Schritten sind abgehakt." }),
+      blatt, nach);
   }
   /** Merkblatt: nur der Abschluss-Block wird gedruckt (html.druck-merkblatt blendet in laien.css alles andere aus); danach faellt die Klasse wieder weg. */
   function merkblattDrucken() {
@@ -2370,7 +2466,7 @@
   /** Abschluss eines Kapitels (am letzten Schritt): "Kapitel geschafft" bzw. am Pfadende "Pfad geschafft", drei Merksaetze und das Merkblatt zum Drucken. */
   function kapitelEndeBlock(pf, id, erledigt) {
     const st = kapitelStand(pf, id);
-    const titel = st.letztesKap ? "Pfad geschafft" : "Kapitel geschafft";
+    const titel = st.letztesKap && pf.kap.length === 1 ? "Alle Schritte gelesen" : "Kapitel geschafft";
     const wo = pf.kap.length > 1 ? "Kapitel " + (st.ki + 1) + " von " + pf.kap.length + ": " + st.k.name : pf.name;
     return h("section", { class: "block kapitel-ende", dataset: { pfad: pf.id, kapitel: String(st.ki + 1) }, "aria-label": titel },
       h("p", { class: "merk-kopf" }, "KI-Labor · Merkblatt · Pfad „" + pf.name + "“ · " + wo),
@@ -2378,8 +2474,7 @@
       h("p", { class: "kapitel-ende-wo" }, wo),
       h("h3", null, anrede("Das nimmst du mit", "Das nehmen Sie mit")),
       h("ul", { class: "merk-saetze" }, merkSaetze(st.k.ids).map((t) => h("li", null, t))),
-      h("div", { class: "kapitel-ende-aktionen keine-druck" }, h("button", { type: "button", class: "btn", onclick: () => { erledigt(); merkblattDrucken(); } }, icon("printer"), "Merkblatt drucken")),
-      st.letztesKap ? pfadVorschlaege(pf, erledigt) : null);
+      h("div", { class: "kapitel-ende-aktionen keine-druck" }, h("button", { type: "button", class: "btn", onclick: () => { erledigt(); merkblattDrucken(); } }, icon("printer"), "Merkblatt drucken")));
   }
   /** Am Ende einer Lektion im gewaehlten Pfad (siehe pfadFuer): { ende, leiste }. leiste ist der EINE Weiter-Knopf (am Handy fest unten), ende der Abschluss-Block
       am letzten Schritt eines Kapitels. Ein Schritt gilt erst als erledigt, wenn dieser Knopf (oder ein Knopf des Abschlusses) gedrueckt wird, nicht durch Scrollen. */
@@ -2396,7 +2491,8 @@
     }
     const ende = kapitelEndeBlock(pf, id, erledigt);
     if (st.letztesKap) return { ende, leiste: h("section", { class: "block pfad-weiter pfad-leiste", dataset: { pfad: pf.id } },
-      h("a", { class: "pfad-start pfad-fertig-knopf", href: "/", onclick: erledigt }, icon("check"), h("span", { class: "pfad-start-text" }, h("b", null, "Pfad geschafft"), h("small", null, pf.name + ", zur Startseite")), icon("arrow-right"))) };
+      h("a", { class: "pfad-start pfad-fertig-knopf", href: adresse("pfad-geschafft", pfadQuery(pf.id)), onclick: erledigt }, icon("check"),
+        h("span", { class: "pfad-start-text" }, h("b", null, "Weiter zum Abschluss"), h("small", null, pf.name + ", Merkblatt, Quizstand und nächster Pfad")), icon("arrow-right"))) };
     const nk = pf.kap[st.ki + 1];
     return { ende, leiste: h("section", { class: "block pfad-weiter pfad-leiste", dataset: { pfad: pf.id } },
       h("a", { class: "pfad-start", href: adresse(nk.ids[0], pfadQuery(pf.id)), onclick: erledigt }, icon("route"),
@@ -2506,6 +2602,7 @@
   function seiteBauen(id) {
     let seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
     if (seite.typ === "start") return startSeite(seite);
+    if (seite.typ === "abschluss") return abschlussSeite(seite);
     const ansichten = hatAnsichten(seite), klasse = ansichten && aktuelleAbfrage.ansicht === "klasse";
     if (klasse) seite = klassenSeite(seite);
     seitenSie = seite.anrede === "sie" && !klasse;
@@ -2548,7 +2645,7 @@
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
     if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, seitenSie ? "Das nehmen Sie mit" : "Das nimmst du mit"), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
     if (seite.quiz && seite.quiz.length) {
-      const qb = quizBlock(seite.quiz, () => gelesenMerken(id));
+      const qb = quizBlock(seite.quiz, (e) => { gelesenMerken(id); if (e && !klasse) quizStand.schreiben(id, e.richtig, e.von); });
       if (seite.typ === "arbeitsblatt" || seite.quizDruck) qb.classList.add("quiz-druck");        // nur ein Arbeitsblatt-Quiz kommt aufs Papier
       out.append(qb);
       if (!/^klasse/.test(id) && id !== "klassenmodus") out.append(h("p", { class: "kl-hinweis klasse-link" }, icon("users"), h("span", null, h("a", { href: adresse("klassenmodus", "quiz=" + id) }, "Mit der Klasse spielen"), ": Lehrkräfte stellen diese Quizfragen der ganzen Klasse, ohne Namen und ohne Konto.")));
@@ -2695,7 +2792,7 @@
     return h("div", { class: "g-zeile" + (stapel ? " g-stapel" : "") }, h(id ? "label" : "span", { class: "g-name", for: id || null }, beschriftung), h("div", { class: "g-steuer" }, steuer));
   }
 
-  window.KL = { $, $$, h, md, mdAntwort, kopieren, datenHinweis, promptBlock, chatAnrede, gruppe, zeile, icon, hatIcon, post, stats, zeit, beispiele, widgets: {}, demos: {}, INHALT,
+  window.KL = { $, $$, h, md, mdAntwort, zeigerFein, kopieren, datenHinweis, promptBlock, chatAnrede, gruppe, zeile, icon, hatIcon, post, stats, zeit, beispiele, widgets: {}, demos: {}, INHALT,
     /** Haengt ein Objekt mit destroy() an die aktuelle Seite: wird beim Seitenwechsel aufgeraeumt (wie ein Baustein). */
     montiere(m) { montiert.push(m); return m; },
     ersterSatz, klar,

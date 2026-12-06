@@ -351,7 +351,7 @@ def _zeichne(bild, hand, name, sicher):
         cv2.circle(bild, (int(q[0]), int(q[1])), 3, (255, 255, 255), -1, cv2.LINE_AA)
     x0, y0 = hand["kasten"][0].astype(int)
     text = (STEUERZEICHEN.get(name, name) + f" {int(round(sicher * 100))}%") if name else "?"
-    cv2.putText(bild, text, (max(x0, 2), max(y0 - 8, 16)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, farbe, 2)
+    kamera_modi.beschriften(bild, text, x0, y0, farbe, 0.7)
 
 
 @router.get("/api/fingeralphabet/status")

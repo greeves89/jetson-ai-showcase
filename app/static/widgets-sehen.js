@@ -317,7 +317,7 @@
       hinweis(HINWEIS_LOKAL), meldung,
       h("div", { class: "sa-pl-grid" },
         h("div", { class: "sa-pl-links" }, leinwand, kameraLeiste, zoomLeiste,
-          h("p", { class: "w-leise sa-tipp" }, "Fahre mit der Maus über das Bild oder tippe ein Pixel an. Zoom: Regler, Plus und Minus oder Strg und Mausrad. Verschieben: Ziehen.")),
+          h("p", { class: "w-leise sa-tipp" }, (KL.zeigerFein() ? "Fahre mit der Maus über das Bild oder tippe ein Pixel an. Zoom: Regler, Plus und Minus oder Strg und Mausrad. Verschieben: Ziehen." : "Tippe ein Pixel an. Zoom: Regler oder Plus und Minus. Verschieben: Ziehen."))),
         h("div", { class: "sa-pl-rechts" }, info,
           h("div", { class: "sa-tabwrap" }, h("div", { class: "sa-tabkopf" }, h("span", { class: "w-ueber" }, "Bild als Zahlentabelle"), zahlGruppe.el), tab))),
       h("div", { class: "sa-regelfeld" },
