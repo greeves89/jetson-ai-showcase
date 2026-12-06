@@ -1,6 +1,7 @@
 // node tests/video-spieler.mjs [seite-id]   (mit LOKAL_STATIC=1 LABOR_URL=<Labor> gegen die Arbeitskopie)
 // Prueft den Videospieler: Tipp aufs Bild startet und pausiert, grosser Play-Knopf, Poster gesetzt, Start bei 0:00,
-// Knopf "Groß ansehen", Untertitelzeile mit gutem Kontrast, Großansicht (Seitenleiste weg, Escape zurueck).
+// Knopf "Vollbild" (Container mit Bild, Untertitelzeile und Schliessen-Knopf), Untertitelzeile mit gutem Kontrast, "Breiter" (Seitenleiste weg, Untertitelzeile
+// bleibt im Fenster, Escape zurueck), "Text zum Video" (Zeitmarken springen), freundliche Meldung mit "Neu laden", wenn der Videokatalog ausfaellt.
 // Screenshots nach tests/ausgabe/video-*.png.
 import { starte, oeffneSeite } from "./browser.mjs";
 import { mkdirSync } from "node:fs";
@@ -32,22 +33,61 @@ async function lauf(breite, hoehe, tag) {
   await t.page.mouse.click(box.x + box.width / 2, box.y + box.height / 3);
   await t.page.waitForTimeout(300);
   pruefe(tag + " zweiter Tipp pausiert", await v.evaluate((el) => el.paused));
-  pruefe(tag + " Knopf Groß ansehen sichtbar", await t.page.locator(".video-block .gross-schalter").isVisible());
+  pruefe(tag + " Knopf Vollbild sichtbar", (await t.page.locator(".video-block .gross-schalter").textContent()).trim() === "Vollbild");
+  // Text zum Video
+  await t.page.locator(".video-block .transkript > summary").click();
+  await t.page.waitForSelector(".video-block .transkript-liste button", { timeout: 8000 });
+  const nz = await t.page.locator(".video-block .transkript-liste button").count();
+  pruefe(tag + " Text zum Video: Zeilen aus der VTT-Datei", nz > 5, nz + " Zeilen");
+  await t.page.locator(".video-block .transkript-liste button").nth(4).click();
+  await t.page.waitForTimeout(600);
+  const sprung = await v.evaluate((el) => el.currentTime), soll = await t.page.locator(".video-block .transkript-liste button").nth(4).getAttribute("data-t");
+  pruefe(tag + " Zeitmarke springt im Video", Math.abs(sprung - Number(soll)) < 2, sprung.toFixed(1) + " s, Marke " + soll);
+  await t.page.screenshot({ path: `tests/ausgabe/video-${tag}-transkript.png` });
+  await v.evaluate((el) => el.pause());
+  // Vollbild: Bild und Untertitelzeile zusammen, Schliessen-Knopf sichtbar, Zeile direkt unter dem Bild
+  await t.page.locator(".video-block .gross-schalter").click();
+  await t.page.waitForTimeout(700);
+  const vb = await t.page.evaluate(() => { const f = document.fullscreenElement; if (!f) return null; const sp = f.querySelector(".spieler").getBoundingClientRect(), u = f.querySelector(".untertitel").getBoundingClientRect(), z = f.querySelector(".vollbild-zu").getBoundingClientRect(); return { klasse: f.className, spBottom: sp.bottom, uTop: u.top, uBottom: u.bottom, uHidden: f.querySelector(".untertitel").hidden, zSichtbar: z.width > 40 && z.top >= 0 && z.right <= innerWidth, h: innerHeight, spTop: sp.top, w: sp.width, iw: innerWidth }; });
+  pruefe(tag + " Vollbild: eigener Container", !!vb && /spieler-spalte/.test(vb.klasse), JSON.stringify(vb));
+  if (vb) {
+    pruefe(tag + " Vollbild: Untertitelzeile direkt unter dem Bild", Math.abs(vb.uTop - vb.spBottom) < 2 && vb.uBottom <= vb.h, `Bild bis ${vb.spBottom}, Zeile ${vb.uTop} bis ${vb.uBottom} von ${vb.h}`);
+    pruefe(tag + " Vollbild: Gruppe mittig, Schließen sichtbar", vb.zSichtbar && vb.spTop > 0 && (vb.h - vb.uBottom) > 0 && Math.abs(vb.spTop - (vb.h - vb.uBottom)) < 4);
+    await t.page.screenshot({ path: `tests/ausgabe/video-${tag}-vollbild.png` });
+    await t.page.locator(".vollbild-zu").click();
+    await t.page.waitForTimeout(500);
+    pruefe(tag + " Schließen beendet das Vollbild", await t.page.evaluate(() => !document.fullscreenElement));
+  }
   const kont = await t.page.locator(".video-block .untertitel").first().evaluate((el) => { const s = getComputedStyle(el); return s.color + " auf " + s.backgroundColor; });
   pruefe(tag + " Untertitelzeile weiss auf dunkel", /rgb\(255, 255, 255\) auf rgb\((17|0), (17|0), (17|0)\)/.test(kont), kont);
   if (breite >= 1100) {
+    pruefe(tag + " Knöpfe heißen Vollbild und Breiter", (await t.page.locator(".video-block .gross-ansicht").textContent()).trim() === "Breiter");
     await t.page.locator(".video-block .gross-ansicht").click();
     await t.page.waitForTimeout(600);
+    await t.page.evaluate(() => { const u = document.querySelector(".video-block .untertitel"); if (u && u.hidden) { u.hidden = false; u.textContent = "Beispielzeile des Untertitels, lang genug für zwei Zeilen am Beamer, damit die Höhe stimmt."; } });
+    const sicht = await t.page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { sp: r(".video-block .spieler").width, uB: r(".video-block .untertitel").bottom, kB: r(".video-block .spieler-knoepfe").bottom, h: innerHeight, top: r(".video-block .spieler").top }; });
+    pruefe(tag + " Breiter: Untertitelzeile und Knöpfe im Fenster", sicht.uB <= sicht.h && sicht.kB <= sicht.h + 1 && sicht.top >= 55, JSON.stringify(sicht));
     const g = await t.page.evaluate(() => ({ seite: getComputedStyle(document.querySelector(".seite")).display, b: document.querySelector(".video-block .spieler").getBoundingClientRect().width, w: innerWidth }));
-    pruefe(tag + " Großansicht blendet Seitenleiste aus", g.seite === "none", JSON.stringify(g));
-    await t.page.screenshot({ path: `tests/ausgabe/video-${tag}-gross.png` });
+    pruefe(tag + " Breiter blendet Seitenleiste aus", g.seite === "none", JSON.stringify(g));
+    await t.page.screenshot({ path: `tests/ausgabe/video-${tag}-breiter.png` });
     await t.page.keyboard.press("Escape");
     await t.page.waitForTimeout(300);
-    pruefe(tag + " Escape stellt zurueck", await t.page.evaluate(() => getComputedStyle(document.querySelector(".seite")).display !== "none"));
+    pruefe(tag + " Escape stellt zurück", await t.page.evaluate(() => getComputedStyle(document.querySelector(".seite")).display !== "none"));
   }
   if (t.fehler.length) { console.log("Konsole:", t.fehler.slice(0, 5)); }
   await t.schliessen();
 }
+async function ausfall() {
+  const t = await starte({ breite: 1280, hoehe: 720, kamera: false, dunkel: false });
+  await oeffneSeite(t.page, id);
+  await t.page.waitForSelector(".video-block .video-fehler", { timeout: 20000 });
+  pruefe("Katalog fällt aus: freundliche Meldung statt Dauerladen", /lässt sich gerade nicht laden/.test(await t.page.textContent(".video-block")) && !/wird geladen/.test(await t.page.textContent(".video-block .platz b")));
+  pruefe("Neu-laden-Knopf vorhanden", (await t.page.locator(".video-block .video-fehler button").textContent()).trim() === "Neu laden");
+  await t.page.locator(".video-block .video-fehler").scrollIntoViewIfNeeded(); await t.page.waitForTimeout(500);
+  await t.page.screenshot({ path: "tests/ausgabe/video-ausfall.png" });
+  await t.schliessen();
+}
+if (process.env.AUSFALL) { await ausfall(); process.exit(ok ? 0 : 1); }
 await lauf(390, 844, "handy");
 await lauf(1280, 720, "beamer");
 process.exit(ok ? 0 : 1);
