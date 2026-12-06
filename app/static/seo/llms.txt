@@ -12,7 +12,7 @@ Lizenz der Inhalte: Texte und Grafiken stammen von Daniel Alisch, alle Rechte vo
 
 - [Über das KI-Labor](__BASIS__/ueber): Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen.
 
-## Alltag in 15 Minuten
+## KI im Alltag in 15 Minuten
 
 Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz.
 

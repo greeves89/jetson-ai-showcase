@@ -11,12 +11,15 @@ S.ueber = {
   nav: "Über das Labor", typ: "lektion", gruppe: "Der Rechner dahinter", titel: "Über das KI-Labor", symbol: "info",
   ueberSeite: true,
   kurz: "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen.",
-  zusammenfassung: "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch als Lernprojekt.",
+  zusammenfassung: "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch, Entwickler, als privates Lernprojekt auf einem Rechner in seinem Haus.",
   abschnitte: [
     {h: "Wer dahintersteht",
-     kurz: "Das KI-Labor ist ein Projekt von Daniel Alisch. Mehr über ihn steht auf seiner Hauptseite [daniel-alisch.site](https://daniel-alisch.site).",
+     kurz: "Daniel Alisch, Entwickler, hat das KI-Labor als privates Lernprojekt gebaut. Es läuft auf einem Rechner in seinem Haus und kostet nichts. Mehr über ihn steht auf [daniel-alisch.site](https://daniel-alisch.site).",
      p: [
-      "Daniel Alisch hat das KI-Labor als Lernprojekt gebaut. Es soll zeigen, wie künstliche Intelligenz funktioniert, und zwar so, dass man es selbst ausprobieren kann. Die Hauptseite `daniel-alisch.site` ist unten in der Fußzeile verlinkt. Dort stehen auch Impressum und Datenschutzerklärung.",
+      "Daniel Alisch ist Entwickler. Das KI-Labor ist sein privates Lernprojekt, kein Angebot einer Firma. Er hat es gebaut, damit man künstliche Intelligenz selbst ausprobieren kann, statt nur darüber zu lesen.",
+      "Der Rechner dahinter steht im eigenen Haus, im Heimnetz des Betreibers. Es gibt keine Cloud und keine externen KI-Dienste. Wie das Gerät aussieht und was es leistet, zeigt die Seite {{hardware|Hardware}}.",
+      "Kostenlos ist das Labor, weil es eine Lernplattform für Menschen ohne Vorwissen sein soll, ausdrücklich auch für Schülerinnen und Schüler. Du brauchst kein Konto und bezahlst nichts.",
+      "Du erreichst Daniel Alisch über seine Hauptseite `daniel-alisch.site`, sie ist auch unten in der Fußzeile verlinkt. Dort stehen außerdem Impressum und Datenschutzerklärung.",
      ]},
     {h: "Kontakt und Impressum",
      kurz: "Kontakt zum Betreiber über die [Kontaktseite auf daniel-alisch.site](https://daniel-alisch.site/#contact). [Impressum](https://daniel-alisch.site/impressum) und [Datenschutzerklärung](https://daniel-alisch.site/datenschutz) stehen auf derselben Seite.",

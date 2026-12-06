@@ -56,7 +56,7 @@
        "@id": "__BASIS__/#kurs"
       },
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "abstract": "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano und nutzt keine externen KI-Dienste. Zu den Themen gibt es Erklärungen, Versuche zum Ausprobieren, Erklärvideos und kurze Selbsttests.",
       "author": {
        "@id": "https://daniel-alisch.site/#person"
@@ -85,7 +85,7 @@
        "courseMode": "online"
       },
       "teaches": [
-       "Alltag in 15 Minuten: Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz.",
+       "KI im Alltag in 15 Minuten: Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz.",
        "Experimente: Kleine Versuche, die du selbst nachmachst.",
        "Grundlagen: Was KI ist, wie Maschinen lernen und wo die Grenzen liegen.",
        "Sehen: Wie ein Computer Bilder versteht: Gesichter, Hände, Körperhaltung, Objekte, Text auf Papier und eigene Modelle.",
@@ -151,8 +151,8 @@
      },
      {
       "@type": "ItemList",
-      "@id": "__BASIS__/#bereich-alltag-in-15-minuten",
-      "name": "Alltag in 15 Minuten",
+      "@id": "__BASIS__/#bereich-ki-im-alltag-in-15-minuten",
+      "name": "KI im Alltag in 15 Minuten",
       "numberOfItems": 5,
       "itemListElement": [
        {
@@ -2528,7 +2528,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -2537,7 +2537,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -2711,7 +2711,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Im Chat des Labors stellst du eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Du prüfst sie gegen eine zweite Quelle und fragst bei Regeln mit Folgen die zuständige Stelle.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -2720,7 +2720,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -2882,7 +2882,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Bei einem verdächtigen Anruf mit Geldwunsch: auflegen, unter einer selbst bekannten Nummer zurückrufen, bei Verdacht die 110 wählen. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Ein Codewort in der Familie hilft.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -2891,7 +2891,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3053,7 +3053,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Eine gute Frage sagt, in welcher Rolle die KI antwortet (Wer), was sie tun soll (Was) und wie die Antwort aussehen soll (Wie). Drei Alltagsbeispiele: Einkauf, Brief an die Vermieterin, Urlaubsplan. Zum Schluss ein Satz, der ans Prüfen erinnert.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -3062,7 +3062,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3224,7 +3224,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Das Labor braucht kein Konto, speichert keine Kamerabilder und Aufnahmen, und eingetippte Texte verfallen nach 30 Minuten Ruhe. Passwörter, Kontodaten und Daten anderer gehören in keinen Chatbot. Die ausführliche Antwort steht auf Ist das sicher?",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -3233,7 +3233,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3575,7 +3575,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3770,7 +3770,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3985,7 +3985,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -4207,7 +4207,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -4400,7 +4400,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -6960,7 +6960,7 @@
        "__BASIS__/static/og/sehen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8223,7 +8223,7 @@
        "__BASIS__/static/og/sehen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8406,7 +8406,7 @@
        "__BASIS__/static/og/sehen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8591,7 +8591,7 @@
        "__BASIS__/static/og/sprache.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8793,7 +8793,7 @@
        "__BASIS__/static/og/sprache.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -11913,7 +11913,7 @@
        "__BASIS__/static/og/wissen-und-rag.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -12532,7 +12532,7 @@
        "__BASIS__/static/og/agenten.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18039,7 +18039,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18408,7 +18408,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18530,7 +18530,7 @@
   "ueber": {
    "titel": "Über das KI-Labor",
    "ueberschrift": "Über das KI-Labor",
-   "beschreibung": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Das KI-Labor ist ein Projekt von Daniel Alisch.",
+   "beschreibung": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Es läuft auf einem Rechner in seinem Haus und kostet nichts.",
    "typ": "seite",
    "datei": "content-ueber.js",
    "bild": "/static/og/standard.png",
@@ -18572,7 +18572,7 @@
       "@id": "__BASIS__/ueber#artikel",
       "headline": "Über das KI-Labor",
       "name": "Über das KI-Labor",
-      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Das KI-Labor ist ein Projekt von Daniel Alisch.",
+      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Es läuft auf einem Rechner in seinem Haus und kostet nichts.",
       "url": "__BASIS__/ueber",
       "mainEntityOfPage": {
        "@id": "__BASIS__/ueber"
@@ -18582,7 +18582,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Hintergrund",
       "articleSection": "Der Rechner dahinter",
-      "abstract": "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch als Lernprojekt.",
+      "abstract": "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch, Entwickler, als privates Lernprojekt auf einem Rechner in seinem Haus.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18590,7 +18590,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18644,7 +18644,7 @@
       "@id": "__BASIS__/ueber",
       "name": "Über das KI-Labor",
       "url": "__BASIS__/ueber",
-      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Das KI-Labor ist ein Projekt von Daniel Alisch.",
+      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Es läuft auf einem Rechner in seinem Haus und kostet nichts.",
       "inLanguage": "de",
       "isPartOf": {
        "@id": "__BASIS__/#website"
@@ -18654,7 +18654,7 @@
       },
       "primaryImageOfPage": "__BASIS__/static/og/standard.png",
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "about": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18729,7 +18729,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26542,7 +26542,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26646,7 +26646,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26918,7 +26918,7 @@
    ]
   },
   {
-   "name": "Alltag in 15 Minuten",
+   "name": "KI im Alltag in 15 Minuten",
    "seiten": [
     "alltag-ki-kurz",
     "alltag-chat",
