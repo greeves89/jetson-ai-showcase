@@ -16,11 +16,11 @@ Lizenz der Inhalte: Texte und Grafiken stammen von Daniel Alisch, alle Rechte vo
 
 Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz.
 
-- [KI in 2 Minuten: Was ist das?](__BASIS__/alltag-ki-kurz): Was KI ist, wo du ihr täglich begegnest und wo sie danebenliegt.
-- [Einen Chatbot nutzen und die Antwort prüfen](__BASIS__/alltag-chat): Eine Frage stellen, die Antwort prüfen, bevor du ihr traust.
+- [KI in 2 Minuten: Was ist das?](__BASIS__/alltag-ki-kurz): Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt.
+- [Einen Chatbot nutzen und die Antwort prüfen](__BASIS__/alltag-chat): Eine Frage stellen, die Antwort prüfen, bevor Sie ihr trauen.
 - [Betrug am Telefon und mit KI: das Wichtigste](__BASIS__/alltag-betrug): Auflegen, selbst zurückrufen, bei Verdacht 110.
 - [Gute Fragen an die KI: die Alltagskarte](__BASIS__/prompts-alltag): Wer, Was, Wie: drei Bausteine, drei Beispiele zum Kopieren und ein Satz zum Prüfen.
-- [Ist das sicher? Die Kurzfassung](__BASIS__/alltag-sicher): Was das Labor speichert, was du nirgends eintippen solltest und wo die ganze Antwort steht.
+- [Ist das sicher? Die Kurzfassung](__BASIS__/alltag-sicher): Was das Labor speichert, was Sie nirgends eintippen sollten und wo die ganze Antwort steht.
 
 ## Experimente
 
@@ -64,7 +64,7 @@ Wie ein Computer Bilder versteht: Gesichter, Hände, Körperhaltung, Objekte, Te
 
 Sprachmodelle im Chat, Sprache zu Text und gutes Fragen.
 
-- [Sprachmodell im Chat](__BASIS__/chat): Ein Modell mit etwa drei Milliarden Parametern antwortet lokal, größtenteils auf der GPU.
+- [Sprachmodell im Chat](__BASIS__/chat): Eine Frage eintippen und zusehen, wie ein Computerprogramm Wort für Wort antwortet.
 - [Sprache zu Text](__BASIS__/whisper): Sprich in dein Mikrofon, und der Jetson schreibt mit.
 - [Wie ein Sprachmodell gebaut ist](__BASIS__/tokens-sprachmodelle): Hier siehst du die Bausteine: Token, Zahlen, Aufmerksamkeit und zwei Lernphasen.
 - [Gut fragen: Prompts schreiben](__BASIS__/prompting): Dasselbe Modell liefert je nach Frage einen Volltreffer oder Unsinn.
@@ -109,8 +109,8 @@ Vom Prototyp zum Betrieb: Entscheidungshilfe, Kosten, Energie, Einführung, Kame
 
 - [Vom Prototyp in den Betrieb](__BASIS__/mlops): Ein Modell, das im Versuch funktioniert, ist erst der Anfang.
 - [Kosten und Energie](__BASIS__/kosten-energie): Lokal, Cloud und Edge unterscheiden sich in Anschaffung, laufenden Kosten, Leistung, Datenschutz, Reaktionszeit und Wartung.
-- [KI im Unternehmen einführen](__BASIS__/ki-einfuehrung): Beginne mit dem Problem, nicht mit der Technik, und wähle den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko.
-- [Deine Entscheidung: sechs Fragen vor dem Start](__BASIS__/betrieb-entscheidung): Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin du dich mit Fragen wenden kannst.
+- [KI im Unternehmen einführen](__BASIS__/ki-einfuehrung): Beginnen Sie mit dem Problem, nicht mit der Technik, und wählen Sie den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko.
+- [Ihre Entscheidung: sechs Fragen vor dem Start](__BASIS__/betrieb-entscheidung): Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin Sie sich mit Fragen wenden können.
 - [Kameraprüfung: Grenzen, Haftung, Taktzeit, Datenschutz](__BASIS__/kamera-grenzen): Was eine Kamera in der Qualitätsprüfung nicht kann, wer bei durchgelassenen Fehlteilen gefragt werden muss, ob sie in den Takt passt und was bei Bildern von Mitarbeitenden gilt.
 - [KI in der Arztpraxis: was geht, was nicht](__BASIS__/praxis-gesundheit): Für Praxen, Zahnärzte und Therapeuten: Was KI im Alltag bringen kann, was nicht in eine Cloud-KI gehört und was Schweigepflicht und DSGVO verlangen.
 
@@ -175,7 +175,7 @@ Bilder prüfen, Quellen bewerten, Datenschutz und KI bei Hausaufgaben.
 - [Quellen prüfen: Wem kannst du glauben?](__BASIS__/quellen-pruefen): Mit Seitwärtslesen und Gegenprobe.
 - [Fake News und Deepfakes: wie sie entstehen und was du tust](__BASIS__/fake-news-deepfakes): Falschmeldungen sind alt, KI macht sie schneller und überzeugender.
 - [KI bei Hausaufgaben: fair nutzen](__BASIS__/ki-hausaufgaben-fair): KI kann beim Lernen helfen oder die Arbeit komplett abnehmen.
-- [Datenschutz im Alltag: was Apps über dich wissen](__BASIS__/datenschutz-im-alltag): Fast jede App sammelt Daten.
+- [Datenschutz im Alltag: was Apps über Sie wissen](__BASIS__/datenschutz-im-alltag): Fast jede App sammelt Daten.
 - [Gute Fragen an die KI stellen](__BASIS__/prompts-fuer-schueler): Bessere Frage, bessere Antwort.
 - [KI in deinem Alltag: wo sie überall steckt](__BASIS__/schueler-alltag-ki): Feed, Filter, Übersetzer, Spiele, Playlist: KI ist schon da, auch wenn niemand "KI" draufschreibt.
 - [Falscher Anruf, Enkeltrick, Schockanruf: so schützen Sie sich](__BASIS__/falscher-anruf): Auflegen, selbst zurückrufen, bei Verdacht die 110 wählen.

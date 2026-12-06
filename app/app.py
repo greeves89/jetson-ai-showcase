@@ -463,7 +463,9 @@ async def chat(req: Request):
                         if obj.get("done"):
                             dauer = time.time() - start
                             rate = tokens / dauer if dauer > 0 else 0
-                            yield f"\n\n---\n{tokens} Tokens in {dauer:.1f}s ({rate:.1f} Tok/s), Temperatur {temperatur:g}"
+                            # done_reason "length": die Grenze num_predict hat die Antwort mitten im Satz gekappt. Die Oberflaeche markiert das.
+                            gekuerzt = ", gekuerzt" if obj.get("done_reason") == "length" else ""
+                            yield f"\n\n---\n{tokens} Tokens in {dauer:.1f}s ({rate:.1f} Tok/s), Temperatur {temperatur:g}{gekuerzt}"
         except Exception as e:
             yield f"\n[Fehler: {e}]"
 

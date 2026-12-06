@@ -10,8 +10,9 @@ const S = {};
 const ROLLE = ["erwachsene"];
 
 S["alltag-ki-kurz"] = {
+  anrede: "sie",
   nav: "KI in 2 Minuten", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "KI in 2 Minuten: Was ist das?", symbol: "sparkles", rollen: ["erwachsene", "betrieb"],
-  kurz: "Was KI ist, wo du ihr täglich begegnest und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter.",
+  kurz: "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter.",
   zusammenfassung: "KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.",
   abschnitte: [
     {h: "Was KI ist",
@@ -20,7 +21,7 @@ S["alltag-ki-kurz"] = {
       "[[ki|Künstliche Intelligenz]] ist Software, die Aufgaben löst, für die wir sonst Denken brauchen. Sie lernt aus sehr vielen Beispielen, statt dass jemand jede Regel einzeln aufschreibt.",
       "Die meiste KI kann genau eine Sache gut. Ein Programm, das Fotos sortiert, schreibt keine Briefe.",
      ]},
-    {h: "Wo du ihr schon begegnest",
+    {h: "Wo Sie ihr schon begegnen",
      kurz: "Übersetzer, Sprachassistenten und Chatbots wie ChatGPT beruhen auf KI.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "languages", text: "Übersetzer", sub: "Text in andere Sprache"},
@@ -30,33 +31,34 @@ S["alltag-ki-kurz"] = {
       "Ein Chatbot wie [[chatgpt|ChatGPT]] beruht auf einem Sprachmodell. Es wählt Wort für Wort, was wahrscheinlich als Nächstes kommt. Daher kann es erklären, zusammenfassen und formulieren.",
      ]},
     {h: "Wo sie danebenliegt",
-     kurz: "Ein Chatbot klingt auch dann sicher, wenn er sich irrt. Wichtiges prüfst du nach.",
+     kurz: "Ein Chatbot klingt auch dann sicher, wenn er sich irrt. Wichtiges prüfen Sie nach.",
      visual: {typ: "vergleich",
       links: {titel: "Kann gut", icon: "circle-check", farbe: "gruen", punkte: ["Erklären", "Formulieren", "Ideen sammeln"]},
       rechts: {titel: "Kann nicht", icon: "triangle-alert", farbe: "orange", punkte: ["Sicher wissen", "Belege garantieren"]}},
      p: [
       "Das Modell kennt Muster in Texten, keine Wahrheit. Es erfindet manchmal Zahlen, Namen und Quellen und schreibt sie im selben ruhigen Ton wie richtige Antworten.",
      ],
-     merke: "Klingt sicher heißt nicht: stimmt. Bei allem mit Folgen prüfst du nach."},
+     merke: "Klingt sicher heißt nicht: stimmt. Bei allem mit Folgen prüfen Sie nach."},
   ],
   mitnehmen: [
     "KI löst Aufgaben, für die sonst Denken nötig ist, und lernt dafür aus Beispielen.",
     "Ein Chatbot wählt Wort für Wort und klingt auch bei Fehlern sicher.",
-    "Wichtiges prüfst du immer gegen eine zweite Quelle.",
+    "Wichtiges prüfen Sie immer gegen eine zweite Quelle.",
   ],
   weiter: ["alltag-chat", "karte", "ml", "llm-grenzen"],
 };
 
 S["alltag-chat"] = {
+  anrede: "sie",
   nav: "Chat nutzen und prüfen", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "Einen Chatbot nutzen und die Antwort prüfen", symbol: "message-square", rollen: ROLLE,
-  kurz: "Eine Frage stellen, die Antwort prüfen, bevor du ihr traust. Das Labor hat dafür einen Chat.",
-  zusammenfassung: "Im Chat des Labors stellst du eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Du prüfst sie gegen eine zweite Quelle und fragst bei Regeln mit Folgen die zuständige Stelle.",
+  kurz: "Eine Frage stellen, die Antwort prüfen, bevor Sie ihr trauen. Das Labor hat dafür einen Chat.",
+  zusammenfassung: "Im Chat des Labors stellen Sie eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Sie prüfen sie gegen eine zweite Quelle und fragen bei Regeln mit Folgen die zuständige Stelle.",
   abschnitte: [
     {h: "Eine Frage stellen",
-     kurz: "Öffne den {{chat|Chat}}, tippe eine Alltagsfrage, drücke Enter. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten.",
+     kurz: "Öffnen Sie den {{chat|Chat}}, tippen Sie eine Alltagsfrage, drücken Sie Enter. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten.",
      p: [
-      "Öffne den {{chat|Chat}}, lade das Modell und tippe eine Frage, zum Beispiel: „Gib mir drei Ideen für ein schnelles Abendessen mit Kartoffeln.“ Beim ersten Mal lädt das Modell, das dauert bis zu einer Minute.",
-      "Der Chat läuft auf einem kleinen Rechner. Ist viel los, wartest du in einer Schlange, und die Antwort braucht bis zu zwei Minuten. Lies in der Zeit schon die nächste Seite.",
+      "Öffnen Sie den {{chat|Chat}}, laden Sie das Modell und tippen Sie eine Frage, zum Beispiel: „Gib mir drei Ideen für ein schnelles Abendessen mit Kartoffeln.“ Beim ersten Mal lädt das Modell, das dauert bis zu einer Minute.",
+      "Der Chat läuft auf einem kleinen Rechner. Ist viel los, warten Sie in einer Schlange, und die Antwort braucht bis zu zwei Minuten. Lesen Sie in der Zeit schon die nächste Seite.",
      ]},
     {h: "Die Antwort prüfen",
      kurz: "Merken, was behauptet wird. Gegenprüfen. Bei Folgen die zuständige Stelle fragen.",
@@ -65,25 +67,26 @@ S["alltag-chat"] = {
       {icon: "search", text: "Gegenprüfen", sub: "zweite Quelle"},
       {icon: "phone", text: "Nachfragen", sub: "bei Folgen die Stelle", farbe: "gruen"}]},
      p: [
-      "Zuerst merkst du dir, was die Antwort behauptet: Zahlen, Namen, Fristen. Dann suchst du eine zweite Quelle, am besten die Seite der Behörde, des Herstellers oder der Verbraucherzentrale. Stimmen beide überein, ist das ein gutes Zeichen.",
-      "Bei Regeln mit Folgen, etwa Arbeits- und Ruhezeiten, Fristen oder der Dosierung eines Medikaments, genügt das nicht. Ein kleines Modell kann sich hier irren. Frage die zuständige Stelle.",
+      "Zuerst merken Sie sich, was die Antwort behauptet: Zahlen, Namen, Fristen. Dann suchen Sie eine zweite Quelle, am besten die Seite der Behörde, des Herstellers oder der Verbraucherzentrale. Stimmen beide überein, ist das ein gutes Zeichen.",
+      "Bei Regeln mit Folgen, etwa Arbeits- und Ruhezeiten, Fristen oder der Dosierung eines Medikaments, genügt das nicht. Ein kleines Modell kann sich hier irren. Fragen Sie die zuständige Stelle.",
      ],
      merke: "Je größer die Folgen, desto weniger reicht ein Chatbot allein."},
     {h: "Mehr dazu",
-     kurz: "Drei geprüfte Fälle: {{chat-irrt|Das kleine Modell irrt}}. Wie du Quellen prüfst: {{quellen-pruefen|Quellen prüfen}}. Warum Modelle erfinden: {{llm-grenzen|Grenzen von Sprachmodellen}}.",
+     kurz: "Drei geprüfte Fälle: {{chat-irrt|Das kleine Modell irrt}}. Wie Sie Quellen prüfen: {{quellen-pruefen|Quellen prüfen}}. Warum Modelle erfinden: {{llm-grenzen|Grenzen von Sprachmodellen}}.",
      p: [
-      "An drei Fällen, mit richtiger Antwort und Quelle, siehst du auf {{chat-irrt|Das kleine Modell irrt}}, wie ein Chat danebenliegt, zum Beispiel bei Lenkzeiten. Fünf Schritte zum Quellen-Prüfen findest du auf {{quellen-pruefen|Quellen prüfen}}. Warum Sprachmodelle manchmal erfinden, erklärt {{llm-grenzen|Grenzen von Sprachmodellen}}.",
+      "An drei Fällen, mit richtiger Antwort und Quelle, sehen Sie auf {{chat-irrt|Das kleine Modell irrt}}, wie ein Chat danebenliegt, zum Beispiel bei Lenkzeiten. Fünf Schritte zum Quellen-Prüfen finden Sie auf {{quellen-pruefen|Quellen prüfen}}. Warum Sprachmodelle manchmal erfinden, erklärt {{llm-grenzen|Grenzen von Sprachmodellen}}.",
      ]},
   ],
   mitnehmen: [
     "Eine Alltagsfrage reicht für den Anfang. Geduld: bis zu zwei Minuten bei viel Betrieb.",
-    "Zahlen, Namen und Fristen prüfst du gegen eine zweite Quelle.",
-    "Bei Regeln mit Folgen fragst du die zuständige Stelle.",
+    "Zahlen, Namen und Fristen prüfen Sie gegen eine zweite Quelle.",
+    "Bei Regeln mit Folgen fragen Sie die zuständige Stelle.",
   ],
   weiter: ["alltag-betrug", "chat", "chat-irrt", "quellen-pruefen", "llm-grenzen"],
 };
 
 S["alltag-betrug"] = {
+  anrede: "sie",
   nav: "Betrug erkennen", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "Betrug am Telefon und mit KI: das Wichtigste", symbol: "phone-call", rollen: ["erwachsene", "eltern"],
   kurz: "Auflegen, selbst zurückrufen, bei Verdacht 110. Eine bekannte Stimme beweist nichts, denn KI kann Stimmen nachbauen. Das ist die Kurzfassung. Die ganze Seite mit Quiz und Quellen heißt „Falscher Anruf“.",
   zusammenfassung: "Bei einem verdächtigen Anruf mit Geldwunsch: auflegen, unter einer selbst bekannten Nummer zurückrufen, bei Verdacht die 110 wählen. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Ein Codewort in der Familie hilft.",
@@ -92,11 +95,11 @@ S["alltag-betrug"] = {
      kurz: "Erstens auflegen. Zweitens selbst zurückrufen. Drittens bei Verdacht die 110 wählen.",
      visual: {typ: "ablauf", schritte: [
       {icon: "phone", text: "1. Auflegen", sub: "sofort", farbe: "orange"},
-      {icon: "phone-call", text: "2. Zurückrufen", sub: "Nummer, die du kennst"},
+      {icon: "phone-call", text: "2. Zurückrufen", sub: "Nummer, die Sie kennen"},
       {icon: "siren", text: "3. Polizei", sub: "bei Verdacht die 110", farbe: "gruen"}]},
      p: [
-      "Die Polizei rät bei Schockanrufen, sofort aufzulegen. Das ist nicht unhöflich. Dann rufst du die Person selbst an, unter einer Nummer, die du schon hattest, nicht unter der Nummer im Display. Sie kann gefälscht sein.",
-      "Gib niemals Geld oder Wertsachen an Unbekannte, auch nicht an angebliche Polizisten. Die Polizei bittet am Telefon nicht um Wertsachen.",
+      "Die Polizei rät bei Schockanrufen, sofort aufzulegen. Das ist nicht unhöflich. Dann rufen Sie die Person selbst an, unter einer Nummer, die Sie schon hatten, nicht unter der Nummer im Display. Sie kann gefälscht sein.",
+      "Geben Sie niemals Geld oder Wertsachen an Unbekannte, auch nicht an angebliche Polizisten. Die Polizei bittet am Telefon nicht um Wertsachen.",
      ],
      merke: "Auflegen. Selbst zurückrufen. Bei Verdacht 110."},
     {h: "Warum KI es schwerer macht",
@@ -105,9 +108,9 @@ S["alltag-betrug"] = {
       "Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Eine bekannte Stimme beweist darum nichts. Der Rückruf klärt es.",
      ]},
     {h: "Das Codewort",
-     kurz: "Vereinbart in der Familie ein Kennwort. Wer in Not anruft und es nicht kennt, ist nicht die Person.",
+     kurz: "Vereinbaren Sie in der Familie ein Kennwort. Wer in Not anruft und es nicht kennt, ist nicht die Person.",
      p: [
-      "Die Polizei empfiehlt ein Kennwort für den Notfall. Wählt ein Wort, das nicht im Internet steht, und sagt es euch persönlich. Mehr dazu, Beispiele und Quellen: {{falscher-anruf|Falscher Anruf, Enkeltrick, Schockanruf}}.",
+      "Die Polizei empfiehlt ein Kennwort für den Notfall. Wählen Sie ein Wort, das nicht im Internet steht, und teilen Sie es einander persönlich mit. Mehr dazu, Beispiele und Quellen: {{falscher-anruf|Falscher Anruf, Enkeltrick, Schockanruf}}.",
      ]},
   ],
   mitnehmen: [
@@ -155,8 +158,9 @@ S["prompts-alltag"] = {
 };
 
 S["alltag-sicher"] = {
+  anrede: "sie",
   nav: "Datenschutz in 2 Minuten", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "Ist das sicher? Die Kurzfassung", symbol: "shield-check", rollen: ROLLE,
-  kurz: "Was das Labor speichert, was du nirgends eintippen solltest und wo die ganze Antwort steht.",
+  kurz: "Was das Labor speichert, was Sie nirgends eintippen sollten und wo die ganze Antwort steht.",
   zusammenfassung: "Das Labor braucht kein Konto, speichert keine Kamerabilder und Aufnahmen, und eingetippte Texte verfallen nach 30 Minuten Ruhe. Passwörter, Kontodaten und Daten anderer gehören in keinen Chatbot. Die ausführliche Antwort steht auf Ist das sicher?",
   abschnitte: [
     {h: "Was das Labor tut",
@@ -166,12 +170,12 @@ S["alltag-sicher"] = {
       {icon: "camera", text: "Keine Bilder gespeichert", sub: "nur zum Auswerten"},
       {icon: "clock", text: "Texte nur kurz", sub: "30 Minuten Ruhe, dann weg"}]},
      p: [
-      "Du brauchst kein Konto. Kamerabilder und Aufnahmen werden nicht gespeichert. Eingefügte Texte bleiben im Arbeitsspeicher und verfallen nach 30 Minuten Ruhe.",
+      "Sie brauchen kein Konto. Kamerabilder und Aufnahmen werden nicht gespeichert. Eingefügte Texte bleiben im Arbeitsspeicher und verfallen nach 30 Minuten Ruhe.",
      ]},
-    {h: "Was du nirgends eintippst",
+    {h: "Was Sie nirgends eintippen",
      kurz: "Passwörter, PINs, Kontodaten, Gesundheitsdaten und Daten anderer Menschen. Im Labor reichen erfundene Beispiele.",
      p: [
-      "Gib in keinen Chatbot Passwörter, PINs, Kontodaten oder Gesundheitsdaten ein, auch nicht die anderer Menschen. Im Labor genügen erfundene Beispiele. Bei anderen Diensten lies vorher, ob Eingaben zum Training verwendet werden und wo die Daten liegen.",
+      "Geben Sie in keinen Chatbot Passwörter, PINs, Kontodaten oder Gesundheitsdaten ein, auch nicht die anderer Menschen. Im Labor genügen erfundene Beispiele. Bei anderen Diensten lesen Sie vorher, ob Eingaben zum Training verwendet werden und wo die Daten liegen.",
      ],
      merke: "Erfundene Beispiele reichen zum Üben."},
     {h: "Die ganze Antwort",

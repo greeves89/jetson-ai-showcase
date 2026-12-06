@@ -6,36 +6,37 @@
 const S = {};
 
 S["betrieb-entscheidung"] = {
-  nav: "Deine Entscheidung", typ: "lektion", gruppe: "KI im Betrieb", titel: "Deine Entscheidung: sechs Fragen vor dem Start", symbol: "clipboard-check",
+  anrede: "sie",
+  nav: "Ihre Entscheidung", typ: "lektion", gruppe: "KI im Betrieb", titel: "Ihre Entscheidung: sechs Fragen vor dem Start", symbol: "clipboard-check",
   widget: "checkliste", widgetTitel: "Sechs Fragen zum Abhaken", widgetSymbol: "list-checks",
   downloads: [{text: "Entscheidungshilfe für den Betrieb", sub: "1 Seite A4 mit Kästchen, Notizfeld und QR-Code, zum Ausdrucken", href: "/static/materialien/entscheidungshilfe-betrieb.pdf"}],
   checkliste: {
-    lead: "Gehe die Fragen durch. Jedes Nein ist eine Aufgabe, die du vor dem Start erledigst.",
+    lead: "Gehen Sie die Fragen durch. Jedes Nein ist eine Aufgabe, die Sie vor dem Start erledigen.",
     punkte: [
       {frage: "Ist das Problem in einem Satz beschrieben?", hilfe: "Zum Beispiel: Wir verlieren jede Woche zwei Stunden mit dem Schreiben von Angeboten."},
       {frage: "Gibt es einen Ausgangswert und ein Ziel?", hilfe: "Wie lange dauert es heute, und was wäre ein Erfolg?"},
       {frage: "Sind Daten und Rechtsgrundlage geklärt?", hilfe: "Welche Daten gehen in das System, und darf das so geschehen? Echte Kundendaten gehören nicht in dieses Labor. Mit Schweigepflicht (Steuerberatung, Anwaltschaft, Ärzte) gelten zusätzliche Regeln, siehe den Abschnitt „Berufsgeheimnis und Mandantendaten“ weiter unten. Gesundheitsdaten sind besondere Kategorien nach Art. 9 DSGVO und besonders geschützt."},
       {frage: "Ist ein Verantwortlicher benannt, und prüft jemand die Ergebnisse?", hilfe: "Die KI irrt. Eine Person prüft, bevor etwas hinausgeht."},
       {frage: "Sind Betroffene, Datenschutz und Betriebsrat informiert?", hilfe: "Früh einbinden spart späteres Umbauen."},
-      {frage: "Gibt es einen Rückfall, und weißt du, wann du stoppst?", hilfe: "Was passiert, wenn das System ausfällt oder nicht hält, was es verspricht?"},
+      {frage: "Gibt es einen Rückfall, und wissen Sie, wann Sie stoppen?", hilfe: "Was passiert, wenn das System ausfällt oder nicht hält, was es verspricht?"},
     ],
   },
   lernziele: [
-    "Du kannst sechs Fragen nennen, die vor einem KI-Einsatz geklärt sein sollten.",
-    "Du kannst sagen, welche davon bei dir noch offen sind.",
-    "Du kannst entscheiden: starten, nachbessern oder lassen.",
+    "Sie können sechs Fragen nennen, die vor einem KI-Einsatz geklärt sein sollten.",
+    "Sie können sagen, welche davon bei Ihnen noch offen sind.",
+    "Sie können entscheiden: starten, nachbessern oder lassen.",
   ],
-  kurz: "Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin du dich mit Fragen wenden kannst.",
+  kurz: "Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin Sie sich mit Fragen wenden können.",
   zusammenfassung: "Endseite des Betriebspfads: sechs Fragen vor dem Start eines KI-Einsatzes (Problem, Ziel, Daten, Verantwortung, Betroffene, Rückfall) zum Abhaken, Hinweis zum Drucken per Browser, drei mögliche Entscheidungen und der Weg zur Kontaktseite des Betreibers.",
   abschnitte: [
-    {h: "Was du jetzt entscheidest",
-     kurz: "Starten, nachbessern oder lassen: Alle drei sind gute Ergebnisse, wenn du sie begründen kannst.",
+    {h: "Was Sie jetzt entscheiden",
+     kurz: "Starten, nachbessern oder lassen: Alle drei sind gute Ergebnisse, wenn Sie sie begründen können.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "rocket", text: "Starten", sub: "alle sechs Fragen mit Ja", farbe: "gruen"},
       {icon: "wrench", text: "Nachbessern", sub: "einzelne Fragen offen", farbe: "orange"},
       {icon: "circle-x", text: "Lassen", sub: "Nutzen nicht belegbar", farbe: "rot"}]},
      p: [
-      "Bei lauter Ja startest du mit einem kleinen Pilot, mit Ausgangswert, Ziel und Abbruchregel. Bei einzelnen Nein erledigst du zuerst diese Aufgaben. Und wenn du den Nutzen nicht in einem Satz begründen kannst, ist Lassen die richtige Entscheidung. Eine Entscheidung gegen KI ist keine Niederlage.",
+      "Bei lauter Ja starten Sie mit einem kleinen Pilot, mit Ausgangswert, Ziel und Abbruchregel. Bei einzelnen Nein erledigen Sie zuerst diese Aufgaben. Und wenn Sie den Nutzen nicht in einem Satz begründen können, ist Lassen die richtige Entscheidung. Eine Entscheidung gegen KI ist keine Niederlage.",
       "Zur Einordnung der Kosten hilft die Seite {{kosten-energie|Kosten und Energie}} mit einer gekennzeichneten Beispielrechnung. Die Regeln stehen auf {{recht|Recht und Regeln}}, die Fragen zu den Daten auf {{sicherheit-einfach|Ist das sicher?}}.",
      ]},
     {h: "Berufsgeheimnis und Mandantendaten",
@@ -45,19 +46,19 @@ S["betrieb-entscheidung"] = {
       "Die Einzelheiten mit Quellen stehen auf {{sicherheit-einfach|Ist das sicher?}} im Abschnitt „Berufsgeheimnis und Mandantendaten“. Ein Beispiel für ein Steuerbüro mit erfundenen Daten steht auf {{uc-buero-dokumente|Fragen an Dokumente}}, für Praxen und Therapeuten gibt es {{praxis-gesundheit|KI in der Arztpraxis}}. Das ist keine Rechtsberatung.",
      ]},
     {h: "Drucken oder als PDF speichern",
-     kurz: "Am besten das PDF oben: eine Seite A4 mit Kästchen und Notizfeld. Der Druckdialog deines Browsers geht auch, die Haken bleiben nur in dieser Sitzung.",
+     kurz: "Am besten das PDF oben: eine Seite A4 mit Kästchen und Notizfeld. Der Druckdialog Ihres Browsers geht auch, die Haken bleiben nur in dieser Sitzung.",
      p: [
       "Die Entscheidungshilfe gibt es als [PDF mit einer Seite](/static/materialien/entscheidungshilfe-betrieb.pdf), mit Kästchen, Notizfeld und QR-Code. Sie steht oben auf dieser Seite zum Herunterladen.",
-      "Wer die Haken am Bildschirm setzen will: Über den Knopf oben öffnest du den Druckdialog deines Browsers. Dort kannst du die Seite ausdrucken oder als PDF speichern. Die Haken bleiben in deinem Browser, nur in dieser Sitzung oder mit „Fortschritt merken“ auch beim nächsten Besuch. Sie werden nicht gesendet. Hake vor dem Drucken ab, was geklärt ist.",
+      "Wer die Haken am Bildschirm setzen will: Über den Knopf oben öffnen Sie den Druckdialog Ihres Browsers. Dort können Sie die Seite ausdrucken oder als PDF speichern. Die Haken bleiben in Ihrem Browser, nur in dieser Sitzung oder mit „Fortschritt merken“ auch beim nächsten Besuch. Sie werden nicht gesendet. Haken Sie vor dem Drucken ab, was geklärt ist.",
      ]},
     {h: "Fragen und Kontakt",
      kurz: "Bei Fragen zum Labor und zur Einführung hilft die Kontaktseite des Betreibers.",
      visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "clipboard-check", text: "Fragen geklärt", sub: "oder offen"},
       {icon: "mail", text: "Kontakt", sub: "über die Hauptseite"},
-      {icon: "handshake", text: "Gespräch", sub: "über dein Vorhaben", farbe: "gruen"}]},
+      {icon: "handshake", text: "Gespräch", sub: "über Ihr Vorhaben", farbe: "gruen"}]},
      p: [
-      "Das KI-Labor ist ein kostenloses Lernangebot und ersetzt keine Beratung für deinen Betrieb. Wenn du über ein konkretes Vorhaben sprechen möchtest, findest du den Betreiber über die [Kontaktseite auf daniel-alisch.site](https://daniel-alisch.site/#contact). Schreib bitte keine vertraulichen Betriebsdaten in die erste Nachricht.",
+      "Das KI-Labor ist ein kostenloses Lernangebot und ersetzt keine Beratung für Ihren Betrieb. Wenn Sie über ein konkretes Vorhaben sprechen möchten, finden Sie den Betreiber über die [Kontaktseite auf daniel-alisch.site](https://daniel-alisch.site/#contact). Schreiben Sie bitte keine vertraulichen Betriebsdaten in die erste Nachricht.",
      ]},
   ],
   mitnehmen: [
@@ -163,11 +164,12 @@ S["kamera-grenzen"] = {
 /* Seite "Betrieb und Sicherheit des Labors" für IT und Nachbauer. Belegt aus scripts/jetson-showcase.service, docs/selbst-aufbauen.md,
    docs/veroeffentlichung.md, app/app.py, app/sicherheit.py und einer Prüfung auf dem Referenzgerät am 22.11.2026 (ss -tlnp, journalctl, journald.conf). */
 S["betrieb-sicherheit"] = {
+  anrede: "sie",
   nav: "Betrieb und Sicherheit", typ: "lektion", gruppe: "Der Rechner dahinter", titel: "Betrieb und Sicherheit des Labors", symbol: "server", rollen: ["technik"], lesemodus: "ausfuehrlich",
   lernziele: [
-    "Du kannst sagen, welche Ports das Labor braucht und wie du sie prüfst.",
-    "Du weißt, wo die Daten liegen, was geloggt wird und wer die Aufbewahrung festlegt.",
-    "Du kennst die Schutzmaßnahmen der App und was du für den Betrieb im Firmennetz selbst ergänzt.",
+    "Sie können sagen, welche Ports das Labor braucht und wie Sie sie prüfen.",
+    "Sie wissen, wo die Daten liegen, was geloggt wird und wer die Aufbewahrung festlegt.",
+    "Sie kennen die Schutzmaßnahmen der App und wissen, was Sie für den Betrieb im Firmennetz selbst ergänzen.",
   ],
   kurz: "Ports, Datenort, Logs, Aufbewahrung, Schutzmaßnahmen und Updates des Labors, so wie sie am Referenzgerät sind. Mit Befehlen zum Nachprüfen.",
   zusammenfassung: "Betriebshandbuch in Kurzform für den Nachbau auf einem Jetson Orin Nano: Port 8443 für die Oberfläche, Ollama soll nur lokal auf 11434 hören (am Referenzgerät aktuell offen), ausgehender Tunnel nur im öffentlichen Betrieb über einen Proxy-Server und Cloudflare. Alle Daten bleiben auf dem Gerät, Sitzungen im Arbeitsspeicher, keine Datenbank. Zugriffsprotokoll mit Adresse, Pfad und Status im Journal, Aufbewahrung vom Betreiber festzulegen. Origin-Prüfung, Host-Erlaubnisliste, Ratenbegrenzung, Sicherheitsköpfe.",
@@ -175,7 +177,7 @@ S["betrieb-sicherheit"] = {
     {h: "Teststand", offen: true,
      kurz: "Nur ein Gerät getestet: Jetson Orin Nano Developer Kit (Super), 8 GB, Ollama 0.12.3. Ein frischer Jetson ist noch nicht von Dritten getestet.",
      p: [
-      "Alles auf dieser Seite beschreibt dieses eine Gerät und den Code im Repo. Prüfe es auf deinem Gerät nach, statt es zu übernehmen. Die Schritte zum Aufbau stehen auf {{selbst-bauen|Selbst aufbauen}}.",
+      "Alles auf dieser Seite beschreibt dieses eine Gerät und den Code im Repo. Prüfen Sie es auf Ihrem Gerät nach, statt es zu übernehmen. Die Schritte zum Aufbau stehen auf {{selbst-bauen|Selbst aufbauen}}.",
      ]},
     {h: "Ports", offen: true,
      kurz: "Nach außen braucht das Labor nur 8443. Ollama (11434) soll nur lokal hören, am Referenzgerät tut es das aktuell nicht. Ein Tunnel verbindet ausgehend, ohne Portfreigabe.",
@@ -184,9 +186,9 @@ S["betrieb-sicherheit"] = {
       {icon: "cpu", text: "11434", sub: "Ollama, soll nur lokal hören"},
       {icon: "cloud", text: "Tunnel", sub: "nur ausgehend"}]},
      p: [
-      "Der Dienst startet mit `uvicorn --host 0.0.0.0 --port 8443` und selbstsigniertem Zertifikat (`scripts/jetson-showcase.service`). Er hört also auf allen Schnittstellen. Leite den Port nicht im Router ins Internet weiter. Das Labor spricht Ollama unter `http://127.0.0.1:11434` an. Der Standard von Ollama passt dazu, setze `OLLAMA_HOST` nicht (docs/selbst-aufbauen.md). Im öffentlichen Betrieb läuft `cloudflared` als Tunnel nur ausgehend, ohne Portfreigabe (docs/veroeffentlichung.md).",
-      "**Ollama soll nur lokal hören.** Prüfe es mit dem Befehl unten: Die Zeile für 11434 muss `127.0.0.1:11434` zeigen. Steht dort `0.0.0.0:11434` oder `*:11434`, ist Ollama aus dem Netz erreichbar, ohne Anmeldung. Am Referenzgerät hört Ollama aktuell auf allen Schnittstellen (`OLLAMA_HOST=0.0.0.0`). Das ist ein bekannter offener Punkt des Betreibers. Er ist mit `ss -tlnp` belegt und von einem Rechner im selben Netz nachprüfbar. Was die Seite hier verlangt, erfüllt das Referenzgerät an dieser Stelle also noch nicht.",
-      "Weitere Dienste auf dem Gerät: prüfe mit `ss -tlnp`. Sie gehören nicht zum Labor und fallen in deine eigene Absicherung.",
+      "Der Dienst startet mit `uvicorn --host 0.0.0.0 --port 8443` und selbstsigniertem Zertifikat (`scripts/jetson-showcase.service`). Er hört also auf allen Schnittstellen. Leiten Sie den Port nicht im Router ins Internet weiter. Das Labor spricht Ollama unter `http://127.0.0.1:11434` an. Der Standard von Ollama passt dazu, setzen Sie `OLLAMA_HOST` nicht (docs/selbst-aufbauen.md). Im öffentlichen Betrieb läuft `cloudflared` als Tunnel nur ausgehend, ohne Portfreigabe (docs/veroeffentlichung.md).",
+      "**Ollama soll nur lokal hören.** Prüfen Sie es mit dem Befehl unten: Die Zeile für 11434 muss `127.0.0.1:11434` zeigen. Steht dort `0.0.0.0:11434` oder `*:11434`, ist Ollama aus dem Netz erreichbar, ohne Anmeldung. Am Referenzgerät hört Ollama aktuell auf allen Schnittstellen (`OLLAMA_HOST=0.0.0.0`). Das ist ein bekannter offener Punkt des Betreibers. Er ist mit `ss -tlnp` belegt und von einem Rechner im selben Netz nachprüfbar. Was die Seite hier verlangt, erfüllt das Referenzgerät an dieser Stelle also noch nicht.",
+      "Weitere Dienste auf dem Gerät: Prüfen Sie mit `ss -tlnp`. Sie gehören nicht zum Labor und fallen in Ihre eigene Absicherung.",
      ],
      code: [{titel: "Lauschende Ports und Prozesse", text: "ss -tlnp"}, {titel: "Nur Ollama: Hört es auf 127.0.0.1?", text: "ss -tlnp | grep 11434"}],
      tabelle: {
@@ -197,7 +199,7 @@ S["betrieb-sicherheit"] = {
        ["11434/TCP", "Ollama", "Soll: nur 127.0.0.1 (Standard von Ollama). Am Referenzgerät aktuell auf allen Schnittstellen, offener Punkt des Betreibers. Prüfen mit ss -tlnp"],
        ["Tunnel", "cloudflared, nur öffentlicher Betrieb", "Ausgehende Verbindung, keine Portfreigabe"],
       ]},
-     merke: "Prüfe mit ss -tlnp, dass 11434 nur auf 127.0.0.1 hört. Am Referenzgerät tut es das noch nicht."},
+     merke: "Prüfen Sie mit ss -tlnp, dass 11434 nur auf 127.0.0.1 hört. Am Referenzgerät tut es das noch nicht."},
     {h: "Der öffentliche Weg: Proxy-Server und Cloudflare", offen: true,
      kurz: "Im öffentlichen Betrieb laufen Eingaben über einen Proxy-Server (nginx) und den Tunnel von Cloudflare. Dort endet die Verschlüsselung. HSTS und Indexierung gibt es nur mit OEFFENTLICH=1.",
      p: [
@@ -208,13 +210,13 @@ S["betrieb-sicherheit"] = {
      kurz: "Alles liegt auf dem Jetson. Sitzungen und Eingaben im Arbeitsspeicher, keine Datenbank. Modelle auf der SSD.",
      p: [
       "Das Labor und seine Modelle liegen auf dem Jetson, die Modelle auf der SSD. Sitzungen (Anlern-Beispiele, RAG-Texte) leben im Arbeitsspeicher und verfallen nach 30 Minuten Ruhe (`SITZUNG_TTL_S`, Standard 1800 Sekunden). Es gibt keine Datenbank. Kamerabilder und Aufnahmen werden nicht gespeichert. Nach einem Neustart des Dienstes sind alle Sitzungen weg.",
-      "**Backup:** Für Nutzerdaten ist keines nötig, denn es gibt keine Datenbank und nichts wird dauerhaft gespeichert. Sichere nur, was du selbst angepasst hast, zum Beispiel die Dienstdatei und die Umgebungsdatei.",
+      "**Backup:** Für Nutzerdaten ist keines nötig, denn es gibt keine Datenbank und nichts wird dauerhaft gespeichert. Sichern Sie nur, was Sie selbst angepasst haben, zum Beispiel die Dienstdatei und die Umgebungsdatei.",
      ]},
     {h: "Logs", offen: true,
      kurz: "Das Zugriffsprotokoll von uvicorn steht im Journal: Adresse der Gegenstelle, Methode, Pfad, Status. Eingabetexte stehen nicht darin.",
      p: [
       "Der Dienst läuft als systemd-Benutzerdienst. Die Anleitung nennt `journalctl --user -u jetson-showcase`. Auf dem Referenzgerät zeigt dieser Befehl nichts an, dort funktioniert die Abfrage über die Einheit (Benutzer in der Gruppe `adm`). Beide Befehle stehen unten.",
-      "Geloggt wird das Zugriffsprotokoll von uvicorn: je Anfrage die Adresse der Gegenstelle mit Port, Methode, Pfad und Status, zum Beispiel `GET /api/stats 200 OK`. Bei Zugriff über einen Vermittler steht dessen Adresse darin. Eingegebene Texte stehen in Anfragen, die per POST gesendet werden, und nicht in der Adresse, deshalb erscheinen sie nicht im Protokoll. Außer einer Meldung beim Start (geladene Module) schreibt die App selbst nichts ins Log. Internetadressen sind personenbezogene Daten. Prüfe mit deiner Datenschutzstelle, ob und wie lange du sie aufbewahren darfst.",
+      "Geloggt wird das Zugriffsprotokoll von uvicorn: je Anfrage die Adresse der Gegenstelle mit Port, Methode, Pfad und Status, zum Beispiel `GET /api/stats 200 OK`. Bei Zugriff über einen Vermittler steht dessen Adresse darin. Eingegebene Texte stehen in Anfragen, die per POST gesendet werden, und nicht in der Adresse, deshalb erscheinen sie nicht im Protokoll. Außer einer Meldung beim Start (geladene Module) schreibt die App selbst nichts ins Log. Internetadressen sind personenbezogene Daten. Prüfen Sie mit Ihrer Datenschutzstelle, ob und wie lange Sie sie aufbewahren dürfen.",
      ],
      code: [
       {titel: "Letzte 50 Zeilen (Anleitung)", text: "journalctl --user -u jetson-showcase -n 50 --no-pager"},
@@ -225,7 +227,7 @@ S["betrieb-sicherheit"] = {
      kurz: "Eine feste Frist ist nicht eingestellt. Auf dem Referenzgerät liegt das Journal im Arbeitsspeicher und ist nach einem Neustart weg. Die Frist legt der Betreiber fest.",
      p: [
       "Auf dem Referenzgerät gilt die Voreinstellung von journald (`Storage=auto`, keine Einträge in `/etc/systemd/journald.conf`). Es gibt dort kein Verzeichnis `/var/log/journal`, das Journal liegt unter `/run/log/journal` im Arbeitsspeicher und ist nach einem Neustart weg. Am 22.11.2026 belegte es 141,3 MB. Eine feste Aufbewahrungsfrist ist nicht eingestellt.",
-      "Wie lange Logs liegen bleiben sollen, legt der Betreiber fest. In `journald.conf` stellst du das mit `Storage`, `SystemMaxUse` und `MaxRetentionSec` ein (man journald.conf).",
+      "Wie lange Logs liegen bleiben sollen, legt der Betreiber fest. In `journald.conf` stellen Sie das mit `Storage`, `SystemMaxUse` und `MaxRetentionSec` ein (man journald.conf).",
      ]},
     {h: "Schutzmaßnahmen der App", offen: true,
      kurz: "Origin-Prüfung, Erlaubnisliste für Hostnamen, Ratenbegrenzung im öffentlichen Betrieb, Einwilligung vor Kamera und Mikrofon, keine Speicherung, Sicherheitsköpfe.",
@@ -241,20 +243,20 @@ S["betrieb-sicherheit"] = {
       "**Sicherheitsköpfe:** Jede Antwort trägt `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, eine Content-Security-Policy, `Referrer-Policy` und `Permissions-Policy`. `Strict-Transport-Security` kommt nur im öffentlichen Betrieb (`OEFFENTLICH=1`) über HTTPS dazu, weil es im Heimnetz mit selbstsigniertem Zertifikat Besucher aussperren würde. Am Referenzgerät, das im öffentlichen Modus läuft, ist der Kopf auch im LAN zu sehen.",
       "**API-Dokumentation:** `/docs`, `/redoc` und `/openapi.json` sind aus. Nur im Heimnetz lassen sie sich mit `KL_API_DOKU=1` einschalten, im öffentlichen Betrieb nie.",
      ]},
-    {h: "Was du für den Firmenbetrieb ergänzt", offen: true,
+    {h: "Was Sie für den Firmenbetrieb ergänzen", offen: true,
      kurz: "Die App bringt keinen Reverse-Proxy und keine Anmeldung mit. Für ein Firmennetz sind Zugriffsbeschränkung, Anmeldung und eine Aufbewahrungsregel Sache des Betreibers.",
      p: [
-      "Der Dienst bindet selbst an `0.0.0.0:8443` mit selbstsigniertem Zertifikat. Es gibt keinen Reverse-Proxy und keine Nutzerverwaltung. Beschränke den Zugriff im Netz (Firewall, VLAN) oder setze einen Proxy mit Anmeldung davor. Lege Aufbewahrung der Logs, Zuständigkeiten und Updates fest. Wer wie das Referenzgerät öffentlich über einen Proxy-Server und Cloudflare erreichbar ist, nimmt diese Vermittler in die Risikobewertung auf (siehe „Der öffentliche Weg“). Die Lizenz des Codes ist noch nicht festgelegt, siehe {{selbst-bauen|Selbst aufbauen}}.",
+      "Der Dienst bindet selbst an `0.0.0.0:8443` mit selbstsigniertem Zertifikat. Es gibt keinen Reverse-Proxy und keine Nutzerverwaltung. Beschränken Sie den Zugriff im Netz (Firewall, VLAN) oder setzen Sie einen Proxy mit Anmeldung davor. Legen Sie Aufbewahrung der Logs, Zuständigkeiten und Updates fest. Wer wie das Referenzgerät öffentlich über einen Proxy-Server und Cloudflare erreichbar ist, nimmt diese Vermittler in die Risikobewertung auf (siehe „Der öffentliche Weg“). Die Lizenz des Codes ist noch nicht festgelegt, siehe {{selbst-bauen|Selbst aufbauen}}.",
      ]},
     {h: "Updates", offen: true,
      kurz: "Repo aktualisieren, setup.sh ausführen, Dienst neu starten. Ein Neustart beendet laufende Chats.",
      p: [
-      "Der Ablauf steht in docs/selbst-aufbauen.md. Ein Neustart beendet laufende Chats und Verbindungen. Prüfe danach mit `scripts/check.sh`.",
+      "Der Ablauf steht in docs/selbst-aufbauen.md. Ein Neustart beendet laufende Chats und Verbindungen. Prüfen Sie danach mit `scripts/check.sh`.",
      ],
      code: [{titel: "Update", text: "cd ~/jetson-ai-showcase\ngit pull\nbash scripts/setup.sh\nsystemctl --user restart jetson-showcase\nbash scripts/check.sh"}]},
   ],
   mitnehmen: [
-    "Nur ein Gerät ist getestet. Prüfe jede Angabe auf deinem Gerät.",
+    "Nur ein Gerät ist getestet. Prüfen Sie jede Angabe auf Ihrem Gerät.",
     "Nach außen braucht das Labor nur 8443. Ollama soll nur lokal hören (prüfen mit ss -tlnp), am Referenzgerät hört es aktuell auf allen Schnittstellen.",
     "Daten bleiben auf dem Jetson, im Journal stehen Adresse, Pfad und Status. Die Aufbewahrung legt der Betreiber fest.",
   ],

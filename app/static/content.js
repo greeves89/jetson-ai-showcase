@@ -321,8 +321,9 @@ robotik: {
 },
 
 business: {
+  anrede: "sie",
   typ: "lektion", gruppe: "Grundlagen", nr: 5, titel: "KI im Business", symbol: "business", video: "ki-im-business",
-  lernziele: ["Du kannst drei Aufgaben nennen, bei denen KI im Betrieb Arbeit abnimmt.", "Du kannst lokal und Cloud gegenüberstellen.", "Du kannst die drei Fragen nennen, die vor jedem Einsatz stehen."],
+  lernziele: ["Sie können drei Aufgaben nennen, bei denen KI im Betrieb Arbeit abnimmt.", "Sie können lokal und Cloud gegenüberstellen.", "Sie können die drei Fragen nennen, die vor jedem Einsatz stehen."],
   kurz: "Wo KI heute Arbeit abnimmt, wann lokal sinnvoll ist und welche Fragen vor dem Einsatz stehen.",
   widget: "bereiche",
   abschnitte: [
@@ -346,9 +347,9 @@ business: {
      p: [
       "Dieses Labor läuft ohne Cloud. Das ist eine Entscheidung mit Vor- und Nachteilen:",
     ], liste: [
-      "**Datenschutz:** Lokal verlassen Bilder, Töne und Texte das Haus nicht. In der Cloud brauchst du Vertrag und Prüfung.",
+      "**Datenschutz:** Lokal verlassen Bilder, Töne und Texte das Haus nicht. In der Cloud brauchen Sie Vertrag und Prüfung.",
       "**Reaktionszeit:** Lokal gibt es keinen Netzweg. Für Kamera und Roboter entscheidet das.",
-      "**Kosten:** Lokal zahlst du einmal für das Gerät, in der Cloud laufend nach Nutzung.",
+      "**Kosten:** Lokal zahlen Sie einmal für das Gerät, in der Cloud laufend nach Nutzung.",
       "**Leistung:** Cloud-Dienste können deutlich größere Modelle betreiben als ein kleines Gerät.",
     ]},
     {h: "Drei Fragen vor jedem Einsatz",
@@ -370,13 +371,13 @@ business: {
       {icon: "user-check", text: "Mensch prüft mit"},
       {icon: "circle-check", text: "Betrieb", sub: "Qualität beobachten", farbe: "gruen"}]},
      p: [
-      "Ein Pilot mit echten Daten zeigt schneller als jede Präsentation, ob ein Verfahren trägt. Miss das Ergebnis gegen den heutigen Ablauf, lass einen Menschen mitprüfen und beobachte, ob die Qualität im Alltag hält. Dieses Labor eignet sich, um Ideen vorab greifbar zu machen: Zeig sie Kolleginnen und Kollegen live, bevor du Budget beantragst.",
+      "Ein Pilot mit echten Daten zeigt schneller als jede Präsentation, ob ein Verfahren trägt. Messen Sie das Ergebnis gegen den heutigen Ablauf, lassen Sie einen Menschen mitprüfen und beobachten Sie, ob die Qualität im Alltag hält. Dieses Labor eignet sich, um Ideen vorab greifbar zu machen: Zeigen Sie sie Kolleginnen und Kollegen live, bevor Sie Budget beantragen.",
     ]},
   ],
   mitnehmen: [
     "Gute Einsatzfelder haben klare Aufgaben, genug Daten und einen Menschen, der prüft.",
     "Lokal lohnt sich bei sensiblen Daten und schneller Reaktion.",
-    "Fang klein an und miss gegen den heutigen Ablauf.",
+    "Fangen Sie klein an und messen Sie gegen den heutigen Ablauf.",
   ],
   weiter: ["uc-handwerk", "gesicht", "chat", "agent"],
 },
@@ -542,20 +543,20 @@ anlernen: {
 /* ------------------------------------------------------------------ Labor: Sprache */
 
 chat: {
-  typ: "labor", gruppe: "Sprache", titel: "Sprachmodell im Chat", symbol: "chat", demo: "chat", videos: ["generative-ki"],
-  lernziele: ["Du kannst im Chat Einstellungen wie die Temperatur ändern und die Wirkung beschreiben.", "Du kannst erklären, was auf dem Jetson passiert, wenn du eine Frage stellst.", "Du kannst sagen, warum dieses Modell kleiner ist als bekannte Chatbots."],
-  kurz: "Ein Modell mit etwa drei Milliarden Parametern antwortet lokal, größtenteils auf der GPU. Du siehst jedes Token.",
+  typ: "labor", gruppe: "Sprache", titel: "Sprachmodell im Chat", symbol: "chat", demo: "chat", videos: ["generative-ki"], direkt: "Direkt ausprobieren",
+  lernziele: ["Einstellungen wie die Zufälligkeit (Temperatur) ändern und die Wirkung beschreiben.", "Erklären, was auf dem Jetson passiert, wenn eine Frage gestellt wird.", "Sagen, warum dieses Modell kleiner ist als bekannte Chatbots."],
+  kurz: "Eine Frage eintippen und zusehen, wie ein Computerprogramm Wort für Wort antwortet. Es läuft auf einem kleinen Gerät und kann sich irren: Antworten immer prüfen.",
   abschnitte: [
-    {h: "Was du hier steuern kannst",
-     kurz: "Jedes farbige Stück ist ein Token, das das Modell einzeln gewählt hat.",
+    {h: "Was sich hier einstellen lässt",
+     kurz: "Die Zufälligkeit bestimmt, ob Antworten immer gleich oder abwechslungsreich ausfallen. Die Wortstücke lassen sich einfärben.",
      visual: {typ: "token", stuecke: ["Hal", "lo", ",", " wie", " kann", " ich", " hel", "fen", "?"], unter: "Beispielzerlegung, echte Modelle teilen anders"},
      p: [
-      "**Tokens zeigen** färbt die Antwort Stück für Stück ein. Wörter bestehen oft aus mehreren Tokens, häufige Wörter aus einem.",
-      "Die **Temperatur** wirkt auf die nächste Antwort. Stelle sie auf 0 und stelle dieselbe Frage zweimal: Die Antworten sind fast gleich. Stelle sie auf 1,5, dann weichen sie ab und werden unzuverlässiger.",
-      "**Kurz antworten** begrenzt die Antwort auf höchstens 5 Sätze in einfacher Sprache. Unter jeder Antwort stehen Tokenzahl, Dauer und Tokens pro Sekunde.",
+      "**Tokens zeigen** färbt die Antwort Stück für Stück ein. Ein Token ist ein Wortstück: Wörter bestehen oft aus mehreren Tokens, häufige Wörter aus einem.",
+      "Die **Temperatur** wirkt auf die nächste Antwort. Bei 0 fallen zwei Antworten auf dieselbe Frage fast gleich aus. Bei 1,5 weichen sie ab und werden unzuverlässiger.",
+      "**Kurz antworten** begrenzt die Antwort auf höchstens 5 Sätze in einfacher Sprache. Wird sie trotzdem zu lang, endet sie beim letzten ganzen Satz und ist als „Antwort gekürzt“ markiert. Unter jeder Antwort stehen Tokenzahl, Dauer und Tokens pro Sekunde.",
     ]},
     {h: "Was auf dem Jetson passiert",
-     kurz: "Das Modell wird einmal in den Speicher geladen, danach rechnet es Token für Token, größtenteils auf der GPU.",
+     kurz: "Das Programm wird einmal geladen, danach schreibt es Wort für Wort. Beim ersten Mal dauert es deshalb länger.",
      visual: {typ: "ablauf", paket: true, schritte: [
       {icon: "hard-drive", text: "SSD", sub: "rund 2 GB"},
       {icon: "memory-stick", text: "Arbeitsspeicher", sub: "beim ersten Start"},
@@ -565,18 +566,18 @@ chat: {
       "Beim ersten Start wird das [[modell|Modell]] von der SSD in den Arbeitsspeicher geladen. Das Modell hat etwa drei Milliarden [[parameter|Parameter]] und belegt rund 2 GB auf der Platte. Danach rechnet das Modell Token für Token. Den größten Teil seiner Schichten (24 von 29) übernimmt die [[gpu|GPU]], den Rest der Prozessor. In der Seitenleiste steigen dabei GPU-Last und Leistung.",
     ]},
     {h: "Wie viel das Modell auf einmal sieht",
-     kurz: "Im Labor passen 4096 Token in den Kontext: Frage, Verlauf und Antwort zusammen. Was darüber hinausgeht, sieht das Modell nicht.",
+     kurz: "Das Programm behält nur etwa ein bis zwei Seiten Text im Blick. Was darüber hinausgeht, kennt es nicht.",
      p: [
       "Das Modell wurde für sehr viel längere Texte gebaut, das Labor stellt aber nur 4096 Token ein (`OLLAMA_CONTEXT_LENGTH`, Grund und Zahlen auf {{hardware|Hardware}}). Praktisch heißt das: Eine längere E-Mail passt hinein, ein ganzes Handbuch nicht. Frage, bisherige Unterhaltung und Antwort teilen sich diese 4096 Token. Was darüber hinausgeht, sieht das Modell nicht. Wie Text in Token zerfällt, zeigt {{tokens-sprachmodelle|Wie ein Sprachmodell gebaut ist}}.",
-      "Die Antwort braucht Zeit. Das Modell lädt beim ersten Mal bis zu einer Minute, und bei viel Betrieb steht eine Warteschlange davor: Rechne mit bis zu zwei Minuten, bis die Antwort fertig ist.",
+      "Die Antwort braucht Zeit. Das Modell lädt beim ersten Mal bis zu einer Minute, und bei viel Betrieb steht eine Warteschlange davor: Mit bis zu zwei Minuten bis zur fertigen Antwort rechnen.",
      ]},
     {h: "Warum es kleiner ist als bekannte Chatbots",
-     kurz: "Das kleine Modell ist sofort da und privat, weiß aber weniger und irrt öfter.",
+     kurz: "Das kleine Programm antwortet sofort und privat, weiß aber weniger und irrt öfter.",
      visual: {typ: "vergleich",
-      links: {titel: "Jetson, drei Mrd. Parameter", icon: "cpu", farbe: "akzent", punkte: ["Sofort verfügbar", "Privat", "Weiß weniger", "Mehr Fehler"]},
+      links: {titel: "Jetson, kleines Modell", icon: "cpu", farbe: "akzent", punkte: ["Sofort verfügbar", "Privat", "Weiß weniger", "Mehr Fehler"]},
       rechts: {titel: "Große Dienste", icon: "cloud", farbe: "orange", punkte: ["Viel mehr Parameter", "Im Rechenzentrum", "Weiß mehr"]}},
      p: [
-      "Die großen Dienste nutzen Modelle mit sehr viel mehr Parametern auf Rechenzentren. Ein kleines Modell auf dem Jetson ist sofort verfügbar und privat, weiß aber weniger und macht mehr Fehler. Frag es nach etwas Speziellem, dann siehst du die Grenze. Beispiel: Frag nach dem „Jetson“. Das Modell hält ihn gern für die Zeichentrickserie.",
+      "Die großen Dienste nutzen Modelle mit sehr viel mehr Parametern auf Rechenzentren. Ein kleines Modell auf dem Jetson ist sofort verfügbar und privat, weiß aber weniger und macht mehr Fehler. Eine Frage zu etwas Speziellem zeigt die Grenze. Beispiel: die Frage nach dem „Jetson“. Das Modell hält ihn gern für die Zeichentrickserie.",
     ]},
   ],
   business: {
@@ -584,9 +585,9 @@ chat: {
     beispiele: ["Mail-Entwürfe", "Zusammenfassung eines langen Textes"],
   },
   grenzen: [
-    "Kleine Modelle erfinden häufiger Fakten ([[halluzination|Halluzination]]). Prüfe wichtige Aussagen.",
+    "Kleine Modelle erfinden häufiger Fakten ([[halluzination|Halluzination]]). Wichtige Aussagen prüfen.",
     "Der Kontext ist begrenzt: Im Labor sind es 4096 Token. Was darüber hinausgeht, sieht das Modell nicht. Dieses Labor merkt sich keine frühere Unterhaltung.",
-    "Für Kinder unter 16 empfehlen wir, den Chat gemeinsam mit einer erwachsenen Person zu nutzen. Tippe keine echten Namen, Passwörter, Kunden- oder Patientendaten ein.",
+    "Unter 16: Der Chat ist nur gemeinsam mit einer erwachsenen Person gedacht. Er braucht keine Kamera. Keine echten Namen, Passwörter, Kunden- oder Patientendaten eintippen.",
     "Der Chat berät nicht bei Geldforderungen am Telefon und nicht bei Gesundheitsfragen. Bei einem verdächtigen Anruf: auflegen, selbst zurückrufen, bei Verdacht 110. Wie ein Chat danebenliegen kann: {{chat-irrt|Das kleine Modell irrt}}.",
   ],
   weiter: ["genki", "rag", "agent", "chat-irrt"],

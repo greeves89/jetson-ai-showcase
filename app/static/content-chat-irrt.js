@@ -6,30 +6,31 @@
 const S = {};
 
 S["chat-irrt"] = {
+  anrede: "sie",
   nav: "Wenn der Chat irrt", typ: "lektion", gruppe: "Medienkompetenz", titel: "Das kleine Modell irrt: drei geprüfte Fälle", symbol: "triangle-alert", rollen: ["schule", "erwachsene", "eltern"],
   lernziele: [
-    "Du kannst an drei Fällen zeigen, wie ein kleines Sprachmodell sicher klingt und trotzdem danebenliegt.",
-    "Du kannst eine Behauptung in drei Schritten prüfen: notieren, Quelle suchen, vergleichen.",
-    "Du kannst sagen, bei welchen Fragen ein Chat allein nie genügt.",
+    "Sie können an drei Fällen zeigen, wie ein kleines Sprachmodell sicher klingt und trotzdem danebenliegt.",
+    "Sie können eine Behauptung in drei Schritten prüfen: notieren, Quelle suchen, vergleichen.",
+    "Sie können sagen, bei welchen Fragen ein Chat allein nie genügt.",
   ],
   kurz: "Drei Fälle, in denen das kleine Modell typisch danebenliegt, jeweils mit der geprüften richtigen Antwort und der Quelle: Lenkzeiten, Enkeltrick, eine Rechnung.",
   zusammenfassung: "Drei Lehrfälle zum Prüfen von Chat-Antworten: Lenk- und Ruhezeiten nach der EU-Verordnung 561/2006 (9 Stunden täglich, 45 Minuten Pause nach 4,5 Stunden, 11 Stunden Ruhezeit), der Rat der Polizei beim Enkeltrick und Schockanruf (auflegen, zurückrufen, 110) und eine nachgerechnete Zahl (0,634). Dazu drei Schritte zum Prüfen.",
   abschnitte: [
-    {h: "Wo du es im Chat siehst",
-     kurz: "Im Chat steht unter jeder Antwort ein Prüfhinweis mit Link auf die Seite Quellen prüfen. Die Fälle auf dieser Seite zeigen dir, wie das aussieht. Das Modell ist klein und klingt trotzdem immer gleich sicher.",
+    {h: "Wo Sie es im Chat sehen",
+     kurz: "Im Chat steht unter jeder Antwort ein Prüfhinweis mit Link auf die Seite Quellen prüfen. Die Fälle auf dieser Seite zeigen Ihnen, wie das aussieht. Das Modell ist klein und klingt trotzdem immer gleich sicher.",
      p: [
       "Im {{chat|Chat}} läuft ein kleines Sprachmodell auf dem Rechner dieses Labors. Es ist schnell und privat, weiß aber weniger als große Dienste und erfindet öfter. Darum erscheint unter den Antworten ein Hinweis zum Prüfen mit einem Link auf diese Seite.",
       "Die drei Fälle unten sind typische Fehler, die beim Testen des Labors aufgefallen sind. Es sind keine Zitate, sondern die Art des Fehlers. Die richtige Antwort steht jeweils daneben, mit Quelle.",
      ]},
-    {h: "So prüfst du in drei Schritten",
+    {h: "So prüfen Sie in drei Schritten",
      kurz: "Behauptung notieren, die Stelle suchen, die zuständig ist, und vergleichen. Stimmt es nicht überein, gilt die Quelle.",
      visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "pen-line", text: "1. Notieren", sub: "Zahl, Name, Frist"},
       {icon: "search", text: "2. Stelle suchen", sub: "Gesetz, Behörde, Hersteller"},
       {icon: "scale", text: "3. Vergleichen", sub: "bei Abweichung gilt die Quelle", farbe: "gruen"}]},
      p: [
-      "Erstens schreibst du auf, was die Antwort behauptet: die Zahl, die Frist, den Namen der Stelle. Zweitens suchst du die Stelle, die dafür zuständig ist, etwa das Gesetz selbst, eine Behörde oder den Hersteller. Drittens vergleichst du. Weichen beide ab, gilt die Quelle.",
-      "Warum eine zweite Quelle nötig ist und wie du die Quelle selbst auf Vertrauenswürdigkeit prüfst, steht auf {{quellen-pruefen|Quellen prüfen}}.",
+      "Erstens schreiben Sie auf, was die Antwort behauptet: die Zahl, die Frist, den Namen der Stelle. Zweitens suchen Sie die Stelle, die dafür zuständig ist, etwa das Gesetz selbst, eine Behörde oder den Hersteller. Drittens vergleichen Sie. Weichen beide ab, gilt die Quelle.",
+      "Warum eine zweite Quelle nötig ist und wie Sie die Quelle selbst auf Vertrauenswürdigkeit prüfen, steht auf {{quellen-pruefen|Quellen prüfen}}.",
      ],
      merke: "Je größer die Folgen, desto weniger reicht ein Chat allein."},
     {h: "Fall 1: Lenk- und Ruhezeiten",
@@ -39,7 +40,7 @@ S["chat-irrt"] = {
       rechts: {titel: "Das stimmt wirklich", icon: "file-text", farbe: "gruen", punkte: ["9 Stunden Tageslenkzeit", "45 Minuten nach 4,5 Stunden", "11 Stunden Ruhezeit"]}},
      p: [
       "**Das sagte das Modell (typischer Fehler):** Auf die Frage, wie lange ein Berufsfahrer am Stück fahren darf, behauptet das kleine Modell gern, es gebe keine feste Vorgabe, und nennt Organisationen, die eine Pause empfehlen. Die Zeiten weichen von der Regel ab, und die genannten Stellen lassen sich nicht belegen.",
-      "**Das stimmt wirklich:** Die Verordnung (EG) Nr. 561/2006 gilt nach Artikel 2 für die Güterbeförderung mit Fahrzeugen über 3,5 t zulässiger Höchstmasse und für die Personenbeförderung mit Fahrzeugen für mehr als neun Personen einschließlich Fahrer. Für den grenzüberschreitenden Verkehr wurde der Anwendungsbereich zum 1. Juli 2026 erweitert, nach Hinweisen der Industrie- und Handelskammern auch auf leichtere Fahrzeuge (hier nicht im Wortlaut geprüft). Die Verordnung nennt auch Ausnahmen, prüfe, ob dein Fahrzeug darunter fällt. Für andere Fahrzeuge gelten andere Regeln, frag die zuständige Stelle.",
+      "**Das stimmt wirklich:** Die Verordnung (EG) Nr. 561/2006 gilt nach Artikel 2 für die Güterbeförderung mit Fahrzeugen über 3,5 t zulässiger Höchstmasse und für die Personenbeförderung mit Fahrzeugen für mehr als neun Personen einschließlich Fahrer. Für den grenzüberschreitenden Verkehr wurde der Anwendungsbereich zum 1. Juli 2026 erweitert, nach Hinweisen der Industrie- und Handelskammern auch auf leichtere Fahrzeuge (hier nicht im Wortlaut geprüft). Die Verordnung nennt auch Ausnahmen, prüfen Sie, ob Ihr Fahrzeug darunter fällt. Für andere Fahrzeuge gelten andere Regeln, fragen Sie die zuständige Stelle.",
      ],
      tabelle: {
       beschriftung: "Was die Verordnung (EG) Nr. 561/2006 sagt, geprüft am 23.11.2026",
@@ -69,8 +70,8 @@ S["chat-irrt"] = {
       "**Das stimmt wirklich:** Aufgabe: x1 = 1,2, x2 = 2,5, Gewichte w1 = 0,5 und w2 = −0,3, Verschiebung b = 0,7, Ausgabe σ(w1·x1 + w2·x2 + b). Schritt für Schritt, mit dem Taschenrechner nachgerechnet:",
      ],
      code: [{titel: "Nachgerechnet, Zeile für Zeile", text: "w1 · x1 = 0,5 · 1,2 = 0,6\nw2 · x2 = −0,3 · 2,5 = −0,75\nSumme = 0,6 − 0,75 + 0,7 = 0,55\ne^(−0,55) ≈ 0,577\nσ(0,55) = 1 / (1 + 0,577) ≈ 0,634"}],
-     alltag: "Beim Wechselgeld im Laden rechnest du nach, auch wenn die Kasse eine Zahl anzeigt. Bei einem Chat gilt dasselbe: Das Modell rät die Zahl Stück für Stück, es rechnet nicht.",
-     merke: "Zahlen aus dem Chat rechnest du selbst nach. Die Quelle ist hier die Rechnung. Wie das Neuron funktioniert, steht auf {{neuronale-netze|Neuronale Netze}}."},
+     alltag: "Beim Wechselgeld im Laden rechnen Sie nach, auch wenn die Kasse eine Zahl anzeigt. Bei einem Chat gilt dasselbe: Das Modell rät die Zahl Stück für Stück, es rechnet nicht.",
+     merke: "Zahlen aus dem Chat rechnen Sie selbst nach. Die Quelle ist hier die Rechnung. Wie das Neuron funktioniert, steht auf {{neuronale-netze|Neuronale Netze}}."},
     {h: "Weiterlesen",
      kurz: "Quellen, abgerufen am 23.11.2026.",
      liste: [
@@ -87,7 +88,7 @@ S["chat-irrt"] = {
   ],
   grenzen: [
     "Die Fälle beschreiben typische Fehler, keine Zitate. Das Modell kann beim nächsten Mal anders antworten, auch richtig.",
-    "Die Lenkzeit-Tabelle nennt nur die Regeln, die am 23.11.2026 im Wortlaut geprüft wurden. Sie gilt für Fahrzeuge im Anwendungsbereich der Verordnung und ist keine Rechtsberatung. Für deinen Fall frag die zuständige Stelle.",
+    "Die Lenkzeit-Tabelle nennt nur die Regeln, die am 23.11.2026 im Wortlaut geprüft wurden. Sie gilt für Fahrzeuge im Anwendungsbereich der Verordnung und ist keine Rechtsberatung. Für Ihren Fall fragen Sie die zuständige Stelle.",
   ],
   quiz: [
     {frage: "Wie lange darf ein Lkw-Fahrer nach der Verordnung (EG) Nr. 561/2006 lenken, bevor eine Pause nötig ist?",
@@ -95,7 +96,7 @@ S["chat-irrt"] = {
      richtig: 2, erklaerung: "Artikel 7 verlangt nach viereinhalb Stunden Lenkdauer eine Unterbrechung von mindestens 45 Minuten, sofern keine Ruhezeit folgt."},
     {frage: "Ein angeblicher Enkel ruft an und braucht dringend Geld. Was rät die Polizei?",
      optionen: ["Ihn weiterreden lassen und die Nummer im Display prüfen", "Einen kleinen Betrag überweisen, damit er Ruhe gibt", "Vorsorglich der Bank die Kontodaten am Telefon nennen", "Auflegen und unter der bekannten Nummer zurückrufen"],
-     richtig: 3, erklaerung: "Die Polizei rät, sofort aufzulegen und die Person unter einer bekannten Nummer anzurufen. Bei Verdacht wählst du die 110."},
+     richtig: 3, erklaerung: "Die Polizei rät, sofort aufzulegen und die Person unter einer bekannten Nummer anzurufen. Bei Verdacht wählen Sie die 110."},
     {frage: "Das Modell nennt 0,855 als Ergebnis einer Rechnung. Was ist ein guter nächster Schritt?",
      optionen: ["Die Zahl übernehmen, weil das Modell sicher klingt", "Die Rechnung selbst nachrechnen, am besten Schritt für Schritt", "Dieselbe Frage so lange stellen, bis 0,855 wieder kommt", "Die Zahl runden, damit sie ungefähr stimmt"],
      richtig: 1, erklaerung: "Kleine Modelle raten Zahlen Stück für Stück. Nachrechnen zeigt, ob sie stimmt. Im Beispiel ergibt die Rechnung etwa 0,634."},

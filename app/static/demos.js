@@ -1060,11 +1060,13 @@
     const leer = h("p", { class: "d-hinweis" }, "Jede Frage steht für sich: Das Modell erinnert sich nicht an vorherige Fragen.");
 
     /* Eingabe */
-    const feld = h("textarea", { rows: 1, maxlength: 1000, id: "chat-eingabe", placeholder: "Schreibe eine Frage…", "aria-label": "Deine Frage", enterkeyhint: "send", dataset: { testid: "chat-eingabe" } });
+    const feld = h("textarea", { rows: 1, maxlength: 1000, id: "chat-eingabe", placeholder: "Frage eintippen…", "aria-label": "Frage eingeben", enterkeyhint: "send", dataset: { testid: "chat-eingabe" } });
     const sendeBtn = h("button", { type: "button", class: "btn primary" }, ic("send"), "Senden");
     const stoppBtn = h("button", { type: "button", class: "btn", hidden: true }, ic("stop"), "Stopp");
     const eingabe = h("div", { class: "eingabe" }, feld, sendeBtn, stoppBtn);
     const feldHinweis = h("p", { class: "d-feldhinweis", id: "chat-feldhinweis", role: "status", "aria-live": "polite" });
+    // Warteanzeige direkt am Eingabefeld: Balken, verstrichene Zeit und ein Satz, der das Warten einordnet (nur bis zum ersten Wort sichtbar)
+    const wartePanel = h("div", { class: "warte-panel", hidden: true, dataset: { testid: "chat-warten" } });
     const tastenHinweis = h("p", { class: "d-hinweis d-tasten" }, "Enter sendet, Shift+Enter macht eine neue Zeile.");
     // Kontextlaenge (Zahl wie auf der Seite Hardware: im Labor eingestellt sind 4096 Token)
     const kontextHinweis = h("p", { class: "d-hinweis d-kontext", title: "Token sind Wortstücke. 4096 Token sind ungefähr ein bis zwei Seiten Text. Längere Texte vergisst das Modell." },
@@ -1074,11 +1076,11 @@
     const kurzBox = h("input", { type: "checkbox", id: "d-kurz", role: "switch", checked: kurzAn, dataset: { testid: "chat-kurz" } });
     kurzBox.addEventListener("change", () => { kurzAn = kurzBox.checked; });
     const kurzSchalter = h("label", { class: "d-schalter d-kurz", for: "d-kurz" }, kurzBox, h("span", { class: "d-sw-bahn", "aria-hidden": "true" }, h("i")), "Kurz antworten");
-    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, feldHinweis, kurzSchalter, KL.datenHinweis(), tastenHinweis, kontextHinweis);
+    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, wartePanel, feldHinweis, kurzSchalter, KL.datenHinweis(), tastenHinweis, kontextHinweis);
     /* Leeres Senden: kurze, freundliche Rückmeldung, der Cursor springt ins Feld */
     function ausFeldSenden() {
       if (busy) return;
-      if (!feld.value.trim()) { feldHinweis.textContent = "Schreib zuerst eine Frage."; feld.classList.add("d-leer"); feld.setAttribute("aria-invalid", "true"); feld.setAttribute("aria-describedby", "chat-feldhinweis"); feld.focus({ preventScroll: true }); return; }
+      if (!feld.value.trim()) { feldHinweis.textContent = "Zuerst eine Frage eintippen."; feld.classList.add("d-leer"); feld.setAttribute("aria-invalid", "true"); feld.setAttribute("aria-describedby", "chat-feldhinweis"); feld.focus({ preventScroll: true }); return; }
       senden(feld.value);
     }
 
@@ -1107,7 +1109,7 @@
       h("label", { class: "d-schalter", for: "d-tokens" }, schalter, h("span", { class: "d-sw-bahn", "aria-hidden": "true" }, h("i")), "Tokens zeigen")], { klasse: "d-einst" });
 
     const live = liveBlock("Live-Erklärung");
-    live.text("Stelle eine Frage. Hier siehst du dann, wie der Jetson Token für Token antwortet.");
+    live.text("Eine Frage stellen: Hier ist dann zu sehen, wie der Jetson Token für Token antwortet.");
 
     root.append(h("div", { class: "d-chatbox" }, verlauf, leer), eingabeBlock, KL.kiHinweis(), chips, modellZeile, einst, live.el);        // Eingabe zuerst, das Modell darunter (Handy: Feld direkt unter der Überschrift)
 
@@ -1194,6 +1196,25 @@
       else node.append(KL.mdAntwort(m.tokens.join("")));          // Markdown sicher als DOM-Knoten, nie als HTML
     }
     function nachUnten() { verlauf.scrollTop = verlauf.scrollHeight; }
+    /* Nach dem Senden weich zur Antwort scrollen, falls sie nicht (ganz) im Blickfeld liegt; bei reduzierter Bewegung ohne Animation */
+    function zurAntwort(el) {
+      try {
+        const r = el.getBoundingClientRect(), hoch = window.innerHeight;
+        if (r.top >= 56 && r.bottom <= hoch - 8) return;
+        el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      } catch (e) { /* egal */ }
+    }
+    /* Antwort an der Laengengrenze: bis zum letzten vollstaendigen Satz kuerzen (nur wenn dabei der groesste Teil bleibt) */
+    function bisSatzende(tokens) {
+      const ganz = tokens.join("");
+      const ende = /[.!?…:][)"“”»]*\s*$|\n\s*$/;
+      if (ende.test(ganz)) return tokens;
+      for (let i = tokens.length - 1; i > 0; i--) {
+        const kopf = tokens.slice(0, i).join("");
+        if (ende.test(kopf)) return kopf.length >= ganz.length * 0.5 ? tokens.slice(0, i) : tokens;
+      }
+      return tokens;
+    }
     function neueNachricht(rolle, text) {
       leer.hidden = true;
       if (rolle === "du") { verlauf.append(h("div", { class: "msg du" }, text)); nachUnten(); return null; }
@@ -1254,6 +1275,7 @@
       if (!erneut && BETRUG.stichwort.test(text) && BETRUG.frage.test(text)) verlauf.append(betrugKasten());      // sofort, ohne auf das Modell zu warten
       const m = neueNachricht("ki");
       window.scrollTo(window.scrollX, scrollY);
+      requestAnimationFrame(() => zurAntwort(m.el));
       try { stoppBtn.focus({ preventScroll: true }); } catch (e) { /* egal */ }
       ctrl = new AbortController();
       const sig = ctrl.signal;
@@ -1261,27 +1283,31 @@
       const warMitSpeicher = imSpeicher;
       live.pipe([]);
       live.text(warMitSpeicher
-        ? "Das Modell liegt schon im Speicher. Der Jetson liest deine Frage und beginnt gleich zu rechnen."
+        ? "Das Modell liegt schon im Speicher. Der Jetson liest die Frage und beginnt gleich zu rechnen."
         : "Der Jetson lädt das Modell aus der SSD in den Speicher. Das dauert beim ersten Mal einige Sekunden.");
       let abgebrochen = false, fehler = null, roh = "", belegt = false, zeitlimit = false;
       let rafOffen = false;
       const zeichne = () => { rafOffen = false; fuelle(m); nachUnten(); };
       // Fortschrittsanzeige mit verstrichener Zeit bis zum ersten Wort (nach AUSFALL_NACH_S Sekunden gilt der Jetson als ausgelastet)
       const fortI = h("i");
-      const fortZeit = h("span", { class: "warte-zeit" }, "0 s");
+      const fortZeit = h("span", { class: "warte-zeit" }, "Bisher 0 s");
       const fort = h("div", { class: "warte-fort" },
         h("div", { class: "ladebar", role: "progressbar", "aria-label": "Wartezeit bis zum ersten Wort", "aria-valuemin": 0, "aria-valuemax": AUSFALL_NACH_S, "aria-valuenow": 0 }, fortI), fortZeit);
-      m.el.insertBefore(fort, m.meta);
+      const warteSatz = h("p", { class: "warte-satz", role: "status" }, warMitSpeicher
+        ? "Der Jetson rechnet. Das erste Wort erscheint gleich."
+        : "Das ist normal, das Modell wird gerade geladen. Beim ersten Mal dauert das oft 15 bis 25 Sekunden, manchmal länger.");
+      wartePanel.replaceChildren(fort, warteSatz); wartePanel.hidden = false;
+      const wartenEnde = () => { wartePanel.hidden = true; wartePanel.replaceChildren(); };
       // Wartezustand in Klartext: Platznummer in der Warteschlange, Zaehler beim automatischen Wiederholen
       const wartehinweis = (t) => { if (s.tErst) return; m.platz = t; fuelle(m); live.text(t); };
       const stoppePlatz = KL.last.beobachten((i) => wartehinweis(KL.last.platzText(i)));
       // Ansage ehrlich: aus den letzten Antworten dieser Sitzung, ohne Messwert "kann bis zu einer Minute dauern"
       const ANSAGE = KL.last.ansage();
       const WARTE = warMitSpeicher ? "Der Jetson rechnet" : "Das Modell wird geladen, das dauert beim ersten Mal bis zu einer Minute";
-      const STOPP = " Mit „Stopp“ kannst du abbrechen.";
+      const STOPP = " Mit „Stopp“ lässt sich die Antwort abbrechen.";
       m.platz = WARTE + (warMitSpeicher ? ", einen Moment … " : ". ") + ANSAGE + STOPP; fuelle(m);
       const wartetimer = setInterval(() => {
-        if (s.tErst) { fort.remove(); return; }
+        if (s.tErst) { wartenEnde(); return; }
         const e = Math.round((performance.now() - s.tSend) / 1000);
         fortI.style.width = Math.min(100, e / AUSFALL_NACH_S * 100) + "%";
         fort.firstChild.setAttribute("aria-valuenow", String(Math.min(AUSFALL_NACH_S, e)));
@@ -1297,7 +1323,7 @@
           roh = gesamt;
           const z = zerlege(gesamt);
           m.tokens = z.tokens;
-          if (z.tokens.length && !s.tErst) { s.tErst = performance.now(); KL.last.ersteMerken((s.tErst - s.tSend) / 1000); fort.remove(); }
+          if (z.tokens.length && !s.tErst) { s.tErst = performance.now(); KL.last.ersteMerken((s.tErst - s.tSend) / 1000); wartenEnde(); }
           s.n = z.tokens.length;
           if (s.tErst && !z.meta) liveSatz(s);
           if (!rafOffen) { rafOffen = true; requestAnimationFrame(zeichne); }
@@ -1308,9 +1334,12 @@
       stoppePlatz();
       if (!fehler) verbindungWeg = false;
       clearInterval(wartetimer);
-      fort.remove();
+      wartenEnde();
       liveSatz.stop();
       const z = zerlege(roh);
+      // Der Server meldet ", gekuerzt", wenn die Laengengrenze die Antwort abgeschnitten hat: bis zum letzten ganzen Satz kuerzen und sichtbar markieren
+      const gekuerzt = /, gekuerzt\s*$/.test(z.meta || "");
+      if (gekuerzt) z.tokens = bisSatzende(z.tokens);
       m.tokens = z.tokens;
       const fe = /\[Fehler: ([^\]]*)\]/.exec(roh);
       if (fe) fehler = "Das Modell meldet einen Fehler: " + fe[1];
@@ -1345,6 +1374,10 @@
         L.onEnde(() => karte.stop());
       }
       else if (z.meta) m.meta.textContent = metaText(z.meta);
+      if (gekuerzt && z.tokens.length && !hinweisText) {
+        m.el.append(h("p", { class: "antwort-gekuerzt", role: "note", dataset: { testid: "chat-gekuerzt" } }, ic("scissors"),
+          h("span", null, h("b", null, "Antwort gekürzt. "), kurzAn ? "Die Antwort war zu lang und wurde beim letzten ganzen Satz beendet. Mit „Kurz antworten“ aus oder einer engeren Frage kommt mehr." : "Die Antwort war zu lang für das Modell und wurde beim letzten ganzen Satz beendet. Eine engere Frage hilft.")));
+      }
       else if (abgebrochen) m.meta.textContent = "Abgebrochen nach " + z.tokens.length + " Tokens.";
       if (z.tokens.length && !hinweisText && !m.warnungen) {        // Hinweise zu KI-Erklaerungen und Rechenfragen, danach immer der Pruefhinweis
         m.warnungen = true;

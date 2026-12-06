@@ -127,7 +127,7 @@ for (const [weg, erwartet] of [["schule", true], ["eltern", true], ["erwachsene"
   await oeffneSeite(page, "chat");
   // leeres Senden
   await page.locator("button.primary", { hasText: "Senden" }).click();
-  pruefe(/Schreib zuerst eine Frage\./.test(await page.textContent("#chat-feldhinweis")) && await page.getAttribute("#chat-eingabe", "aria-invalid") === "true", "leeres Senden: Meldung im Feld und aria-invalid");
+  pruefe(/Zuerst eine Frage eintippen\./.test(await page.textContent("#chat-feldhinweis")) && await page.getAttribute("#chat-eingabe", "aria-invalid") === "true", "leeres Senden: Meldung im Feld und aria-invalid");
   // Seite springt nicht
   await page.evaluate(() => window.scrollTo(0, 220));
   const vorher = await page.evaluate(() => window.scrollY);
@@ -149,13 +149,18 @@ for (const [weg, erwartet] of [["schule", true], ["eltern", true], ["erwachsene"
   await t.schliessen();
 }
 
-/* ---- 6. Eingabefeld am Handy direkt nach dem Seitenkopf */
+/* ---- 6. Eingabefeld am Handy schnell erreichbar: Sprunglink "Direkt ausprobieren" im ersten Bildschirm, Feld danach im Blickfeld
+   (der Hinweis zu Modell und Alter ist ausfuehrlicher geworden, das Feld liegt deshalb etwas tiefer als frueher) */
 {
   const t = await neu({ breite: 375, hoehe: 667 });
   const { page } = t;
   await oeffneSeite(page, "chat");
-  const y = await page.evaluate(() => document.querySelector("#chat-eingabe").getBoundingClientRect().top + window.scrollY);
-  pruefe(y < 700, "Eingabefeld beginnt bei " + Math.round(y) + " px (nicht 880 px tiefer)");
+  const yLink = await page.evaluate(() => { const e = document.querySelector('[data-testid="direkt-ausprobieren"]'); return e ? e.getBoundingClientRect().bottom : 9999; });
+  pruefe(yLink < 667, "Sprunglink liegt im ersten Bildschirm (" + Math.round(yLink) + " px)");
+  await page.click('[data-testid="direkt-ausprobieren"]');
+  await page.waitForTimeout(1200);
+  const imBild = await page.evaluate(() => { const r = document.querySelector("#chat-eingabe").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
+  pruefe(imBild, "nach dem Sprunglink liegt das Eingabefeld im Blickfeld");
   await t.schliessen();
 }
 console.log(schlecht ? schlecht + " Fehler" : "alles ok");

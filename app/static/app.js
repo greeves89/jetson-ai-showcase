@@ -269,7 +269,9 @@
   /* Datenschutz- und Altershinweis am Chat (Feld und Seitenkopf): immer sichtbar, 15 px, gleicher Wortlaut an beiden Stellen. */
   function datenHinweis() {
     return h("div", { class: "daten-hinweis", role: "note", dataset: { testid: "daten-hinweis" } }, icon("shield-check"),
-      h("div", null, h("p", null, "Gib keine Patienten-, Mandanten-, Kunden- oder Personendaten ein."), h("p", null, "Unter 16: bitte gemeinsam mit einer erwachsenen Person.")));
+      h("div", null, h("p", null, h("b", null, "Kleines Modell zum Verstehen: "), "Antworten können falsch sein. Nichts davon ungeprüft verwenden."),
+        h("p", null, "Gib keine Patienten-, Mandanten-, Kunden- oder Personendaten ein."),
+        h("p", null, "Unter 16: bitte gemeinsam mit einer erwachsenen Person. Dieser Chat braucht keine Kamera.")));
   }
   const zeit = (ms) => (ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1).replace(".", ",") + " s");
   function post(pfad, obj) {
@@ -1359,6 +1361,18 @@
     }
     return block;
   }
+  /** Sprunglink ganz oben auf der Seite (Seitenfeld direkt: Knopftext) zum Bereich "ausprobieren"; setzt den Cursor ins Eingabefeld. */
+  function sprungDirekt(seite) {
+    if (!seite.direkt) return null;
+    return h("a", { class: "btn primary sprung-direkt", href: "#ausprobieren", dataset: { testid: "direkt-ausprobieren" }, onclick: (e) => {
+      e.preventDefault();
+      const z = document.getElementById("ausprobieren");
+      if (!z) return;
+      z.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      const f = $("textarea", z);
+      if (f) setTimeout(() => f.focus({ preventScroll: true }), 450);
+    } }, icon("arrow-down"), seite.direkt);
+  }
   /** Codeblock mit Kopier-Knopf (Abschnittsfeld code). Text nur per textContent, nie als HTML. */
   function codeBlock(c) {
     const st = "margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.5 var(--mono);background:var(--flaeche2);color:var(--text);border-radius:0 0 10px 10px;white-space:pre;tab-size:2";
@@ -1420,7 +1434,11 @@
   /** Quiz: Antwortreihenfolge wird bei jedem Aufbau gemischt (value jeder Option bleibt der urspruengliche Index, f.richtig gilt weiter).
       Maus und Touch bestaetigen sofort; mit der Tastatur waehlen die Pfeiltasten nur, Enter (oder "Antwort pruefen") bestaetigt.
       Richtig und falsch zeigen Symbol und Text, nicht nur Farbe. Optional f.abschnitt: Rueckverweis nach einer falschen Antwort. */
+  /* Anrede der Seite, die gerade gebaut wird: Seitenfeld anrede "sie" schaltet die festen Beschriftungen (Quiz, Mitnehmen, Checkliste) auf Sie. */
+  let bauSie = false;
+  const anredeSeite = (du, sie) => (bauSie ? sie : du);
   function quizBlock(fragen, bei) {
+    const sie = bauSie;          // wird beim Antworten gebraucht, wenn bauSie schon zu einer anderen Seite gehoeren kann
     const box = h("div", { class: "flaeche pad" });
     function aufbauen() {
       const richtig = new Set(), beantwortet = new Set();
@@ -1445,7 +1463,7 @@
             const k = Number($("input", l).value);
             l.classList.toggle("richtig", k === f.richtig); l.classList.toggle("falsch", k === j && !ok);
             if (k === f.richtig || (k === j && !ok)) $(".quiz-text", l).append(h("span", { class: "quiz-marke " + (k === f.richtig ? "ja" : "nein") },
-              icon(k === f.richtig ? "check" : "x"), h("span", null, k === f.richtig ? "Richtig" : "Deine Wahl, falsch")));
+              icon(k === f.richtig ? "check" : "x"), h("span", null, k === f.richtig ? "Richtig" : (sie ? "Ihre Wahl, falsch" : "Deine Wahl, falsch"))));
           });
           $$("input", fs).forEach((x) => { x.disabled = true; });
           rueck.replaceChildren(icon(ok ? "check" : "circle-x"), h("span", null, (ok ? "Richtig. " : "Nicht ganz. ") + f.erklaerung));
@@ -1480,7 +1498,7 @@
       box.replaceChildren(tipp, ...felder, h("div", { class: "quiz-fuss" }, ergebnis, nochmal));
     }
     aufbauen();
-    return h("section", { class: "block quiz" }, h("h2", null, icon("check"), "Teste dich"), box);
+    return h("section", { class: "block quiz" }, h("h2", null, icon("check"), (sie ? "Testen Sie sich" : "Teste dich")), box);
   }
   /* ------------------------------------------------------------ Lesemodus (Kompakt | Ausfuehrlich) */
   const MODI = ["kompakt", "ausfuehrlich"];
@@ -1741,8 +1759,8 @@
       const id = "ds-" + i;
       return h("li", null, h("input", { type: "checkbox", id }), h("label", { for: id }, h("span", { class: "nr", "aria-hidden": "true" }, String(i + 1)), h("span", { html: md(t) })));
     }));
-    return h("section", { class: "block drei" }, h("h2", null, icon("list-checks"), "In 3 Schritten bei dir"),
-      h("div", { class: "flaeche pad" }, h("p", { class: "drei-lead" }, "Eine Checkliste für den Anfang. Hake ab, was du erledigt hast."), liste));
+    return h("section", { class: "block drei" }, h("h2", null, icon("list-checks"), anredeSeite("In 3 Schritten bei dir", "In 3 Schritten bei Ihnen")),
+      h("div", { class: "flaeche pad" }, h("p", { class: "drei-lead" }, anredeSeite("Eine Checkliste für den Anfang. Hake ab, was du erledigt hast.", "Eine Checkliste für den Anfang. Haken Sie ab, was Sie erledigt haben.")), liste));
   }
   function weiterBlock(ids) {
     if (!ids || !ids.length) return null;
@@ -2337,6 +2355,7 @@
   window.addEventListener("afterprint", () => { for (const d of $$("details[data-druck-offen]")) { d.open = false; d.removeAttribute("data-druck-offen"); } });
   function seiteBauen(id) {
     const seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
+    bauSie = seite.anrede === "sie";
     if (seite.typ === "start") return startSeite(seite);
     const art = seite.typ === "lektion" ? "Lektion" + (seite.nr ? " " + seite.nr : "") : "Labor";
     const ueberText = seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? "Grundlagen · " + art : seite.gruppe;
@@ -2344,7 +2363,7 @@
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
     const imPfad = !!pfadFuer(id);
-    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id),
+    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id), sprungDirekt(seite),
       hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
     if (id === "chat" || seite.demo === "chat") out.append(datenHinweis());        // Datenschutz- und Altershinweis auch im Seitenkopf
     const lzb = lernzieleBlock(seite); if (lzb) out.append(lzb);
@@ -2372,7 +2391,7 @@
     if (seite.demo) out.append(baustein("demos", seite.demo, seite, "Live ausprobieren", "live"));
     out.append(abschnitte(seite));
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
-    if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, "Das nimmst du mit"), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
+    if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, anredeSeite("Das nimmst du mit", "Das nehmen Sie mit")), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
     if (seite.quiz && seite.quiz.length) {
       const qb = quizBlock(seite.quiz, () => gelesenMerken(id));
       if (seite.typ === "arbeitsblatt" || seite.quizDruck) qb.classList.add("quiz-druck");        // nur ein Arbeitsblatt-Quiz kommt aufs Papier

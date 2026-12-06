@@ -27,10 +27,10 @@ const stats = (w, gpu = 0) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: gpu, c
   await page.waitForFunction(() => /Nr\. 2/.test(document.querySelector('[data-testid="chat-antwort"]').textContent), null, { timeout: 8000 });
   const t1 = await page.textContent('[data-testid="chat-antwort"]');
   pruefe(/Nr\. 2 in der Warteschlange/.test(t1) && /bis zu einer Minute/.test(t1) && !/etwa 10 Sekunden/.test(t1), "ohne Messwert ehrlich: " + t1.trim().slice(0, 110));
-  pruefe(await page.locator('[data-testid="chat-antwort"] [role=progressbar]').count() === 1, "Fortschrittsanzeige mit Balken");
-  await page.waitForFunction(() => /Bisher \d+ s/.test(document.querySelector('[data-testid="chat-antwort"] .warte-zeit').textContent), null, { timeout: 5000 });
-  pruefe(true, "verstrichene Zeit steht dabei: " + await page.textContent('[data-testid="chat-antwort"] .warte-zeit'));
-  await page.waitForFunction(() => /Hallo/.test(document.querySelector('[data-testid="chat-antwort"] .d-text').textContent) && !document.querySelector('[data-testid="chat-antwort"] .warte-fort'), null, { timeout: 10000 });
+  pruefe(await page.locator('[data-testid="chat-warten"] [role=progressbar]').count() === 1, "Fortschrittsanzeige mit Balken");
+  await page.waitForFunction(() => /Bisher \d+ s/.test(document.querySelector('[data-testid="chat-warten"] .warte-zeit').textContent), null, { timeout: 5000 });
+  pruefe(true, "verstrichene Zeit steht dabei: " + await page.textContent('[data-testid="chat-warten"] .warte-zeit'));
+  await page.waitForFunction(() => /Hallo/.test(document.querySelector('[data-testid="chat-antwort"] .d-text').textContent) && !document.querySelector('[data-testid="chat-warten"] .warte-fort'), null, { timeout: 10000 });
   pruefe(true, "Antwort da, Fortschritt weg");
   // Pruefhinweis
   const pk = page.locator('[data-testid="chat-antwort"] [data-testid="chat-pruefen"]');
@@ -98,7 +98,7 @@ const stats = (w, gpu = 0) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: gpu, c
   await page.fill('[data-testid="chat-eingabe"]', "Wie lange darf ein Busfahrer fahren?");
   await page.keyboard.press("Enter");
   await page.clock.runFor(30000);
-  const fort = await page.locator('[data-testid="chat-antwort"] [role=progressbar]').getAttribute("aria-valuenow");
+  const fort = await page.locator('[data-testid="chat-warten"] [role=progressbar]').getAttribute("aria-valuenow");
   pruefe(+fort >= 25 && +fort <= 35, "Fortschritt zählt Sekunden: " + fort + " s");
   await page.clock.runFor(61000);
   await page.waitForSelector('[data-testid="chat-ausfall"]', { timeout: 8000 });
