@@ -7,7 +7,7 @@
 const S = {};
 
 S["ki-schule-ueberblick"] = {
-  nav: "KI für Schulen: Überblick", typ: "lektion", gruppe: "Für die Schule", titel: "KI für Schulen: Was gibt es und wie fange ich an?", symbol: "school",
+  anrede: "sie", nav: "KI für Schulen: Überblick", typ: "lektion", gruppe: "Für die Schule", titel: "KI für Schulen: Was gibt es und wie fange ich an?", symbol: "school",
   kurz: "Welche Wege es gibt, KI an einer Schule einzusetzen, was sie grob kosten, wo ihre Grenzen liegen und worauf Sie beim Kauf achten.",
   zusammenfassung: "Orientierung für Lehrkräfte, Schulleitungen, Eltern und Schulträger: vier Wege zu KI an Schulen (Angebote der Länder, kommerzielle Bildungsangebote, Selbstbetrieb auf eigener Hardware, Fortbildung), ein Kriterien-Check für den Kauf und der belegte Stand der Förderung. Mit Quellen und Abrufdatum 22.11.2026. Kein Rechtsrat.",
   lernziele: [
@@ -184,7 +184,7 @@ S["ki-schule-ueberblick"] = {
 };
 
 S["ki-schule-einstieg"] = {
-  nav: "In 7 Schritten starten", typ: "lektion", gruppe: "Für die Schule", titel: "KI an der Schule: In 7 Schritten starten", symbol: "school",
+  anrede: "sie", nav: "In 7 Schritten starten", typ: "lektion", gruppe: "Für die Schule", titel: "KI an der Schule: In 7 Schritten starten", symbol: "school",
   kurz: "Von der Zielfrage bis zur Entscheidung: sieben Schritte, eine Checkliste und ein Zeitplan als Vorschlag.",
   zusammenfassung: "Sieben Schritte für den Start mit KI an einer Schule: Ziel klären, Schulleitung, Datenschutzbeauftragte und Schulträger einbinden, Rechtsgrundlage und Einwilligungen klären, kleine Pilotklasse, Lehrkräfte schulen, Regeln für Schüler, auswerten und entscheiden. Mit Checkliste und Zeitplan als Vorschlag. Kein Rechtsrat.",
   lernziele: [
