@@ -82,6 +82,8 @@ for (const [touch, soll] of [[true, "Tippe"], [false, "Fahre mit"]]) {
   pruefe(!/Du hast \d+ Punkte gesetzt/.test(satz) && /Beispieldaten/.test(satz), name + ": nach „Beispieldaten“ steht nicht „Du hast … gesetzt“");
   await page.goto(URL_LABOR + "/daten", { waitUntil: "load" });
   await page.waitForSelector(".quiz");
+  if (!touch) await page.waitForSelector(".quiz-tipp", { timeout: 5000 }).catch(() => {});      // das Quiz baut sich nach dem Laden noch einmal auf
+  else await page.waitForTimeout(1500);
   const tipp = await page.locator(".quiz-tipp").count();
   pruefe(touch ? tipp === 0 : tipp === 1, name + ": Quiz-Hinweis „Mit der Tastatur“ " + (touch ? "fehlt am Touchgerät" : "steht bei feinem Zeiger"));
   await browser.close();
