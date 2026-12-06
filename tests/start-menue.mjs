@@ -22,7 +22,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   const zeit = async () => {
     const meta = (await page.textContent("#einstiege .karte:nth-child(2) .karte-meta")).replace(/ /g, " ");
     const lesen = +(/ca\. (\d+) Min Lesen/.exec(meta) || [0, 0])[1], v = /Video (\d+):(\d+)/.exec(meta), labor = +(/Labor ca\. (\d+) Min/.exec(meta) || [0, 0])[1];
-    const titel = (await page.textContent("#einstiege .karte:nth-child(2) .karte-titel")).trim();
+    const titel = (await page.textContent("#einstiege .karte:nth-child(2) .karte-titel")).replace(/\u00a0/g, " ").trim();
     return { summe: lesen + (v ? Math.round((+v[1] * 60 + +v[2]) / 60) : 0) + labor, titel };
   };
   await oeffneSeite(page, "start");

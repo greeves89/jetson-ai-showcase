@@ -872,10 +872,8 @@ details.nur-lehrkraft>section.abschnitt{margin:0;padding:0 16px 16px}
 details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{details.nur-lehrkraft:not([open]){display:none}}
 
-/* Handy im Pfad: Die feste Weiter-Leiste darf ein Video nie verdecken. Seiten mit Video lassen sie am Seitenende statt fest unten stehen,
-   und Sprungziele des Videos landen mit Polster ueber ihr. */
+/* Handy im Pfad: Die Weiter-Leiste bleibt fest unten (Entscheidung Navigation). Sprungziele des Videos landen mit Polster ueber ihr. */
 @media(max-width:600px){
-  .seitenbreite.im-pfad:has(.video-block:not([hidden])) .pfad-leiste{position:static}
   .seitenbreite.im-pfad .video-block{scroll-margin-bottom:112px;padding-bottom:8px}
 }
 
