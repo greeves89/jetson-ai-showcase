@@ -2664,7 +2664,6 @@
   /** Abschlussseite eines Pfades (/pfad-geschafft?pfad=<id>, Seitentyp "abschluss"): Titel "Geschafft", drei Merksaetze (merkSaetze ueber den ganzen Pfad), der eigene Quizstand
       (quizStand: nur im Browser, nichts wird gesendet), eine Frage zum Nachdenken (INHALT.pfadAbschluss), das Merkblatt zum Drucken und der Weg danach (pfadWeiter). */
   function abschlussSeite(seite) {
-    seitenSie = false;
     const pf = pfadAnsicht(aktuelleAbfrage.pfad) || pfadAnsicht(pfadWahl);
     const kopf = [druckKopf(seite.titel), zurueckZeile()];
     if (!pf) return h("div", { class: "seitenbreite abschluss-seite" }, ...kopf, hero({ symbol: "route", ueber: "KI-Labor", titel: "Welcher Pfad?",

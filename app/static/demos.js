@@ -1365,7 +1365,7 @@
     function betrugKasten() {
       return h("div", { class: "betrug-kasten", role: "note", dataset: { testid: "chat-betrug" } }, ic("shield-alert"),
         h("div", null, h("p", { class: "bk-titel" }, "Bei Verdacht auf Betrug"),
-          h("ul", null, h("li", null, "Auflegen."), h("li", null, "Selbst zurückrufen unter einer Nummer, die du kennst."), h("li", null, "Notruf 110 bei Verdacht.")),
+          h("ul", null, h("li", null, "Auflegen."), h("li", null, anredeJetzt() === "sie" ? "Selbst zurückrufen unter einer Nummer, die Sie kennen." : "Selbst zurückrufen unter einer Nummer, die du kennst."), h("li", null, "Notruf 110 bei Verdacht.")),
           h("p", { class: "bk-mehr" }, "Mehr: ", h("a", { href: "/falscher-anruf" }, "Falscher Anruf"))));
     }
 

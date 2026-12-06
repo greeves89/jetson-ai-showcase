@@ -342,7 +342,7 @@
       Nur Befehle ohne Fuerwort (Probiere aus) gelten als "du". */
   const SIE_FORMELL = /\bIhr(?:e|en|em|er|es)?\b|\bIhnen\b|[a-zäöüß,;:)] Sie\b|(?:^|[.!?]\s+)Sie (?:können|müssen|dürfen|sollten|möchten|wollen|haben|sind|werden|brauchen|sehen|lernen|erkennen)\b|\b[A-ZÄÖÜ][a-zäöüß]+en Sie\b/;
   /** Strenger Test fuer Du-Ansichten: nur eindeutige Sie-Anrede (Ihnen, "was Sie ...", "schuetzen Sie"), nicht "Sie sind" im Sinn von "sie (Mehrzahl)". */
-  const SIE_STRIKT = /\bIhnen\b|[a-zäöüß,;] Ihr(?:e|en|em|er|es)?\b|\b(?:über|für|bei|mit|von|zu|auf|was|wie|wo|wenn|dass|ob|damit|so|schützen|wissen|sollten|können|müssen|dürfen|möchten|wollen|haben|sehen|finden|machen|lernen|nutzen|prüfen|setzen|schreiben|geben|achten|erkennen|sich|Was|Wie) Sie\b/;
+  const SIE_STRIKT = /\bIhnen\b|[a-zäöüß,;] Ihr(?:e|en|em|er|es)?\b|[a-zäöüß,;] Sie\b/;
   function nativVon(text, ziel) {
     const t = schuetzen(text).t;
     const d = DU_ERKENNEN.test(t), s = (ziel === "du" ? SIE_STRIKT : SIE_FORMELL).test(t);

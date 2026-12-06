@@ -18,7 +18,9 @@ try {
   const pfade = await page.evaluate(() => window.KL.INHALT.lernpfade.map((p) => ({ id: p.id, rolle: p.rolle, seiten: p.seiten || [] })));
   for (const [rolle, form] of Object.entries(ROLLEN)) {
     if (nurRollen.length && !nurRollen.includes(rolle)) continue;
-    const ids = [...new Set(pfade.filter((p) => p.rolle === rolle || (rolle === "schule" && p.rolle === "oberstufe")).flatMap((p) => p.seiten))];
+    const meine = pfade.filter((p) => p.rolle === rolle || (rolle === "schule" && p.rolle === "oberstufe"));
+    // alle Seiten der Pfade der Rolle, dazu die Abschlussseite jedes Pfades (/pfad-geschafft?pfad=<id>)
+    const ids = [...new Set(meine.flatMap((p) => p.seiten)), ...meine.map((p) => "pfad-geschafft?pfad=" + p.id)];
     await page.evaluate((r) => { localStorage.setItem("kl-weg", r); }, rolle);
     const probleme = [];
     for (const id of ids) {

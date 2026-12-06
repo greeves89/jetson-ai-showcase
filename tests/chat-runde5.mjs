@@ -91,7 +91,7 @@ for (const [weg, erwartet] of [["schule", true], ["eltern", true], ["erwachsene"
   const vorAntwort = await page.evaluate(() => !document.querySelector('[data-testid="chat-antwort"] .d-text').textContent.includes("Antwort des Modells"));
   pruefe(vorAntwort, "Kasten steht sofort da, bevor das Modell antwortet");
   const kt = await page.textContent('[data-testid="chat-betrug"]');
-  pruefe(/Auflegen/.test(kt) && /Selbst zurückrufen unter einer Nummer, die du kennst/.test(kt) && /Notruf 110 bei Verdacht/.test(kt) && /Mehr:\s*Falscher Anruf/.test(kt), "Wortlaut: " + kt.replace(/\s+/g, " ").trim().slice(0, 140));
+  pruefe(/Auflegen/.test(kt) && /Selbst zurückrufen unter einer Nummer, die Sie kennen/.test(kt) && /Notruf 110 bei Verdacht/.test(kt) && /Mehr:\s*Falscher Anruf/.test(kt), "Wortlaut: " + kt.replace(/\s+/g, " ").trim().slice(0, 140));
   pruefe(await page.locator('[data-testid="chat-betrug"] a[href="/falscher-anruf"]').count() === 1, "Link auf die Seite falscher-anruf");
   const reihe = await page.evaluate(() => { const v = document.querySelector(".verlauf"); const k = [...v.children].map((c) => c.dataset.testid || c.className.split(" ")[0]); return k; });
   pruefe(reihe.indexOf("chat-betrug") < reihe.indexOf("chat-antwort"), "Reihenfolge im Verlauf: " + reihe.join(", "));
