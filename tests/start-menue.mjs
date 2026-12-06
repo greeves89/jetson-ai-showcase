@@ -82,7 +82,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   const ohne = (await gruppen());
   await page.goto(`${URL_LABOR}/?weg=beruf`, { waitUntil: "load" }); await page.waitForSelector(".nav-fuerdich");
   const titelMit = await page.textContent(".nav-fuerdich .nav-titel");
-  pruefe(titelOhne === "Für dich" && titelMit === "Für dich", "gleiche Überschrift mit und ohne Rolle");
+  pruefe(titelOhne === "Für dich" && titelMit === "Für Sie", "Überschrift folgt der Anrede der Rolle (ohne: Für dich, Betrieb: Für Sie)");
   const mit = await gruppen();
   const gemeinsam = ohne.filter((n) => mit.includes(n));
   pruefe(gemeinsam.length >= 8 && JSON.stringify(gemeinsam) === JSON.stringify(mit.filter((n) => ohne.includes(n))), "Reihenfolge der Gruppen in Alle Bereiche ist mit und ohne Rolle gleich (" + gemeinsam.length + " gemeinsame Gruppen)");
