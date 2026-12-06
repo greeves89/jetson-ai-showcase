@@ -370,6 +370,25 @@
     .then((r) => (r.ok ? r.json() : { videos: [] })).catch(() => ({ videos: [] }));
   function mmss(t) { return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
   let untertitelAn = true;                                 // Untertitel an (Standard) oder aus, gilt fuer alle Videos dieser Sitzung
+  /** Grossansicht (Beamer, Laptop): Seitenleiste weg, Video in voller Inhaltsbreite (Klasse video-gross am body). Escape oder der Knopf stellen zurueck;
+   *  verschwindet der Videoblock (Seitenwechsel), faellt die Ansicht von selbst zurueck. */
+  let grossBeobachter = null;
+  function grossansichtSetzen(an, anker) {
+    document.body.classList.toggle("video-gross", an);
+    for (const b of $$(".gross-ansicht")) {
+      b.setAttribute("aria-pressed", String(an));
+      const t = $("span", b); if (t) t.textContent = an ? "Großansicht beenden" : "Großansicht";
+    }
+    if (grossBeobachter) { grossBeobachter.disconnect(); grossBeobachter = null; }
+    if (!an) return;
+    grossBeobachter = new MutationObserver(() => { if (!document.querySelector(".video-block")) grossansichtSetzen(false); });
+    grossBeobachter.observe(document.body, { childList: true, subtree: true });
+    const block = anker && anker.closest ? anker.closest(".video-block") : null;
+    if (block) setTimeout(() => block.scrollIntoView({ block: "start" }), 0);
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("video-gross") && !document.fullscreenElement) grossansichtSetzen(false);
+  });
   function videoBlock(ids) {
     ids = [].concat(ids).filter(Boolean);
     const reihe = ids.length > 1;
@@ -384,11 +403,12 @@
       const zeigen = (i, abspielen) => {
         const v = fertig[i];
         const basis = "/static/videos/" + v.id;
-        // Standbild vor dem Start und nach dem Ende: die erste Szene (Sekunde 3) statt des schwarzen Anfangs- oder Schlussbilds; kein Poster mit fremdem Ausschnitt
+        // Standbild vor dem Start und nach dem Ende: die erste Szene (Sekunde 3) statt des schwarzen Anfangs- oder Schlussbilds.
         const STILL = 3;
-        // Poster: das Standbild der Folge (echtes Bild aus dem Video, <id>.jpg), damit vor dem Start nie ein schwarzes Bild steht; Start und Ende bleiben bei Sekunde 3
+        // Poster: das Standbild der Folge (echtes Bild aus dem Video, <id>.jpg), damit vor dem Start nie ein graues oder schwarzes Bild steht. Die Wiedergabe beginnt immer
+        // bei 0:00 (kein #t=3 in der Quelle). Fehlt das Poster, zeigt das Video ersatzweise sein Bild bei Sekunde 3 (nurVorschau), startet aber bei 0.
         const video = h("video", { controls: true, preload: "metadata", playsinline: true, poster: basis + ".jpg", "aria-label": v.titel + " (Sprecherstimme KI-erzeugt)" },
-          h("source", { src: basis + ".mp4#t=" + STILL, type: "video/mp4" }),
+          h("source", { src: basis + ".mp4", type: "video/mp4" }),
           h("track", { kind: "subtitles", srclang: "de", label: "Deutsch", src: basis + ".vtt", default: true }));
         const kap = (v.kapitel || []).map((k) => h("li", null,
           h("button", { type: "button", dataset: { t: k.t }, onclick: () => { video.currentTime = k.t; video.play(); } },
@@ -430,6 +450,20 @@
           schmal.addEventListener("change", aufModus); document.addEventListener("fullscreenchange", aufVoll);
           unterModus();
         }
+        // Poster-Ausfall: Probe laden; schlaegt sie fehl, Poster entfernen und Vorschau per Suchlauf auf Sekunde 3
+        let nurVorschau = false;
+        const probe = new Image();
+        probe.onerror = () => { video.removeAttribute("poster"); nurVorschau = true; if (video.readyState >= 1) video.currentTime = STILL; };
+        probe.src = basis + ".jpg";
+        video.addEventListener("loadedmetadata", () => { if (nurVorschau) video.currentTime = STILL; });
+        video.addEventListener("play", () => { if (nurVorschau) { nurVorschau = false; video.currentTime = 0; } });
+        // Tipp oder Klick aufs Bild startet und pausiert; grosser Play-Knopf mittig, solange das Video steht. Die Steuerleiste darunter bleibt frei.
+        const tippText = () => (video.paused ? "Video abspielen" : "Video pausieren");
+        const tipp = h("button", { type: "button", class: "spieler-tipp", "aria-label": tippText(), onclick: () => { if (video.paused) video.play().catch(() => {}); else video.pause(); } },
+          h("span", { class: "spieler-play", "aria-hidden": "true" }, icon("play")));
+        const tippSync = () => { tipp.classList.toggle("steht", video.paused); tipp.setAttribute("aria-label", tippText()); };
+        for (const ev of ["play", "pause", "ended", "loadedmetadata"]) video.addEventListener(ev, tippSync);
+        tippSync();
         // Ende: nicht im schwarzen Schlussbild stehen bleiben, sondern Standbild und "Nochmal ansehen"
         const ende = h("div", { class: "spieler-ende", hidden: true }, h("button", { type: "button", class: "btn primary", onclick: () => { amEnde = false; ende.hidden = true; video.currentTime = 0; video.play().catch(() => {}); } }, icon("refresh-cw"), "Nochmal ansehen"));
         let amEnde = false;
@@ -439,8 +473,38 @@
         video.addEventListener("seeked", () => { amEnde = false; });
         const kapListe = kap.length ? h("ol", { class: "kapitel", "aria-label": "Kapitel", tabindex: "0" }, kap) : null;
         const kapHinweis = kap.length ? h("p", { class: "kapitel-hinweis", hidden: true }, icon("chevron-down"), "Weitere Kapitel: nach unten scrollen") : null;
+        // Groß ansehen: Vollbild des Spielers (Handy: Querformat, wo der Browser es erlaubt, sonst Hinweis); iPhone ohne Element-Vollbild: der Player des Systems
+        const spieler = h("div", { class: "spieler" });
+        const quer = h("p", { class: "spieler-hinweis", role: "status", hidden: true }, icon("smartphone"), "Handy quer halten, dann wird die Schrift größer.");
+        let querZeit = 0;
+        const querZeigen = () => { quer.hidden = false; clearTimeout(querZeit); querZeit = setTimeout(() => { quer.hidden = true; }, 6000); };
+        const handy = () => window.matchMedia("(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 500px)").matches;
+        const grossAnsehen = () => {
+          const anfordern = spieler.requestFullscreen || spieler.webkitRequestFullscreen;
+          const mobil = handy();
+          if (anfordern && document.fullscreenEnabled !== false) {
+            Promise.resolve(anfordern.call(spieler)).then(() => {
+              if (!mobil) return;
+              const o = screen.orientation;
+              if (o && o.lock) o.lock("landscape").catch(querZeigen); else querZeigen();
+            }).catch(() => { if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); });
+          } else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); if (mobil) querZeigen(); }
+          else if (mobil) querZeigen();
+        };
+        const entsperren = () => {
+          if (!video.isConnected) { document.removeEventListener("fullscreenchange", entsperren); return; }
+          if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) { /* kein Lock aktiv */ } }
+        };
+        document.addEventListener("fullscreenchange", entsperren);
+        spieler.append(video, tipp, ende, quer);
+        const grossAn = document.body.classList.contains("video-gross");
+        const grossKnopf = h("button", { type: "button", class: "btn klein primary gross-schalter", onclick: grossAnsehen }, icon("maximize-2"), h("span", null, "Groß ansehen"));
+        const ansichtKnopf = h("button", { type: "button", class: "btn klein gross-ansicht", "aria-pressed": String(grossAn),
+          title: "Seitenleiste ausblenden, Video in voller Breite (Escape zum Zurückkehren)", onclick: () => grossansichtSetzen(!document.body.classList.contains("video-gross"), video) },
+          icon("monitor-play"), h("span", null, grossAn ? "Großansicht beenden" : "Großansicht"));
+        const knoepfe = h("div", { class: "spieler-knoepfe" }, grossKnopf, ansichtKnopf, utKnopf);
         const kopf = h("div", { class: "video" + (kap.length ? "" : " leer") },
-          h("div", { class: "spieler-spalte" }, h("div", { class: "spieler" }, video, ende), unter, utKnopf),
+          h("div", { class: "spieler-spalte" }, spieler, unter, knoepfe),
           kap.length ? h("div", { class: "kapitel-box" }, kapListe, kapHinweis) : null);
         if (kapListe) {
           // Scroll-Hinweis: nur wenn die Liste laenger ist als der Platz; verschwindet am Listenende
