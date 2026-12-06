@@ -534,17 +534,52 @@ video[data-ut=unter]::cue{color:transparent;background:transparent;text-shadow:n
 .video .spieler-tipp.steht .spieler-play{opacity:1;transform:none}
 .video .spieler-play .ic{width:46%;height:46%;fill:#fff;margin-left:6%}
 .video .spieler-tipp:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-.video .spieler-hinweis{position:absolute;left:12px;right:12px;top:12px;margin:0;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.85);color:#fff;font-size:16px;display:flex;gap:8px;align-items:center;z-index:2}
+.video .spieler-hinweis{margin:0;padding:10px 16px;background:#111;color:#fff;font-size:16px;display:flex;gap:8px;align-items:center}
 .video .spieler-hinweis[hidden]{display:none}
-.video .spieler:fullscreen{padding-top:0;height:100%;width:100%}
-.video .spieler:-webkit-full-screen{padding-top:0;height:100%;width:100%}
-/* Grossansicht: Seitenleiste weg, Video in voller Inhaltsbreite (Beamer 1280x720); die Hoehe begrenzt die Breite, damit Bild und Leiste ins Fenster passen */
+/* Vollbild: der Container (Bild, Untertitelzeile, Schliessen, Hinweis) fuellt den Bildschirm; Bild und Zeile stehen zusammen, mittig. Hoehe: Leiste 56 + Untertitelzeile + Luft. */
+.video .vollbild-zu{display:none}
+.video .spieler-spalte:fullscreen{--vb-w:min(100vw,calc((100vh - 150px) * 16 / 9));display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;background:#000}
+.video .spieler-spalte:-webkit-full-screen{--vb-w:min(100vw,calc((100vh - 150px) * 16 / 9));display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;background:#000}
+.video .spieler-spalte:fullscreen .spieler{width:var(--vb-w);padding-top:0;height:calc(var(--vb-w) * 9 / 16 + 56px)}
+.video .spieler-spalte:-webkit-full-screen .spieler{width:var(--vb-w);padding-top:0;height:calc(var(--vb-w) * 9 / 16 + 56px)}
+.video .spieler-spalte:fullscreen .untertitel{width:var(--vb-w);min-height:3.4em;background:#111;color:#fff;font-size:clamp(17px,2.6vh,24px);text-align:center;box-sizing:border-box}
+.video .spieler-spalte:-webkit-full-screen .untertitel{width:var(--vb-w);min-height:3.4em;background:#111;color:#fff;font-size:clamp(17px,2.6vh,24px);text-align:center;box-sizing:border-box}
+.video .spieler-spalte:fullscreen .spieler-knoepfe{display:none}
+.video .spieler-spalte:-webkit-full-screen .spieler-knoepfe{display:none}
+.video .spieler-spalte:fullscreen .vollbild-zu{display:inline-flex;position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;min-height:44px;padding:0 18px;font-size:17px;background:rgba(0,0,0,.78);color:#fff;border:2px solid rgba(255,255,255,.85)}
+.video .spieler-spalte:-webkit-full-screen .vollbild-zu{display:inline-flex;position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;min-height:44px;padding:0 18px;font-size:17px;background:rgba(0,0,0,.78);color:#fff;border:2px solid rgba(255,255,255,.85)}
+.video .spieler-spalte:fullscreen .spieler-hinweis{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;border-radius:12px;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.4)}
+.video .spieler-spalte:-webkit-full-screen .spieler-hinweis{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;border-radius:12px;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.4)}
+/* Breiter (Beamer 1280x720): Seitenleiste weg, Ueberschrift und KI-Hinweis weg; die Breite folgt der Fensterhoehe minus Leiste (56), Untertitelzeile (ca. 74), Knopfzeile (ca. 64) und Rand, damit die Untertitelzeile sichtbar bleibt */
 body.video-gross .shell{grid-template-columns:minmax(0,1fr)}
 body.video-gross .seite{display:none}
 body.video-gross .seitenbreite,body.video-gross .seitenbreite.breit{max-width:none}
-body.video-gross .video .spieler-spalte{max-width:calc((100vh - 130px - 56px) * 16 / 9)}
+body.video-gross #inhalt section.video-block{min-height:100vh;scroll-margin-top:var(--leiste)}      /* damit die Seite weit genug scrollt, um das Bild ganz nach oben zu legen */
+body.video-gross .video-block>h2,body.video-gross .video-block .video-ki{display:none}
+body.video-gross .video .spieler-spalte{max-width:calc((100vh - var(--leiste) - 56px - 74px - 64px - 16px) * 16 / 9)}
 body.video-gross .video{grid-template-columns:1fr}
 body.video-gross .video .kapitel{position:static;max-height:224px}
+body.video-gross .video .kapitel-box{min-height:0}
+
+/* Fehler beim Laden des Videokatalogs */
+.video.video-fehler .platz p{margin:4px 0 12px;font-size:16px;line-height:1.5;max-width:56ch}
+.video.video-fehler .platz>.ic{flex:none;width:28px;height:28px;color:var(--orange)}
+
+/* Text zum Video: aufklappbar, Zeitmarken springen im Video */
+.transkript{border-top:1px solid var(--linie2)}
+.transkript>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+.transkript>summary::-webkit-details-marker{display:none}
+.transkript>summary svg.ic{width:18px;height:18px;color:var(--akzent)}
+.transkript>summary small{margin-left:auto;font-size:14px;font-weight:500;color:var(--leise)}
+@media(max-width:600px){.transkript>summary small{display:none}}
+.transkript-status{margin:0;padding:0 16px 12px;font-size:15px;color:var(--leise)}
+.transkript-status:empty{display:none}
+.transkript-liste{list-style:none;margin:0;padding:0 8px 8px;max-height:min(46vh,360px);overflow-y:auto}
+.transkript-liste button{display:flex;gap:12px;width:100%;text-align:left;border:0;background:none;padding:8px 12px;min-height:44px;border-radius:12px;cursor:pointer;font-size:16px;line-height:1.45;color:var(--text);transition:background .2s var(--feder)}
+.transkript-liste button:hover{background:var(--fuell)}
+.transkript-liste button[aria-current=true]{background:var(--fuell);font-weight:600}
+.transkript-liste .t{flex:none;font-family:var(--mono);font-size:13px;color:var(--leise);padding-top:3px;min-width:2.8em}
+.transkript[open]>summary{border-bottom:1px solid var(--linie2);margin-bottom:6px}
 
 /* Seitenkopf am Handy: Gruppe und Lesezeit in zwei Zeilen, kein haengender Punkt am Zeilenende */
 @media(max-width:600px){
@@ -917,3 +952,59 @@ details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;ov
 .nav-filter{margin:4px 0 8px}
 .experiment-filter{max-width:340px;margin:0 0 20px}
 @media (prefers-reduced-motion:reduce){.ohne-kamera-schalter .ok-regler,.ohne-kamera-schalter .ok-regler::after{transition:none}}
+
+/* Schaufenster der Startseite ohne Rolle: links das Mini-Labor (Punkte, Abstimmung), rechts die Live-Werte des Rechners. Zwei Spalten in ungleicher Breite, kein Kartenraster. */
+.start-ohne .hero{padding-bottom:0}
+.start .schaufenster{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(var(--sp) * 1.5);align-items:stretch}
+.start .schaufenster>*>h2{display:flex;gap:10px;align-items:center;margin:0 0 6px;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-.02em}
+.schaufenster h2 svg.ic{flex:none;color:var(--akzent);width:22px;height:22px}
+.sf-lead{margin:0 0 12px;font-size:16px;line-height:1.5;color:var(--leise);max-width:56ch}
+.sf-lab{display:flex;flex-direction:column}
+.sf-feld{display:block;width:100%;max-height:300px;aspect-ratio:32/17;background:var(--flaeche2);border-radius:var(--r2);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.sf-feld:focus-visible{outline:3px solid color-mix(in srgb,var(--akzent) 60%,transparent);outline-offset:3px}
+.sf-feld:active{cursor:grabbing}
+.sf-p0{fill:var(--k1)}
+.sf-p1{fill:var(--k2)}
+.sf-p{stroke:var(--flaeche2);stroke-width:1.5;opacity:.55;transition:opacity .15s}
+.sf-p.nah{opacity:1;stroke:var(--text);stroke-width:1.5}
+.sf-linien line{stroke:var(--leise);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.sf-ring{fill:var(--flaeche);stroke-width:3}
+.sf-ring0{stroke:var(--k1)}
+.sf-ring1{stroke:var(--k2)}
+.sf-ring-kern{fill:var(--text)}
+.sf-satz{margin:12px 0 0;min-height:3em;font-size:17px;line-height:1.45;font-weight:600}
+.sf-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:auto;padding-top:12px}
+.sf-knopf{gap:8px}
+.sf-knopf .sf-ic{display:inline-grid}
+.sf-knopf .ic{width:16px;height:16px}
+.sf-rechner{display:flex;flex-direction:column;justify-content:center;padding:var(--sp) 0}
+.sf-rechner .statuschip{margin:16px 0 14px;align-self:flex-start}
+.sf-rechner .textlink{align-self:flex-start}
+.sf-werte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.sf-werte[hidden]{display:none}
+.sf-wert dt{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--leise)}
+.sf-wert dt .ic{width:16px;height:16px;color:var(--akzent);flex:none}
+.sf-wert dd{margin:2px 0 0;font-size:15px;color:var(--leise);white-space:nowrap}
+.sf-wert dd b{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+@media(max-width:860px){
+  .start .schaufenster{grid-template-columns:minmax(0,1fr);gap:var(--sp)}
+  .sf-rechner{padding:0}
+  .sf-feld{max-height:none}
+}
+@media print{.schaufenster{display:none!important}}
+
+/* Rollenwahl als eine Zeile: Frage links, Chips daneben; wird es eng, laufen die Chips waagerecht weiter statt in eine zweite Zeile */
+.start-ohne .rollen-zeile{display:flex;align-items:center;gap:8px 16px;margin:calc(var(--sp) * 1.25) 0 0}
+.start-ohne .rollen-lead{flex:none;margin:0;font-size:17px;font-weight:700;color:var(--text);display:flex;flex-direction:column}
+.start-ohne .rollen-lead small{font-size:13px;font-weight:500;color:var(--leise)}
+.start-ohne .rollen-chips{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.start-ohne .rollen-chip{flex:none;white-space:nowrap}
+@media(max-width:860px){.start-ohne .rollen-zeile{flex-direction:column;align-items:stretch}.start-ohne .rollen-lead{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.sf-p{transition:none}}
+@media(min-width:861px){
+  .start-ohne .rollen-zeile{flex-direction:column;align-items:stretch;gap:8px}
+  .start-ohne .rollen-lead{flex-direction:row;align-items:baseline;gap:12px}
+  .start-ohne .rollen-chips{overflow-x:visible}
+  .start-ohne .rollen-chip{padding:8px 14px;font-size:15px}
+  .start-ohne .rollen-chip .ic{display:none}
+}
