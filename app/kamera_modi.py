@@ -47,3 +47,17 @@ def verkleinern(bild, kante=480):
         s = kante / m
         bild = cv2.resize(bild, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_AREA)
     return bild
+
+
+def beschriften(bild, text, x, y, farbe, groesse=0.55, dicke=2):
+    """Schreibt `text` ueber die Oberkante (x, y) eines Erkennungsrahmens und haelt ihn dabei ganz im Bild:
+    rechts und links wird die Schrift zurueckgeschoben, fehlt oben der Platz, steht sie innen unter der Oberkante."""
+    import cv2
+    h, w = bild.shape[:2]
+    (tw, th), basis = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, groesse, dicke)
+    links = int(min(max(x, 2), max(w - tw - 2, 2)))
+    grund = int(y) - 7                                           # Schriftlinie knapp ueber dem Rahmen
+    if grund - th < 2:                                           # Rahmen am oberen Bildrand: Text innen
+        grund = int(y) + th + 6
+    grund = int(min(max(grund, th + 2), h - basis - 2))
+    cv2.putText(bild, text, (links, grund), cv2.FONT_HERSHEY_SIMPLEX, groesse, farbe, dicke)

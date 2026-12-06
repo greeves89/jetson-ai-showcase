@@ -332,7 +332,7 @@ def _zeichne(bild, gesichter, haende):
         farbe = FARBEN_GESICHT[i % len(FARBEN_GESICHT)]
         x, y, bw, bh = f[:4].astype(int)
         cv2.rectangle(bild, (x, y), (x + bw, y + bh), farbe, 2)
-        cv2.putText(bild, f"Gesicht {i + 1}", (x, max(y - 7, 14)), cv2.FONT_HERSHEY_SIMPLEX, 0.55, farbe, 2)
+        kamera_modi.beschriften(bild, f"Gesicht {i + 1}", x, y, farbe)
         for j in range(4, 14, 2):
             cv2.circle(bild, (int(f[j]), int(f[j + 1])), 2, (255, 190, 0), -1)
     for i, erg in enumerate(haende):
@@ -343,7 +343,7 @@ def _zeichne(bild, gesichter, haende):
         for q in p:
             cv2.circle(bild, (int(q[0]), int(q[1])), 3, (255, 255, 255), -1, cv2.LINE_AA)
         x0, y0 = erg["kasten"][0].astype(int)
-        cv2.putText(bild, f"Hand {i + 1}", (max(x0, 0), max(y0 - 8, 14)), cv2.FONT_HERSHEY_SIMPLEX, 0.55, farbe, 2)
+        kamera_modi.beschriften(bild, f"Hand {i + 1}", x0, y0, farbe)
 
 
 def analysiere(bild, yunet, modelle, v):

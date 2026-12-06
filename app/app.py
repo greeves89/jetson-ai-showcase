@@ -207,7 +207,7 @@ def _erkenne_gesichter(img):
         for f in faces:
             x, y, bw, bh = f[:4].astype(int)
             cv2.rectangle(img, (x, y), (x + bw, y + bh), (0, 185, 118), 3)
-            cv2.putText(img, "Gesicht", (x, max(y - 9, 16)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 185, 118), 2)
+            kamera_modi.beschriften(img, "Gesicht", x, y, (0, 185, 118), 0.6)
             for i in range(4, 14, 2):                       # 5 Landmarks: Augen, Nase, Mundwinkel
                 cv2.circle(img, (int(f[i]), int(f[i + 1])), 2, (255, 190, 0), -1)
         return len(faces)
@@ -215,7 +215,7 @@ def _erkenne_gesichter(img):
     gesichter = _cascade.detectMultiScale(grau, scaleFactor=1.15, minNeighbors=5, minSize=(60, 60))
     for (x, y, w, h) in gesichter:
         cv2.rectangle(img, (x, y), (x + w, y + h), (0, 185, 118), 3)
-        cv2.putText(img, "Gesicht", (x, max(y - 9, 16)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 185, 118), 2)
+        kamera_modi.beschriften(img, "Gesicht", x, y, (0, 185, 118), 0.6)
     return len(gesichter)
 
 
@@ -278,8 +278,7 @@ def _erkenne_objekte(img, schwelle=0.5):
         x, y, w, h = boxes[i]
         name = COCO_DE[clss[i]] if clss[i] < len(COCO_DE) else "?"
         cv2.rectangle(img, (x, y), (x + w, y + h), (0, 165, 255), 2)
-        cv2.putText(img, "%s %.0f%%" % (name, confs[i] * 100), (x, max(y - 7, 14)),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 165, 255), 2)
+        kamera_modi.beschriften(img, "%s %.0f%%" % (name, confs[i] * 100), x, y, (0, 165, 255))
         anzahl += 1
     return anzahl
 

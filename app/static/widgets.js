@@ -110,6 +110,7 @@
     const ADJ = ["blauen", "orangefarbenen", "grünen"];
     const ZELLE = 12, MAXP = 300;
     let pts = [], PX = [], PY = [], PC = [];
+    let ausBeispiel = 0;      // Zahl der Punkte, die aus "Beispieldaten" stammen (nicht selbst gesetzt); der Erklaersatz nennt sie nicht als "von dir gesetzt"
     let klasse = 0, k = 5, flaecheAn = false;
     let hover = null, kbAktiv = false, kbPos = null;
     let W = 640, H = 360, dpr = 1;
@@ -254,7 +255,12 @@
       let s;
       const a = hover ? abstimmen(hover.x, hover.y, k) : null;
       if (!pts.length) s = "Das Feld ist leer. Wähle eine Farbe und klicke ins Feld, oder lade die Beispieldaten. Jeder Punkt ist ein Beispiel, dessen Farbe bekannt ist.";
-      else if (!a) s = "Du hast " + pts.length + (pts.length === 1 ? " Punkt" : " Punkte") + " gesetzt. Fahre mit dem Zeiger über das Feld: Der Rechner sucht dann die " + k + " nächsten Punkte und lässt sie abstimmen.";
+      else if (!a) {
+        const eigene = pts.length - ausBeispiel;
+        s = (ausBeispiel ? (eigene > 0 ? "Im Feld liegen " + pts.length + " Punkte: " + ausBeispiel + " aus den Beispieldaten und " + eigene + (eigene === 1 ? " eigener" : " eigene") + "." : "Im Feld liegen " + pts.length + " Punkte aus den Beispieldaten.")
+          : "Du hast " + pts.length + (pts.length === 1 ? " Punkt" : " Punkte") + " gesetzt.")
+          + (KL.zeigerFein() ? " Fahre mit dem Zeiger über das Feld" : " Tippe auf das Feld") + ": Der Rechner sucht dann die " + k + " nächsten Punkte und lässt sie abstimmen.";
+      }
       else if (a.m === 1) s = "Der Punkt unter deinem Zeiger hat als nächsten Nachbarn einen Punkt in " + NAMEN[a.sieger] + ". Dieser eine Nachbar entscheidet allein: " + NAMEN[a.sieger] + ".";
       else {
         s = "Der Punkt unter deinem Zeiger hat unter seinen " + a.m + " nächsten Nachbarn " + liste(a.zaehl) + ". ";
@@ -280,7 +286,7 @@
       pts.push({ x: p.x / W, y: p.y / H, c: klasse });
       neuIndizieren(); aktualisieren();
     }
-    function leeren() { pts = []; voll = false; neuIndizieren(); aktualisieren(); }
+    function leeren() { pts = []; ausBeispiel = 0; voll = false; neuIndizieren(); aktualisieren(); }
     function beispieldaten() {
       const zentren = [[0.27, 0.36], [0.68, 0.34], [0.47, 0.74]];
       pts = []; voll = false;
@@ -292,6 +298,7 @@
       /* zwei bewusste Ausreißer: eine Farbe mitten in einer anderen Wolke */
       pts.push({ x: zentren[0][0] + 0.03, y: zentren[0][1] + 0.02, c: 1 });
       pts.push({ x: zentren[1][0] - 0.03, y: zentren[1][1] - 0.03, c: 2 });
+      ausBeispiel = pts.length;
       neuIndizieren(); aktualisieren();
     }
     canvas.addEventListener("pointermove", (e) => { kbAktiv = false; hover = pos(e); aktualisieren(); });
@@ -314,7 +321,7 @@
       } else if (e.key === "1" || e.key === "2" || e.key === "3") {
         setzeKlasse(Number(e.key) - 1);
       } else if (e.key === "Backspace" || e.key === "Delete") {
-        e.preventDefault(); pts.pop(); voll = false; neuIndizieren(); aktualisieren();
+        e.preventDefault(); pts.pop(); ausBeispiel = Math.min(ausBeispiel, pts.length); voll = false; neuIndizieren(); aktualisieren();
       }
     });
 
