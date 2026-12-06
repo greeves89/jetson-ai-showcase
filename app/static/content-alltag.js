@@ -123,7 +123,7 @@ S["alltag-betrug"] = {
 };
 
 S["prompts-alltag"] = {
-  nav: "Gute Fragen im Alltag", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "Gute Fragen an die KI: die Alltagskarte", symbol: "list-checks", rollen: ["erwachsene", "schule"],
+  nav: "Gute Fragen im Alltag", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "Gute Fragen an die KI: die Alltagskarte", symbol: "list-checks", rollen: ["erwachsene", "schule"], anrede: "sie",
   kurz: "Wer, Was, Wie: drei Bausteine, drei Beispiele zum Kopieren und ein Satz zum Prüfen.",
   zusammenfassung: "Eine gute Frage sagt, in welcher Rolle die KI antwortet (Wer), was sie tun soll (Was) und wie die Antwort aussehen soll (Wie). Drei Alltagsbeispiele: Einkauf, Brief an die Vermieterin, Urlaubsplan. Zum Schluss ein Satz, der ans Prüfen erinnert.",
   abschnitte: [
@@ -137,22 +137,22 @@ S["prompts-alltag"] = {
       "**Wer:** In welcher Rolle soll die KI antworten, zum Beispiel als Reiseberater? **Was:** Die Aufgabe in einem Satz, mit allem, was sie wissen muss. **Wie:** Liste, drei Sätze, einfache Sprache?",
      ]},
     {h: "Drei Beispiele zum Kopieren", offen: true,
-     kurz: "Einkauf, Brief an die Vermieterin, Urlaubsplan. Ersetze die Angaben durch deine.",
+     kurz: "Einkauf, Brief an die Vermieterin, Urlaubsplan. Ersetzen Sie die Angaben durch Ihre.",
      liste: [
       "**Einkauf:** „Du bist Ernährungsberaterin. Plane fünf günstige Abendessen für zwei Erwachsene und zwei Kinder. Schreibe die Einkaufsliste dazu, sortiert nach Supermarktabteilung.“",
       "**Brief:** „Du hilfst mir beim Schreiben. Schreibe einen höflichen, sachlichen Brief an meine Vermieterin: Die Heizung im Wohnzimmer ist seit zwei Wochen kalt, ich bitte um einen Reparaturtermin. Maximal 120 Wörter, Sie-Form.“",
       "**Urlaub:** „Du bist Reiseberater. Plane drei Tage Hamburg für zwei Erwachsene und ein Kind (7 Jahre), wenig Fußwege. Gib mir je Tag Vormittag und Nachmittag als Liste.“",
      ]},
     {h: "Dann prüfen", offen: true,
-     kurz: "Lass die KI am Ende ihre Unsicherheiten nennen, und prüfe trotzdem selbst.",
+     kurz: "Lassen Sie die KI am Ende ihre Unsicherheiten nennen, und prüfen Sie trotzdem selbst.",
      p: [
-      "Hänge an jede Frage: „Sag mir am Ende, was du nicht sicher weißt und was ich selbst nachprüfen sollte.“ Das Modell kann sich auch dann irren. Der Satz erinnert dich ans Prüfen, er ersetzt es nicht. Wie du prüfst, steht auf {{alltag-chat|Chat nutzen und prüfen}}.",
+      "Hängen Sie an jede Frage: „Sag mir am Ende, was du nicht sicher weißt und was ich selbst nachprüfen sollte.“ Das Modell kann sich auch dann irren. Der Satz erinnert Sie ans Prüfen, er ersetzt es nicht. Wie Sie prüfen, steht auf {{alltag-chat|Chat nutzen und prüfen}}.",
      ]},
   ],
   mitnehmen: [
     "Wer, Was, Wie: Rolle, Aufgabe, Form.",
-    "Erfundene Beispiele reichen zum Üben. Gib keine privaten Daten ein.",
-    "Antworten prüfst du immer selbst.",
+    "Erfundene Beispiele reichen zum Üben. Geben Sie keine privaten Daten ein.",
+    "Antworten prüfen Sie immer selbst.",
   ],
   weiter: ["alltag-sicher", "prompting", "prompts-schule", "alltag-chat"],
 };

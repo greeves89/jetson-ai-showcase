@@ -72,11 +72,11 @@ S["betrieb-entscheidung"] = {
 /* Seite "Kameraprüfung: Grenzen, Haftung, Taktzeit, Datenschutz" (Gruppe KI im Betrieb). Zahlen in der Taktzeit-Rechnung sind erfunden und gekennzeichnet.
    Rechtliche Hinweise nur als Fragen zum Klären, keine Rechtsberatung. Quellen am 22.11.2026 abgerufen. */
 S["kamera-grenzen"] = {
-  nav: "Kameraprüfung: Grenzen", typ: "lektion", gruppe: "KI im Betrieb", titel: "Kameraprüfung: Grenzen, Haftung, Taktzeit, Datenschutz", symbol: "scan-search", rollen: ["betrieb"],
+  nav: "Kameraprüfung: Grenzen", typ: "lektion", gruppe: "KI im Betrieb", titel: "Kameraprüfung: Grenzen, Haftung, Taktzeit, Datenschutz", symbol: "scan-search", rollen: ["betrieb"], anrede: "sie",
   lernziele: [
-    "Du kannst vier Grenzen einer Kameraprüfung nennen: Licht, Glanz, Varianten, Fehlerquote.",
-    "Du kannst sagen, wen du zur Haftung fragst, statt sie selbst zu beurteilen.",
-    "Du kannst eine Taktzeit prüfen und sagen, was bei Bildern von Beschäftigten zu klären ist.",
+    "Sie können vier Grenzen einer Kameraprüfung nennen: Licht, Glanz, Varianten, Fehlerquote.",
+    "Sie können sagen, wen Sie zur Haftung fragen, statt sie selbst zu beurteilen.",
+    "Sie können eine Taktzeit prüfen und sagen, was bei Bildern von Beschäftigten zu klären ist.",
   ],
   kurz: "Was eine Kamera in der Qualitätsprüfung nicht kann, wer bei durchgelassenen Fehlteilen gefragt werden muss, ob sie in den Takt passt und was bei Bildern von Mitarbeitenden gilt. Keine Rechtsberatung.",
   zusammenfassung: "Überblick für Betriebe, die eine Kameraprüfung erwägen: Grenzen (Licht, Glanz, Varianten, Fehlerquote), Haftung als Frage an Versicherung, Hersteller und Kunden, eine Beispielrechnung zur Taktzeit mit erfundenen Zahlen, Datenschutz und Mitbestimmung bei Bildern von Beschäftigten als Punkte zum Klären. Die Beispielbilder im Labor sind gezeichnet.",
@@ -89,7 +89,7 @@ S["kamera-grenzen"] = {
       {icon: "shapes", text: "Varianten", sub: "neue Teile, neue Fehler"},
       {icon: "percent", text: "Fehlerquote", sub: "Testmenge nennen"}]},
      p: [
-      "Die Beispiele im Labor sind gezeichnet, keine echten Teile (für das Beispiel brauchst du keine Kamera). Echte Teile glänzen, spiegeln und haben Fehler an beliebiger Stelle. Auf {{uc-fertigung-sichtpruefung|Sichtprüfung}} stehen die Stolpersteine im Einzelnen.",
+      "Die Beispiele im Labor sind gezeichnet, keine echten Teile (für das Beispiel brauchen Sie keine Kamera). Echte Teile glänzen, spiegeln und haben Fehler an beliebiger Stelle. Auf {{uc-fertigung-sichtpruefung|Sichtprüfung}} stehen die Stolpersteine im Einzelnen.",
       "**Licht:** Ändert sich das Licht (Sonne durchs Fenster, andere Lampe), ändert sich das Bild. **Glanz:** Spiegelungen verdecken Kratzer oder täuschen welche vor. **Varianten:** Eine neue Charge, ein neues Werkzeug oder eine neue Fehlerart kennt das System nicht und ordnet sie nach Ähnlichkeit ein, oft falsch. **Fehlerquote:** Eine Quote ohne Zahl der Testbilder sagt wenig. Im Labor-Beispiel wurden 11 von 12 Testbildern richtig zugeordnet: Ein einziger Fehler fällt bei so wenigen Bildern stark ins Gewicht.",
       "Teuer ist die Richtung: Ein Ausschussteil, das als Gutteil durchgeht, wiegt schwerer als ein Gutteil im Ausschussfach. Darum zieht ein Mensch weiter Stichproben, vor allem aus dem Gut-Fach.",
      ],
@@ -102,15 +102,15 @@ S["kamera-grenzen"] = {
        ["Varianten", "Neue Teile und Fehlerarten werden falsch eingeordnet", "Neue Fehler sammeln, nachlernen, Stichproben"],
        ["Fehlerquote", "Zahl ohne Testmenge täuscht", "Testmenge und Fehlerart nennen, mit eigenen Teilen messen"],
       ]},
-     merke: "Ob die Kamera für deine Teile reicht, zeigt nur ein Pilot mit deinen Teilen am echten Platz."},
+     merke: "Ob die Kamera für Ihre Teile reicht, zeigt nur ein Pilot mit Ihren Teilen am echten Platz."},
     {h: "Wer haftet, wenn ein Fehlteil durchrutscht?",
-     kurz: "Das ist eine Frage des Einzelfalls und keine für diese Seite. Frage Versicherung, Hersteller und Kunden, bevor die Kamera die Prüfung ersetzt.",
+     kurz: "Das ist eine Frage des Einzelfalls und keine für diese Seite. Fragen Sie Versicherung, Hersteller und Kunden, bevor die Kamera die Prüfung ersetzt.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "shield-check", text: "Versicherung", sub: "ist das gedeckt"},
       {icon: "building-2", text: "Hersteller", sub: "was wird zugesagt"},
       {icon: "handshake", text: "Kunde", sub: "was ist vorgeschrieben"}]},
      p: [
-      "Wer haftet, hängt vom Vertrag und vom Einzelfall ab. Diese Seite beurteilt das nicht. Sie nennt Fragen, die du vor dem Einsatz schriftlich klärst:",
+      "Wer haftet, hängt vom Vertrag und vom Einzelfall ab. Diese Seite beurteilt das nicht. Sie nennt Fragen, die Sie vor dem Einsatz schriftlich klären:",
      ],
      liste: [
       "**Versicherung:** Sind Schäden durch Fehlteile aus einer automatischen Prüfung durch die Betriebs- und Produkthaftpflicht gedeckt? Gelten Bedingungen an die Prüfung?",
@@ -119,20 +119,20 @@ S["kamera-grenzen"] = {
       "**Intern:** Wer gibt Teile frei, wer zieht Stichproben, und wer entscheidet bei Zweifeln? Die Verantwortung bleibt bei Menschen.",
      ]},
     {h: "Taktzeit: passt die Prüfung in den Takt?",
-     kurz: "Aufnahme, Auswertung und Aussortieren müssen kürzer sein als der Takt. Beispielrechnung mit erfundenen Zahlen, miss im Pilot mit deiner Anlage.",
+     kurz: "Aufnahme, Auswertung und Aussortieren müssen kürzer sein als der Takt. Beispielrechnung mit erfundenen Zahlen, messen Sie im Pilot an Ihrer Anlage.",
      visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "camera", text: "Aufnahme", sub: "Teil steht, Licht an"},
       {icon: "cpu", text: "Auswertung", sub: "Urteil Gut oder Ausschuss"},
       {icon: "arrow-right-left", text: "Aussortieren", sub: "Weiche schaltet"}]},
      p: [
       "Beispielrechnung, alle Werte erfunden: Die Linie fertigt 10 Teile pro Minute, also ein Teil alle 6 Sekunden. Die Aufnahme braucht 0,5 Sekunden, die Auswertung 0,5 Sekunden, die Weiche 1 Sekunde. Zusammen sind das 2 Sekunden und damit weniger als der Takt von 6 Sekunden. Es bleiben 4 Sekunden Reserve.",
-      "Bei 30 Teilen pro Minute (Takt 2 Sekunden) bliebe keine Reserve. Dann hilft eine schnellere Auswertung, eine zweite Kamera oder eine Prüfung in Stichproben statt jedes Teils. Die Zeiten für deine Anlage misst du im Pilot. Zahlen aus diesem Beispiel sind keine Messwerte.",
+      "Bei 30 Teilen pro Minute (Takt 2 Sekunden) bliebe keine Reserve. Dann hilft eine schnellere Auswertung, eine zweite Kamera oder eine Prüfung in Stichproben statt jedes Teils. Die Zeiten für Ihre Anlage messen Sie im Pilot. Zahlen aus diesem Beispiel sind keine Messwerte.",
      ]},
     {h: "Datenschutz bei Bildern von Beschäftigten",
      kurz: "Sind Hände, Gesichter oder Namensschilder zu sehen, sind es personenbezogene Daten. Datenschutz und Betriebsrat früh einbinden.",
      p: [
       "Am besten zeigen die Bilder nur Teile. Sind Beschäftigte erkennbar, sind das personenbezogene Daten im Sinne von Art. 4 Nr. 1 DSGVO. Für Beschäftigtendaten gilt § 26 BDSG, dessen Reichweite seit dem EuGH-Urteil vom 30.03.2023 (C-34/21) umstritten ist. Zusätzlich kann Art. 6 DSGVO die Grundlage sein (Stand 27.11.2026). Der Betriebsrat hat nach § 87 Abs. 1 Nr. 6 BetrVG mitzubestimmen bei der Einführung und Anwendung technischer Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen.",
-      "Ob das auf dein Vorhaben zutrifft, klärst du früh mit der oder dem Datenschutzbeauftragten und dem Betriebsrat, auch die Rechtsgrundlage für Beschäftigtendaten. Eine Kamera, die nur Teile prüft, ist etwas anderes als eine, die ein Prüfergebnis einer Person zuordnet. Müssen Beschäftigte im Bild bleiben, zeigt {{bild-schuetzen|Bild schützen}}, wie Gesichter unkenntlich werden. Haltung und Gang am Arbeitsplatz zu messen ist ein eigener, heikler Fall, siehe {{koerperhaltung|Körperhaltung}}. Das ist keine Rechtsberatung.",
+      "Ob das auf Ihr Vorhaben zutrifft, klären Sie früh mit der oder dem Datenschutzbeauftragten und dem Betriebsrat, auch die Rechtsgrundlage für Beschäftigtendaten. Eine Kamera, die nur Teile prüft, ist etwas anderes als eine, die ein Prüfergebnis einer Person zuordnet. Müssen Beschäftigte im Bild bleiben, zeigt {{bild-schuetzen|Bild schützen}}, wie Gesichter unkenntlich werden. Haltung und Gang am Arbeitsplatz zu messen ist ein eigener, heikler Fall, siehe {{koerperhaltung|Körperhaltung}}. Das ist keine Rechtsberatung.",
       "Quellen, abgerufen am 22.11.2026: [Art. 4 DSGVO](https://dsgvo-gesetz.de/art-4-dsgvo/), [§ 26 BDSG](https://www.gesetze-im-internet.de/bdsg_2018/__26.html), [§ 87 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html).",
      ]},
     {h: "Kosten rechnen", id: "kosten-rechnen",
@@ -143,18 +143,18 @@ S["kamera-grenzen"] = {
   ],
   mitnehmen: [
     "Licht, Glanz, Varianten und Fehlerquote sind die Grenzen. Ein Pilot mit eigenen Teilen zeigt, ob es reicht.",
-    "Zur Haftung fragst du Versicherung, Hersteller und Kunden schriftlich. Diese Seite beurteilt sie nicht.",
-    "Aufnahme, Auswertung und Aussortieren müssen in den Takt passen. Bilder von Beschäftigten klärst du mit Datenschutz und Betriebsrat.",
+    "Zur Haftung fragen Sie Versicherung, Hersteller und Kunden schriftlich. Diese Seite beurteilt sie nicht.",
+    "Aufnahme, Auswertung und Aussortieren müssen in den Takt passen. Bilder von Beschäftigten klären Sie mit Datenschutz und Betriebsrat.",
   ],
   grenzen: ["Keine Rechtsberatung. Die Beispielbilder im Labor sind gezeichnet. Alle Zahlen der Taktzeit-Rechnung sind erfunden."],
   quiz: [
-    {frage: "Ein Anbieter nennt 99 Prozent Erkennung. Was fragst du zuerst?",
+    {frage: "Ein Anbieter nennt 99 Prozent Erkennung. Was fragen Sie zuerst?",
      optionen: ["Wie viele Testbilder, welche Fehlerarten und unter welchem Licht gemessen wurde", "Ob die Zahl auch auf der Verpackung steht", "Ob der Rechner eine Kamera mitbringt", "Nichts, 99 Prozent genügen"],
      richtig: 0, erklaerung: "Eine Quote ohne Testmenge, Fehlerarten und Bedingungen sagt wenig. Bei wenigen Testbildern fällt ein einziger Fehler stark ins Gewicht."},
     {frage: "Die Linie läuft mit einem Teil alle 2 Sekunden. Aufnahme, Auswertung und Weiche brauchen zusammen 2 Sekunden. Was folgt?",
-     optionen: ["Es passt mit viel Reserve", "Es gibt keine Reserve, du brauchst Tempo oder Stichproben", "Die Kamera ist zu schlecht", "Die Taktzeit ist unwichtig"],
+     optionen: ["Es passt mit viel Reserve", "Es gibt keine Reserve, Sie brauchen Tempo oder Stichproben", "Die Kamera ist zu schlecht", "Die Taktzeit ist unwichtig"],
      richtig: 1, erklaerung: "Die Prüfung darf nicht länger dauern als der Takt, und Reserve ist nötig. Hier hilft schnellere Auswertung, eine zweite Kamera oder Stichprobe."},
-    {frage: "Auf den Bildern sind Hände der Prüfenden zu sehen. Was tust du?",
+    {frage: "Auf den Bildern sind Hände der Prüfenden zu sehen. Was tun Sie?",
      optionen: ["Nichts, Hände sind keine Daten", "Mit Datenschutz und Betriebsrat klären, ob das zulässig ist, oder den Bildausschnitt auf die Teile begrenzen", "Die Bilder nur nachts aufnehmen", "Die Bilder in die Cloud laden"],
      richtig: 1, erklaerung: "Erkennbare Beschäftigte machen Bilder zu personenbezogenen Daten. Am besten zeigen die Bilder nur Teile, sonst wird früh geklärt."},
   ],

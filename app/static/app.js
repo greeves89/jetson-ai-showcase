@@ -1304,7 +1304,12 @@
       if (!a || !feld || !feld.value || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       setTimeout(() => { feld.value = ""; suchAktiv = -1; suchMarkieren(null); navSuche(""); if (aktuelleId) navMarkieren(aktuelleId); }, 0);
     });
-    document.addEventListener("kl-ohne-kamera", () => { const f = $("#nav-suche"); navSuche(f ? f.value : ""); if (aktuelleId) navMarkieren(aktuelleId); });
+    document.addEventListener("kl-ohne-kamera", () => {
+      const f = $("#nav-suche"), offen = !!(alle && alle.offen), fokus = document.activeElement;
+      navSuche(f ? f.value : ""); if (aktuelleId) navMarkieren(aktuelleId);
+      if (offen) alleOeffnen(true);                                  // auf der Startseite klappt navMarkieren "Alle Bereiche" zu: der Schalter darf das Panel nicht schliessen
+      if (fokus && fokus.isConnected && fokus !== document.activeElement && fokus.closest("#seite")) fokus.focus();       // Fokus bleibt auf dem Schalter
+    });
     nav.append(fortschrittLeiste("nav-fortschritt"), h("div", { id: "such-ergebnis", class: "such-ergebnis", "aria-live": "polite", hidden: true }));
     navGruppen = [];
     const gespeichert = navOffenLesen();
@@ -1591,7 +1596,7 @@
   }
   function lesemodusSchalter() {
     const knopf = (m, text, tipp) => h("button", { type: "button", dataset: { modus: m }, title: tipp, "aria-pressed": lesemodus === m ? "true" : "false", onclick: () => lesemodusSetzen(m) }, text);
-    const gruppe = h("div", { class: "lesemodus", role: "group", "aria-label": "Wie möchtest du lesen?" },
+    const gruppe = h("div", { class: "lesemodus", role: "group", "aria-label": anredeSeite("Wie möchtest du lesen?", "Wie möchten Sie lesen?") },
       knopf("kompakt", "Kurz lesen", "Kurz lesen: nur die Kernsätze, Einzelnes lässt sich aufklappen"),
       knopf("ausfuehrlich", "Genau lesen", "Genau lesen: alle Erklärungen sind gleich aufgeklappt"));
     gruppe.style.setProperty("--i", String(MODI.indexOf(lesemodus)));
@@ -2154,7 +2159,7 @@
     const einstiege = w ? null : h("section", { class: "block einstiege", id: "einstiege" },
       h("div", { class: "karten karten-3" },
         karte({ symbol: "smile", kicker: "Einstieg", titel: "Neu hier?", text: "Drei Schritte, ohne Vorwissen.", meta: zeitFeld(anfangenFuer(seite).map((x) => x.id)), href: adresse(((anfangenFuer(seite) || [])[0] || { id: "start" }).id), knopf: "Hier anfangen" }),
-        karte({ symbol: "briefcase", kicker: "Für Entscheider", titel: rechenFeld(() => minutenTitel(schrittIds)), text: "Was KI einem Betrieb bringt, in fünf Seiten.", meta: zeitFeld(schrittIds), href: "#entscheider", knopf: "Überblick", onclick: zuWeitere("entscheider") }),
+        karte({ symbol: "briefcase", kicker: "Für Entscheider", titel: rechenFeld(() => minutenTitel(schrittIds)), text: "Was KI einem Betrieb bringt, in vier Seiten.", meta: zeitFeld(schrittIds), href: "#entscheider", knopf: "Überblick", onclick: zuWeitere("entscheider") }),
         karte({ symbol: "phone-call", kicker: "Schutz", titel: "Schutz vor Betrug am Telefon", text: "Falscher Anruf: auflegen, selbst zurückrufen, im Zweifel 110.", meta: zeitFeld("falscher-anruf"), href: adresse("falscher-anruf"), knopf: "Ansehen" })));
     // Ohne gewaehlte Rolle stehen die sechs Rollen direkt unter der Ueberschrift (auch wenn das Willkommens-Fenster fehlt oder zu ist)
     const rollenZeile = w ? null : h("section", { class: "block rollen-zeile", id: "rollen-zeile", "aria-label": "Rolle wählen" },
@@ -2636,6 +2641,8 @@
   Object.defineProperty(window.KL, "lesemodus", { enumerable: true, get: () => lesemodus, set: lesemodusSetzen });
   Object.defineProperty(window.KL, "weg", { enumerable: true, get: () => aktiverWeg() });
   window.KL.gelesen = (id) => gelesen.has(id);
+  /** Anrede der aktuellen Seite fuer Bausteine: KL.anredeSeite(duText, sieText) liefert den Sie-Text auf Seiten mit anrede: "sie", sonst den Du-Text. */
+  window.KL.anredeSeite = anredeSeite;
   /** Kapitel aller Pfade mit ihren Merksaetzen (Pruefung in tests/pfad-kapitel.mjs): [{ id, kap: [{ name, ids, merksaetze }] }]. */
   window.KL.kapitel = () => pfadeListe().map((p) => ({ id: p.id, kap: p.kap.map((k) => ({ name: k.name, ids: k.ids, merksaetze: merkSaetze(k.ids) })) }));
   /** Gemeinsamer Rechnerstatus (Startseite, Seitenleiste, Chat): KL.rechner.lage(statsObjekt) -> {zustand: "frei"|"rechnet"|"voll", aktiv, wartend, parallel, gpu}, KL.rechner.satz(d) -> Klartext. */
