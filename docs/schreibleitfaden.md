@@ -25,6 +25,11 @@ Sie wollen verstehen, nicht auswendig lernen. Nach der Seite sollen sie jemand a
 
 ## Sprache
 - Du-Form. Kurze Sätze (im Mittel höchstens 18 Wörter). Aktiv. Konkret.
+- Ausnahme Sie-Form: Seiten für Betrieb (business, betrieb-*, uc-*, kosten-energie, recht, ki-einfuehrung) und für
+  Erwachsene und Ältere (alltag-*, falscher-anruf, sicherheit-einfach, datenschutz-im-alltag, chat-irrt) stehen
+  durchgehend in der Sie-Form, nie gemischt. Seitenfeld `anrede: "sie"` stellt auch die festen Beschriftungen
+  (Quiz, „Das nehmen Sie mit“, Checkliste) um. Oberflächen der Labore, die alle nutzen, werden neutral formuliert
+  (Infinitiv oder Imperativ ohne Pronomen). Eingaben an die KI (Prompts) und wörtliche Zitate bleiben unverändert.
 - Fachbegriff erst erklären, dann benutzen. Bei der ersten Nennung `[[schluessel|Text]]` (Glossar). Neue Begriffe
   im Glossar der Seitendatei ergänzen (`glossar`).
 - **Keine Gedankenstriche** (– —). Bindestriche in Wörtern sind in Ordnung. **Keine Emojis.** Echte Umlaute.
@@ -54,6 +59,9 @@ Falschantworten, eine kurze Erklärung, warum. Die Position der richtigen Antwor
 - IDs in `kebab-case`, global eindeutig, wie in `docs/lehrplan.md`. Links im Text: `{{id|Text}}`.
 - `widget: "<name>"` nur, wenn der Baustein in `docs/bausteine-<strang>.md` spezifiziert ist (Zweck, Bedienung, Daten,
   Lerneffekt). Bausteine werden danach separat gebaut. Bis dahin zeigt die Seite „Baustein folgt“.
+- `direkt: "Direkt ausprobieren"` zeigt über der Seitenüberschrift einen Sprunglink zum Labor (nur Seiten mit `demo`).
+- Beispiel-Prompts: `code: [{prompt: true, titel, text}]` zeigt „Kopieren“ und „Im Chat ausprobieren“. Der Text kommt aus
+  der Seitendefinition (sessionStorage `kl-chat-vorlage`, der Chat übernimmt höchstens 1000 Zeichen nur ins Feld, sendet nichts).
 - `videos: ["video-id", ...]`: ein bis drei Folgen je Seite. Video-IDs global eindeutig, `kebab-case`. Je Video im
   Strangdokument eine Skizze (Titel, Kernaussage, 4 bis 6 Szenen mit Bildidee). Die Videos selbst entstehen später.
 

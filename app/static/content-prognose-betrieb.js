@@ -729,10 +729,11 @@ mlops: {
 },
 
 "kosten-energie": {
+  anrede: "sie",
   nav: "Kosten und Energie", typ: "lektion", gruppe: "KI im Betrieb", titel: "Kosten und Energie", symbol: "hardware",
   widget: "kosten-rechner", videos: ["kosten-und-energie"],
-  lernziele: ["Du kannst lokal, Cloud und Edge nach Kosten und Datenschutz vergleichen.", "Du kannst Stromkosten aus Watt, Stunden und Preis ausrechnen.", "Du kannst Kosten nennen, die man gern vergisst."],
-  kurz: "Lokal, in der Cloud oder am Gerät: Was kostet KI wirklich, und wie rechnest du den Stromverbrauch selbst aus?",
+  lernziele: ["Sie können lokal, Cloud und Edge nach Kosten und Datenschutz vergleichen.", "Sie können Stromkosten aus Watt, Stunden und Preis ausrechnen.", "Sie können Kosten nennen, die man gern vergisst."],
+  kurz: "Lokal, in der Cloud oder am Gerät: Was kostet KI wirklich, und wie rechnen Sie den Stromverbrauch selbst aus?",
   abschnitte: [
     {h: "Kaufen, mieten, Taxi fahren",
      kurz: "Lokal heißt eigener Server, Cloud heißt mieten nach Nutzung, Edge heißt kleines Gerät dort, wo die Daten entstehen.",
@@ -742,7 +743,7 @@ mlops: {
         {icon: "cpu", text: "Edge", sub: "kleines Gerät vor Ort"},
       ]},
      p: [
-      "Wer ein Auto braucht, kann es kaufen, leasen oder bei Bedarf ein Taxi rufen. Das Taxi kostet nichts, solange du es nicht nutzt, aber jede Fahrt kostet. Das gekaufte Auto kostet am Anfang viel, dafür ist es danach immer da. Mit KI ist die Wahl ähnlich.",
+      "Wer ein Auto braucht, kann es kaufen, leasen oder bei Bedarf ein Taxi rufen. Das Taxi kostet nichts, solange Sie es nicht nutzen, aber jede Fahrt kostet. Das gekaufte Auto kostet am Anfang viel, dafür ist es danach immer da. Mit KI ist die Wahl ähnlich.",
       "**Lokal** heißt: eigener Rechner oder Server im Haus. **Cloud** heißt: Rechenleistung eines Anbieters, nach Nutzung bezahlt. **Edge** ([[edge|Edge-Computing]]) heißt: ein kleines Gerät direkt dort, wo die Daten entstehen, etwa an der Maschine oder an der Kamera. Der Jetson in diesem Labor ist so ein Gerät.",
     ]},
     {h: "Die drei Wege im Vergleich",
@@ -791,24 +792,24 @@ mlops: {
         rechts: {titel: "Betrieb", icon: "activity", farbe: "akzent", punkte: ["Jede Anfrage billig", "Wiederholt sich oft", "Summiert sich"]}},
      p: [
       "Beim Training laufen viele leistungsstarke Rechner über Stunden bis Wochen. Das ist einmalig, aber für große Modelle sehr aufwendig, und die meisten Firmen übernehmen fertige Modelle statt sie selbst zu trainieren. Beim Betrieb ist jede einzelne Anfrage billig, aber sie wiederholt sich oft. Bei vielen Anfragen am Tag summiert sich der Betrieb, und wer ein Modell selbst betreibt, zahlt diese Energie laufend.",
-      "Ein kleines Gerät wie der Jetson nimmt nur wenige Watt auf. Wie viele genau, hängt von der Last ab. Die Seite {{hardware|Hardware}} zeigt dir die Leistung des Jetson live, während er rechnet. Alle Zahlen in diesem Strang sind Annahmen zum Rechnen, keine Messwerte.",
-      "Du kannst den Verbrauch senken: ein kleineres oder verkleinertes Modell wählen, Anfragen bündeln, das Gerät nur laufen lassen, wenn es gebraucht wird, und Dauerläufer ohne Nutzen abschalten.",
+      "Ein kleines Gerät wie der Jetson nimmt nur wenige Watt auf. Wie viele genau, hängt von der Last ab. Die Seite {{hardware|Hardware}} zeigt Ihnen die Leistung des Jetson live, während er rechnet. Alle Zahlen in diesem Strang sind Annahmen zum Rechnen, keine Messwerte.",
+      "Sie können den Verbrauch senken: ein kleineres oder verkleinertes Modell wählen, Anfragen bündeln, das Gerät nur laufen lassen, wenn es gebraucht wird, und Dauerläufer ohne Nutzen abschalten.",
     ], alltag: [
-      "Watt ist eine Leistung, also wie viel Energie pro Zeit. Multiplizierst du mit der Zeit, erhältst du die verbrauchte Energie: Eine Lampe mit 10 Watt, die 100 Stunden brennt, braucht 1000 Wattstunden, das ist 1 Kilowattstunde. Diese Einheit steht auf deiner Stromrechnung. Ein Wasserkocher nimmt grob 2000 Watt auf, läuft aber nur wenige Minuten.",
+      "Watt ist eine Leistung, also wie viel Energie pro Zeit. Multiplizieren Sie mit der Zeit, erhalten Sie die verbrauchte Energie: Eine Lampe mit 10 Watt, die 100 Stunden brennt, braucht 1000 Wattstunden, das ist 1 Kilowattstunde. Diese Einheit steht auf Ihrer Stromrechnung. Ein Wasserkocher nimmt grob 2000 Watt auf, läuft aber nur wenige Minuten.",
     ]},
     {h: "Ein Rechenbeispiel mit offenen Annahmen",
-     kurz: "Drei Zahlen genügen. Ersetze sie durch deine eigenen.",
+     kurz: "Drei Zahlen genügen. Ersetzen Sie sie durch Ihre eigenen.",
      visual: {typ: "zahlen", kacheln: [
         {wert: "15 W", label: "Aufnahme im Mittel (Annahme)", icon: "zap"},
         {wert: "24 h", label: "Laufzeit pro Tag (Annahme)", icon: "clock"},
         {wert: "0,30 €", label: "je Kilowattstunde (Annahme)", icon: "receipt"},
       ]},
      p: [
-      "Wir rechnen die Stromkosten eines kleinen Geräts aus. Die Annahmen stehen vorab, damit du sie durch deine eigenen ersetzen kannst:",
+      "Wir rechnen die Stromkosten eines kleinen Geräts aus. Die Annahmen stehen vorab, damit Sie sie durch Ihre eigenen ersetzen können:",
     ], liste: [
       "Das Gerät nimmt im Mittel **15 Watt** auf.",
       "Es läuft **24 Stunden am Tag**.",
-      "Eine Kilowattstunde kostet **0,30 Euro** (nur zum Rechnen, nimm den Wert deiner Stromrechnung).",
+      "Eine Kilowattstunde kostet **0,30 Euro** (nur zum Rechnen, nehmen Sie den Wert Ihrer Stromrechnung).",
     ]},
     {h: "Die Rechnung und der Vergleich mit der Cloud",
      kurz: "Watt mal Stunden mal Preis ergibt die Stromkosten. Ohne Betreuung hat sich das Gerät in dieser Annahme nach knapp einem Jahr bezahlt.",
@@ -824,7 +825,7 @@ mlops: {
         ], unter: "Gerät 500 € Anschaffung, nach rund 10,7 Monaten gleichauf. Personal und Wartung fehlen noch."}],
      p: [
       "15 Watt mal 24 Stunden sind 360 Wattstunden, also 0,36 Kilowattstunden pro Tag. Mal 0,30 Euro sind rund 0,11 Euro pro Tag, also gut 11 Cent. Auf ein Jahr gerechnet (365 Tage) sind das etwa 39 Euro. Würde das Gerät im Mittel 30 Watt aufnehmen, verdoppelte sich der Betrag.",
-      "Vergleiche die Zahlen mit einem Cloud-Dienst: Unter „Ausprobieren“ rechnet der Rechner mit deinen Werten, auch mit Betreuung. In der Rechnung im Text fehlen Personal, Wartung und Ersatz noch. Rechne sie bei einer echten Entscheidung mit ein.",
+      "Vergleichen Sie die Zahlen mit einem Cloud-Dienst: Unter „Ausprobieren“ rechnet der Rechner mit Ihren Werten, auch mit Betreuung. In der Rechnung im Text fehlen Personal, Wartung und Ersatz noch. Rechnen Sie sie bei einer echten Entscheidung mit ein.",
       "Auf dieser Seite stehen vier Zahlen für die Amortisation, weil vier verschiedene Rechnungen dahinterstehen. **10,7 Monate:** 500 € Anschaffung geteilt durch die Ersparnis ohne Betreuung (Cloud 50 € minus Strom 3,30 € gleich 46,70 € im Monat). **29,9 Monate:** Der Rechner unter „Ausprobieren“ nimmt zusätzlich 30 € Betreuung im Monat an, die Ersparnis sinkt auf rund 16,70 €. **13 Monate:** das erfundene Kameraprojekt weiter unten mit 4.700 € Einmalkosten und 355 € Ersparnis im Monat. **14,3 Monate:** der Kamera-Rechner im Abschnitt „Kameraprojekte rechnen anders“. Er startet mit etwas anderen Werten (Stundenlohn, Stückzahl, Ausschussquote) und zieht zusätzlich die Nachprüfung der gemeldeten Teile ab, die Ersparnis sinkt dadurch auf rund 330 € im Monat. Alle Werte sind Annahmen zum Üben.",
     ]},
     {h: "Kameraprojekte rechnen anders",
@@ -839,9 +840,9 @@ mlops: {
      p: [
       "**Der Kostenrechner oben rechnet ein Sprachmodell: Strom gegen Cloud. Er passt nicht auf ein Kamerasystem.** Bei einer Kamera zur Qualitätsprüfung kommen Kamera, Licht und Halterung, Einrichtung und Anlernen, laufende Pflege und die Prüfung der Stichproben hinzu.",
       "Beispielrechnung, alle Werte erfunden und nur zum Üben: Kamera, Beleuchtung und Halterung 1.500 €, Rechner 800 €, Einrichtung und Anlernen 40 Stunden zu 60 € gleich 2.400 €. Einmalig also 4.700 €. Laufend: Pflege 4 Stunden im Monat zu 60 € gleich 240 € plus rund 5 € Strom, zusammen 245 €. Angenommen, die Handprüfung kostet heute 1.200 € im Monat und das System nimmt die Hälfte ab, also 600 €. Dann bleiben 600 minus 245 gleich 355 € Ersparnis im Monat, und 4.700 durch 355 sind rund 13 Monate bis zur Amortisation. Der Kamera-Rechner in diesem Abschnitt beginnt mit etwas anderen Startwerten und zieht die Nachprüfung der gemeldeten Teile ab, er kommt deshalb auf rund 14 Monate. Beide Rechnungen sind Beispiele.",
-      "Ob das System die Hälfte abnehmen kann, ist die entscheidende Annahme, und sie lässt sich nur im Pilot mit eigenen Teilen messen. Frage dazu: Wie viele Teile pro Minute müssen geprüft werden? Wie viele Bilder gibt es von seltenen Fehlern? Reicht klassische Bildverarbeitung, oder braucht der Fall wirklich KI? Wer haftet, wenn ein Fehler durchrutscht? Mehr zu einem Beispiel steht auf {{uc-fertigung-sichtpruefung|Sichtprüfung}}, Grenzen, Haftung, Taktzeit und Datenschutz auf {{kamera-grenzen|Kameraprüfung: Grenzen}}.",
+      "Ob das System die Hälfte abnehmen kann, ist die entscheidende Annahme, und sie lässt sich nur im Pilot mit eigenen Teilen messen. Fragen Sie dazu: Wie viele Teile pro Minute müssen geprüft werden? Wie viele Bilder gibt es von seltenen Fehlern? Reicht klassische Bildverarbeitung, oder braucht der Fall wirklich KI? Wer haftet, wenn ein Fehler durchrutscht? Mehr zu einem Beispiel steht auf {{uc-fertigung-sichtpruefung|Sichtprüfung}}, Grenzen, Haftung, Taktzeit und Datenschutz auf {{kamera-grenzen|Kameraprüfung: Grenzen}}.",
      ],
-     merke: "Alle Zahlen dieser Beispielrechnung sind erfunden. Setze eigene Angebote und Zeiten ein."},
+     merke: "Alle Zahlen dieser Beispielrechnung sind erfunden. Setzen Sie eigene Angebote und Zeiten ein."},
     {h: "Was man gern vergisst",
      kurz: "Ein Fitnessstudio-Vertrag kostet auch ohne Besuch. So ist es mit schwach genutzten Geräten.",
      visual: {typ: "raster", spalten: 4, zellen: [
@@ -851,7 +852,7 @@ mlops: {
         {icon: "triangle-alert", text: "Ausfall", sub: "was kostet ein Tag?"},
       ]},
      alltag: [
-      "Ein Fitnessstudio-Vertrag kostet jeden Monat, auch wenn du nie hingehst. Ein Gerät, das kaum ausgelastet ist, ist genauso eine laufende Ausgabe. Wer selten trainiert, fährt mit einer Zehnerkarte besser. Es kommt auf die tatsächliche Nutzung an, nicht auf die Absicht.",
+      "Ein Fitnessstudio-Vertrag kostet jeden Monat, auch wenn Sie nie hingehen. Ein Gerät, das kaum ausgelastet ist, ist genauso eine laufende Ausgabe. Wer selten trainiert, fährt mit einer Zehnerkarte besser. Es kommt auf die tatsächliche Nutzung an, nicht auf die Absicht.",
     ], p: [], liste: [
       "**Auslastung:** Ein Gerät, das wenig genutzt wird, verbraucht trotzdem Strom und kostet Betreuung. Ein Cloud-Dienst rechnet dann nach Nutzung genauer ab.",
       "**Spitzen:** Wenn ein Tag zehnmal so viele Anfragen bringt wie sonst, ist ein festes Gerät zu klein und die Cloud flexibel.",
@@ -869,9 +870,9 @@ mlops: {
         {icon: "triangle-alert", text: "Ausfall?", sub: "wie lange darf er dauern"},
       ]},
      alltag: [
-      "Für den täglichen Arbeitsweg von fünf Kilometern lohnt ein eigenes Fahrrad. Für eine Fahrt im Jahr in eine andere Stadt nimmst du die Bahn oder ein Taxi. Die richtige Antwort hängt davon ab, wie oft, wie weit und wie dringend. Bei KI gelten dieselben Fragen.",
+      "Für den täglichen Arbeitsweg von fünf Kilometern lohnt ein eigenes Fahrrad. Für eine Fahrt im Jahr in eine andere Stadt nehmen Sie die Bahn oder ein Taxi. Die richtige Antwort hängt davon ab, wie oft, wie weit und wie dringend. Bei KI gelten dieselben Fragen.",
     ], p: [
-      "Bevor du dich festlegst, beantworte ein paar Fragen in dieser Reihenfolge. Sie ordnen die Wahl besser als ein Preisvergleich:",
+      "Bevor Sie sich festlegen, beantworten Sie ein paar Fragen in dieser Reihenfolge. Sie ordnen die Wahl besser als ein Preisvergleich:",
     ], liste: [
       "Dürfen die Daten das Haus verlassen? Wenn nein, scheidet die Cloud meist aus.",
       "Wie schnell muss die Antwort da sein? Millisekunden sprechen für Edge.",
@@ -879,12 +880,12 @@ mlops: {
       "Wie groß muss das Modell sein? Sehr große Modelle laufen nicht auf kleinen Geräten.",
       "Wer betreut das Ganze, und was kostet seine Zeit?",
       "Was passiert beim Ausfall, und wie lange darf er dauern?",
-    ], merke: "Rechne über die gesamte Laufzeit, nenne deine Annahmen offen, und zähle Personal und Datenpflege mit. Zur Entscheidung gehören auch Datenschutz und Reaktionszeit, nicht nur der Preis."},
+    ], merke: "Rechnen Sie über die gesamte Laufzeit, nennen Sie Ihre Annahmen offen, und zählen Sie Personal und Datenpflege mit. Zur Entscheidung gehören auch Datenschutz und Reaktionszeit, nicht nur der Preis."},
   ],
   mitnehmen: [
     "Lokal, Cloud und Edge unterscheiden sich in Anschaffung, laufenden Kosten, Leistung, Datenschutz, Reaktionszeit und Wartung. Einen besten Weg gibt es nicht.",
     "Kosten bestehen aus Rechenzeit, Speicher, Personal und Datenpflege. Das Personal ist oft der größte Block.",
-    "Stromkosten rechnest du selbst: Watt mal Stunden durch 1000 ergibt Kilowattstunden, mal Preis ergibt Euro. Mache die Annahmen sichtbar.",
+    "Stromkosten rechnen Sie selbst: Watt mal Stunden durch 1000 ergibt Kilowattstunden, mal Preis ergibt Euro. Machen Sie die Annahmen sichtbar.",
   ],
   quiz: [
     {frage: "Ein Gerät nimmt 20 Watt auf und läuft 10 Stunden. Wie viel Energie ist das?",
@@ -898,7 +899,7 @@ mlops: {
      richtig: 1, erklaerung: "Datenschutz und Reaktionszeit sprechen für lokale Verarbeitung. Der Preis ist dann nur die dritte Frage."},
     {frage: "Was ist an der Rechnung „Gerät kostet 500 Euro, Cloud 50 Euro im Monat, also nach rund zehn Monaten gleichauf“ wichtig?",
      optionen: ["Die Zahlen stimmen immer", "Es sind Annahmen, und Personal, Wartung und Ersatz fehlen noch", "Sie gilt nur für große Firmen", "Cloud ist immer teurer"],
-     richtig: 1, erklaerung: "Die Rechnung ist nur so gut wie ihre Annahmen. Bei einer echten Entscheidung setzt du eigene Zahlen ein und nimmst die übrigen Kosten dazu."},
+     richtig: 1, erklaerung: "Die Rechnung ist nur so gut wie ihre Annahmen. Bei einer echten Entscheidung setzen Sie eigene Zahlen ein und nehmen die übrigen Kosten dazu."},
     {frage: "Wann ist die Cloud gegenüber einem festen Gerät oft im Vorteil?",
      optionen: ["Bei gleichbleibender Dauerlast", "Bei streng vertraulichen Daten", "Bei Anforderungen an kürzeste Reaktionszeit", "Bei stark schwankender Last und sehr großen Modellen"],
      richtig: 3, erklaerung: "Die Cloud rechnet nach Nutzung ab und kann sehr große Modelle betreiben. Bei Dauerlast, vertraulichen Daten und kurzer Reaktionszeit sprechen die anderen Wege dafür."},
@@ -907,10 +908,11 @@ mlops: {
 },
 
 "ki-einfuehrung": {
+  anrede: "sie",
   nav: "KI einführen", typ: "lektion", gruppe: "KI im Betrieb", titel: "KI im Unternehmen einführen", symbol: "business",
   videos: ["ki-einfuehren"],
-  lernziele: ["Du kannst einen KI-Einsatz nach Nutzen, Machbarkeit, Daten und Risiko bewerten.", "Du kannst einen Piloten mit Maßstab und Entscheidung planen.", "Du kannst sagen, wer von Anfang an beteiligt sein sollte."],
-  kurz: "Wie wählst du den richtigen Einsatz, prüfst ihn mit einem Pilot und nimmst die Menschen mit, die damit arbeiten sollen?",
+  lernziele: ["Sie können einen KI-Einsatz nach Nutzen, Machbarkeit, Daten und Risiko bewerten.", "Sie können einen Piloten mit Maßstab und Entscheidung planen.", "Sie können sagen, wer von Anfang an beteiligt sein sollte."],
+  kurz: "Wie wählen Sie den richtigen Einsatz, prüfen ihn mit einem Pilot und nehmen die Menschen mit, die damit arbeiten sollen?",
   abschnitte: [
     {h: "Erst das Problem, dann die Technik",
      kurz: "Ausgehen vom Problem macht den Erfolg messbar. Manchmal reicht eine Regel.",
@@ -920,16 +922,16 @@ mlops: {
      p: [
       "Viele Projekte starten mit dem Satz „Wir brauchen auch KI.“ Besser ist: „Wir verlieren jede Woche zwei Stunden mit dem Suchen von Unterlagen.“ Wer vom Problem ausgeht, kann am Ende messen, ob es besser wurde.",
     ], alltag: [
-      "Du kaufst auch keine Bohrmaschine, weil sie gerade angeboten wird, sondern weil du Löcher in die Wand brauchst. Und für zwei Bilder reicht vielleicht ein Nagel. Auch bei KI kann die richtige Lösung eine einfache Regel oder eine Tabellenformel sein. Die KI muss ihren Platz erst verdienen.",
+      "Sie kaufen auch keine Bohrmaschine, weil sie gerade angeboten wird, sondern weil Sie Löcher in die Wand brauchen. Und für zwei Bilder reicht vielleicht ein Nagel. Auch bei KI kann die richtige Lösung eine einfache Regel oder eine Tabellenformel sein. Die KI muss ihren Platz erst verdienen.",
     ]},
     {h: "Den Einsatz auswählen: Nutzen, Machbarkeit, Daten, Risiko",
-     kurz: "Starte dort, wo viel Nutzen und hohe Machbarkeit zusammenkommen. Das ist der beste Startpunkt.",
+     kurz: "Starten Sie dort, wo viel Nutzen und hohe Machbarkeit zusammenkommen. Das ist der beste Startpunkt.",
      visual: {typ: "matrix", xtitel: "Machbarkeit", ytitel: "Nutzen", x: ["niedrig", "hoch"], y: ["hoch", "niedrig"], zellen: [
         [{text: "Später prüfen", ton: "neutral"}, {text: "Hier starten", ton: "gut"}],
         [{text: "Lassen", ton: "schlecht"}, {text: "Nebenbei", ton: "neutral"}],
       ], unter: "Dazu zählen Daten und Risiko: gute Daten, kleine Fehlerfolgen."},
      p: [
-      "Sammle Ideen und bewerte jede mit denselben vier Fragen. Ein einfaches Raster mit Werten von niedrig bis hoch reicht. Starte mit dem Fall, der viel Nutzen bringt, machbar ist, gute Daten hat und wenig Risiko trägt.",
+      "Sammeln Sie Ideen und bewerten Sie jede mit denselben vier Fragen. Ein einfaches Raster mit Werten von niedrig bis hoch reicht. Starten Sie mit dem Fall, der viel Nutzen bringt, machbar ist, gute Daten hat und wenig Risiko trägt.",
     ], tabelle: {
       beschriftung: "Raster für die Auswahl von Einsatzfällen",
       kopf: ["Kriterium", "Frage", "Gutes Zeichen"],
@@ -940,7 +942,7 @@ mlops: {
         ["Risiko", "Was passiert bei einem Fehler?", "Fehler sind klein, auffindbar und ein Mensch prüft"],
       ],
     }, alltag: [
-      "Bei einem Umzug packst du nicht zuerst das Klavier. Du fängst mit den leichten Kartons an, lernst dabei, wie es läuft, und gewinnst Schwung. Ein erstes KI-Projekt sollte ein leichter Karton sein: sichtbar, begrenzt, mit geringem Risiko.",
+      "Bei einem Umzug packen Sie nicht zuerst das Klavier. Sie fangen mit den leichten Kartons an, lernen dabei, wie es läuft, und gewinnen Schwung. Ein erstes KI-Projekt sollte ein leichter Karton sein: sichtbar, begrenzt, mit geringem Risiko.",
     ]},
     {h: "Der Pilot als Probefahrt",
      kurz: "Der Pilot ist die Probefahrt zwischen Auswahl und Betrieb. Der Maßstab steht vorher fest.",
@@ -952,10 +954,10 @@ mlops: {
         {icon: "rocket", text: "Betrieb", sub: "überwachen, Rückfall", farbe: "gruen"},
       ]},
      p: [
-      "Bevor du ein Auto kaufst, machst du eine Probefahrt. Du fährst eine bekannte Strecke und vergleichst mit deinem jetzigen Wagen. Ein Pilot ist das für KI: ein zeitlich und inhaltlich begrenzter Versuch mit echten Daten.",
-      "Lege vorher fest, woran du Erfolg misst. Wie sieht der heutige Ablauf in Zahlen aus (Dauer, Fehlerquote, Aufwand)? Was ist das Ziel? Wie lange läuft der Pilot, mit welcher Stichprobe? Wann brichst du ab? Ohne diesen Maßstab entscheidet am Ende die Stimmung statt der Befund.",
-      "Eine bewährte Form ist der Schattenbetrieb: Die KI läuft mit, aber Menschen entscheiden weiter wie bisher. Du vergleichst beide Ergebnisse, ohne dass ein Fehler Folgen hat.",
-    ], merke: "Ein Pilot ohne vorher festgelegten Maßstab beweist nichts. Schreibe Ausgangswert, Ziel, Dauer und Abbruchbedingung auf, bevor es losgeht."},
+      "Bevor Sie ein Auto kaufen, machen Sie eine Probefahrt. Sie fahren eine bekannte Strecke und vergleichen mit Ihrem jetzigen Wagen. Ein Pilot ist das für KI: ein zeitlich und inhaltlich begrenzter Versuch mit echten Daten.",
+      "Legen Sie vorher fest, woran Sie Erfolg messen. Wie sieht der heutige Ablauf in Zahlen aus (Dauer, Fehlerquote, Aufwand)? Was ist das Ziel? Wie lange läuft der Pilot, mit welcher Stichprobe? Wann brechen Sie ab? Ohne diesen Maßstab entscheidet am Ende die Stimmung statt der Befund.",
+      "Eine bewährte Form ist der Schattenbetrieb: Die KI läuft mit, aber Menschen entscheiden weiter wie bisher. Sie vergleichen beide Ergebnisse, ohne dass ein Fehler Folgen hat.",
+    ], merke: "Ein Pilot ohne vorher festgelegten Maßstab beweist nichts. Schreiben Sie Ausgangswert, Ziel, Dauer und Abbruchbedingung auf, bevor es losgeht."},
     {h: "Menschen mitnehmen",
      kurz: "Wer früh mitmacht und die Grenzen kennt, nutzt das System richtig und meldet Fehler zurück.",
      visual: {typ: "kreis", mitte: "Akzeptanz", knoten: [
@@ -969,7 +971,7 @@ mlops: {
     ], liste: [
       "**Früh einbinden:** Die Menschen, die die Arbeit kennen, wissen am besten, wo es hakt. Sie gehören in die Auswahl und in den Pilot.",
       "**Rollen klären:** Wer pflegt Daten, wer prüft Ergebnisse, wer ist Ansprechpartner?",
-      "**Schulen:** Zeige, was das System kann und wo es irrt. Wer die Grenzen kennt, verlässt sich richtig darauf.",
+      "**Schulen:** Zeigen Sie, was das System kann und wo es irrt. Wer die Grenzen kennt, verlässt sich richtig darauf.",
       "**Rückmeldung ermöglichen:** Ein einfacher Weg, Fehler zu melden, macht das System besser und die Menschen zu Beteiligten.",
     ], alltag: [
       "Eine neue Maschine in der Werkstatt: Wenn die Kollegen sie nur vor die Nase gestellt bekommen, laufen sie am ersten Tag um sie herum und nutzen weiter die alte. Wenn sie vorher mitprobieren durften, ihre Fragen beantwortet wurden und eine Kollegin sie eingewiesen hat, wird sie angenommen.",
@@ -984,7 +986,7 @@ mlops: {
       ]},
      p: [
       "Eine KI-Einführung ist kein reines IT-Projekt. Mehrere Gruppen sehen jeweils einen Teil des Problems.",
-      "In Deutschland berührt die Einführung technischer Systeme, mit denen sich Verhalten oder Leistung von Beschäftigten überwachen lässt, oft die Mitbestimmung. Kläre das früh und gemeinsam, das erspart Verzögerungen. Das ist ein Hinweis und keine Rechtsberatung. Einen Überblick gibt die Seite {{recht|Recht und Regeln}}.",
+      "In Deutschland berührt die Einführung technischer Systeme, mit denen sich Verhalten oder Leistung von Beschäftigten überwachen lässt, oft die Mitbestimmung. Klären Sie das früh und gemeinsam, das erspart Verzögerungen. Das ist ein Hinweis und keine Rechtsberatung. Einen Überblick gibt die Seite {{recht|Recht und Regeln}}.",
     ], tabelle: {
       beschriftung: "Rollen bei einer KI-Einführung",
       kopf: ["Rolle", "Bringt ein", "Fragt zum Beispiel"],
@@ -1004,11 +1006,11 @@ mlops: {
         {id: "r", text: "Ausrollen", icon: "rocket", x: 82, y: 90, farbe: "gruen"},
       ], kanten: [["p", "s", "Ziel verfehlt"], ["p", "a", "etwas fehlt"], ["p", "r", "Ziel erreicht"]]},
      p: [
-      "Ein Pilot endet mit einer Entscheidung, und es gibt drei Möglichkeiten. Lege vorher fest, was bei welchem Ergebnis geschieht:",
+      "Ein Pilot endet mit einer Entscheidung, und es gibt drei Möglichkeiten. Legen Sie vorher fest, was bei welchem Ergebnis geschieht:",
     ], liste: [
-      "**Stoppen:** Das Ziel wurde klar verfehlt oder die Risiken sind zu hoch. Auch das ist ein Erfolg, weil du viel gelernt und wenig ausgegeben hast.",
+      "**Stoppen:** Das Ziel wurde klar verfehlt oder die Risiken sind zu hoch. Auch das ist ein Erfolg, weil Sie viel gelernt und wenig ausgegeben haben.",
       "**Ändern:** Die Richtung stimmt, aber etwas fehlt: bessere Daten, ein engerer Zuschnitt, mehr Prüfung. Der Pilot geht in eine zweite Runde.",
-      "**Ausrollen:** Das Ziel ist erreicht. Jetzt folgt der Betrieb mit Überwachung, Rückfall und Verantwortlichen, siehe {{mlops|Vom Prototyp in den Betrieb}}. Rolle es schrittweise aus, nicht an einem Tag.",
+      "**Ausrollen:** Das Ziel ist erreicht. Jetzt folgt der Betrieb mit Überwachung, Rückfall und Verantwortlichen, siehe {{mlops|Vom Prototyp in den Betrieb}}. Rollen Sie es schrittweise aus, nicht an einem Tag.",
     ], alltag: [
       "Eine Ampel ist ein guter Gedanke dafür: Rot heißt stoppen, Gelb heißt nachbessern und erneut prüfen, Grün heißt fahren. Wichtig ist, dass die Farbe an Kriterien hängt, die vorher feststanden, und nicht am Bauchgefühl des Tages.",
     ]},
@@ -1033,7 +1035,7 @@ mlops: {
       "Zu groß gestartet: ein Jahr Planung statt eines kleinen, prüfbaren Anfangs.",
     ]},
     {h: "Checkliste für den Start",
-     kurz: "Sechs Fragen vor dem Start. Jedes Nein ist eine Aufgabe, die du zuerst erledigst.",
+     kurz: "Sechs Fragen vor dem Start. Jedes Nein ist eine Aufgabe, die Sie zuerst erledigen.",
      visual: {typ: "ablauf", paket: false, schritte: [
         {icon: "file-text", text: "Problem", sub: "in einem Satz"},
         {icon: "target", text: "Ziel", sub: "mit Ausgangswert"},
@@ -1043,28 +1045,28 @@ mlops: {
         {icon: "undo-2", text: "Rückfall", sub: "Stopp-Kriterium", farbe: "gruen"},
       ]},
      p: [
-      "Gehe diese Fragen durch, bevor du loslegst. Jedes Nein ist eine Aufgabe, die du zuerst erledigst.",
+      "Gehen Sie diese Fragen durch, bevor Sie loslegen. Jedes Nein ist eine Aufgabe, die Sie zuerst erledigen.",
     ], liste: [
       "Ist das Problem in einem Satz beschrieben?",
       "Gibt es einen Ausgangswert und ein Ziel?",
       "Sind Daten und Rechtsgrundlage geklärt?",
       "Ist ein Verantwortlicher benannt, und prüft jemand die Ergebnisse?",
       "Sind Betroffene, Datenschutz und Betriebsrat informiert?",
-      "Gibt es einen Rückfall, und weißt du, wann du stoppst?",
-    ], merke: "Die sechs Fragen zum Abhaken und Drucken stehen auf {{betrieb-entscheidung|Deine Entscheidung}}. Mehr zu Einsatzfeldern steht auf der Seite {{business|KI im Business}}, zur Messung auf {{bewertung|Wie gut ist ein Modell?}}, zu den Regeln auf {{recht|Recht und Regeln}}."},
+      "Gibt es einen Rückfall, und wissen Sie, wann Sie stoppen?",
+    ], merke: "Die sechs Fragen zum Abhaken und Drucken stehen auf {{betrieb-entscheidung|Ihre Entscheidung}}. Mehr zu Einsatzfeldern steht auf der Seite {{business|KI im Business}}, zur Messung auf {{bewertung|Wie gut ist ein Modell?}}, zu den Regeln auf {{recht|Recht und Regeln}}."},
   ],
   mitnehmen: [
-    "Beginne mit dem Problem, nicht mit der Technik, und wähle den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko.",
+    "Beginnen Sie mit dem Problem, nicht mit der Technik, und wählen Sie den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko.",
     "Ein Pilot braucht einen vorher festgelegten Maßstab. Er endet mit der Entscheidung: stoppen, ändern oder ausrollen.",
-    "Nimm die Menschen früh mit und binde Fachbereich, IT, Datenschutz und Betriebsrat von Anfang an ein.",
+    "Nehmen Sie die Menschen früh mit und binden Sie Fachbereich, IT, Datenschutz und Betriebsrat von Anfang an ein.",
   ],
   quiz: [
     {frage: "Was ist ein guter erster Einsatzfall?",
      optionen: ["Ein begrenzter Fall mit klarem Nutzen, guten Daten und geringem Risiko", "Der größte und riskanteste, damit sich der Aufwand lohnt", "Der, über den am meisten gesprochen wird", "Einer, für den es noch gar keine Daten gibt"],
-     richtig: 0, erklaerung: "Ein leichter Karton zuerst: Du lernst im kleinen Rahmen und kannst den Erfolg messen."},
+     richtig: 0, erklaerung: "Ein leichter Karton zuerst: Sie lernen im kleinen Rahmen und können den Erfolg messen."},
     {frage: "Wozu dient ein Schattenbetrieb im Pilot?",
      optionen: ["Er versteckt das System vor den Beschäftigten", "Er ersetzt den Datenschutz", "Die KI läuft mit, Menschen entscheiden weiter, und man vergleicht beide Ergebnisse ohne Folgen eines Fehlers", "Er spart Training"],
-     richtig: 2, erklaerung: "So siehst du, wie gut die KI im echten Ablauf wäre, ohne dass ein Fehler etwas anrichtet."},
+     richtig: 2, erklaerung: "So sehen Sie, wie gut die KI im echten Ablauf wäre, ohne dass ein Fehler etwas anrichtet."},
     {frage: "Was gehört vor den Start eines Pilots?",
      optionen: ["Die Pressemitteilung", "Der Kauf der teuersten Hardware", "Ein Messwert für den heutigen Ablauf, ein Ziel und eine Abbruchbedingung", "Die Entlassung der Betroffenen"],
      richtig: 2, erklaerung: "Ohne Ausgangswert, Ziel und Abbruchregel entscheidet am Ende die Stimmung statt der Befund."},

@@ -566,6 +566,13 @@ details.mehr.immer-offen>summary{display:none}
 .warte-fort{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:normal}
 .warte-fort .ladebar{flex:1 1 auto;margin-top:0}
 .warte-zeit{flex:none;font-size:15px;color:var(--leise);font-variant-numeric:tabular-nums}
+.warte-panel{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:var(--flaeche2)}
+.warte-panel .warte-fort{margin-top:0}
+.warte-panel .warte-satz{margin:6px 0 0;font-size:15px;line-height:1.45}
+.antwort-gekuerzt{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--flaeche2);font-size:15px;line-height:1.4}
+.antwort-gekuerzt .ic{width:18px;height:18px;flex:none;margin-top:2px}
+.sprung-direkt{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;min-height:44px}
+.sprung-direkt .ic{width:18px;height:18px}
 .last-karte{width:100%}
 .last-karte .last-titel{margin:0 0 6px;font-size:17px;font-weight:600}
 .last-karte .last-auto{color:var(--leise)}

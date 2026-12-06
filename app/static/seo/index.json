@@ -546,7 +546,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Deine Entscheidung: sechs Fragen vor dem Start",
+        "name": "Ihre Entscheidung: sechs Fragen vor dem Start",
         "url": "__BASIS__/betrieb-entscheidung"
        },
        {
@@ -854,7 +854,7 @@
        {
         "@type": "ListItem",
         "position": 5,
-        "name": "Datenschutz im Alltag: was Apps über dich wissen",
+        "name": "Datenschutz im Alltag: was Apps über Sie wissen",
         "url": "__BASIS__/datenschutz-im-alltag"
        },
        {
@@ -2301,7 +2301,7 @@
         "@id": "__BASIS__/#begriff-cookie",
         "termCode": "cookie",
         "name": "Cookie",
-        "description": "Eine winzige Textdatei, die eine Webseite in deinem Browser ablegt. Hier merkt sie sich nur eine zufällige Sitzungsnummer, damit deine Beispiele nicht bei anderen landen. Sie enthält keinen Namen.",
+        "description": "Eine winzige Textdatei, die eine Webseite in Ihrem Browser ablegt. Hier merkt sie sich nur eine zufällige Sitzungsnummer, damit Ihre Beispiele nicht bei anderen landen. Sie enthält keinen Namen.",
         "inDefinedTermSet": {
          "@id": "__BASIS__/#glossar"
         }
@@ -2311,7 +2311,7 @@
         "@id": "__BASIS__/#begriff-localstorage",
         "termCode": "localstorage",
         "name": "Lokaler Speicher",
-        "description": "Ein kleiner Bereich im Browser, in dem eine Seite Einstellungen ablegt, etwa welche Seiten du gelesen hast. Er bleibt auf deinem Gerät und wird nicht an den Server geschickt.",
+        "description": "Ein kleiner Bereich im Browser, in dem eine Seite Einstellungen ablegt, etwa welche Seiten Sie gelesen haben. Er bleibt auf Ihrem Gerät und wird nicht an den Server geschickt.",
         "inDefinedTermSet": {
          "@id": "__BASIS__/#glossar"
         }
@@ -2476,7 +2476,7 @@
   "alltag-ki-kurz": {
    "titel": "KI in 2 Minuten: Was ist das? · KI-Labor",
    "ueberschrift": "KI in 2 Minuten: Was ist das?",
-   "beschreibung": "Was KI ist, wo du ihr täglich begegnest und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
+   "beschreibung": "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
    "typ": "seite",
    "datei": "content-alltag.js",
    "bild": "/static/og/standard.png",
@@ -2518,7 +2518,7 @@
       "@id": "__BASIS__/alltag-ki-kurz#artikel",
       "headline": "KI in 2 Minuten: Was ist das?",
       "name": "KI in 2 Minuten: Was ist das?",
-      "description": "Was KI ist, wo du ihr täglich begegnest und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
+      "description": "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
       "url": "__BASIS__/alltag-ki-kurz",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -2552,7 +2552,7 @@
       "teaches": [
        "KI löst Aufgaben, für die sonst Denken nötig ist, und lernt dafür aus Beispielen.",
        "Ein Chatbot wählt Wort für Wort und klingt auch bei Fehlern sicher.",
-       "Wichtiges prüfst du immer gegen eine zweite Quelle."
+       "Wichtiges prüfen Sie immer gegen eine zweite Quelle."
       ],
       "about": [
        {
@@ -2659,7 +2659,7 @@
   "alltag-chat": {
    "titel": "Einen Chatbot nutzen und die Antwort prüfen · KI-Labor",
    "ueberschrift": "Einen Chatbot nutzen und die Antwort prüfen",
-   "beschreibung": "Eine Frage stellen, die Antwort prüfen, bevor du ihr traust. Das Labor hat dafür einen Chat. Öffne den Chat, tippe eine Alltagsfrage, drücke Enter.",
+   "beschreibung": "Eine Frage stellen, die Antwort prüfen, bevor Sie ihr trauen. Das Labor hat dafür einen Chat. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten.",
    "typ": "seite",
    "datei": "content-alltag.js",
    "bild": "/static/og/standard.png",
@@ -2701,7 +2701,7 @@
       "@id": "__BASIS__/alltag-chat#artikel",
       "headline": "Einen Chatbot nutzen und die Antwort prüfen",
       "name": "Einen Chatbot nutzen und die Antwort prüfen",
-      "description": "Eine Frage stellen, die Antwort prüfen, bevor du ihr traust. Das Labor hat dafür einen Chat. Öffne den Chat, tippe eine Alltagsfrage, drücke Enter.",
+      "description": "Eine Frage stellen, die Antwort prüfen, bevor Sie ihr trauen. Das Labor hat dafür einen Chat. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten.",
       "url": "__BASIS__/alltag-chat",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -2712,7 +2712,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
       "articleSection": "KI im Alltag in 15 Minuten",
-      "abstract": "Im Chat des Labors stellst du eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Du prüfst sie gegen eine zweite Quelle und fragst bei Regeln mit Folgen die zuständige Stelle.",
+      "abstract": "Im Chat des Labors stellen Sie eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Sie prüfen sie gegen eine zweite Quelle und fragen bei Regeln mit Folgen die zuständige Stelle.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -2734,8 +2734,8 @@
       },
       "teaches": [
        "Eine Alltagsfrage reicht für den Anfang. Geduld: bis zu zwei Minuten bei viel Betrieb.",
-       "Zahlen, Namen und Fristen prüfst du gegen eine zweite Quelle.",
-       "Bei Regeln mit Folgen fragst du die zuständige Stelle."
+       "Zahlen, Namen und Fristen prüfen Sie gegen eine zweite Quelle.",
+       "Bei Regeln mit Folgen fragen Sie die zuständige Stelle."
       ],
       "video": [
        {
@@ -3172,7 +3172,7 @@
   "alltag-sicher": {
    "titel": "Ist das sicher? Die Kurzfassung · KI-Labor",
    "ueberschrift": "Ist das sicher? Die Kurzfassung",
-   "beschreibung": "Was das Labor speichert, was du nirgends eintippen solltest und wo die ganze Antwort steht. Im Labor reichen erfundene Beispiele.",
+   "beschreibung": "Was das Labor speichert, was Sie nirgends eintippen sollten und wo die ganze Antwort steht. Im Labor reichen erfundene Beispiele.",
    "typ": "seite",
    "datei": "content-alltag.js",
    "bild": "/static/og/standard.png",
@@ -3214,7 +3214,7 @@
       "@id": "__BASIS__/alltag-sicher#artikel",
       "headline": "Ist das sicher? Die Kurzfassung",
       "name": "Ist das sicher? Die Kurzfassung",
-      "description": "Was das Labor speichert, was du nirgends eintippen solltest und wo die ganze Antwort steht. Im Labor reichen erfundene Beispiele.",
+      "description": "Was das Labor speichert, was Sie nirgends eintippen sollten und wo die ganze Antwort steht. Im Labor reichen erfundene Beispiele.",
       "url": "__BASIS__/alltag-sicher",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -4392,7 +4392,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
       "articleSection": "Grundlagen",
-      "abstract": "Gute Einsatzfelder haben klare Aufgaben, genug Daten und einen Menschen, der prüft. Lokal lohnt sich bei sensiblen Daten und schneller Reaktion. Fang klein an und miss gegen den heutigen Ablauf.",
+      "abstract": "Gute Einsatzfelder haben klare Aufgaben, genug Daten und einen Menschen, der prüft. Lokal lohnt sich bei sensiblen Daten und schneller Reaktion. Fangen Sie klein an und messen Sie gegen den heutigen Ablauf.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -4415,7 +4415,7 @@
       "teaches": [
        "Gute Einsatzfelder haben klare Aufgaben, genug Daten und einen Menschen, der prüft.",
        "Lokal lohnt sich bei sensiblen Daten und schneller Reaktion.",
-       "Fang klein an und miss gegen den heutigen Ablauf."
+       "Fangen Sie klein an und messen Sie gegen den heutigen Ablauf."
       ],
       "video": [
        {
@@ -4571,7 +4571,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -4863,7 +4863,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -5130,7 +5130,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -5407,7 +5407,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -5669,7 +5669,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -5845,7 +5845,7 @@
   "recht": {
    "titel": "Recht und Regeln im Überblick · KI-Labor",
    "ueberschrift": "Recht und Regeln im Überblick",
-   "beschreibung": "Welche Regeln gelten, wenn du KI einsetzt? Ein Überblick über die Grundgedanken, ausdrücklich keine Rechtsberatung. Externe Dienste brauchen einen Vertrag.",
+   "beschreibung": "Welche Regeln gelten, wenn Sie KI einsetzen? Ein Überblick über die Grundgedanken, ausdrücklich keine Rechtsberatung. Externe Dienste brauchen einen Vertrag.",
    "typ": "seite",
    "datei": "content-grundlagen.js",
    "bild": "/static/og/grundlagen.png",
@@ -5887,7 +5887,7 @@
       "@id": "__BASIS__/recht#artikel",
       "headline": "Recht und Regeln im Überblick",
       "name": "Recht und Regeln im Überblick",
-      "description": "Welche Regeln gelten, wenn du KI einsetzt? Ein Überblick über die Grundgedanken, ausdrücklich keine Rechtsberatung. Externe Dienste brauchen einen Vertrag.",
+      "description": "Welche Regeln gelten, wenn Sie KI einsetzen? Ein Überblick über die Grundgedanken, ausdrücklich keine Rechtsberatung. Externe Dienste brauchen einen Vertrag.",
       "url": "__BASIS__/recht",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -5906,7 +5906,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -6075,18 +6075,18 @@
        },
        {
         "@type": "Question",
-        "name": "Du nutzt einen externen Dienst, der in deinem Auftrag Kundendaten verarbeitet. Was brauchst du in der Regel?",
+        "name": "Sie nutzen einen externen Dienst, der in Ihrem Auftrag Kundendaten verarbeitet. Was brauchen Sie in der Regel?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Einen Vertrag zur Auftragsverarbeitung. Du bleibst verantwortlich. Der Vertrag legt fest, was der Dienst mit den Daten darf."
+         "text": "Einen Vertrag zur Auftragsverarbeitung. Sie bleiben verantwortlich. Der Vertrag legt fest, was der Dienst mit den Daten darf."
         }
        },
        {
         "@type": "Question",
-        "name": "Wie solltest du mit den Fragen zum Urheberrecht bei Trainingsdaten umgehen?",
+        "name": "Wie sollten Sie mit den Fragen zum Urheberrecht bei Trainingsdaten umgehen?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Sie sind teils offen: Herkunft und Lizenzen prüfen, Rat einholen, aktuelle Rechtslage beachten. Rechtslage und Rechtsprechung entwickeln sich. Prüfe Quellen und Lizenzen und lass Wichtiges rechtlich bewerten."
+         "text": "Sie sind teils offen: Herkunft und Lizenzen prüfen, Rat einholen, aktuelle Rechtslage beachten. Rechtslage und Rechtsprechung entwickeln sich. Prüfen Sie Quellen und Lizenzen und lassen Sie Wichtiges rechtlich bewerten."
         }
        }
       ]
@@ -8530,7 +8530,7 @@
   "chat": {
    "titel": "Sprachmodell im Chat · KI-Labor",
    "ueberschrift": "Sprachmodell im Chat",
-   "beschreibung": "Ein Modell mit etwa drei Milliarden Parametern antwortet lokal, größtenteils auf der GPU. Du siehst jedes Token. Was darüber hinausgeht, sieht das Modell nicht.",
+   "beschreibung": "Eine Frage eintippen und zusehen, wie ein Computerprogramm Wort für Wort antwortet. Die Wortstücke lassen sich einfärben.",
    "typ": "seite",
    "datei": "content.js",
    "bild": "/static/og/sprache.png",
@@ -8572,7 +8572,7 @@
       "@id": "__BASIS__/chat#artikel",
       "headline": "Sprachmodell im Chat",
       "name": "Sprachmodell im Chat",
-      "description": "Ein Modell mit etwa drei Milliarden Parametern antwortet lokal, größtenteils auf der GPU. Du siehst jedes Token. Was darüber hinausgeht, sieht das Modell nicht.",
+      "description": "Eine Frage eintippen und zusehen, wie ein Computerprogramm Wort für Wort antwortet. Die Wortstücke lassen sich einfärben.",
       "url": "__BASIS__/chat",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -8583,7 +8583,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Interaktives Labor",
       "articleSection": "Sprache",
-      "abstract": "Jedes farbige Stück ist ein Token, das das Modell einzeln gewählt hat. Das Modell wird einmal in den Speicher geladen, danach rechnet es Token für Token, größtenteils auf der GPU. Im Labor passen 4096 Token in den Kontext: Frage, Verlauf und Antwort zusammen.",
+      "abstract": "Die Zufälligkeit bestimmt, ob Antworten immer gleich oder abwechslungsreich ausfallen. Die Wortstücke lassen sich einfärben. Das Programm wird einmal geladen, danach schreibt es Wort für Wort.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -13146,7 +13146,7 @@
        "__BASIS__/static/og/daten-und-prognosen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -13410,7 +13410,7 @@
        "__BASIS__/static/og/daten-und-prognosen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -13669,7 +13669,7 @@
        "__BASIS__/static/og/daten-und-prognosen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -13916,7 +13916,7 @@
        "__BASIS__/static/og/daten-und-prognosen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -14163,7 +14163,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -14346,7 +14346,7 @@
   "kosten-energie": {
    "titel": "Kosten und Energie · KI-Labor",
    "ueberschrift": "Kosten und Energie",
-   "beschreibung": "Lokal, in der Cloud oder am Gerät: Was kostet KI wirklich, und wie rechnest du den Stromverbrauch selbst aus? Keiner gewinnt in allem.",
+   "beschreibung": "Lokal, in der Cloud oder am Gerät: Was kostet KI wirklich, und wie rechnen Sie den Stromverbrauch selbst aus? Keiner gewinnt in allem.",
    "typ": "seite",
    "datei": "content-prognose-betrieb.js",
    "bild": "/static/og/ki-im-betrieb.png",
@@ -14388,7 +14388,7 @@
       "@id": "__BASIS__/kosten-energie#artikel",
       "headline": "Kosten und Energie",
       "name": "Kosten und Energie",
-      "description": "Lokal, in der Cloud oder am Gerät: Was kostet KI wirklich, und wie rechnest du den Stromverbrauch selbst aus? Keiner gewinnt in allem.",
+      "description": "Lokal, in der Cloud oder am Gerät: Was kostet KI wirklich, und wie rechnen Sie den Stromverbrauch selbst aus? Keiner gewinnt in allem.",
       "url": "__BASIS__/kosten-energie",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -14407,7 +14407,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -14422,7 +14422,7 @@
       "teaches": [
        "Lokal, Cloud und Edge unterscheiden sich in Anschaffung, laufenden Kosten, Leistung, Datenschutz, Reaktionszeit und Wartung. Einen besten Weg gibt es nicht.",
        "Kosten bestehen aus Rechenzeit, Speicher, Personal und Datenpflege. Das Personal ist oft der größte Block.",
-       "Stromkosten rechnest du selbst: Watt mal Stunden durch 1000 ergibt Kilowattstunden, mal Preis ergibt Euro. Mache die Annahmen sichtbar."
+       "Stromkosten rechnen Sie selbst: Watt mal Stunden durch 1000 ergibt Kilowattstunden, mal Preis ergibt Euro. Machen Sie die Annahmen sichtbar."
       ],
       "about": [
        {
@@ -14566,7 +14566,7 @@
         "name": "Was ist an der Rechnung „Gerät kostet 500 Euro, Cloud 50 Euro im Monat, also nach rund zehn Monaten gleichauf“ wichtig?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Es sind Annahmen, und Personal, Wartung und Ersatz fehlen noch. Die Rechnung ist nur so gut wie ihre Annahmen. Bei einer echten Entscheidung setzt du eigene Zahlen ein und nimmst die übrigen Kosten dazu."
+         "text": "Es sind Annahmen, und Personal, Wartung und Ersatz fehlen noch. Die Rechnung ist nur so gut wie ihre Annahmen. Bei einer echten Entscheidung setzen Sie eigene Zahlen ein und nehmen die übrigen Kosten dazu."
         }
        },
        {
@@ -14585,7 +14585,7 @@
   "ki-einfuehrung": {
    "titel": "KI im Unternehmen einführen · KI-Labor",
    "ueberschrift": "KI im Unternehmen einführen",
-   "beschreibung": "Wie wählst du den richtigen Einsatz, prüfst ihn mit einem Pilot und nimmst die Menschen mit, die damit arbeiten sollen? Manchmal reicht eine Regel.",
+   "beschreibung": "Wie wählen Sie den richtigen Einsatz, prüfen ihn mit einem Pilot und nehmen die Menschen mit, die damit arbeiten sollen?",
    "typ": "seite",
    "datei": "content-prognose-betrieb.js",
    "bild": "/static/og/ki-im-betrieb.png",
@@ -14627,7 +14627,7 @@
       "@id": "__BASIS__/ki-einfuehrung#artikel",
       "headline": "KI im Unternehmen einführen",
       "name": "KI im Unternehmen einführen",
-      "description": "Wie wählst du den richtigen Einsatz, prüfst ihn mit einem Pilot und nimmst die Menschen mit, die damit arbeiten sollen? Manchmal reicht eine Regel.",
+      "description": "Wie wählen Sie den richtigen Einsatz, prüfen ihn mit einem Pilot und nehmen die Menschen mit, die damit arbeiten sollen?",
       "url": "__BASIS__/ki-einfuehrung",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -14638,7 +14638,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
       "articleSection": "KI im Betrieb",
-      "abstract": "Beginne mit dem Problem, nicht mit der Technik, und wähle den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko. Ein Pilot braucht einen vorher festgelegten Maßstab. Er endet mit der Entscheidung: stoppen, ändern oder ausrollen.",
+      "abstract": "Beginnen Sie mit dem Problem, nicht mit der Technik, und wählen Sie den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko. Ein Pilot braucht einen vorher festgelegten Maßstab. Er endet mit der Entscheidung: stoppen, ändern oder ausrollen.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -14646,7 +14646,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -14659,9 +14659,9 @@
        "@id": "__BASIS__/ki-einfuehrung#breadcrumb"
       },
       "teaches": [
-       "Beginne mit dem Problem, nicht mit der Technik, und wähle den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko.",
+       "Beginnen Sie mit dem Problem, nicht mit der Technik, und wählen Sie den Einsatz nach Nutzen, Machbarkeit, Daten und Risiko.",
        "Ein Pilot braucht einen vorher festgelegten Maßstab. Er endet mit der Entscheidung: stoppen, ändern oder ausrollen.",
-       "Nimm die Menschen früh mit und binde Fachbereich, IT, Datenschutz und Betriebsrat von Anfang an ein."
+       "Nehmen Sie die Menschen früh mit und binden Sie Fachbereich, IT, Datenschutz und Betriebsrat von Anfang an ein."
       ],
       "video": [
        {
@@ -14774,7 +14774,7 @@
         "name": "Was ist ein guter erster Einsatzfall?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Ein begrenzter Fall mit klarem Nutzen, guten Daten und geringem Risiko. Ein leichter Karton zuerst: Du lernst im kleinen Rahmen und kannst den Erfolg messen."
+         "text": "Ein begrenzter Fall mit klarem Nutzen, guten Daten und geringem Risiko. Ein leichter Karton zuerst: Sie lernen im kleinen Rahmen und können den Erfolg messen."
         }
        },
        {
@@ -14782,7 +14782,7 @@
         "name": "Wozu dient ein Schattenbetrieb im Pilot?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Die KI läuft mit, Menschen entscheiden weiter, und man vergleicht beide Ergebnisse ohne Folgen eines Fehlers. So siehst du, wie gut die KI im echten Ablauf wäre, ohne dass ein Fehler etwas anrichtet."
+         "text": "Die KI läuft mit, Menschen entscheiden weiter, und man vergleicht beide Ergebnisse ohne Folgen eines Fehlers. So sehen Sie, wie gut die KI im echten Ablauf wäre, ohne dass ein Fehler etwas anrichtet."
         }
        },
        {
@@ -14815,9 +14815,9 @@
    }
   },
   "betrieb-entscheidung": {
-   "titel": "Deine Entscheidung: sechs Fragen vor dem Start · KI-Labor",
-   "ueberschrift": "Deine Entscheidung: sechs Fragen vor dem Start",
-   "beschreibung": "Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin du dich mit Fragen wenden kannst.",
+   "titel": "Ihre Entscheidung: sechs Fragen vor dem Start · KI-Labor",
+   "ueberschrift": "Ihre Entscheidung: sechs Fragen vor dem Start",
+   "beschreibung": "Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin Sie sich mit Fragen wenden können.",
    "typ": "seite",
    "datei": "content-betrieb.js",
    "bild": "/static/og/ki-im-betrieb.png",
@@ -14857,9 +14857,9 @@
        "LearningResource"
       ],
       "@id": "__BASIS__/betrieb-entscheidung#artikel",
-      "headline": "Deine Entscheidung: sechs Fragen vor dem Start",
-      "name": "Deine Entscheidung: sechs Fragen vor dem Start",
-      "description": "Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin du dich mit Fragen wenden kannst.",
+      "headline": "Ihre Entscheidung: sechs Fragen vor dem Start",
+      "name": "Ihre Entscheidung: sechs Fragen vor dem Start",
+      "description": "Zum Schluss des Betriebspfads: sechs Fragen zum Abhaken, was jetzt ansteht und wohin Sie sich mit Fragen wenden können.",
       "url": "__BASIS__/betrieb-entscheidung",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -14878,7 +14878,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -14920,7 +14920,7 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "Deine Entscheidung: sechs Fragen vor dem Start",
+        "name": "Ihre Entscheidung: sechs Fragen vor dem Start",
         "item": "__BASIS__/betrieb-entscheidung"
        }
       ]
@@ -15049,7 +15049,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -15251,7 +15251,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -15453,7 +15453,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -15615,7 +15615,7 @@
        },
        {
         "@type": "Question",
-        "name": "Wie belastbar sind Werte wie 11 von 12 und 60 von 60 für deine eigene Fertigung?",
+        "name": "Wie belastbar sind Werte wie 11 von 12 und 60 von 60 für Ihre eigene Fertigung?",
         "acceptedAnswer": {
          "@type": "Answer",
          "text": "Sie sind Beispielwerte für gezeichnete Bilder und sagen wenig über echte Teile. Die Bilder sind einfacher als echte Fertigung, und zwölf Testbilder sind wenig. Aussagekräftig wird erst ein Pilot mit eigenen Teilen."
@@ -15690,7 +15690,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -15922,7 +15922,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -16050,7 +16050,7 @@
       "mainEntity": [
        {
         "@type": "Question",
-        "name": "Du ziehst den Regler Schwelle nach unten. Was passiert?",
+        "name": "Sie ziehen den Regler Schwelle nach unten. Was passiert?",
         "acceptedAnswer": {
          "@type": "Answer",
          "text": "Es kommen mehr Treffer, aber auch mehr Fehlalarme. Eine niedrigere Schwelle lässt auch unsichere Rahmen zu. Das findet mehr Echtes, aber auch mehr, was gar nicht da ist."
@@ -16149,7 +16149,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
       "articleSection": "Business-Use-Cases",
-      "abstract": "Objekterkennung findet und zählt Gegenstände wie Flaschen. Sie erkennt weder Marken noch Artikel noch Lücken. Aus der Zahl wird erst ein Hinweis, wenn du ein Soll hinterlegst und vergleichst.",
+      "abstract": "Objekterkennung findet und zählt Gegenstände wie Flaschen. Sie erkennt weder Marken noch Artikel noch Lücken. Aus der Zahl wird erst ein Hinweis, wenn Sie ein Soll hinterlegen und vergleichen.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -16157,7 +16157,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -16171,8 +16171,8 @@
       },
       "teaches": [
        "Objekterkennung findet und zählt Gegenstände wie Flaschen. Sie erkennt weder Marken noch Artikel noch Lücken.",
-       "Aus der Zahl wird erst ein Hinweis, wenn du ein Soll hinterlegst und vergleichst.",
-       "Für eigene Artikel brauchst du Anlernen (wenige Klassen) oder ein eigenes Erkennungsmodell, und Kameras im Laden brauchen Datenschutz."
+       "Aus der Zahl wird erst ein Hinweis, wenn Sie ein Soll hinterlegen und vergleichen.",
+       "Für eigene Artikel brauchen Sie Anlernen (wenige Klassen) oder ein eigenes Erkennungsmodell, und Kameras im Laden brauchen Datenschutz."
       ],
       "video": [
        {
@@ -16302,7 +16302,7 @@
         "name": "Wie kann die Kamera schon aus einer Zahl einen Hinweis erzeugen?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Indem du ein Soll hinterlegst und die Zahl damit vergleichst. Das Soll kommt von dir, etwa 40 Flaschen im Regal. Der Vergleich mit dem Ist ist einfache Rechnung."
+         "text": "Indem Sie ein Soll hinterlegen und die Zahl damit vergleichen. Das Soll kommt von Ihnen, etwa 40 Flaschen im Regal. Der Vergleich mit dem Ist ist einfache Rechnung."
         }
        },
        {
@@ -16382,7 +16382,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -16619,7 +16619,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -16767,7 +16767,7 @@
        },
        {
         "@type": "Question",
-        "name": "Die Antwort ist falsch. Was prüfst du zuerst?",
+        "name": "Die Antwort ist falsch. Was prüfen Sie zuerst?",
         "acceptedAnswer": {
          "@type": "Answer",
          "text": "Ob die Treffer und ihre Scores die richtige Stelle zeigen. Meist liegt der Fehler in den Treffern. Liefert die Suche die falschen Stellen, kann auch ein gutes Modell nichts Richtiges daraus machen."
@@ -16786,7 +16786,7 @@
         "name": "Wozu dient die Quellenangabe in der Antwort?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Sie macht die Antwort prüfbar: Man öffnet die Fundstelle und sieht, ob es stimmt. Die Quelle erlaubt dir, jede Aussage nachzuschlagen. Das ist der Hauptgewinn gegenüber einem Chat ohne Dokumente."
+         "text": "Sie macht die Antwort prüfbar: Man öffnet die Fundstelle und sieht, ob es stimmt. Die Quelle erlaubt Ihnen, jede Aussage nachzuschlagen. Das ist der Hauptgewinn gegenüber einem Chat ohne Dokumente."
         }
        },
        {
@@ -16805,7 +16805,7 @@
   "uc-buero-protokoll": {
    "titel": "Besprechungsprotokoll aus Sprache · KI-Labor",
    "ueberschrift": "Besprechungsprotokoll aus Sprache",
-   "beschreibung": "Nach der Besprechung soll jemand das Protokoll schreiben. Der Jetson kann Sprache lokal in Text umwandeln. Was funktioniert, und was musst du immer nachprüfen?",
+   "beschreibung": "Nach der Besprechung soll jemand das Protokoll schreiben. Der Jetson kann Sprache lokal in Text umwandeln. Nach der Besprechung bleibt das Protokoll liegen.",
    "typ": "seite",
    "datei": "content-usecases.js",
    "bild": "/static/og/business-use-cases.png",
@@ -16847,7 +16847,7 @@
       "@id": "__BASIS__/uc-buero-protokoll#artikel",
       "headline": "Besprechungsprotokoll aus Sprache",
       "name": "Besprechungsprotokoll aus Sprache",
-      "description": "Nach der Besprechung soll jemand das Protokoll schreiben. Der Jetson kann Sprache lokal in Text umwandeln. Was funktioniert, und was musst du immer nachprüfen?",
+      "description": "Nach der Besprechung soll jemand das Protokoll schreiben. Der Jetson kann Sprache lokal in Text umwandeln. Nach der Besprechung bleibt das Protokoll liegen.",
       "url": "__BASIS__/uc-buero-protokoll",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -16866,7 +16866,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -16992,7 +16992,7 @@
        },
        {
         "@type": "Question",
-        "name": "Was gehört zum Datenschutz, bevor du eine Besprechung aufnimmst?",
+        "name": "Was gehört zum Datenschutz, bevor Sie eine Besprechung aufnehmen?",
         "acceptedAnswer": {
          "@type": "Answer",
          "text": "Informieren und Zustimmung einholen, Zweck und Löschfrist festlegen. Stimmen sind personenbezogen. Lokale Verarbeitung hilft, ersetzt aber Information, Zustimmung und eine Löschfrist nicht."
@@ -17011,7 +17011,7 @@
         "name": "Das Beispiel wurde auf dem Jetson nicht transkribiert. Was heißt das für die Aussage über die Genauigkeit?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Es gibt keine gemessene Fehlerquote, du prüfst selbst mit dem Originaltext. Ohne Messung bleibt nur ein Vergleich. Der Originaltext liegt deshalb dabei, damit du Abweichungen selbst zählst."
+         "text": "Es gibt keine gemessene Fehlerquote, Sie prüfen selbst mit dem Originaltext. Ohne Messung bleibt nur ein Vergleich. Der Originaltext liegt deshalb dabei, damit Sie Abweichungen selbst zählen."
         }
        },
        {
@@ -17091,7 +17091,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -17106,7 +17106,7 @@
       "teaches": [
        "Ein Agent schlägt mit Werkzeugen nach und rechnet damit. Das Modell formuliert, die Werkzeuge liefern Status, Zahlen und Regeln.",
        "Lesende Werkzeuge sind harmlos, handelnde nicht: Stornieren oder Erstatten braucht Rechte und eine Freigabe durch einen Menschen.",
-       "Die Fangfrage zeigt, ob der Agent ehrlich bleibt. Kleine Modelle greifen manchmal zum falschen Werkzeug, im Schrittverlauf siehst du es."
+       "Die Fangfrage zeigt, ob der Agent ehrlich bleibt. Kleine Modelle greifen manchmal zum falschen Werkzeug, im Schrittverlauf sehen Sie es."
       ],
       "about": [
        {
@@ -17232,7 +17232,7 @@
        },
        {
         "@type": "Question",
-        "name": "Du fragst nach der Bestellung B-10299, die es nicht gibt. Was ist die richtige Antwort?",
+        "name": "Sie fragen nach der Bestellung B-10299, die es nicht gibt. Was ist die richtige Antwort?",
         "acceptedAnswer": {
          "@type": "Answer",
          "text": "Die Mitteilung, dass die Bestellung nicht gefunden wurde. Das Werkzeug meldet „nicht gefunden“. Ein ehrlicher Agent gibt das weiter und erfindet nichts."
@@ -17323,7 +17323,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -17338,7 +17338,7 @@
       "teaches": [
        "Detektion sagt, dass ein Gesicht da ist. Identifikation sagt, wer es ist. Das Beispiel macht nur das Erste und speichert nichts.",
        "Bei Gesichtern stehen Rechtsgrundlage, Datenschutz, Betriebsrat, Löschfristen und eine Alternative vor der Technik.",
-       "Das Beispiel ist deine eigene Kamera. Zeige es nur Einverstandenen und richte sie nicht auf Unbeteiligte."
+       "Das Beispiel ist Ihre eigene Kamera. Zeigen Sie es nur Einverstandenen und richten Sie sie nicht auf Unbeteiligte."
       ],
       "about": [
        {
@@ -17479,7 +17479,7 @@
         "name": "Warum gibt es für diesen Fall keine Beispielfotos?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Weil Gesichter besonders geschützt sind, deshalb probierst du es mit deiner eigenen Kamera. Gesichter sind personenbezogen und können biometrisch sein. Das Lernsystem zeigt deshalb keine fremden Gesichter."
+         "text": "Weil Gesichter besonders geschützt sind, deshalb probieren Sie es mit Ihrer eigenen Kamera. Gesichter sind personenbezogen und können biometrisch sein. Das Lernsystem zeigt deshalb keine fremden Gesichter."
         }
        },
        {
@@ -17575,7 +17575,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -17713,10 +17713,10 @@
        },
        {
         "@type": "Question",
-        "name": "Wie kommst du zu einem Modell, das „mit Helm“ und „ohne Helm“ unterscheidet?",
+        "name": "Wie kommen Sie zu einem Modell, das „mit Helm“ und „ohne Helm“ unterscheidet?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Indem du im Labor Anlernen zwei Klassen aufnimmst und prüfst, das klappt für Nahaufnahmen. Für Nahaufnahmen reichen wenige Beispiele je Klasse. Personen im Gesamtbild brauchen ein eigens trainiertes Erkennungsmodell."
+         "text": "Indem Sie im Labor Anlernen zwei Klassen aufnehmen und prüfen, das klappt für Nahaufnahmen. Für Nahaufnahmen reichen wenige Beispiele je Klasse. Personen im Gesamtbild brauchen ein eigens trainiertes Erkennungsmodell."
         }
        },
        {
@@ -17804,7 +17804,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
       "articleSection": "Business-Use-Cases",
-      "abstract": "Ein Sprachmodell macht aus Notizen einen Entwurf. Preise, Mengen und Termine gibst du vor und prüfst sie. Bilderkennung zählt und markiert.",
+      "abstract": "Ein Sprachmodell macht aus Notizen einen Entwurf. Preise, Mengen und Termine geben Sie vor und prüfen sie. Bilderkennung zählt und markiert.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -17812,7 +17812,7 @@
        "__BASIS__/static/og/business-use-cases.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -17825,9 +17825,9 @@
        "@id": "__BASIS__/uc-handwerk#breadcrumb"
       },
       "teaches": [
-       "Ein Sprachmodell macht aus Notizen einen Entwurf. Preise, Mengen und Termine gibst du vor und prüfst sie.",
+       "Ein Sprachmodell macht aus Notizen einen Entwurf. Preise, Mengen und Termine geben Sie vor und prüfen sie.",
        "Bilderkennung zählt und markiert. Fachliche Urteile über eine Arbeit bleiben bei der Fachkraft.",
-       "Beim Sortieren von Rechnungen ist Vorsortieren der sichere Start. Beträge und Steuerliches prüfst du selbst."
+       "Beim Sortieren von Rechnungen ist Vorsortieren der sichere Start. Beträge und Steuerliches prüfen Sie selbst."
       ],
       "about": [
        {
@@ -17940,10 +17940,10 @@
       "mainEntity": [
        {
         "@type": "Question",
-        "name": "Das Modell schreibt ein Angebot, aber du hast keinen Preis genannt. Was passiert wahrscheinlich?",
+        "name": "Das Modell schreibt ein Angebot, aber Sie haben keinen Preis genannt. Was passiert wahrscheinlich?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Es erfindet einen Preis, der gut klingt. Ein Sprachmodell kennt deine Preise nicht und füllt Lücken mit Plausiblem. Preise und Mengen gibst du vor und liest sie gegen."
+         "text": "Es erfindet einen Preis, der gut klingt. Ein Sprachmodell kennt Ihre Preise nicht und füllt Lücken mit Plausiblem. Preise und Mengen geben Sie vor und lesen sie gegen."
         }
        },
        {
@@ -17951,7 +17951,7 @@
         "name": "Die KI erklärt einem Kunden den FI-Schalter falsch. Was ist die richtige Folgerung?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Fachliche Texte liest eine Fachkraft gegen, bevor sie hinausgehen. Das Modell kennt Wörter, nicht dein Gewerk. Eine zweite Antwort kann genauso falsch sein. Das Gegenlesen bleibt bei dir."
+         "text": "Fachliche Texte liest eine Fachkraft gegen, bevor sie hinausgehen. Das Modell kennt Wörter, nicht Ihr Gewerk. Eine zweite Antwort kann genauso falsch sein. Das Gegenlesen bleibt bei Ihnen."
         }
        },
        {
@@ -17964,7 +17964,7 @@
        },
        {
         "@type": "Question",
-        "name": "Womit übst du die Angebots-Aufgabe im Labor?",
+        "name": "Womit üben Sie die Angebots-Aufgabe im Labor?",
         "acceptedAnswer": {
          "@type": "Answer",
          "text": "Mit einer erfundenen Notiz ohne echte Namen und Preise. Im Labor gehören keine echten Kunden- oder Personaldaten hinein. Eine erfundene Notiz reicht zum Üben."
@@ -18237,7 +18237,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18250,7 +18250,7 @@
        "@id": "__BASIS__/betrieb-sicherheit#breadcrumb"
       },
       "teaches": [
-       "Nur ein Gerät ist getestet. Prüfe jede Angabe auf deinem Gerät.",
+       "Nur ein Gerät ist getestet. Prüfen Sie jede Angabe auf Ihrem Gerät.",
        "Nach außen braucht das Labor nur 8443. Ollama soll nur lokal hören (prüfen mit ss -tlnp), am Referenzgerät hört es aktuell auf allen Schnittstellen.",
        "Daten bleiben auf dem Jetson, im Journal stehen Adresse, Pfad und Status. Die Aufbewahrung legt der Betreiber fest."
       ],
@@ -18400,7 +18400,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
       "articleSection": "Der Rechner dahinter",
-      "abstract": "Kein Konto, keine Bezahlung, keine Werbung. Kamera und Mikrofon starten nur, wenn du ausdrücklich zustimmst, und lassen sich jederzeit stoppen. Bilder und Aufnahmen werden nicht gespeichert.",
+      "abstract": "Kein Konto, keine Bezahlung, keine Werbung. Kamera und Mikrofon starten nur, wenn Sie ausdrücklich zustimmen, und lassen sich jederzeit stoppen. Bilder und Aufnahmen werden nicht gespeichert.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18422,7 +18422,7 @@
       },
       "teaches": [
        "Kein Konto, keine Bezahlung, keine Werbung.",
-       "Kamera und Mikrofon starten nur, wenn du ausdrücklich zustimmst, und lassen sich jederzeit stoppen.",
+       "Kamera und Mikrofon starten nur, wenn Sie ausdrücklich zustimmen, und lassen sich jederzeit stoppen.",
        "Bilder und Aufnahmen werden nicht gespeichert. Texte verfallen nach 30 Minuten Ruhe."
       ],
       "about": [
@@ -23306,7 +23306,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23544,7 +23544,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23782,7 +23782,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -24020,7 +24020,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -24195,9 +24195,9 @@
    }
   },
   "datenschutz-im-alltag": {
-   "titel": "Datenschutz im Alltag: was Apps über dich wissen · KI-Labor",
-   "ueberschrift": "Datenschutz im Alltag: was Apps über dich wissen",
-   "beschreibung": "Fast jede App sammelt Daten. Du lernst, was das ist, wo du mitentscheiden kannst und was dieses Labor mit deinen Daten tut und nicht tut.",
+   "titel": "Datenschutz im Alltag: was Apps über Sie wissen · KI-Labor",
+   "ueberschrift": "Datenschutz im Alltag: was Apps über Sie wissen",
+   "beschreibung": "Fast jede App sammelt Daten. Sie lernen, was das ist, wo Sie mitentscheiden können und was dieses Labor mit Ihren Daten tut und nicht tut.",
    "typ": "seite",
    "datei": "content-medien.js",
    "bild": "/static/og/standard.png",
@@ -24237,9 +24237,9 @@
        "LearningResource"
       ],
       "@id": "__BASIS__/datenschutz-im-alltag#artikel",
-      "headline": "Datenschutz im Alltag: was Apps über dich wissen",
-      "name": "Datenschutz im Alltag: was Apps über dich wissen",
-      "description": "Fast jede App sammelt Daten. Du lernst, was das ist, wo du mitentscheiden kannst und was dieses Labor mit deinen Daten tut und nicht tut.",
+      "headline": "Datenschutz im Alltag: was Apps über Sie wissen",
+      "name": "Datenschutz im Alltag: was Apps über Sie wissen",
+      "description": "Fast jede App sammelt Daten. Sie lernen, was das ist, wo Sie mitentscheiden können und was dieses Labor mit Ihren Daten tut und nicht tut.",
       "url": "__BASIS__/datenschutz-im-alltag",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -24250,7 +24250,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
       "articleSection": "Medienkompetenz",
-      "abstract": "Apps sammeln mehr, als du eintippst: Nutzung, Standort, Gerät, Vorlieben. Gib Kamera, Mikrofon und Standort nur, wenn die App sie für ihren Zweck braucht, und nimm die Freigabe zurück, wenn nicht mehr. Behandle Chatbot-Eingaben wie eine Postkarte.",
+      "abstract": "Apps sammeln mehr, als Sie eintippen: Nutzung, Standort, Gerät, Vorlieben. Geben Sie Kamera, Mikrofon und Standort nur frei, wenn die App sie für ihren Zweck braucht, und nehmen Sie die Freigabe zurück, wenn nicht mehr. Behandeln Sie Chatbot-Eingaben wie eine Postkarte.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -24258,7 +24258,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -24271,9 +24271,9 @@
        "@id": "__BASIS__/datenschutz-im-alltag#breadcrumb"
       },
       "teaches": [
-       "Apps sammeln mehr, als du eintippst: Nutzung, Standort, Gerät, Vorlieben.",
-       "Gib Kamera, Mikrofon und Standort nur, wenn die App sie für ihren Zweck braucht, und nimm die Freigabe zurück, wenn nicht mehr.",
-       "Behandle Chatbot-Eingaben wie eine Postkarte. Keine Passwörter, Adressen oder Daten anderer."
+       "Apps sammeln mehr, als Sie eintippen: Nutzung, Standort, Gerät, Vorlieben.",
+       "Geben Sie Kamera, Mikrofon und Standort nur frei, wenn die App sie für ihren Zweck braucht, und nehmen Sie die Freigabe zurück, wenn nicht mehr.",
+       "Behandeln Sie Chatbot-Eingaben wie eine Postkarte. Keine Passwörter, Adressen oder Daten anderer."
       ],
       "video": [
        {
@@ -24300,7 +24300,7 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "Datenschutz im Alltag: was Apps über dich wissen",
+        "name": "Datenschutz im Alltag: was Apps über Sie wissen",
         "item": "__BASIS__/datenschutz-im-alltag"
        }
       ]
@@ -24397,7 +24397,7 @@
       "mainEntity": [
        {
         "@type": "Question",
-        "name": "Eine einfache Taschenlampen-App will auf deine Kontakte zugreifen. Was passt?",
+        "name": "Eine einfache Taschenlampen-App will auf Ihre Kontakte zugreifen. Was passt?",
         "acceptedAnswer": {
          "@type": "Answer",
          "text": "Ablehnen, die App braucht das nicht. Freigaben sollen zum Zweck passen. Die Taschenlampe braucht keine Kontakte. Nachträgliches Löschen holt nichts zurück, was schon kopiert wurde."
@@ -24408,7 +24408,7 @@
         "name": "Welche Eingabe ist bei einem Online-Chatbot am wenigsten ratsam?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Hier mein Passwort, ist es sicher genug. Passwörter gehören nie in ein Eingabefeld eines Dienstes, den du nicht kontrollierst. Allgemeine Wissensfragen sind unkritisch."
+         "text": "Hier mein Passwort, ist es sicher genug. Passwörter gehören nie in ein Eingabefeld eines Dienstes, den Sie nicht kontrollieren. Allgemeine Wissensfragen sind unkritisch."
         }
        },
        {
@@ -24416,7 +24416,7 @@
         "name": "Was gilt bei einer Einwilligung nach der DSGVO?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Sie ist freiwillig, informiert und widerrufbar. Einwilligung muss freiwillig und informiert sein, und du darfst sie widerrufen. Für Jugendliche gelten zusätzliche Regeln, in Deutschland mit Eltern bis 16."
+         "text": "Sie ist freiwillig, informiert und widerrufbar. Einwilligung muss freiwillig und informiert sein, und Sie dürfen sie widerrufen. Für Jugendliche gelten zusätzliche Regeln, in Deutschland mit Eltern bis 16."
         }
        },
        {
@@ -24496,7 +24496,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -24741,7 +24741,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26139,7 +26139,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26261,7 +26261,7 @@
         "name": "Ein angeblicher Enkel ruft an und braucht dringend Geld. Was rät die Polizei?",
         "acceptedAnswer": {
          "@type": "Answer",
-         "text": "Auflegen und unter der bekannten Nummer zurückrufen. Die Polizei rät, sofort aufzulegen und die Person unter einer bekannten Nummer anzurufen. Bei Verdacht wählst du die 110."
+         "text": "Auflegen und unter der bekannten Nummer zurückrufen. Die Polizei rät, sofort aufzulegen und die Person unter einer bekannten Nummer anzurufen. Bei Verdacht wählen Sie die 110."
         }
        },
        {

@@ -269,7 +269,9 @@
   /* Datenschutz- und Altershinweis am Chat (Feld und Seitenkopf): immer sichtbar, 15 px, gleicher Wortlaut an beiden Stellen. */
   function datenHinweis() {
     return h("div", { class: "daten-hinweis", role: "note", dataset: { testid: "daten-hinweis" } }, icon("shield-check"),
-      h("div", null, h("p", null, "Gib keine Patienten-, Mandanten-, Kunden- oder Personendaten ein."), h("p", null, "Unter 16: bitte gemeinsam mit einer erwachsenen Person.")));
+      h("div", null, h("p", null, h("b", null, "Kleines Modell zum Verstehen: "), "Antworten können falsch sein. Nichts davon ungeprüft verwenden."),
+        h("p", null, "Gib keine Patienten-, Mandanten-, Kunden- oder Personendaten ein."),
+        h("p", null, "Unter 16: bitte gemeinsam mit einer erwachsenen Person. Dieser Chat braucht keine Kamera.")));
   }
   const zeit = (ms) => (ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1).replace(".", ",") + " s");
   function post(pfad, obj) {
@@ -1410,6 +1412,18 @@
     }
     return block;
   }
+  /** Sprunglink ganz oben auf der Seite (Seitenfeld direkt: Knopftext) zum Bereich "ausprobieren"; setzt den Cursor ins Eingabefeld. */
+  function sprungDirekt(seite) {
+    if (!seite.direkt) return null;
+    return h("a", { class: "btn primary sprung-direkt", href: "#ausprobieren", dataset: { testid: "direkt-ausprobieren" }, onclick: (e) => {
+      e.preventDefault();
+      const z = document.getElementById("ausprobieren");
+      if (!z) return;
+      z.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      const f = $("textarea", z);
+      if (f) setTimeout(() => f.focus({ preventScroll: true }), 450);
+    } }, icon("arrow-down"), seite.direkt);
+  }
   /** Codeblock mit Kopier-Knopf (Abschnittsfeld code). Text nur per textContent, nie als HTML. */
   function codeBlock(c) {
     const st = "margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.5 var(--mono);background:var(--flaeche2);color:var(--text);border-radius:0 0 10px 10px;white-space:pre;tab-size:2";
@@ -1471,7 +1485,10 @@
   /** Quiz: Antwortreihenfolge wird bei jedem Aufbau gemischt (value jeder Option bleibt der urspruengliche Index, f.richtig gilt weiter).
       Maus und Touch bestaetigen sofort; mit der Tastatur waehlen die Pfeiltasten nur, Enter (oder "Antwort pruefen") bestaetigt.
       Richtig und falsch zeigen Symbol und Text, nicht nur Farbe. Optional f.abschnitt: Rueckverweis nach einer falschen Antwort. */
+  /* Anrede der Seite, die gerade gebaut wird: Seitenfeld anrede "sie" schaltet die festen Beschriftungen (Quiz, Mitnehmen, Checkliste) auf Sie. */
+  const anredeSeite = (du, sie) => (seitenSie ? sie : du);
   function quizBlock(fragen, bei) {
+    const sie = seitenSie;          // beim Antworten gebraucht, wenn seitenSie schon zu einer anderen Seite gehört
     const box = h("div", { class: "flaeche pad" });
     function aufbauen() {
       const richtig = new Set(), beantwortet = new Set();
@@ -1795,8 +1812,8 @@
       const id = "ds-" + i;
       return h("li", null, h("input", { type: "checkbox", id }), h("label", { for: id }, h("span", { class: "nr", "aria-hidden": "true" }, String(i + 1)), h("span", { html: md(t) })));
     }));
-    return h("section", { class: "block drei" }, h("h2", null, icon("list-checks"), "In 3 Schritten bei dir"),
-      h("div", { class: "flaeche pad" }, h("p", { class: "drei-lead" }, "Eine Checkliste für den Anfang. Hake ab, was du erledigt hast."), liste));
+    return h("section", { class: "block drei" }, h("h2", null, icon("list-checks"), anredeSeite("In 3 Schritten bei dir", "In 3 Schritten bei Ihnen")),
+      h("div", { class: "flaeche pad" }, h("p", { class: "drei-lead" }, anredeSeite("Eine Checkliste für den Anfang. Hake ab, was du erledigt hast.", "Eine Checkliste für den Anfang. Haken Sie ab, was Sie erledigt haben.")), liste));
   }
   function weiterBlock(ids) {
     if (!ids || !ids.length) return null;
@@ -2425,7 +2442,7 @@
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
     const imPfad = !!pfadFuer(id);
-    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id),
+    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id), sprungDirekt(seite),
       hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
     if (id === "chat" || seite.demo === "chat") out.append(datenHinweis());        // Datenschutz- und Altershinweis auch im Seitenkopf
     if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
