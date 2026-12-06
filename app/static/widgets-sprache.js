@@ -504,7 +504,7 @@
       s.liste.replaceChildren(...erg.map((e) => h("li", { class: e.treffer ? "ja" : "nein" },
         h("span", { class: "sp-mk" }, ic(e.treffer ? "check" : "minus")),
         h("span", { class: "sp-ct" }, h("b", null, e.b.name), h("span", { class: "sp-sr" }, e.treffer ? ": erkannt" : ": fehlt"),
-          h("span", { class: "sp-cs" }, e.treffer ? "erkannt an „" + e.treffer + "“" : e.b.tipp)))));
+          h("span", { class: "sp-cs", dataset: { satz: "1" } }, e.treffer ? "erkannt an „" + e.treffer + "“" : e.b.tipp)))));
       s.vorschau.textContent = zusammen(s);
     }
     function alleAktualisieren() { seiten.forEach(aktualisiereSeite); }
@@ -866,7 +866,7 @@
         top.length
           ? h("div", { class: "sp-verwechslung" }, h("h4", null, "Das verwechselst du noch"),
             h("ul", null, top.slice(0, 3).map(([t, c]) => h("li", null, t + (c > 1 ? " (" + c + " Mal)" : "")))),
-            schwach ? h("p", { class: "sp-text" }, h("b", null, schwach.a.name + ": "), schwach.a.tipp) : null)
+            schwach ? h("p", { class: "sp-text" }, h("b", null, schwach.a.name + ": "), h("span", { dataset: { satz: "1" } }, schwach.a.tipp)) : null)
           : h("div", { class: "sp-verwechslung" }, h("h4", null, "Das verwechselst du noch"), h("p", { class: "sp-text" }, "In dieser Runde nichts. Probiere eine andere Runde mit einem neuen Startwert.")),
         falsche.length ? h("div", { class: "sp-nachlesen" }, h("h4", null, "Zum Nachlesen"),
           h("ul", null, falsche.map((e) => h("li", null, h("span", null, kurzText(daten.szenarien.find((s) => s.id === e.id).bloecke[0].text, 80)), h("b", { class: "sp-rt" }, "Richtig: " + e.richtigText))))) : "",

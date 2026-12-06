@@ -988,6 +988,7 @@
     if (!sd) return wegAnrede(w);                                   // Start, Hub, Fehlerseite: die Rolle bestimmt
     // Eine Sie-Seite wird nur fuer die Rolle mit Du umgeschrieben, wenn sie zu deren Weg gehoert (Pfad, "Fuer dich"); die Umschreibung Du -> Sie ist die zuverlaessige Richtung
     if (wegAnrede(w) === "du" && nativ === "sie") return seiteGehoertZurRolle(id, w, true) ? "du" : nativ;
+    if (wegAnrede(w) === "sie") return "sie";                       // Sie-Rollen: jede Seite in Sie (Du -> Sie ist zuverlaessig), sonst mischt sich Sie-Oberflaeche mit Du-Text
     return seiteGehoertZurRolle(id, w) ? wegAnrede(w) : nativ;
   }
   let anredeBeobachter = null;

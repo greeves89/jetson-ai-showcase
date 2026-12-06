@@ -1,5 +1,5 @@
 /* Anrede: Du oder Sie, eine Quelle fuer die ganze Oberflaeche (Entscheidung 06.12.2026).
-   Regel: Die Anrede haengt an der ROLLE (WEGE in app.js): schule und technik = du; erwachsene, eltern, beruf, lehrende = Sie. Ohne Rolle gilt das Seitenfeld
+   Regel: Die Anrede haengt an der ROLLE (WEGE in app.js): schule = du; erwachsene, eltern, beruf, lehrende, technik = Sie. Ohne Rolle gilt das Seitenfeld
    anrede ("sie"), sonst du. Die Lektionstexte liegen in ihrer Urfassung vor (Seitenfeld anrede: "sie" oder Du); passt die Rolle nicht dazu, schreibt dieses Modul
    den Text zur Laufzeit um (einfache Muster, siehe unten) und merkt sich das Ergebnis je Seite und Anrede.
    KLAnrede.zuSie(text)   Du-Text -> Sie-Text:  du/dich/dir, dein-Formen, die Verbform zu "du" (kannst -> koennen), Befehle (Frag -> Fragen Sie).
@@ -101,7 +101,7 @@
     fahr: "fahren", lauf: "laufen", halt: "halten", brich: "brechen", wisse: "wissen", empfiehl: "empfehlen" };
   const BEFEHL = {};   // Befehlsform (klein) -> Infinitiv
   // Kurzformen (frag, zeig ...) nur fuer Woerter, die keine Hauptwoerter sind (nicht: Teil, Start, Klick, Tipp, Halt, Vergleich, Beginn)
-  const KURZ = new Set(("fang miss verlass schau hak frag sag schreib zeig stell such prüf mach denk nenn probier erklär beschreib lern wähl setz leg lös beachte ergänz notier markier wiederhol überleg füg ordn " +
+  const KURZ = new Set(("fang miss verlass schau hak drück frag sag schreib zeig stell such prüf mach denk nenn probier erklär beschreib lern wähl setz leg lös beachte ergänz notier markier wiederhol überleg füg ordn " +
     "öffn änder verwend vermeid verdeck verbesser kopier tipp_ bewert begründ entscheid überprüf formulier überprüf sammel_ schalt_ sprech nutz teste_ lad_ send_ hör beobacht bemerk").split(/\s+/));
   for (const inf of BEFEHL_INF) {
     const stamm = inf.endsWith("en") ? inf.slice(0, -2) : inf.slice(0, -1);
@@ -367,7 +367,7 @@
   /* ---------- Oberflaeche: Textbloecke der Seite in der Anrede der Ansicht ---------- */
   // Zitate, Eingaben, Code und Chat-Verlauf bleiben unberuehrt (Wortlaut des Menschen oder Modells)
   const AUS = "textarea,input,select,option,script,style,code,pre,kbd,samp,blockquote,q,.msg,.pb-text,.codeblock,.promptblock,[data-anrede=aus],[contenteditable=true],noscript,svg";
-  const BLOCK = "p,li,h1,h2,h3,h4,h5,h6,td,th,dd,dt,summary,label,button,figcaption,legend,div,section,article,aside,header,footer,main,nav,details,form,ul,ol,table,tr,caption";
+  const BLOCK = "p,li,h1,h2,h3,h4,h5,h6,td,th,dd,dt,summary,label,button,figcaption,legend,div,section,article,aside,header,footer,main,nav,details,form,ul,ol,table,tr,caption,[data-satz]";
   const MARKE = "\u0003";
   const SCHUELERZEILE = /^(?:Zu Aufgabe \d|Zum Zusatz|Tipp \d)/;
   const blockVon = (n) => { let e = n.nodeType === 1 ? n : n.parentElement; while (e && !e.matches(BLOCK)) e = e.parentElement; return e; };
