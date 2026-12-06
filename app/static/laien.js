@@ -123,6 +123,19 @@
     return e;
   }
 
+  /** Fokusfalle fuer modale Dialoge: Tab und Umschalt+Tab laufen im Fenster im Kreis und fuehren nie in die Browserleiste oder auf die Seite dahinter. */
+  function fokusFalle(dlg) {
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || e.ctrlKey || e.altKey || e.metaKey) return;
+      const liste = [...dlg.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex]")]
+        .filter((el) => !el.disabled && el.tabIndex >= 0 && !el.closest("[hidden]") && el.getClientRects().length);
+      if (!liste.length) { e.preventDefault(); return; }
+      const erst = liste[0], letzt = liste[liste.length - 1], jetzt = document.activeElement;
+      if (e.shiftKey && (jetzt === erst || jetzt === dlg || !dlg.contains(jetzt))) { e.preventDefault(); letzt.focus(); }
+      else if (!e.shiftKey && (jetzt === letzt || !dlg.contains(jetzt))) { e.preventDefault(); erst.focus(); }
+    });
+  }
+
   function dialogOeffnen(typ, opt) {
     const a = ARTEN[typ];
     const lab = aktuelleSeite();
@@ -172,6 +185,7 @@
         else fehl(einwilligungFehlt(MIT_BEISPIELEN.has(lab) || !a.abgelehntOhne ? a.abgelehnt : a.abgelehntOhne));
       }, { once: true });
       dlg.addEventListener("cancel", () => { antwort = false; });      // Esc: Dialog schliesst selbst, close folgt
+      fokusFalle(dlg);
       document.body.append(dlg);
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
       try { (kaestchen || nein).focus({ preventScroll: true }); } catch (e) { /* egal */ }
@@ -446,10 +460,12 @@
       wkMerken();                                                                       // gesehen: erscheint nicht wieder von selbst
       if (merken !== !!KL.merken && KL.merkenSetzen) KL.merkenSetzen(merken);            // Einwilligung zum Merken des Fortschritts, nur auf ausdruecklichen Schalter
       if (wahl) KL.wegWaehlen(wahl);
+      if (document.activeElement && document.activeElement !== document.body) return;      // die Rollenwahl hat den Fokus schon auf die neue Ueberschrift gesetzt
       const ziel = vorher && vorher.isConnected && vorher !== document.body ? vorher : document.getElementById("inhalt");
       try { if (ziel) ziel.focus({ preventScroll: true }); } catch (e) { /* egal */ }
     }, { once: true });                                                                 // Esc: dialog schliesst selbst, close folgt wie bei "Später"
     wkOffen = dlg;
+    fokusFalle(dlg);
     document.body.append(dlg);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     try { dlg.querySelector("#wk-t").focus({ preventScroll: true }); } catch (e) { /* egal */ }      // Fokus auf die Überschrift: keine Kachel wirkt vorgewählt; Tab führt zur ersten Kachel (focus-visible)

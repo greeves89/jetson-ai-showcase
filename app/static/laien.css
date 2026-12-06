@@ -1036,18 +1036,15 @@ details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;ov
 }
 @media print{.schaufenster{display:none!important}}
 
-/* Rollenwahl als eine Zeile: Frage links, Chips daneben; wird es eng, laufen die Chips waagerecht weiter statt in eine zweite Zeile */
-.start-ohne .rollen-zeile{display:flex;align-items:center;gap:8px 16px;margin:calc(var(--sp) * 1.25) 0 0}
-.start-ohne .rollen-lead{flex:none;margin:0;font-size:1.0625rem;font-weight:700;color:var(--text);display:flex;flex-direction:column}
+/* Rollenwahl im Kopf der Startseite (ohne Rolle): Frage, darunter die sechs Chips; sie brechen um (nie seitlich scrollen, auch bei grosser Schrift) */
+.start-ohne .rollen-zeile{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:16px 0 0;max-width:100%}
+.start-ohne .rollen-lead{margin:0;font-size:1.0625rem;font-weight:700;color:var(--text);display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
 .start-ohne .rollen-lead small{font-size:.875rem;font-weight:500;color:var(--leise)}
-.start-ohne .rollen-chips{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.start-ohne .rollen-chip{flex:none;white-space:nowrap}
-@media(max-width:860px){.start-ohne .rollen-zeile{flex-direction:column;align-items:stretch}.start-ohne .rollen-lead{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}}
+.start-ohne .rollen-chips{flex-wrap:wrap;gap:8px;padding:0;overflow:visible;min-width:0}
+.start-ohne .rollen-chip{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left;line-height:1.25}
+.start .hero .rollen-zeile + .kennzahlen{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.sf-p{transition:none}}
 @media(min-width:861px){
-  .start-ohne .rollen-zeile{flex-direction:column;align-items:stretch;gap:8px}
-  .start-ohne .rollen-lead{flex-direction:row;align-items:baseline;gap:12px}
-  .start-ohne .rollen-chips{overflow-x:visible}
   .start-ohne .rollen-chip{padding:8px 14px;font-size:.9375rem}
   .start-ohne .rollen-chip .ic{display:none}
 }

@@ -61,7 +61,10 @@
      nach einer falschen Antwort fuehrt ein Link zurueck zu diesem Abschnitt.
    ZEITANGABEN: Lesezeit = Wortzahl des sichtbaren Lesemodus durch 160 je Minute. Unterrichtseinheiten (typ lektion, Gruppe "Für die Schule", Feld minuten
      oder Seiten-id mit "-stunde-N") zeigen "45 Minuten Unterricht" statt der Lesezeit, auf Karten und im Seitenkopf gleich.
-     Karten, Pfade und Reihen nennen EINE Summe aus Lesen, Video und Labor: "rund 50 Minuten" (rundMinuten, ab 20 Minuten auf 5 gerundet), nie "Lesen plus Video plus Labor".
+     Karten, Pfade und Reihen nennen EINE Summe aus Lesen, Video, Quiz (30 s je Frage) und Labor: "rund 50 Minuten" (summeMinuten rundet auf, rundMinuten ab 20 Minuten auf 5 auf), nie "Lesen plus Video plus Labor".
+     Pfadtitel mit "15 Minuten" folgen der Summe (pfadBauen, minutenTitel): ueber 15 heisst der Pfad "... in rund N Minuten".
+   FOKUS: Rollenwahl auf der Startseite (wegWaehlen -> wegAngekommen): nach oben, Fokus auf die neue h1, Ansage ueber #kl-ansage. Quiz: nach der Antwort Fokus auf die Rueckmeldung.
+     Suche: Menueeintraege bekommen beim Markieren eine id (aria-activedescendant). Dialoge in laien.js haben eine Fokusfalle (fokusFalle).
    STARTSEITE OHNE ROLLE (Entscheidung 06.12.2026): Hero, Schaufenster (#schaufenster: Punkte-Labor verkleinert mit Abstimmung der fuenf Nachbarn, laeuft von selbst, Anhalten-Knopf,
      Pfeiltasten und Ziehen; daneben Watt, Temperatur, Auslastung aus KL.stats, fehlende Werte weg; "Alles hier rechnet auf diesem Gerät."; ohne Bewegung bei prefers-reduced-motion),
      Rollenwahl in einer Zeile, drei Einstiegskarten, zugeklappt "Alle Pfade und Bereiche" (#weitere mit Lernpfaden und Bereichen). Mit Rolle bleibt die Startseite unveraendert.
@@ -816,8 +819,10 @@
   }
   /* Zeitangaben: EINE Rechnung fuer Startkarten, Pfadkarten, Schritt-Listen und Seitenkopf.
      Lesen = Wortzahl durch 190 je Minute, im gewaehlten Lesemodus (kompakt oder genau). Das Video steht getrennt dabei (Laenge aus dem Videokatalog),
-     ebenso ein Labor (pauschal 3 Minuten). Quiz und Aufgaben sind nicht eingerechnet. */
+     ebenso ein Labor (pauschal 3 Minuten) und das Quiz (30 Sekunden je Frage). Aufgaben sind nicht eingerechnet. Die Summe einer Seite oder Liste wird aufgerundet:
+     lieber eine Minute zu viel versprochen als zu wenig. */
   const LABOR_MIN = 3;
+  const QUIZ_SEK = 30;
   const videoDauer = new Map();                            // Video-ID -> Sekunden, gefuellt nach dem Laden des Videokatalogs (Seiten kommen nachgeladen, darum erst beim Rechnen zusammengezaehlt)
   const zeitFelder = [];                                   // { el, fn }: Textfelder, die sich bei Lesemodus und Videokatalog neu beschriften
   /** Standard-Lesemodus einer Seite, solange du selbst nichts eingestellt hast: Unterrichtsseiten (Typ lektion in der Gruppe "Für die Schule") lesen sich
@@ -841,24 +846,25 @@
   }
   function seitenZeit(id) {
     const sd = INHALT.seiten[id];
-    if (!sd) return { lesen: 0, video: 0, labor: 0, unterricht: 0 };
+    if (!sd) return { lesen: 0, video: 0, labor: 0, quiz: 0, unterricht: 0 };
     const unterricht = unterrichtMinuten(sd, id);
-    if (unterricht) return { lesen: 0, video: 0, labor: 0, unterricht };
+    if (unterricht) return { lesen: 0, video: 0, labor: 0, quiz: 0, unterricht };
     const lz = lesezeit(sd);
     const vids = sd.videos || (sd.video ? [sd.video] : []);
-    return { lesen: (sd.abschnitte || []).length ? lz[lesemodusZeit(id)] : 0, video: Math.round(vids.reduce((n, v) => n + (videoDauer.get(v) || 0), 0)), labor: sd.widget || sd.demo ? LABOR_MIN : 0 };
+    return { lesen: (sd.abschnitte || []).length ? lz[lesemodusZeit(id)] : 0, video: Math.round(vids.reduce((n, v) => n + (videoDauer.get(v) || 0), 0)), labor: sd.widget || sd.demo ? LABOR_MIN : 0, quiz: (sd.quiz || []).length * QUIZ_SEK };
   }
+  /** Minuten (aufgerundet) fuer Lesen und Labor in Minuten sowie Video und Quiz in Sekunden; Unterricht zaehlt mit seinen Minuten. Einzige Stelle, an der die Summe entsteht. */
+  const summeMinuten = (z) => {
+    const s = (k) => z.reduce((n, x) => n + (x[k] || 0), 0);
+    return Math.ceil((s("lesen") + s("labor")) + (s("video") + s("quiz")) / 60 - 1e-9) + s("unterricht");
+  };
   /** Minuten Lesen fuer eine Liste von Seiten (im gewaehlten Lesemodus). */
   const lesenMinuten = (ids) => [].concat(ids).reduce((n, id) => n + seitenZeit(id).lesen, 0);
-  /** Gesamtminuten einer Liste von Seiten: Lesen plus Video plus Labor, aus denselben Zahlen wie zeitText (Unterricht zaehlt mit seinen Minuten). */
-  const gesamtMinuten = (ids) => {
-    const z = [].concat(ids).map(seitenZeit);
-    const summe = (k) => z.reduce((n, x) => n + (x[k] || 0), 0);
-    return summe("unterricht") + summe("lesen") + Math.round(summe("video") / 60) + summe("labor");      // Video wie in zeitText: erst alle Sekunden, dann runden
-  };
-  /** Eine Minutenzahl als Klartext: "rund 50 Minuten". Ab 20 Minuten auf 5 gerundet, darunter genau; geschuetzte Leerzeichen, damit "Minuten" nie allein in der naechsten Zeile steht. */
+  /** Gesamtminuten einer Liste von Seiten: Lesen plus Video plus Quiz plus Labor, aus denselben Zahlen wie zeitText (Unterricht zaehlt mit seinen Minuten). */
+  const gesamtMinuten = (ids) => summeMinuten([].concat(ids).map(seitenZeit));
+  /** Eine Minutenzahl als Klartext: "rund 50 Minuten". Ab 20 Minuten auf 5 aufgerundet, darunter genau; geschuetzte Leerzeichen, damit "Minuten" nie allein in der naechsten Zeile steht. */
   const rundMinuten = (m) => {
-    const r = m >= 20 ? Math.round(m / 5) * 5 : Math.max(1, m);
+    const r = m >= 20 ? Math.ceil(m / 5) * 5 : Math.max(1, m);
     return "rund\u00a0" + r + "\u00a0" + (r === 1 ? "Minute" : "Minuten");
   };
   /** Wirklich gerechnete Ueberschrift einer Reihe: "Für den Betrieb in 15 Minuten", solange die Summe der Seiten hoechstens 15 ist, sonst "Für den Betrieb in rund 20 Minuten". */
@@ -873,8 +879,7 @@
     const z = [].concat(ids).map(seitenZeit);
     const unt = z.reduce((n, x) => n + (x.unterricht || 0), 0);
     const rest = z.filter((x) => !x.unterricht);
-    const lesenR = rest.reduce((n, x) => n + x.lesen, 0), videoR = rest.reduce((n, x) => n + x.video, 0), laborR = rest.reduce((n, x) => n + x.labor, 0);
-    const restMin = lesenR + Math.round(videoR / 60) + laborR;
+    const restMin = summeMinuten(rest);
     if (unt && !restMin) return unt + "\u00a0Minuten\u00a0Unterricht";
     return rundMinuten(unt + restMin);
   }
@@ -916,7 +921,7 @@
     technik: { anrede: "sie", name: "IT und Technik", ich: "in der IT", symbol: "wrench", titel: "Ich arbeite in der IT", kurz: "Technik, Modelle, selbst aufbauen", satz: "Selbst bauen: Rechner, Modelle, Dokumentensuche und Agenten.",
       lead: "Vom Rechner dahinter über Lernen und Netze bis zu Dokumentensuche und Agenten. Hier darf es ausführlich sein, die Details sind aufgeklappt.", lesemodus: "ausfuehrlich" },
     beruf: { anrede: "sie", name: "Beruf und Betrieb", ich: "im Beruf", symbol: "briefcase", titel: "Ich entscheide im Betrieb", kurz: "Anwendungsfälle, Kosten, Grenzen", satz: "Was KI im Betrieb bringt, was sie kostet und wo ihre Grenzen liegen.",
-      lead: "Der Weg für den Betrieb in 15 Minuten, dazu Kosten, Betrieb und Beispiele aus Branchen. Wie ausführlich Sie lesen, stellen Sie selbst ein.", lesemodus: null },
+      lead: "Der kurze Weg für den Betrieb, dazu Kosten, Betrieb und Beispiele aus Branchen. Wie ausführlich Sie lesen, stellen Sie selbst ein.", lesemodus: null },
     eltern: { anrede: "sie", name: "Eltern", ich: "Elternteil", symbol: "users", titel: "Ich bin Elternteil", kurz: "Sicher und verständlich", satz: "Was Kinder mit KI machen, worauf Sie achten können und wie Sie mitreden können.",
       lead: "Kurz und ohne Fachwörter: wie KI im Schulalltag und zu Hause vorkommt, was mit Daten passiert und woran Sie Erfundenes erkennen.", lesemodus: "kompakt" },
   };
@@ -962,7 +967,10 @@
     const rest = (p.seiten || []).filter((id) => ok(id) && !bekannt.has(id));
     if (rest.length) kap.push(...(p.kapitel ? teile(rest, "Weitere Schritte", 1) : teile(rest, p.name, 1).map((k, i, a) => (a.length > 1 ? Object.assign(k, { name: "Teil " + (i + 1) }) : k))));
     const gefuellt = kap.filter((k) => k.ids.length);
-    return Object.assign({}, p, { kap: gefuellt, ids: gefuellt.flatMap((k) => k.ids) });
+    const ids = gefuellt.flatMap((k) => k.ids);
+    const name = /15 Minuten/.test(p.name || "") ? minutenTitel(ids, p.name) : p.name;           // Pfadtitel mit fester Zeitangabe folgen der gerechneten Summe (Lesen, Video, Quiz, Labor)
+    if (name !== p.name) for (const k of gefuellt) if (k.name === p.name) k.name = name;
+    return Object.assign({}, p, { name, kap: gefuellt, ids });
   }
   const rohPfad = (id) => (INHALT.lernpfade || []).find((q) => q.id === id);
   /* ANREDE (Entscheidung 06.12.2026): Die Anrede haengt an der ROLLE (WEGE[w].anrede: schule = du, alle anderen Rollen = Sie; technik: Sie, weil die Seiten zu Betrieb,
@@ -1488,7 +1496,7 @@
     if (aktuelleId) navMarkieren(aktuelleId);
   }
   /* Tastatur in der Suche: Pfeil runter und hoch waehlen einen Treffer (aria-activedescendant), Enter oeffnet ihn (ohne Auswahl den ersten), Escape leert und schliesst. */
-  let suchAktiv = -1;
+  let suchAktiv = -1, suchZaehler = 0;
   const suchKandidaten = () => $$("#such-ergebnis a.such-pfad-link, #nav-liste a.nav").filter((a) => !a.closest("[hidden]") && !a.hidden);
   function suchMarkieren(el) {
     const eingabe = $("#nav-suche");
@@ -1496,6 +1504,7 @@
     if (!eingabe) return;
     if (!el) { eingabe.removeAttribute("aria-activedescendant"); return; }
     el.classList.add("nav-aktiv");
+    if (!el.id) el.id = "such-treffer-" + (++suchZaehler);            // Menueeintraege haben keine feste id, aria-activedescendant braucht eine
     eingabe.setAttribute("aria-activedescendant", el.id);
     if (el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
   }
@@ -1743,7 +1752,7 @@
       const tipp = zeigerFein() ? h("p", { class: "quiz-tipp" }, icon("info"), h("span", null, "Mit der Tastatur: Pfeiltasten wählen die Antwort, Enter bestätigt.")) : null;      // am Touchgeraet ohne Tastaturhinweis
       const felder = fragen.map((f, i) => {
         const name = "q" + i + "-" + Math.random().toString(36).slice(2, 7);
-        const rueck = h("p", { class: "quiz-rueck", "aria-live": "polite" });
+        const rueck = h("p", { class: "quiz-rueck", tabindex: "-1" });          // bekommt nach der Antwort den Fokus (die Antwortfelder sind dann gesperrt) und wird so vorgelesen
         const pruefen = h("button", { type: "button", class: "btn klein quiz-pruefen", hidden: true }, icon("check"), "Antwort prüfen");
         const fs = h("fieldset", { class: "quiz-frage" }, h("legend", null, f.frage));
         let zeiger = 0, gewaehlt = null;
@@ -1764,6 +1773,7 @@
           $$("input", fs).forEach((x) => { x.disabled = true; });
           rueck.replaceChildren(icon(ok ? "check" : "circle-x"), h("span", null, (ok ? "Richtig. " : "Nicht ganz. ") + f.erklaerung));
           rueck.classList.toggle("ja", ok); rueck.classList.toggle("nein", !ok);
+          if (fs.contains(document.activeElement) || document.activeElement === document.body) rueck.focus({ preventScroll: true });       // sonst fiele der Fokus mit den gesperrten Feldern auf BODY
           const sec = !ok ? quizAbschnitt(f.abschnitt) : null;
           if (sec) {
             const hh = $("h2", sec);
@@ -1870,6 +1880,21 @@
     wegGespeichert = wegGueltig(w) ? wegNorm(w) : null;
     speicherSchreiben("kl-weg", wegGespeichert);
     wegAnwenden(true);
+    if (aktuelleId === "start") wegAngekommen(wegGespeichert);
+  }
+  /** Nach der Rollenwahl auf der Startseite: nach oben, Fokus auf die neue Ueberschrift (sie steht sonst ausserhalb des Sichtfelds) und eine kurze Ansage fuer Screenreader. */
+  function wegAngekommen(w) {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const h1 = $("#inhalt h1");
+    if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+    ansagen(w ? "Rolle gewählt: " + WEGE[w].titel + ". " + an("Die Startseite zeigt jetzt deinen Weg.", "Die Startseite zeigt jetzt Ihren Weg.") : "Rolle abgewählt. Die Startseite zeigt wieder alle Einstiege.");
+  }
+  /** Kurze Meldung fuer Screenreader (hoeflich, nicht unterbrechend); die Region liegt dauerhaft im Dokument. */
+  function ansagen(text) {
+    let r = $("#kl-ansage");
+    if (!r) { r = h("p", { id: "kl-ansage", class: "sr-nur", role: "status", "aria-live": "polite" }); document.body.append(r); }
+    r.textContent = "";
+    setTimeout(() => { r.textContent = text; }, 60);
   }
   function wegAnwenden(neuZeichnen) {
     wegLesemodus();
@@ -2241,7 +2266,7 @@
     const anteil = Math.round(n / p.ids.length * 100);
     const tag = p.stufe ? "Stufe " + p.stufe + " von 4" : (WEGE[p.rolle] ? WEGE[p.rolle].name : "Pfad");
     const liste = pfadSchrittListe(p);
-    const k = karte({ kicker: tag, titel: p.name, text: p.kurz, meta: zeitFeld(p.ids, p.ids.length + " Schritte, ", () => ", " + n + " gelesen"),
+    const k = karte({ kicker: tag, titel: rohPfad(p.id) && /15 Minuten/.test(rohPfad(p.id).name) ? rechenFeld(() => pfadBauen(rohPfad(p.id), (x) => p.ids.includes(x)).name) : p.name, text: p.kurz, meta: zeitFeld(p.ids, p.ids.length + " Schritte, ", () => ", " + n + " gelesen"),
       balken: anteil, balkenLabel: "Fortschritt im Pfad " + p.name, href: next ? adresse(next, pfadQuery(p.id)) : null, knopf: n ? "Weiter im Pfad" : "Pfad starten", fertig: !next, dataset: { pfad: p.id }, klasse: "pfad-karte" });
     k.append(h("details", { class: "pfad-liste" }, h("summary", null, icon("chevron"), "Alle " + p.ids.length + " Schritte"), liste));
     return k;
@@ -2534,10 +2559,10 @@
     return h("div", { class: "seitenbreite breit start" + (w ? "" : " start-ohne") },
       hero({ ueber: w ? "KI-Labor · " + WEGE[w].name : "KI-Labor", titel: R.h1 || seite.titel, gross: true, ohneIcon: true,
         // Mit Rolle: nur der erste Satz und keine Abzeichen, damit Weiter und Direkt zu ohne Scrollen sichtbar sind (Entscheidung Navigation, 03.12.)
-        ...(w ? { lead: ersterSatz(klar(R.satz || seite.kurz)) } : { leadMd: R.satz || seite.kurz, lead: klar(R.satz || seite.kurz),
-          kennzahlen: [kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung")] }), unten: w ? h("div", { class: "hero-aktionen" }, chip) : null }),
+        // Ohne Rolle: die Rollenwahl steht direkt unter dem Einleitungssatz im Kopf (erster Bildschirm), die Abzeichen danach, das Schaufenster darunter
+        ...(w ? { lead: ersterSatz(klar(R.satz || seite.kurz)) } : { leadMd: R.satz || seite.kurz, lead: klar(R.satz || seite.kurz) }),
+        unten: w ? h("div", { class: "hero-aktionen" }, chip) : [rollenZeile, h("div", { class: "kennzahlen" }, kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung"))] }),
       w ? null : schaufenster(chip),
-      rollenZeile,
       einstiege,
       rp ? pfadKopfBlock(rp) : null,
       w ? direktBlock(w) : null,
@@ -2586,7 +2611,7 @@
     if (!(seite.abschnitte || []).length) return null;
     const lz = lesezeit(seite);
     if (unterrichtMinuten(seite, seite.id)) return h("span", { class: "lz-kopf", title: "Eine Unterrichtsstunde mit Einstieg, Erarbeitung, Sicherung und Reflexion" }, icon("clock"), zeitFeld(seite.id, "", null, "lz"));
-    return h("span", { class: "lz-kopf", title: "Lesezeit ohne Quiz: ca. " + lz.kompakt + " Min im kurzen Modus, ca. " + lz.ausfuehrlich + " Min im genauen Modus. Das Video und ein Labor kommen dazu." },
+    return h("span", { class: "lz-kopf", title: "Lesezeit: ca. " + lz.kompakt + " Min im kurzen Modus, ca. " + lz.ausfuehrlich + " Min im genauen Modus. Video, Quiz und ein Labor kommen dazu (siehe die Gesamtzeit)." },
       icon("clock"), zeitFeld(seite.id, "", null, "lz"));
   }
   /** Lernziele (Seitenfeld oder Ergaenzung in content-laien.js): eine Zeile, zum Aufklappen. */
