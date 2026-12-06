@@ -1278,7 +1278,7 @@ def _fuss_html(seite):
     teile.append(
         '<p class="fuss-klein">Dies ist ein Lernprojekt. Kamerabilder, Mikrofonaufnahmen und eingegebene Texte werden nur im '
         "Arbeitsspeicher verarbeitet und nicht dauerhaft gespeichert. Technisch notwendig ist das Sitzungs-Cookie "
-        "<code>kl_s</code> (ordnet Beispiele und Texte deiner Sitzung zu, die Daten verfallen nach 30 Minuten). Der Lernfortschritt wird nur im Browser gemerkt, wenn du es einschaltest (Schalter unten). "
+        "<code>kl_s</code> (ordnet Beispiele und Texte deiner Sitzung zu; das Cookie gilt bis zu 24 Stunden, die Daten dahinter verfallen nach 30 Minuten ohne Aktivität). Der Lernfortschritt wird nur im Browser gemerkt, wenn du es einschaltest (Schalter unten). "
         '<a href="/sicherheit-einfach">Ist das sicher? Was wird gespeichert?</a></p>'
     )
     # Pflichtangabe der Llama 3.2 Community License (1.b.i) schon im Server-HTML, nicht erst per JavaScript

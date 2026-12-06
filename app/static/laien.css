@@ -549,12 +549,13 @@ video[data-ut=unter]::cue{color:transparent;background:transparent;text-shadow:n
 .video .spieler-hinweis[hidden]{display:none}
 /* Vollbild: der Container (Bild, Untertitelzeile, Schliessen, Hinweis) fuellt den Bildschirm; Bild und Zeile stehen zusammen, mittig. Hoehe: Leiste 56 + Untertitelzeile + Luft. */
 .video .vollbild-zu{display:none}
-.video .spieler-spalte:fullscreen{--vb-w:min(100vw,calc((100vh - 150px) * 16 / 9));display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;background:#000}
-.video .spieler-spalte:-webkit-full-screen{--vb-w:min(100vw,calc((100vh - 150px) * 16 / 9));display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;background:#000}
+.video .spieler-spalte:focus{outline:none}
+.video .spieler-spalte:fullscreen{--ut-fs:clamp(1.125rem,min(3.4vh,3.2vw),2.5rem);--vb-w:min(100vw,calc((100vh - 56px - var(--ut-fs) * 3.4 - 24px) * 16 / 9));display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;background:#000}
+.video .spieler-spalte:-webkit-full-screen{--ut-fs:clamp(1.125rem,min(3.4vh,3.2vw),2.5rem);--vb-w:min(100vw,calc((100vh - 56px - var(--ut-fs) * 3.4 - 24px) * 16 / 9));display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;max-width:none;background:#000}
 .video .spieler-spalte:fullscreen .spieler{width:var(--vb-w);padding-top:0;height:calc(var(--vb-w) * 9 / 16 + 56px)}
 .video .spieler-spalte:-webkit-full-screen .spieler{width:var(--vb-w);padding-top:0;height:calc(var(--vb-w) * 9 / 16 + 56px)}
-.video .spieler-spalte:fullscreen .untertitel{width:var(--vb-w);min-height:3.4em;background:#111;color:#fff;font-size:clamp(1.0625rem,2.6vh,1.5rem);text-align:center;box-sizing:border-box}
-.video .spieler-spalte:-webkit-full-screen .untertitel{width:var(--vb-w);min-height:3.4em;background:#111;color:#fff;font-size:clamp(1.0625rem,2.6vh,1.5rem);text-align:center;box-sizing:border-box}
+.video .spieler-spalte:fullscreen .untertitel{width:var(--vb-w);min-height:3.4em;background:#111;color:#fff;font-size:var(--ut-fs);line-height:1.3;text-align:center;box-sizing:border-box}
+.video .spieler-spalte:-webkit-full-screen .untertitel{width:var(--vb-w);min-height:3.4em;background:#111;color:#fff;font-size:var(--ut-fs);line-height:1.3;text-align:center;box-sizing:border-box}
 .video .spieler-spalte:fullscreen .spieler-knoepfe{display:none}
 .video .spieler-spalte:-webkit-full-screen .spieler-knoepfe{display:none}
 .video .spieler-spalte:fullscreen .vollbild-zu{display:inline-flex;position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;min-height:44px;padding:0 18px;font-size:1.0625rem;background:rgba(0,0,0,.78);color:#fff;border:2px solid rgba(255,255,255,.85)}
@@ -1059,3 +1060,16 @@ details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;ov
 }
 /* Lange Adressen und Dateinamen in Fliesstext-Code brechen um, statt die Seite seitlich zu verbreitern (Genau lesen, Tablet) */
 #inhalt :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
+
+/* Abschnittsfeld admin: Technikdetails fuer Betreiber, immer zugeklappt (beide Lesemodi) */
+details.fuer-admins{margin:16px 0 0;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche2)}
+details.fuer-admins>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:1rem;font-weight:600;color:var(--akzent);cursor:pointer;list-style:none}
+details.fuer-admins>summary::-webkit-details-marker{display:none}
+details.fuer-admins>summary svg.ic{width:16px;height:16px;transition:transform .25s var(--feder)}
+details.fuer-admins[open]>summary svg.ic{transform:rotate(90deg)}
+details.fuer-admins .fuer-admins-in{padding:0 16px 12px;overflow-wrap:anywhere}
+
+/* Erklaerknopf neben Reglerbeschriftungen (widgetBegriffe in app.js): nur das Fragezeichen, ohne Text; Trefferflaeche mindestens 24 px, am Touchgeraet 44 px */
+.gl.gl-info{background:none;text-decoration:none;padding:0;margin-left:6px;min-width:24px;min-height:24px;display:inline-grid;place-items:center;vertical-align:middle}
+.gl.gl-info::after{margin-left:0;width:1.25em;height:1.25em;font-size:.8em}
+@media(pointer:coarse){.gl.gl-info{min-width:44px;min-height:44px}}
