@@ -13,7 +13,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await oeffneSeite(page, "start");
   const chips = await page.$$eval("#rollen-zeile .rollen-chip", (c) => c.map((x) => x.textContent.trim()));
   pruefe(chips.length === 6, "Rollenzeile mit sechs Chips direkt unter der Überschrift: " + chips.join(" | "));
-  pruefe(await page.evaluate(() => { const r = document.querySelector("#rollen-zeile").getBoundingClientRect(), h = document.querySelector("h1").getBoundingClientRect(); return r.top > h.bottom && r.top < innerHeight; }), "Rollenzeile steht nach dem Schaufenster, ohne Scrollen sichtbar (Desktop)");
+  pruefe(await page.evaluate(() => { const r = document.querySelector("#rollen-zeile").getBoundingClientRect(), h = document.querySelector("h1").getBoundingClientRect(); return r.top > h.bottom && r.bottom < innerHeight && document.querySelector(".hero").contains(document.querySelector("#rollen-zeile")) && r.bottom <= document.querySelector("#schaufenster").getBoundingClientRect().top + 1; }), "Rollenzeile steht im Kopf unter dem Einleitungssatz, vor dem Schaufenster, ohne Scrollen sichtbar (Desktop)");
   const ziel = await page.$eval("#einstiege a:has-text('Hier anfangen')", (a) => a.getAttribute("href"));
   await page.click("#einstiege a:has-text('Hier anfangen')");
   await page.waitForFunction((z) => location.pathname === z, ziel, { timeout: 8000 });

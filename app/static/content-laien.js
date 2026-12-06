@@ -746,7 +746,7 @@ INHALT.startRollen = {
       {id: "hardware", satz: "Der Rechner dahinter, mit Messwerten live."},
       {id: "lizenzen", h: "Modelle und Lizenzen", satz: "Welche Modelle hier laufen und unter welcher Lizenz."}],
     repo: {titel: "Quellcode auf GitHub", satz: "Das Repo ist öffentlich, mit Anleitung und Vorab-Check.", href: "https://github.com/greeves89/jetson-ai-showcase", knopf: "Repo öffnen"}},
-  beruf: {h1: "Was KI Ihrem Betrieb bringt", satz: "Einsatzfälle aus Handwerk, Fertigung, Büro und Praxis, der Überblick in 15 Minuten und am Ende Ihre Entscheidung.",
+  beruf: {h1: "Was KI Ihrem Betrieb bringt", satz: "Einsatzfälle aus Handwerk, Fertigung, Büro und Praxis, der kurze Überblick und am Ende Ihre Entscheidung.",
     bloecke: ["minuten", "empfohlen"],
     empfohlen: [
       {id: "praxis-gesundheit", h: "KI in der Arztpraxis", satz: "Für Praxen, Zahnärzte und Therapeuten: was KI bringt, was nicht hineingehört und was Schweigepflicht und DSGVO verlangen."},

@@ -1,6 +1,6 @@
 // node tests/start-schaufenster.mjs   (LABOR_URL=<Labor-Adresse>, mit LOKAL_STATIC=1 gegen die Arbeitskopie)
 // Prueft das Schaufenster der Startseite ohne Rolle: Mini-Labor (Punkte, Abstimmung der fuenf Nachbarn) laeuft von selbst und stoppt per Knopf, Maus und
-// Pfeiltasten; bei prefers-reduced-motion steht es still; Live-Werte aus der Status-API (fehlende Werte weg); Rollenwahl als eine Zeile; Lernpfade und Bereiche
+// Pfeiltasten; bei prefers-reduced-motion steht es still; Live-Werte aus der Status-API (fehlende Werte weg); Rollenwahl im Kopf (umbrechend, im ersten Bildschirm); Lernpfade und Bereiche
 // eingeklappt unter "Alle Pfade und Bereiche"; Zeitangaben als eine Summe ("rund N Minuten"); mit Rolle bleibt die Startseite wie sie war.
 // Screenshots nach tests/ausgabe/start-schaufenster-*.png.
 import { starte, oeffneSeite } from "./browser.mjs";
@@ -25,7 +25,11 @@ async function lauf(breite, hoehe, dunkel, tag) {
   const werte = await page.$$eval(".sf-wert", (d) => d.map((x) => x.textContent.replace(/\s+/g, " ").trim()));
   pruefe(tag + " Live-Werte (Leistung, Temperatur, Auslastung)", werte.length === 3 && /W$/.test(werte[0]) && /°C$/.test(werte[1]) && /%$/.test(werte[2]), werte.join(" | "));
   pruefe(tag + " Status im Schaufenster", /Der Rechner (ist bereit|meldet sich)|Gerade viel los/.test(await page.textContent("#schaufenster .statuschip")));
-  pruefe(tag + " Rollenwahl in einer Zeile (sechs Chips, gleiche Höhe)", await page.evaluate(() => { const c = [...document.querySelectorAll("#rollen-zeile .rollen-chip")].map((e) => e.getBoundingClientRect().top); return c.length === 6 && c.every((y) => Math.abs(y - c[0]) < 2); }));
+  pruefe(tag + " Rollenwahl im Kopf, alle sechs Chips im ersten Bildschirm, nichts läuft seitlich über", await page.evaluate(() => {
+    const c = [...document.querySelectorAll("#rollen-zeile .rollen-chip")].map((e) => e.getBoundingClientRect());
+    const kopf = document.querySelector("#inhalt .hero"), sf = document.querySelector("#schaufenster").getBoundingClientRect();
+    return c.length === 6 && !!kopf && kopf.contains(document.querySelector("#rollen-zeile")) && c.every((r) => r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight) && c.every((r) => r.bottom <= sf.top + 1) && document.documentElement.scrollWidth <= innerWidth + 1;
+  }));
   pruefe(tag + " Lernpfade und Bereiche eingeklappt unter Alle Pfade und Bereiche", await page.evaluate(() => { const d = document.querySelector("#weitere"); return !!d && !d.open && /Alle Pfade und Bereiche/.test(d.querySelector("summary").textContent) && d.contains(document.querySelector("#lernpfade")) && d.contains(document.querySelector("#bereiche")) && !document.querySelector("#lernpfade").checkVisibility(); }));
   const zeiten = await page.$$eval("#einstiege .karte-meta", (m) => m.map((x) => x.textContent.replace(/ /g, " ")));
   pruefe(tag + " Zeitangaben als eine Summe", zeiten.length === 3 && zeiten.every((z) => /^rund \d+ Minuten?$/.test(z)), zeiten.join(" | "));
