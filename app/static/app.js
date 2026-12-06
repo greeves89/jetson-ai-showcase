@@ -1,6 +1,8 @@
 /* KI-Labor: Kern der Oberflaeche.
    Aufgaben: Router (echte Adressen /seite per History-API), Seitenleiste mit Live-Werten, Seitenaufbau aus content.js,
    Glossar-Erklaerungen, Video-Spieler mit Kapiteln.
+   GLOSSAR-FELD: #tip haengt direkt unter body (nie in der Seitenleiste, deren backdrop-filter es beschneidet), deckend; Maus-Hover, Tastaturfokus oder Tipp/Klick (haelt fest, noch einmal oder Esc oder Klick daneben schliesst).
+   SCHRIFT: Groessen in rem (1rem = Browser-Standardschrift), Untergrenze .875rem; keine festen px fuer Text.
 
    SCHNITTSTELLE FUER BAUSTEINE (widgets.js, demos.js, demo-whisper.js)
    ---------------------------------------------------------------------
@@ -99,7 +101,8 @@
      KAPITEL (Schritt 2, Entscheidung A, B, E): Pfade stehen in Kapiteln mit hoechstens 5 Schritten (INHALT.lernpfade[].kapitel, pfadBauen() liefert ids + kap). Anzeige
        "Kapitel 2 von 4 · Schritt 3 von 5" (kapitelText), "Mein Pfad" als Kapitelliste (aktuelles offen, Zeit je Kapitel EINE Summe aus gesamtMinuten). Im Pfad hakt NUR der
        Weiter-Knopf ab (gelesenMerken beim Klick; Scrollen und Lesezeit zaehlen dort nicht), Haken in "Mein Pfad" sind Knoepfe mit aria-pressed (gelesenZurueck). Der
-       Merken-Streifen (merkenStreifen) fragt beim ersten Pfadstart; Ja = merkenSetzen(true), Nein gilt nur fuer die Sitzung. Letzter Schritt eines Kapitels: kapitelEndeBlock
+       Merken-Streifen (merkenStreifen) fragt EINMAL je Sitzung (erste Pfadseite, auch unbeantwortet: sessionStorage kl-merken-gezeigt); Ja = merkenSetzen(true), Nein gilt nur fuer die Sitzung.
+       Im Pfad stehen Zurueck, Pfadtext und Fortschrittsbalken in EINER Zeile (zurueckZeile(pfadBalken)); Seitenkoepfe ausser der Startseite haben keine Symbolkachel. Letzter Schritt eines Kapitels: kapitelEndeBlock
        (drei Merksaetze, Merkblatt drucken, Weiter mit Kapitel n+1 bzw. Pfad geschafft mit zwei Vorschlaegen). Am Handy steht der Weiter-Knopf sticky unten (laien.css).
      PFADANGABEN NUR IM AKTIVEN PFAD: pfadFuer(id) kennt nur den per ?pfad= oder pfadMerken gewaehlten Pfad, nie einen Rueckfall aus der Rolle. Im Pfad steht am
        Seitenende genau ein Knopf "Weiter: <naechste Seite>", andere Verweise liegen unter "Mehr Seiten".
@@ -287,30 +290,53 @@
     return fetch(pfad, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj || {}) });
   }
 
-  /* ------------------------------------------------------------ Glossar-Erklaerung */
+  /* ------------------------------------------------------------ Glossar-Erklaerung
+     Das Feld haengt direkt unter body (nie in der Seitenleiste: deren backdrop-filter macht position:fixed relativ zur Leiste und overflow:hidden schneidet es ab).
+     Zeigen: Maus ueber dem Begriff, Tastaturfokus (nur :focus-visible) oder ein Tipp/Klick. Ein Tipp/Klick haelt es fest ("fest"); noch einmal tippen,
+     Esc oder ein Klick daneben schliesst es. Beim ersten Tipp erscheint es sofort (Beruehrung loest kein Hover aus). aria-describedby steht am Begriff, solange es offen ist. */
   const tip = h("div", { class: "tip", role: "tooltip", id: "tip" });
-  let tipFuer = null;
-  function tipZeigen(btn) {
+  let tipFuer = null, tipFest = false;
+  function tipPlatz() {
+    if (!tipFuer) return;
+    const r = tipFuer.getBoundingClientRect();
+    const vb = window.innerWidth, vh = window.innerHeight, rand = 8;
+    tip.style.left = "0px"; tip.style.top = "0px";
+    const b = tip.getBoundingClientRect();
+    const x = Math.min(Math.max(rand, r.left + r.width / 2 - b.width / 2), Math.max(rand, vb - b.width - rand));
+    let y = r.bottom + 8;
+    if (y + b.height > vh - rand) y = r.top - b.height - 8;                 // zu wenig Platz unten: darueber
+    y = Math.min(Math.max(rand, y), Math.max(rand, vh - b.height - rand));    // nie aus dem Bild
+    tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px";
+  }
+  function tipAus() {
+    if (tipFuer) tipFuer.removeAttribute("aria-describedby");
+    tip.classList.remove("auf", "fest"); tipFuer = null; tipFest = false;
+  }
+  function tipZeigen(btn, fest) {
     const g = INHALT.glossar[btn.dataset.gl];
     if (!g) return;
+    if (tipFuer && tipFuer !== btn) tipFuer.removeAttribute("aria-describedby");
     tip.replaceChildren(h("b", null, g[0]), g[1]);
-    const r = btn.getBoundingClientRect();
-    tip.style.left = "0px"; tip.style.top = "0px";
+    tipFuer = btn; tipFest = !!fest;
+    btn.setAttribute("aria-describedby", "tip");
+    tip.classList.toggle("fest", tipFest);
     tip.classList.add("auf");
-    const b = tip.getBoundingClientRect();
-    let x = Math.min(Math.max(8, r.left + r.width / 2 - b.width / 2), window.innerWidth - b.width - 8);
-    let y = r.bottom + 8;
-    if (y + b.height > window.innerHeight - 8) y = r.top - b.height - 8;
-    tip.style.left = x + "px"; tip.style.top = y + "px";
-    tipFuer = btn;
+    tipPlatz();
   }
-  function tipAus() { tip.classList.remove("auf"); tipFuer = null; }
-  document.addEventListener("pointerover", (e) => { const b = e.target.closest && e.target.closest(".gl"); if (b) tipZeigen(b); });
-  document.addEventListener("pointerout", (e) => { if (e.target.closest && e.target.closest(".gl")) tipAus(); });
-  document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest(".gl"); if (b) tipZeigen(b); });
-  document.addEventListener("focusout", tipAus);
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".gl"); if (b) { tipFuer === b ? tipAus() : tipZeigen(b); } else tipAus(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") tipAus(); });
+  const glVon = (e) => (e.target && e.target.closest ? e.target.closest(".gl") : null);
+  document.addEventListener("pointerover", (e) => { const b = glVon(e); if (b && e.pointerType === "mouse" && !tipFest) tipZeigen(b, false); });
+  document.addEventListener("pointerout", (e) => { if (glVon(e) && e.pointerType === "mouse" && !tipFest) tipAus(); });
+  document.addEventListener("focusin", (e) => { const b = glVon(e); if (b && !tipFest && b.matches(":focus-visible")) tipZeigen(b, false); });
+  document.addEventListener("focusout", (e) => { if (glVon(e) && !tipFest) tipAus(); });
+  document.addEventListener("click", (e) => {
+    const b = glVon(e);
+    if (b) { if (tipFuer === b && tipFest) tipAus(); else tipZeigen(b, true); return; }
+    if (tipFuer && !(e.target.closest && e.target.closest("#tip"))) tipAus();       // Klick daneben schliesst
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tipFuer) tipAus(); });
+  window.addEventListener("scroll", () => { if (tipFuer) { if (tipFuer.isConnected) tipPlatz(); else tipAus(); } }, { capture: true, passive: true });
+  window.addEventListener("resize", () => { if (tipFuer) tipPlatz(); });
+  window.addEventListener("popstate", tipAus);
 
   /* ------------------------------------------------------------ Live-Werte */
   const stats = {
@@ -686,10 +712,12 @@
   }
   /* Merken-Streifen (Entscheidung 03.12.2026, E): beim ersten Pfadstart eine schmale, nicht blockierende Frage am Seitenanfang, nie ueber "Weiter".
      Ja = merkenSetzen(true) (die vorhandene Einwilligung). Nein gilt nur fuer diese Sitzung (sessionStorage, sonst Arbeitsspeicher), danach kommt der Streifen nicht wieder. */
-  let merkenNein = false;
-  try { merkenNein = sessionStorage.getItem("kl-merken-nein") === "1"; } catch (e) { /* nur Arbeitsspeicher */ }
+  let merkenNein = false, merkenGezeigt = false;
+  try { merkenNein = sessionStorage.getItem("kl-merken-nein") === "1"; merkenGezeigt = sessionStorage.getItem("kl-merken-gezeigt") === "1"; } catch (e) { /* nur Arbeitsspeicher */ }
   function merkenStreifen() {
-    if (merken || merkenNein) return null;
+    if (merken || merkenNein || merkenGezeigt) return null;
+    merkenGezeigt = true;                                                       // nur EINMAL je Sitzung (erste Pfadseite), auch wenn er nicht beantwortet wird
+    try { sessionStorage.setItem("kl-merken-gezeigt", "1"); } catch (e) { /* nur Arbeitsspeicher */ }
     const schliessen = () => { for (const x of $$(".merken-streifen")) x.hidden = true; };
     return h("div", { class: "merken-streifen keine-druck", role: "region", "aria-label": "Fortschritt merken" },
       h("p", null, h("b", null, "Fortschritt auf diesem Gerät merken?"), " Es wird nichts gesendet."),
@@ -1330,7 +1358,7 @@
   function navEintrag(id, text) {
     const s = INHALT.seiten[id];
     // Leerzeichen vor dem Zusatz, damit auch der reine Text "Bilder erzeugen in Arbeit" lautet (nicht "Bilder erzeugenbald")
-    const el = h("a", { class: "nav", id: "nav-treffer-" + id, href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel),
+    const el = h("a", { class: "nav", href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel),
       kameraSeiten().has(id) ? h("span", { class: "kam", role: "img", title: kameraTitel(), "aria-label": kameraTitel() }, icon("camera")) : null,
       s.demo && s.typ !== "lektion" ? h("span", { class: "nav-labor", title: "Zum Ausprobieren", "aria-label": "Zum Ausprobieren" }, icon("flask-conical")) : null,
       s.anfaenger ? h("span", { class: "einst", role: "img", title: "Für Einsteiger", "aria-label": "Für Einsteiger" }, icon("smile")) : null,
@@ -1573,19 +1601,19 @@
   /** Codeblock mit Kopier-Knopf (Abschnittsfeld code). Text nur per textContent, nie als HTML. */
   function codeBlock(c) {
     const st = "margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.5 var(--mono);background:var(--flaeche2);color:var(--text);border-radius:0 0 10px 10px;white-space:pre;tab-size:2";
-    const status = h("span", { role: "status", "aria-live": "polite", style: "font-size:14px;color:var(--leise)" });
+    const status = h("span", { role: "status", "aria-live": "polite", style: "font-size:.875rem;color:var(--leise)" });
     let zurueck = 0;
     const knopf = h("button", { type: "button", class: "btn klein", style: "min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px", onclick: async () => {
       status.textContent = (await kopieren(c.text)) ? "Kopiert." : "Nicht kopiert. Markiere den Text und kopiere ihn mit Strg+C.";
       clearTimeout(zurueck); zurueck = setTimeout(() => { status.textContent = ""; }, 2500);
     } }, icon("copy"), "Kopieren");
     const kopf = h("div", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;padding:4px 6px 4px 14px;background:var(--flaeche3);border-radius:10px 10px 0 0" },
-      h("span", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px" },
+      h("span", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.9375rem" },
         h("b", null, c.titel || "Befehl"),
         c.sudo ? h("span", { class: "chip", style: "font-weight:600;color:var(--text);background:color-mix(in srgb,var(--orange) 22%,var(--flaeche))" }, "braucht sudo") : null),
       h("span", { style: "display:flex;align-items:center;gap:8px" }, status, knopf));
     const pre = h("pre", { style: st, tabindex: "0", role: "region", "aria-label": (c.titel || "Befehl") + ", Quelltext" }, h("code", { style: "background:none;padding:0;font-size:inherit" }, c.text));
-    return h("div", { class: "codeblock", style: "margin:14px 0" }, kopf, c.sudo ? h("p", { class: "kurz", style: "margin:6px 0 0;font-size:15px" }, "Warum sudo: " + c.sudo) : null, pre);
+    return h("div", { class: "codeblock", style: "margin:14px 0" }, kopf, c.sudo ? h("p", { class: "kurz", style: "margin:6px 0 0;font-size:.9375rem" }, "Warum sudo: " + c.sudo) : null, pre);
   }
   /* Beispiel-Prompt: bricht um (auch am Handy), Knoepfe "Kopieren" und "Im Chat ausprobieren". Der Chat bekommt den Text ueber sessionStorage
      kl-chat-vorlage, fuellt nur sein Feld und fokussiert es, es wird nichts gesendet. */
@@ -1838,7 +1866,7 @@
   /** o: { symbol, ueber, titel, lead, kennzahlen: [Knoten], unten: Knoten, gross } */
   function hero(o) {
     return h("header", { class: "hero" + (o.gross ? " gross" : "") },
-      o.ohneIcon ? null : h("div", { class: "hero-icon", "aria-hidden": "true" }, icon(o.symbol || "info")),
+      o.ohneIcon || !o.gross ? null : h("div", { class: "hero-icon", "aria-hidden": "true" }, icon(o.symbol || "info")),
       o.ueber ? h("p", { class: "ueber" }, o.ueber) : null,
       h("h1", null, o.titel),
       o.leadMd ? h("p", { class: "lead", html: md(o.leadMd) }) : h("p", { class: "lead" }, o.lead),
@@ -2445,10 +2473,10 @@
       w ? null : fuss);
   }
   /** Sichtbarer Zurueck-Knopf auf Unterseiten: einen Schritt zurueck, wenn man von einer Seite des Labors kommt, sonst zur Startseite. */
-  function zurueckZeile() {
+  function zurueckZeile(pfadZeile) {
     const intern = !!(history.state && history.state.i > 0);
-    return h("div", { class: "zurueck-zeile" }, h("a", { class: "zurueck", href: "/", title: intern ? null : "Zurück zur Startseite", onclick: (e) => { if (history.state && history.state.i > 0) { e.preventDefault(); history.back(); } } },
-      icon("arrow-left"), "Zurück"));
+    return h("div", { class: "zurueck-zeile" + (pfadZeile ? " mit-pfad" : "") }, h("a", { class: "zurueck", href: "/", title: intern ? null : "Zurück zur Startseite", onclick: (e) => { if (history.state && history.state.i > 0) { e.preventDefault(); history.back(); } } },
+      icon("arrow-left"), "Zurück"), pfadZeile || null);          // im Pfad steht die Pfadzeile (Text und Fortschrittsbalken) in derselben Zeile
   }
   /** Links zu Impressum und Datenschutzerklaerung (aus module.json), fuer die Seite "Ist das sicher?". */
   function rechtsBlock() {
@@ -2501,13 +2529,13 @@
     const anker = pf.rolle && pf.rolle === aktiverWeg() ? "mein-pfad" : "lernpfade";       // Pfad der gewählten Rolle: "Mein Pfad", sonst die Liste der Lernpfade
     const i = h("i"); i.style.width = Math.round((st.si + 1) / st.k.ids.length * 100) + "%";
     return h("div", { class: "pfad-balken keine-druck", dataset: { pfad: pf.id } },
-      h("p", { class: "pfad-weiter-info" }, "Pfad „" + pf.name + "“, " + kapitelText(pf, id) + ". ",
+      h("p", { class: "pfad-weiter-info" }, h("span", { class: "pfad-name" }, "Pfad „" + pf.name + "“, "), kapitelText(pf, id) + ". ",
         h("a", { class: "textlink pfad-uebersicht", href: "/#" + anker, onclick: (e) => {
           if (e.ctrlKey || e.metaKey || e.shiftKey) return;
           e.preventDefault();
           if (aktuelleId !== "start") navigiere({ id: "start", query: "" });
           setTimeout(() => zuAbschnitt(anker), 60);
-        } }, "Zur Pfadübersicht")),
+        } }, h("span", { class: "pfad-zur" }, "Zur "), "Pfadübersicht")),
       h("div", { class: "pf-balken", role: "progressbar", "aria-label": "Schritt im Kapitel", "aria-valuemin": "1", "aria-valuemax": String(st.k.ids.length), "aria-valuenow": String(st.si + 1) }, i));
   }
   /** Ein Satz je Seite als Merksatz: erster Punkt unter "mitnehmen", sonst ein "merke" der Abschnitte, sonst der erste Satz von "kurz". Kurze Saetze gehen vor. */
@@ -2700,7 +2728,7 @@
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
     const imPfad = !!pfadFuer(id);
-    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id), sprungDirekt(seite),
+    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
       hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
     if (id === "chat" || seite.demo === "chat") out.append(datenHinweis());        // Datenschutz- und Altershinweis auch im Seitenkopf
     if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
@@ -2926,7 +2954,8 @@
     const seitenleiste = $("#seite");
     seitenleiste.replaceChildren(
       h("div", { class: "marke" }, h("div", { class: "logo" }, icon("hardware")), h("div", null, h("b", null, "KI-Labor"), h("span", null, "kostenlos, live ausprobieren"))),
-      wegChip("weg-chip-seite"), menueKnopf(), navBauen(), liveBauen(), tip);
+      wegChip("weg-chip-seite"), menueKnopf(), navBauen(), liveBauen());
+    document.body.append(tip);        // Glossar-Feld direkt unter body (siehe Glossar-Erklaerung)
     fortschrittZeigen();
     wegAnwenden(false);
     fussErgaenzen();
