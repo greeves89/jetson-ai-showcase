@@ -35,7 +35,7 @@ S["schule-faecher"] = {
        ["Biologie", "Mustererkennung: Wie Netze Bilder in Merkmale zerlegen und was das mit dem Sehen gemeinsam hat und was nicht", "{{cnn-intuition|Wie Netze Bilder verstehen}}"],
        ["Biologie", "Das künstliche Neuron als Analogie zur Nervenzelle, mit ihren Grenzen", "{{neuronale-netze|Neuronale Netze}}"],
        ["Deutsch", "Textqualität: Gut formuliert heißt nicht richtig, Prompts vergleichen", "{{llm-grenzen|Grenzen und Risiken}} und {{prompts-schule|Gute Fragen an die KI}}"],
-       ["Deutsch", "Quellenkritik und Zitieren im Referat", "{{quellen-pruefen|Quellen prüfen}} und {{referat|Für dein Referat über KI}}"],
+       ["Deutsch", "Quellenkritik und Zitieren im Referat", "{{quellen-pruefen|Quellen prüfen}} und {{referat|Referat über KI}}"],
        ["Ethik", "Verzerrung in Daten und Entscheidungen, Verantwortung", "{{verzerrung-ethik|Fairness, Verzerrung und Verantwortung}}"],
        ["Ethik", "Deepfake-Dilemma: Wenn es einen selbst trifft, was ist richtig?", "{{fake-news-deepfakes|Fake News und Deepfakes}} und {{medien-stunde-3|Medien 3}}"],
        ["Geschichte", "Quellenkritik: Urheber, Interesse und Datum prüfen, wie bei jeder historischen Quelle", "{{quellen-pruefen|Quellen prüfen}} und {{medien-stunde-2|Medien 2}}"],
@@ -71,7 +71,7 @@ S["schule-faecher"] = {
      liste: [
       "**Textqualität:** Ein KI-Text kann glatt klingen und trotzdem falsch sein. Die Klasse vergleicht gute und schwache Fragen an die KI und beurteilt die Antworten: {{prompts-schule|Gute Fragen an die KI}}, {{llm-grenzen|Grenzen und Risiken von Sprachmodellen}}.",
       "**Quellenkritik:** Urheber, Interesse, Datum: {{quellen-pruefen|Quellen prüfen}} passt zur Texterschließung. Dazu die Einheit {{medien-stunde-2|Medien 2}}.",
-      "**Zitieren:** KI-Hilfe angeben und Quellen belegen: {{referat|Für dein Referat über KI}}.",
+      "**Zitieren:** KI-Hilfe angeben und Quellen belegen: {{referat|Referat über KI}}.",
      ]},
     {h: "Ethik",
      kurz: "Verzerrung in Daten und Entscheidungen, Verantwortung, das Dilemma bei Deepfakes.",

@@ -14,7 +14,7 @@ glossar: {
 seiten: {
 
 "klassenmodus": {
-  nav: "Klassenmodus", typ: "labor", gruppe: "Für die Schule", titel: "Klassenmodus: gemeinsam abstimmen, ohne Namen",
+  anrede: "sie", nav: "Klassenmodus", typ: "labor", gruppe: "Für die Schule", titel: "Klassenmodus: gemeinsam abstimmen, ohne Namen",
   symbol: "users", widget: "klasse-lehrkraft", widgetZuerst: true, widgetTitel: "Sitzung für Ihre Klasse", widgetSymbol: "presentation",
   demo: "klasse-nachweis-pruefen",
   kurz: "Sie starten eine Sitzung mit Code. Die Klasse macht auf dem eigenen Gerät mit, die Wand zeigt nur Summen. Ohne Konto, ohne Namen, mit Löschprotokoll.",
@@ -97,7 +97,7 @@ seiten: {
       kopf: ["Minuten", "Was passiert", "Aufgabe im Klassenmodus"],
       zeilen: [
        ["0 bis 5", "Sitzung starten, Code an die Tafel, alle treten bei", "Warteansicht der Wand mit den Zufallsnamen"],
-       ["5 bis 12", "Einstiegsfrage: Wie sicher erkennst du KI-Bilder?", "Skala 1 bis 5, dann Ergebnis zeigen"],
+       ["5 bis 12", "Einstiegsfrage: Wie sicher erkennt die Klasse KI-Bilder?", "Skala 1 bis 5, dann Ergebnis zeigen"],
        ["12 bis 28", "Vier Karten aus {{echt-oder-ki|Echt oder KI?}}", "Echt oder KI, jede Karte mit Lösung zeigen und die Hinweise besprechen"],
        ["28 bis 38", "Welcher Prompt ist besser?", "Prompt-Vergleich aus der {{prompts-schule|Prompt-Werkstatt}}"],
        ["38 bis 43", "Kurzer Check", "Eine Quizfrage einer Lektion"],
@@ -186,7 +186,7 @@ seiten: {
 },
 
 "klasse-wand": {
-  nav: "Klassenwand", typ: "labor", gruppe: "Für die Schule", titel: "Die Wand für den Beamer",
+  anrede: "sie", nav: "Klassenwand", typ: "labor", gruppe: "Für die Schule", titel: "Die Wand für den Beamer",
   symbol: "presentation", widget: "klasse-wand", widgetZuerst: true, widgetTitel: "Wand", widgetSymbol: "presentation",
   kurz: "Die Wand zeigt Code, wer dabei ist und die Summen der Klasse in großer Schrift. Sie kann nichts steuern und zeigt nie, wer was gewählt hat.",
   zusammenfassung: "Wand-Ansicht des Klassenmodus für den Beamer: Warteansicht mit Code, Fortschritt, Ergebnis als Balken, Vollbild.",

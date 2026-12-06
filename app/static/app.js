@@ -406,6 +406,7 @@
         const unterModus = () => {
           if (!spur) return;
           spur.mode = untertitelAn ? "showing" : "disabled";
+          for (const c of Array.from(spur.cues || [])) { try { c.snapToLines = true; c.line = -1; } catch (e) { /* ohne Unterstuetzung bleibt die Standardzeile unten */ } }      // Untertitel im Vollbild in die unterste Zeile (kleine Schrift: laien.css video::cue)
           if (untertitelAn && !vollbild) video.dataset.ut = "unter"; else delete video.dataset.ut;
           unterZeigen();
         };
@@ -456,9 +457,6 @@
               h("span", { class: "du" }, mmss(f.dauer_s || 0)))))));
           if (offen > 0) teile.push(h("p", { class: "folgen-info" }, offen === 1 ? "Eine weitere Folge ist in Arbeit." : offen + " weitere Folgen sind in Arbeit."));
         }
-        // Die Folgen enden mit "Mehr dazu auf der Seite ...": Der Verweis meint diese Seite, darum sagt der Hinweis, wo es weitergeht
-        teile.splice(1, 0, h("p", { class: "video-ki video-weiter" }, icon("arrow-down"),
-          h("span", null, "Der Verweis am Ende der Folge meint diese Seite: Unten stehen die Abschnitte zur Folge, mit Bildern und zum Ausprobieren.")));
         flaeche.replaceChildren(...teile);
         video.addEventListener("timeupdate", () => {
           const knoepfe = $$(".kapitel button", flaeche);
@@ -772,6 +770,7 @@
   const rohPfad = (id) => (INHALT.lernpfade || []).find((q) => q.id === id);
   /** Anrede nur fuer die neuen Texte der Pfadfuehrung: Rolle Schule "du", sonst "Sie" (Lektionstexte duzen immer, Entscheidung C). */
   const anrede = (du, sie) => (aktiverWeg() === "schule" ? du : sie);
+  let seitenSie = false;         // Seiten mit Feld anrede: "sie" (Lehrkraft, Schulleitung, Eltern): auch die festen Überschriften der Oberfläche siezen
   /* Gewaehlter Pfad: Wer einen Pfad startet (Karte, Weiter, Naechste Seite), bekommt ?pfad=<id> in die Adresse. route() merkt ihn im Arbeitsspeicher
      (mit Einwilligung zum Merken zusaetzlich je Sitzung in sessionStorage), damit Pfadfuss und "Naechste Seite" im gewaehlten Pfad bleiben,
      auch wenn eine Seite in mehreren Pfaden steht. Ohne Wahl gibt es KEINE Pfadangaben: nie als Rueckfall aus der Rolle, nie "erster Pfad mit dieser Seite". */
@@ -863,7 +862,7 @@
     for (const [id, sd] of Object.entries(INHALT.seiten)) {
       if (sd.versteckt) continue;       // versteckte Seiten sind erreichbar, aber nicht auffindbar
       const t = [];
-      textSammeln(sd.abschnitte, t, 0);
+      textSammeln((sd.abschnitte || []).filter((a) => a.ansicht !== "loesung"), t, 0);          // Loesungen der Stunden erscheinen nicht als Suchtreffer
       textSammeln([sd.mitnehmen, sd.business, sd.grenzen, sd.lernziele, (INHALT.lernzieleErgaenzung || {})[id], sd.pfad, sd.quiz, sd.downloads, sd.dreiSchritte, sd.zusammenfassung, sd.checkliste, sd.ueberSeite], t, 0);
       const koepfe = (sd.abschnitte || []).map((a) => a.h || "").join(" ");
       seiten[id] = { titel: suchText(klar((sd.nav || "") + " " + sd.titel)), navTitel: suchText(klar(sd.nav || sd.titel)), kopf: suchText(klar(koepfe)), kurz: suchText(klar(sd.kurz || "")), text: suchText(klar(t.join(" "))),
@@ -1497,7 +1496,7 @@
             const k = Number($("input", l).value);
             l.classList.toggle("richtig", k === f.richtig); l.classList.toggle("falsch", k === j && !ok);
             if (k === f.richtig || (k === j && !ok)) $(".quiz-text", l).append(h("span", { class: "quiz-marke " + (k === f.richtig ? "ja" : "nein") },
-              icon(k === f.richtig ? "check" : "x"), h("span", null, k === f.richtig ? "Richtig" : "Deine Wahl, falsch")));
+              icon(k === f.richtig ? "check" : "x"), h("span", null, k === f.richtig ? "Richtig" : (seitenSie ? "Ihre Wahl, falsch" : "Deine Wahl, falsch"))));
           });
           $$("input", fs).forEach((x) => { x.disabled = true; });
           rueck.replaceChildren(icon(ok ? "check" : "circle-x"), h("span", null, (ok ? "Richtig. " : "Nicht ganz. ") + f.erklaerung));
@@ -1532,7 +1531,7 @@
       box.replaceChildren(tipp, ...felder, h("div", { class: "quiz-fuss" }, ergebnis, nochmal));
     }
     aufbauen();
-    return h("section", { class: "block quiz" }, h("h2", null, icon("check"), "Teste dich"), box);
+    return h("section", { class: "block quiz" }, h("h2", null, icon("check"), seitenSie ? "Testen Sie sich" : "Teste dich"), box);
   }
   /* ------------------------------------------------------------ Lesemodus (Kompakt | Ausfuehrlich) */
   const MODI = ["kompakt", "ausfuehrlich"];
@@ -1563,7 +1562,7 @@
   }
   /** Erklaert in einem Satz, was der Umschalter tut (steht unter der Seitenueberschrift und als Tooltip). */
   function leseHilfe(m) {
-    const sie = !!(aktuelleId && INHALT.seiten[aktuelleId] && INHALT.seiten[aktuelleId].anrede === "sie");
+    const sie = seitenSie;
     if (sie) {
       return m === "ausfuehrlich"
         ? "Sie lesen gerade genau: Alle Erklärungen sind aufgeklappt. Mit „Kurz lesen“ oben rechts bleiben nur die Kernsätze."
@@ -1745,6 +1744,7 @@
     if (seite.mathe === true || (seite.abschnitte || []).some((x) => x.mathe && x.mathe.p && x.mathe.p.length)) out.append(h("div", { class: "mathe-zeile" }, matheSchalter()));
     for (const a of seite.abschnitte || []) {
       const sec = h("section", { class: "abschnitt", id: a.id || null }, h("h2", { class: "abs" }, a.h));
+      if (a.ansicht === "klasse-text" && !seite.ansichtKlasse) sec.append(h("p", { class: "ansicht-label" }, icon("users"), "Wortlaut für die Klasse (Du-Form)"));
       if (a.visual && window.KL.visual) {
         const bild = window.KL.visual(a.visual);
         if (bild) sec.append(bild);
@@ -1782,7 +1782,9 @@
       }
       // "Mit Mathe": steht ausserhalb des Aufklappers, damit der Schalter in jedem Lesemodus wirkt; ohne Schalter bleibt es ausgeblendet (CSS)
       if (a.mathe && a.mathe.p && a.mathe.p.length) sec.append(h("aside", { class: "mathe" }, h("b", null, icon("sigma"), "Mit Mathe"), a.mathe.p.map((t) => h("p", { html: md(t) }))));
-      out.append(sec);
+      // Lösungen und Hilfen (ansicht "loesung"): in der Lehrkraft-Ansicht zugeklappt in einem Block "Nur für Lehrkräfte" (die Klassenansicht baut sie gar nicht erst auf)
+      if (a.ansicht === "loesung") out.append(h("details", { class: "nur-lehrkraft" }, h("summary", null, icon("lock"), h("span", null, "Nur für Lehrkräfte: " + a.h), icon("chevron")), sec));
+      else out.append(sec);
     }
     return out;
   }
@@ -2397,9 +2399,26 @@
     for (const d of $$("details:not([open])")) { d.setAttribute("data-druck-offen", "1"); d.open = true; }
   });
   window.addEventListener("afterprint", () => { for (const d of $$("details[data-druck-offen]")) { d.open = false; d.removeAttribute("data-druck-offen"); } });
+  /** Zwei Ansichten einer Unterrichtsseite. Abschnittsfeld ansicht: "lehrkraft" (nur Lehrkraft-Ansicht), "loesung" (Lösungen und Hilfen: nur Lehrkraft-Ansicht, dort
+      zugeklappt unter "Nur für Lehrkräfte"), "klasse-text" (Wortlaut für die Klasse in der Du-Form; Feld pKlasse ersetzt in der Klassenansicht die Absätze p). Seitenfeld kurzKlasse
+      ersetzt den Lead. Die Klassenansicht (Adresse mit ?ansicht=klasse, nutzt der QR-Code auf dem Arbeitsblatt) zeigt Lernziele, Aufgaben, Nachdenken und Quiz ohne
+      Lehrkraft-Teile, Lösungsblatt-Links und weiterführende Verweise. Kein Zugriffsschutz: Die PDFs bleiben unter ihrer Dateiadresse erreichbar (nur noindex). */
+  const hatAnsichten = (sd) => (sd.abschnitte || []).some((a) => a.ansicht);
+  const LEHRKRAFT_DATEI = /\/loesung-[^/]*$/;
+  function klassenSeite(sd) {
+    return Object.assign({}, sd, {
+      ansichtKlasse: true,
+      abschnitte: sd.abschnitte.filter((a) => a.ansicht !== "lehrkraft" && a.ansicht !== "loesung").map((a) => (a.pKlasse ? Object.assign({}, a, { p: a.pKlasse }) : a)),
+      downloads: (sd.downloads || []).filter((d) => !LEHRKRAFT_DATEI.test(String(d.href))),
+      kurz: sd.kurzKlasse || sd.kurz, weiter: null, videos: [], video: null,      // die Videos der Stunden sind Unterrichtsplanung für Lehrkräfte
+    });
+  }
   function seiteBauen(id) {
-    const seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
+    let seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
     if (seite.typ === "start") return startSeite(seite);
+    const ansichten = hatAnsichten(seite), klasse = ansichten && aktuelleAbfrage.ansicht === "klasse";
+    if (klasse) seite = klassenSeite(seite);
+    seitenSie = seite.anrede === "sie" && !klasse;
     const art = seite.typ === "lektion" ? "Lektion" + (seite.nr ? " " + seite.nr : "") : "Labor";
     const ueberText = seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? "Grundlagen · " + art : seite.gruppe;
     const lzk = lesezeitKopf(seite);
@@ -2409,6 +2428,9 @@
     const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id),
       hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
     if (id === "chat" || seite.demo === "chat") out.append(datenHinweis());        // Datenschutz- und Altershinweis auch im Seitenkopf
+    if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
+      "Diese Seite ist für Lehrkräfte. Lösungen und Hilfen sind zugeklappt. Lernziele, Aufgaben, Nachdenken und Quiz stehen im Wortlaut für die Klasse, in der Du-Form. ",
+      h("a", { href: adresse(id, "weg=schule&ansicht=klasse") }, "Ansicht für die Klasse öffnen"), ".")));
     const lzb = lernzieleBlock(seite); if (lzb) out.append(lzb);
     // Seitenfeld downloads: [{text, sub?, href}] als Knöpfe direkt unter dem Kopf (nur Dateien unter /static/)
     const dls = (seite.downloads || []).filter((d) => d && typeof d.href === "string" && d.href.startsWith("/static/") && !d.href.startsWith("//"));
@@ -2434,7 +2456,7 @@
     if (seite.demo) out.append(baustein("demos", seite.demo, seite, "Live ausprobieren", "live"));
     out.append(abschnitte(seite));
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
-    if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, "Das nimmst du mit"), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
+    if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, seitenSie ? "Das nehmen Sie mit" : "Das nimmst du mit"), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
     if (seite.quiz && seite.quiz.length) {
       const qb = quizBlock(seite.quiz, () => gelesenMerken(id));
       if (seite.typ === "arbeitsblatt" || seite.quizDruck) qb.classList.add("quiz-druck");        // nur ein Arbeitsblatt-Quiz kommt aufs Papier
@@ -2454,7 +2476,7 @@
     if (seite.rechtslinks) out.append(rechtsBlock());
     const d3 = dreiSchritteBlock(seite.dreiSchritte); if (d3) out.append(d3);
     // Nur im aktiv gewaehlten Pfad: genau EIN grosser Knopf "Weiter", alle anderen Verweise liegen zugeklappt unter "Mehr Seiten"
-    const pw = pfadWeiterBlock(id), bw = bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
+    const pw = klasse ? null : pfadWeiterBlock(id), bw = klasse ? null : bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
     if (pw) {
       // Reihenfolge: Abschluss (nur am Kapitelende), "Mehr Seiten", zuletzt der Weiter-Knopf (am Handy fest unten, am Ende der Seite wieder an seinem Platz)
       if (pw.ende) out.append(pw.ende);

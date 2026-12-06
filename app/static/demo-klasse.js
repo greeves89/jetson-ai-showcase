@@ -216,10 +216,10 @@
 
     function artWahl() {
       const kacheln = [
-        ["jn", "circle-check", "Ja oder Nein", "Du stellst die Frage mündlich, die Klasse antwortet."],
+        ["jn", "circle-check", "Ja oder Nein", "Sie stellen die Frage mündlich, die Klasse antwortet."],
         ["ab", "list", "Auswahl A bis F", "Zwei bis sechs Möglichkeiten, die Frage steht an der Tafel."],
         ["skala", "sliders-horizontal", "Skala 1 bis 5", "Zustimmung oder Einschätzung."],
-        ["schaetzung", "target", "Schätzfrage", "Eine Zahl in einem Bereich, den du festlegst."],
+        ["schaetzung", "target", "Schätzfrage", "Eine Zahl in einem Bereich, den Sie festlegen."],
         ["quiz", "clipboard-check", "Quiz einer Lektion", "Eine Frage aus dem Selbsttest einer Seite."],
         ["eok", "images", "Echt oder KI?", "Ein Bild aus dem Kartenset, die Klasse tippt."],
         ["prompt", "message-square", "Prompt-Vergleich", "Welcher Prompt ist besser? Aus der Prompt-Werkstatt."],
@@ -244,7 +244,7 @@
         const fehler = h("p", { class: "kl-fehler", role: "alert" });
         box.append(h("label", { for: "kl-lo" }, "Kleinste Zahl"), lo, h("label", { for: "kl-hi" }, "Größte Zahl"), hi, fehler, starten("Starten", () => {
           const a = Number(lo.value), b = Number(hi.value);
-          if (!Number.isInteger(a) || !Number.isInteger(b) || a >= b || Math.abs(a) > 1e6 || Math.abs(b) > 1e6) { fehler.textContent = "Gib zwei ganze Zahlen ein, die kleinere zuerst (Betrag höchstens eine Million)."; return; }
+          if (!Number.isInteger(a) || !Number.isInteger(b) || a >= b || Math.abs(a) > 1e6 || Math.abs(b) > 1e6) { fehler.textContent = "Geben Sie zwei ganze Zahlen ein, die kleinere zuerst (Betrag höchstens eine Million)."; return; }
           aufgabeStarten({ art: "schaetzung", lo: a, hi: b, ref: "schaetzung" });
         }));
       }
@@ -271,7 +271,7 @@
       if (waehlArt === "eok") {
         const karten = eokKarten();
         const sel = h("select", { id: "kl-ek", "aria-label": "Karte" }, [h("option", { value: "zufall" }, "Zufällige Karte"), ...karten.map((k) => h("option", { value: String(k.n) }, "Karte " + k.n))]);
-        box.append(h("label", { for: "kl-ek" }, "Welche Karte?"), sel, hinweis("info", "Die Lösung steht erst auf der Wand, wenn du \"Lösung zeigen\" drückst."),
+        box.append(h("label", { for: "kl-ek" }, "Welche Karte?"), sel, hinweis("info", "Die Lösung steht erst auf der Wand, wenn Sie \"Lösung zeigen\" drücken."),
           starten("Starten", () => { const n = sel.value === "zufall" ? karten[Math.floor(Math.random() * karten.length)].n : Number(sel.value); aufgabeStarten({ art: "wahl", n: 2, ref: "eok:" + n }); }));
       }
       if (waehlArt === "prompt") {
@@ -311,11 +311,11 @@
     function endeAnsicht() {
       const box = h("div", { class: "kl-ende" });
       box.append(h("h3", null, icon("shield-check"), "Die Sitzung ist gelöscht"));
-      box.append(h("p", null, "Code, Pseudonyme, Antworten und Aufgaben sind beim Dienst entfernt. Das Protokoll unten belegt die Löschung. Der Dienst hält es noch eine Stunde bereit, danach gibt es nur noch deine Kopie."));
+      box.append(h("p", null, "Code, Pseudonyme, Antworten und Aufgaben sind beim Dienst entfernt. Das Protokoll unten belegt die Löschung. Der Dienst hält es noch eine Stunde bereit, danach gibt es nur noch Ihre Kopie."));
       if (zaehlerVorher != null && zaehlerNachher) box.append(h("p", { class: "kl-beweis", role: "status" }, icon("activity"),
         h("span", null, "Aktive Sitzungen im Labor: ", h("b", null, String(zaehlerVorher)), " vor dem Löschen, ", h("b", null, String(zaehlerNachher.aktiv)), " danach.")));
       if (!ende.protokoll) {
-        box.append(hinweis("triangle-alert", "Die Sitzung wurde beendet, während du nicht verbunden warst. Ein Protokoll holst du mit dem Code, solange der Dienst es noch hält (eine Stunde)."));
+        box.append(hinweis("triangle-alert", "Die Sitzung wurde beendet, während Sie nicht verbunden waren. Ein Protokoll holen Sie mit dem Code, solange der Dienst es noch hält (eine Stunde)."));
         const code = h("input", { type: "text", maxlength: "12", autocomplete: "off", "aria-label": "Code der beendeten Sitzung", class: "kl-code-eingabe", placeholder: "ABCD-EFGH" });
         box.append(h("div", { class: "kl-zeile-form" }, code, h("button", { type: "button", class: "btn", onclick: () => {
           const v = verbindung({ erste: () => ({ t: "nachweis", code: code.value }), bei: (m) => { if (m.nachweis) { ende.protokoll = m.nachweis; zeichnen(); } }, bleibt: false });
@@ -334,7 +334,7 @@
           document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
         } }, icon("download"), "Als Textdatei speichern"),
         h("button", { type: "button", class: "btn", onclick: () => drucken(ende.protokoll) }, icon("printer"), "Drucken"),
-        h("button", { type: "button", class: "btn", onclick: async () => { stat.textContent = (await KL.kopieren(ende.protokoll)) ? "Protokoll kopiert." : "Nicht kopiert. Markiere den Text und kopiere ihn von Hand."; } }, icon("copy"), "Kopieren"),
+        h("button", { type: "button", class: "btn", onclick: async () => { stat.textContent = (await KL.kopieren(ende.protokoll)) ? "Protokoll kopiert." : "Nicht kopiert. Markieren Sie den Text und kopieren Sie ihn von Hand."; } }, icon("copy"), "Kopieren"),
         h("button", { type: "button", class: "btn tint", onclick: async () => { pruefErgebnis.replaceChildren(await pruefen(ende.protokoll)); } }, icon("shield-check"), "Signatur jetzt prüfen")), stat, pruefErgebnis);
       box.append(h("p", { class: "leise" }, "Eine öffentliche Prüfseite gibt es auch ohne JavaScript: ", h("a", { href: "/klasse/nachweis" }, "Löschprotokoll prüfen"), ". Dort kann jede Person ein Protokoll einfügen."));
       box.append(h("button", { type: "button", class: "btn", onclick: () => { ende = null; daten = null; stand = null; fehlertext = ""; verb && verb.beenden(); verb = null; zeichnen(); } }, icon("refresh-cw"), "Neue Sitzung vorbereiten"));
@@ -370,8 +370,8 @@
 
     function startAnsicht() {
       const teile = [];
-      teile.push(h("p", { class: "kl-lead" }, "Du startest eine Sitzung ohne Konto, ohne E-Mail und ohne Namen. Die Klasse tritt mit einem Code bei. Auf der Wand siehst du nur Summen."));
-      teile.push(hinweis("shield-check", "Alles liegt nur im Arbeitsspeicher des Rechners, höchstens zwei Stunden. Du kannst jederzeit löschen und bekommst ein Protokoll."));
+      teile.push(h("p", { class: "kl-lead" }, "Sie starten eine Sitzung ohne Konto, ohne E-Mail und ohne Namen. Die Klasse tritt mit einem Code bei. Auf der Wand sehen Sie nur Summen."));
+      teile.push(hinweis("shield-check", "Alles liegt nur im Arbeitsspeicher des Rechners, höchstens zwei Stunden. Sie können jederzeit löschen und bekommen ein Protokoll."));
       if (fehlertext) teile.push(h("p", { class: "kl-fehler", role: "alert" }, fehlertext));
       if (zaehler && zaehler.bereit === false) teile.push(hinweis("triangle-alert", "Der Klassenmodus ist auf diesem Dienst noch nicht eingerichtet. Bitte den Betreiber informieren."));
       teile.push(h("div", { class: "kl-knoepfe" }, h("button", { type: "button", class: "btn primary kl-start-knopf", disabled: zaehler && zaehler.bereit === false, onclick: starten }, icon("play"), status === "verbinde" ? "Verbinde ..." : "Sitzung starten")));
@@ -396,7 +396,7 @@
         h("button", { type: "button", class: "btn primary", onclick: () => window.open("/klasse-wand", "_blank") }, icon("presentation"), "Wand öffnen (Beamer)"),
         h("button", { type: "button", class: "btn", "aria-expanded": schluesselSichtbar ? "true" : "false", onclick: () => { schluesselSichtbar = !schluesselSichtbar; zeichnen(); } }, icon(schluesselSichtbar ? "eye-off" : "key-round"), schluesselSichtbar ? "Schlüssel verbergen" : "Lehrer-Schlüssel zeigen")));
       if (schluesselSichtbar) teile.push(h("div", { class: "kl-schluessel" }, h("code", null, d.key),
-        h("p", null, "Mit Code und Schlüssel meldest du dich auf einem anderen Gerät wieder an. Der Schlüssel liegt nur in diesem Browser-Tab und steht nie in einer Adresse. Gib ihn nicht weiter, wer ihn hat, steuert die Sitzung.")));
+        h("p", null, "Mit Code und Schlüssel melden Sie sich auf einem anderen Gerät wieder an. Der Schlüssel liegt nur in diesem Browser-Tab und steht nie in einer Adresse. Geben Sie ihn nicht weiter, wer ihn hat, steuert die Sitzung.")));
       if (!stand.aktivitaet && stand.namen && stand.namen.length) teile.push(h("div", { class: "kl-namen", "aria-label": "Wer ist dabei" }, stand.namen.map((n) => h("span", { class: "kl-chip" }, n))));
       teile.push(h("h3", null, "Aktuelle Aufgabe"));
       teile.push(laufend());
@@ -408,14 +408,14 @@
       const d = daten || oeffnen() || { code: "", key: "" };
       unten.replaceChildren(
         h("h3", null, "Nächste Aufgabe"),
-        hinweis("info", "Teilnehmende schicken nur Auswahlwerte, keinen Text. Die Frage stellst du mündlich oder sie kommt aus einer Lektion."),
+        hinweis("info", "Teilnehmende schicken nur Auswahlwerte, keinen Text. Die Frage stellen Sie mündlich oder sie kommt aus einer Lektion."),
         h("div", { class: "kl-form" }, h("label", { for: "kl-je" }, "Geräte je Netzwerkadresse"),
           h("select", { id: "kl-je", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { if (verb) verb.senden({ t: "je_adresse", n: Number(e.target.value) }); } },
             [[3, "3 (Standard, schützt vor Mehrfachstimmen)"], [10, "10"], [40, "40 (Schulnetz: alle Geräte hinter einer Adresse)"]].map(([n, text]) => h("option", { value: String(n), selected: n === ((stand && stand.je_adresse) || 3) }, text))),
           h("p", { class: "leise" }, "Hinter einem Schulnetz teilen sich viele Geräte eine Adresse. Stelle den Wert vor dem Beitritt der Klasse auf 40, sonst weist der Dienst die weiteren Geräte ab.")),
         artWahl(), artFormular() || "",
         h("div", { class: "kl-gefahr" },
-          h("p", null, "Mit dem Beenden wird alles gelöscht: Code, Pseudonyme, Antworten. Du bekommst ein Protokoll mit Prüfergebnissen."),
+          h("p", null, "Mit dem Beenden wird alles gelöscht: Code, Pseudonyme, Antworten. Sie bekommen ein Protokoll mit Prüfergebnissen."),
           h("button", { type: "button", class: "btn kl-beenden" + (bestaetigen ? " sicher" : ""), onclick: () => {
             if (!bestaetigen) { bestaetigen = setTimeout(() => { bestaetigen = 0; formular(); }, 5000); formular(); return; }
             clearTimeout(bestaetigen); bestaetigen = 0;
@@ -453,7 +453,7 @@
   KL.widgets["klasse-nachweis-pruefen"] = function (root) {
     const feld = h("textarea", { class: "kl-protokoll-eingabe", rows: "10", maxlength: "6000", "aria-label": "Löschprotokoll einfügen", placeholder: "Löschprotokoll hier einfügen" });
     const aus = h("div", { class: "kl-pruef", "aria-live": "polite" });
-    root.append(h("div", { class: "kl" }, h("p", null, "Füge ein Löschprotokoll ein. Der Dienst prüft Format und Signatur. Nichts wird gespeichert."), feld,
+    root.append(h("div", { class: "kl" }, h("p", null, "Fügen Sie ein Löschprotokoll ein. Der Dienst prüft Format und Signatur. Nichts wird gespeichert."), feld,
       h("div", { class: "kl-knoepfe" }, h("button", { type: "button", class: "btn primary", onclick: async () => { aus.replaceChildren(await pruefen(feld.value)); } }, icon("shield-check"), "Prüfen"),
         h("a", { class: "btn", href: "/klasse/nachweis" }, icon("file-check"), "Prüfseite ohne JavaScript")), aus));
     return { destroy() {} };
@@ -609,7 +609,7 @@
         if (gestartet && !fehler) return [h("p", null, "Verbinde ...")];
         const code = h("input", { type: "text", id: "kw-code", class: "kl-code-eingabe", maxlength: "12", autocomplete: "off", "aria-label": "Code" });
         const key = h("input", { type: "password", id: "kw-key", autocomplete: "off", "aria-label": "Lehrer-Schlüssel", maxlength: "64", class: "kl-key-eingabe" });
-        return [h("p", { class: "kl-lead" }, "Die Wand zeigt nur Summen. Sie braucht Code und Lehrer-Schlüssel. Wenn du sie über den Knopf auf der Lehrerseite geöffnet hast, kennt sie beides schon."),
+        return [h("p", { class: "kl-lead" }, "Die Wand zeigt nur Summen. Sie braucht Code und Lehrer-Schlüssel. Wenn Sie sie über den Knopf auf der Lehrerseite geöffnet haben, kennt sie beides schon."),
           h("div", { class: "kl-zeile-form" }, h("label", { for: "kw-code" }, "Code"), code, h("label", { for: "kw-key" }, "Schlüssel"), key,
             h("button", { type: "button", class: "btn primary", onclick: () => { fehler = ""; verbinden(code.value.replace(/[\s-]/g, "").toUpperCase(), key.value.trim()); zeichnen(); } }, icon("presentation"), "Wand starten")),
           fehler ? h("p", { class: "kl-fehler", role: "alert" }, fehler) : null,

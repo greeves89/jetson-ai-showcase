@@ -774,7 +774,7 @@
        {
         "@type": "ListItem",
         "position": 14,
-        "name": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+        "name": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
         "url": "__BASIS__/medien-stunde-7"
        },
        {
@@ -19300,7 +19300,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19478,7 +19478,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19612,7 +19612,7 @@
   "schule-stunde-2": {
    "titel": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
    "ueberschrift": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
-   "beschreibung": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebst du im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
+   "beschreibung": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebt die Klasse im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
    "typ": "seite",
    "datei": "content-schule.js",
    "bild": "/static/og/standard.png",
@@ -19654,7 +19654,7 @@
       "@id": "__BASIS__/schule-stunde-2#artikel",
       "headline": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
       "name": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
-      "description": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebst du im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
+      "description": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebt die Klasse im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
       "url": "__BASIS__/schule-stunde-2",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -19673,7 +19673,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19824,7 +19824,7 @@
   "schule-stunde-3": {
    "titel": "KI 3: Echt oder erfunden? KI prüfen · KI-Labor",
    "ueberschrift": "KI 3: Echt oder erfunden? KI prüfen",
-   "beschreibung": "45 oder 90 Minuten für Klasse 8: Du testest, wie ein Sprachmodell erfindet, und prüfst Antworten. Ein Sprachmodell kann überzeugend erfinden.",
+   "beschreibung": "45 oder 90 Minuten für Klasse 8: Die Klasse testet, wie ein Sprachmodell erfindet, und prüft Antworten. Ein Sprachmodell kann überzeugend erfinden.",
    "typ": "seite",
    "datei": "content-schule.js",
    "bild": "/static/og/standard.png",
@@ -19866,7 +19866,7 @@
       "@id": "__BASIS__/schule-stunde-3#artikel",
       "headline": "KI 3: Echt oder erfunden? KI prüfen",
       "name": "KI 3: Echt oder erfunden? KI prüfen",
-      "description": "45 oder 90 Minuten für Klasse 8: Du testest, wie ein Sprachmodell erfindet, und prüfst Antworten. Ein Sprachmodell kann überzeugend erfinden.",
+      "description": "45 oder 90 Minuten für Klasse 8: Die Klasse testet, wie ein Sprachmodell erfindet, und prüft Antworten. Ein Sprachmodell kann überzeugend erfinden.",
       "url": "__BASIS__/schule-stunde-3",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -19885,7 +19885,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20092,7 +20092,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20315,7 +20315,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20479,7 +20479,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20643,7 +20643,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20873,7 +20873,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21103,7 +21103,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21333,7 +21333,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21563,7 +21563,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21793,7 +21793,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21967,8 +21967,8 @@
    }
   },
   "medien-stunde-7": {
-   "titel": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
-   "ueberschrift": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+   "titel": "Medien-Einheit 7: KI im Alltag, Poster-Runde · KI-Labor",
+   "ueberschrift": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
    "beschreibung": "45 oder 90 Minuten für Klasse 8, ohne Gerät: Die Gruppen zeichnen Poster zu KI in ihrem Tag und beurteilen sie in einer Runde.",
    "typ": "seite",
    "datei": "content-schule-medien.js",
@@ -22009,8 +22009,8 @@
        "LearningResource"
       ],
       "@id": "__BASIS__/medien-stunde-7#artikel",
-      "headline": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
-      "name": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+      "headline": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
+      "name": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
       "description": "45 oder 90 Minuten für Klasse 8, ohne Gerät: Die Gruppen zeichnen Poster zu KI in ihrem Tag und beurteilen sie in einer Runde.",
       "url": "__BASIS__/medien-stunde-7",
       "mainEntityOfPage": {
@@ -22030,7 +22030,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22072,7 +22072,7 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+        "name": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
         "item": "__BASIS__/medien-stunde-7"
        }
       ]
@@ -22232,7 +22232,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22396,7 +22396,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22536,7 +22536,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22676,7 +22676,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22847,7 +22847,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23066,7 +23066,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23198,7 +23198,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"

@@ -251,7 +251,7 @@ select{width:auto;padding:0 16px;appearance:none}
 /* ---------- Video ---------- */
 .video{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:0;overflow:hidden}
 .video .spieler{background:#000;position:relative;height:0;padding-top:calc(56.25% + 56px)}      /* Bild 16:9 oben, darunter ein schwarzes Band fuer die Player-Leiste: sie verdeckt kein Bild */
-.video .spieler-spalte{min-width:0}
+.video .spieler-spalte{min-width:0;width:100%;max-width:calc((70vh - 56px) * 16 / 9);justify-self:center}      /* Spieler samt Steuerleiste hoechstens ca. 70 % der Fensterhoehe: ohne Scrollen ganz zu sehen */
 .video .untertitel{margin:0;padding:10px 16px;min-height:3.4em;font-size:16px;line-height:1.45;color:var(--text);background:var(--flaeche2)}
 .video .untertitel[hidden]{display:none}
 .video video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain;object-position:top center}
@@ -269,7 +269,7 @@ select{width:auto;padding:0 16px;appearance:none}
 .video.leer{grid-template-columns:1fr}
 .video.leer .platz{padding:32px 24px;display:flex;gap:16px;align-items:center;color:var(--leise)}
 .video.leer .platz b{color:var(--text);display:block;margin-bottom:2px}
-@media(max-width:820px){.video{grid-template-columns:1fr}.video .kapitel{position:static;max-height:224px}}
+@media(max-width:1100px){.video{grid-template-columns:1fr}.video .kapitel{position:static;max-height:224px}}      /* enge Breiten: Kapitelliste unter dem Spieler statt daneben */
 
 /* ---------- Mitnehmen, Weiter ---------- */
 .mitnehmen{padding:24px 32px;border-radius:var(--r);background:color-mix(in srgb,var(--akzent) 9%,var(--flaeche))}

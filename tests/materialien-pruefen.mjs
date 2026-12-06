@@ -27,7 +27,7 @@ for (const { datei, id } of EINHEITEN) {
     const info = execFileSync("pdfinfo", [pdf]).toString();
     const seiten = Number((info.match(/Pages:\s+(\d+)/) || [])[1]);
     const text = execFileSync("pdftotext", ["-layout", pdf, "-"]).toString();
-    const soll = art === "arbeitsblatt" ? [`${BASIS}/${id}?weg=schule`] : [`${BASIS}/${id}?weg=schule`, `${BASIS}/schule-lehrkraefte?weg=schule`];
+    const soll = art === "arbeitsblatt" ? [`${BASIS}/${id}?weg=schule&ansicht=klasse`] : [`${BASIS}/${id}?weg=schule`, `${BASIS}/schule-lehrkraefte?weg=schule`];
     console.log(`${name}: ${seiten} Seite(n), ${text.split(/\s+/).filter(Boolean).length} Wörter, Format ${(info.match(/Page size:\s+(.+)/) || [])[1]}`);
     if (art === "arbeitsblatt" && seiten !== 4) meld(name + ": erwartet 4 ausgewogene Seiten, gefunden " + seiten);
     if (art === "arbeitsblatt") {

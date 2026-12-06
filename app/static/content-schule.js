@@ -26,7 +26,7 @@ const LEHRPLAN = {
   "medien-stunde-4": ["Medien 4: KI und Hausaufgaben", "Produzieren und Präsentieren; Analysieren und Reflektieren"],
   "medien-stunde-5": ["Medien 5: Datenschutz im Alltag", "Schützen und sicher Agieren"],
   "medien-stunde-6": ["Medien 6: Gute Fragen stellen", "Produzieren und Präsentieren; Problemlösen und Handeln"],
-  "medien-stunde-7": ["Medien 7: KI in deinem Alltag", "Analysieren und Reflektieren"],
+  "medien-stunde-7": ["Medien 7: KI im Alltag", "Analysieren und Reflektieren"],
 };
 
 /** Phasen von Einzelstunde (45) und Doppelstunde (90), für alle zehn Einheiten gleich. */
@@ -60,7 +60,7 @@ function doppelAbschnitt(ab) {
     "Erarbeitung": "Die Aufgaben 1 bis 3 des Arbeitsblatts (20 Minuten in der Einzelstunde, hier 30), Hilfekarten nach Bedarf, Zusatz für Schnelle.",
     "Sicherung": satz(kurz("Sicherung")) + " Tafelbild gemeinsam entwickeln.",
   };
-  return {h: "Einzelstunde oder Doppelstunde",
+  return {h: "Einzelstunde oder Doppelstunde", ansicht: "lehrkraft",
     kurz: "45 oder 90 Minuten mit denselben Blättern: In 45 Minuten bleiben Quiz und schriftliches Nachdenken als Hausaufgabe, in 90 Minuten läuft alles in der Stunde.",
     visual: DOPPEL_VISUAL,
     p: ["Das Arbeitsblatt ist in beiden Fällen dasselbe, die Minuten auf dem Blatt gelten für die Einzelstunde. Das Lösungsblatt enthält beide Pläne mit allen Schritten."],
@@ -71,7 +71,7 @@ function doppelAbschnitt(ab) {
 /** Abschnitt "Lehrplanbezug" einer Einheit: KMK-Kompetenzbereiche, Länderlehrplan bleibt Sache der Lehrkraft. */
 function lehrplanAbschnitt(id) {
   const bereiche = LEHRPLAN[id][1];
-  return {h: "Lehrplanbezug",
+  return {h: "Lehrplanbezug", ansicht: "lehrkraft",
     kurz: "KMK-Kompetenzbereiche: " + bereiche + ". Passende Themen im Lehrplan Informatik oder Medienbildung des eigenen Bundeslandes sucht die Lehrkraft selbst.",
     p: ["Die Einheit knüpft an diese Kompetenzbereiche der KMK-Strategie „Bildung in der digitalen Welt“ an: " + bereiche + ". Das ist ein Vorschlag des Labors, keine amtliche Zuordnung.",
       "Welche Inhalte und Kompetenzen im Lehrplan Informatik oder Medienbildung des eigenen Bundeslandes dazu passen, wurde für kein Bundesland geprüft und bleibt Sache der Lehrkraft. Das Labor macht dazu keine Länderangaben. Die Tabelle aller Einheiten steht in der {{schule-lehrkraefte|Handreichung}}, Abschnitt Lehrplanbezug."]};
@@ -88,23 +88,23 @@ window.KLSchule = {lehrplan: LEHRPLAN, doppelZeilen, doppelTabelle, ergaenzeEinh
 
 /* ------------------------------------------------------------------ Einstieg */
 S["schule-start"] = {
-  nav: "Schule: Einstieg", typ: "lektion", gruppe: "Für die Schule", titel: "KI im Unterricht: Einstieg für Klassen und Lehrkräfte", symbol: "school",
+  anrede: "sie", nav: "Schule: Einstieg", typ: "lektion", gruppe: "Für die Schule", titel: "KI im Unterricht: Einstieg für Klassen und Lehrkräfte", symbol: "school",
   lernziele: [
-    "Du kannst in zwei Sätzen sagen, was das KI-Labor ist und wie eine Unterrichtsstunde damit abläuft.",
-    "Du weißt, wie viele Geräte gleichzeitig arbeiten können und warum Vierergruppen sinnvoll sind.",
-    "Du weißt, welche Labore im Unterricht gebraucht werden und welche nicht.",
+    "Sie können in zwei Sätzen sagen, was das KI-Labor ist und wie eine Unterrichtsstunde damit abläuft.",
+    "Sie wissen, wie viele Geräte gleichzeitig arbeiten können und warum Vierergruppen sinnvoll sind.",
+    "Sie wissen, welche Labore im Unterricht gebraucht werden und welche nicht.",
   ],
   kurz: "Kostenlos und ohne Konto: drei Stunden für Klasse 8 und die Technik, die dafür nötig ist.",
   zusammenfassung: "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch. Für Klasse 8 gibt es drei Stunden von je 45 Minuten, die ohne Konto, Kamera und Mikrofon auskommen. Der Klassenlink lautet /?weg=schule.",
   abschnitte: [
     {h: "Was das Labor ist",
-     kurz: "Ein Lernangebot zum Ausprobieren: Du verstehst KI, indem du Punkte setzt, ein Netz trainierst und ein Sprachmodell fragst.",
+     kurz: "Ein Lernangebot zum Ausprobieren: Die Klasse versteht KI, indem sie Punkte setzt, ein Netz trainiert und ein Sprachmodell fragt.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "user-check", text: "Ohne Konto", sub: "kostenlos für alle"},
       {icon: "mouse", text: "Ausprobieren", sub: "statt nur lesen"},
       {icon: "shield-check", text: "Ohne Kamera", sub: "im Unterricht nicht nötig"}]},
      p: [
-      "Das KI-Labor ist ein Lernangebot von Daniel Alisch. Du probierst aus, wie [[ki|künstliche Intelligenz]] funktioniert. Es läuft auf einem einzigen kleinen Rechner, ohne externe KI-Dienste. Mehr dazu: {{ueber|Über das KI-Labor}}.",
+      "Das KI-Labor ist ein Lernangebot von Daniel Alisch. Die Klasse probiert aus, wie [[ki|künstliche Intelligenz]] funktioniert. Es läuft auf einem einzigen kleinen Rechner, ohne externe KI-Dienste. Mehr dazu: {{ueber|Über das KI-Labor}}.",
      ],
      merke: "Es ist ein Lernprojekt. Es zeigt, wie KI arbeitet. Es ist kein Werkzeug für Hausaufgaben."},
     {h: "Der Ablauf in drei Stunden",
@@ -126,8 +126,9 @@ S["schule-start"] = {
       {icon: "layout-grid", text: "Schulweg", sub: "Seiten für die Stunden"},
       {icon: "users", text: "Gruppen", sub: "vier Personen", farbe: "gruen"}]},
      p: [
-      "Hänge `/?weg=schule` an die Adresse des Labors und gib den Link weiter: an die Tafel, in die Lernplattform oder als QR-Code.",
-      "Wenn die ganze Klasse gleichzeitig abstimmen soll, startest du eine Sitzung im {{klassenmodus|Klassenmodus}}: mit Code, ohne Namen, mit Wand für den Beamer und einem Löschprotokoll am Ende.",
+      "Hängen Sie `/?weg=schule` an die Adresse des Labors und geben Sie den Link weiter: an die Tafel, in die Lernplattform oder als QR-Code.",
+      "Für die Klasse gibt es dazu die Klassenansicht: Mit `?ansicht=klasse` an der Adresse einer Stunde zeigt die Seite nur Lernziele, Aufgaben, Nachdenken und Quiz, ohne Zeitplan, Lösungen und Hilfekarten. Der QR-Code auf den Arbeitsblättern führt dorthin. Die Lösungsblätter bleiben Ihre Unterlage und sind kein Zugriffsschutz: Wer die Dateiadresse kennt, kann sie öffnen.",
+      "Wenn die ganze Klasse gleichzeitig abstimmen soll, starten Sie eine Sitzung im {{klassenmodus|Klassenmodus}}: mit Code, ohne Namen, mit Wand für den Beamer und einem Löschprotokoll am Ende.",
      ]},
     {h: "Technik: so viele Geräte gehen",
      kurz: "Vierergruppen, höchstens 7 Geräte gleichzeitig, denn der Rechner beantwortet nur wenige Sprachmodell-Anfragen gleichzeitig.",
@@ -147,17 +148,17 @@ S["schule-start"] = {
      p: [
       "Das Labor legt keine Profile an, hat keine Werbung und keine Besucherstatistik, Chat-Fragen werden nicht aufbewahrt.",
       "Technisch nötig sind das Sitzungs-Cookie `kl_s`, kleine Merkzettel im Browser und die Verbindungsdaten des Servers. Mehr: {{sicherheit-einfach|Ist das sicher? Was wird gespeichert?}}.",
-      "Gib im Chat keine echten Namen, Adressen oder privaten Dinge ein.",
+      "Bitten Sie die Klasse, im Chat keine echten Namen, Adressen oder privaten Dinge einzugeben.",
      ],
      merke: "Stand: 22.11.2026. Verbindlich sind Impressum und Datenschutzerklärung des Betreibers, sie sind unten in der Fußzeile verlinkt."},
-    {h: "Was ihr nicht braucht",
+    {h: "Was Sie nicht brauchen",
      kurz: "Kamera, Mikrofon und Gesichtserkennung sind im Unterricht nicht nötig und nicht vorgesehen.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "camera", text: "Kamera", sub: "nicht nötig"},
       {icon: "mic", text: "Mikrofon", sub: "nicht nötig"},
       {icon: "scan-face", text: "Gesichtserkennung", sub: "nicht vorgesehen"}]},
      p: [
-      "Alle Aufgaben laufen ohne Kamera und Mikrofon, bitte lasst die Labore dazu im Menü in der Klasse aus. Das Gesichts-Labor ist laut Hinweis erst ab 16 Jahren gedacht, jüngere nur mit Einverständnis der Eltern. Im Chat steht der Hinweis „Unter 16: bitte gemeinsam mit einer erwachsenen Person“. Im Unterricht seid ihr mit der Lehrkraft dabei, sie ist diese erwachsene Person.",
+      "Alle Aufgaben laufen ohne Kamera und Mikrofon, lassen Sie die Labore dazu im Menü in der Klasse bitte aus. Das Gesichts-Labor ist laut Hinweis erst ab 16 Jahren gedacht, jüngere nur mit Einverständnis der Eltern. Im Chat steht der Hinweis „Unter 16: bitte gemeinsam mit einer erwachsenen Person“. Im Unterricht ist die Lehrkraft dabei, sie ist diese erwachsene Person.",
       "Für eine Vorführung durch die Lehrkraft haben vier Kamera-Labore je eine Unterrichtsidee für 45 Minuten: {{bild-schuetzen|Bild schützen}}, {{koerperhaltung|Körperhaltung}}, {{text-lesen|Text auf Papier lesen}} und {{fingeralphabet|Fingeralphabet}}. Sie gehören nicht zu den drei Stunden. Was dabei zu beachten ist, steht in {{schule-faecher|Welche Fächer passen?}}.",
      ]},
   ],
@@ -186,9 +187,10 @@ S["schule-stunde-1"] = {
     "Du kannst einen Prompt so verbessern, dass die Antwort des Sprachmodells besser passt.",
   ],
   kurz: "45 oder 90 Minuten für Klasse 8, ohne Kamera. Die Einzelstunde: Einstieg 5, Erarbeitung 20, Sicherung 10, Reflexion 10.",
+  kurzKlasse: "Heute erlebst du im Punkte-Labor, dass ein Modell aus Beispielen lernt, und verbesserst eine Frage an ein Sprachmodell. Unten stehen die Aufgaben.",
   zusammenfassung: "KI 1 von 3 für Klasse 8: Was ist KI? Die Klasse erlebt im Punkte-Labor, dass ein Modell aus Beispielen lernt, und verbessert in der Prompt-Werkstatt eine Frage an ein Sprachmodell. Mit Zeitplan, Aufgaben, Lösungshinweisen und Tafelbild.",
   abschnitte: [
-    {h: "Der Zeitplan",
+    {h: "Der Zeitplan", ansicht: "lehrkraft",
      kurz: "Vier Phasen in 45 Minuten: Einstieg 5, Erarbeitung 20, Sicherung 10, Reflexion 10.",
      visual: {typ: "zeitachse", punkte: [
       {t: "5 Min", text: "Einstieg", icon: "lightbulb"},
@@ -198,19 +200,19 @@ S["schule-stunde-1"] = {
      p: [
       "Vierergruppen, ein Gerät je Gruppe, Klassenlink aus der {{schule-start|Einstiegsseite}}. Kamera und Mikrofon bleiben aus.",
      ]},
-    {h: "Einstieg (5 Minuten)",
-     kurz: "Die Frage an die Klasse: Wo steckt KI schon in deinem Tag?",
+    {h: "Einstieg (5 Minuten)", ansicht: "lehrkraft",
+     kurz: "Die Frage an die Klasse: Wo steckt KI schon im Tagesablauf?",
      visual: {typ: "raster", spalten: 3, zellen: [
-      {icon: "music", text: "Musik", sub: "Vorschläge für dich"},
+      {icon: "music", text: "Musik", sub: "macht Vorschläge"},
       {icon: "languages", text: "Übersetzer", sub: "Text in andere Sprache"},
       {icon: "mail", text: "Spamfilter", sub: "sortiert Mails"},
       {icon: "type", text: "Autokorrektur", sub: "ergänzt Wörter"},
       {icon: "video", text: "Videofeed", sub: "sortiert Clips"},
-      {icon: "speech", text: "Sprachassistent", sub: "versteht dich"}]},
+      {icon: "speech", text: "Sprachassistent", sub: "versteht Sprache"}]},
      p: [
-      "Sortiere die Beispiele aus Bild und Klasse an der Tafel in drei Spalten: erkennen, lernen, entscheiden. Frage: Woher weiß das Programm, was es tun soll? Das Wort „programmiert“ greifst du in der Sicherung wieder auf.",
+      "Sortieren Sie die Beispiele aus Bild und Klasse an der Tafel in drei Spalten: erkennen, lernen, entscheiden. Fragen Sie: Woher weiß das Programm, was es tun soll? Das Wort „programmiert“ greifen Sie in der Sicherung wieder auf.",
      ]},
-    {h: "Erarbeitung (20 Minuten)",
+    {h: "Erarbeitung (20 Minuten)", ansicht: "lehrkraft",
      kurz: "Zwei Stationen: Punkte-Labor (12 Minuten) und Prompt-Werkstatt (8 Minuten), die Gruppen starten versetzt.",
      visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "chart-scatter", text: "Punkte-Labor", sub: "Seite ml"},
@@ -219,7 +221,8 @@ S["schule-stunde-1"] = {
      p: [
       "Punkte-Labor: Seite {{ml|Maschinelles Lernen}}, rechnet im Browser. Prompt-Werkstatt: Seite {{prompting|Gut fragen: Prompts schreiben}}, schickt zwei Fragen an das Sprachmodell, darum nicht alle Gruppen gleichzeitig auf „Beide senden“. Die Stichpunkte der Gruppen dienen später als Tafelbild.",
      ]},
-    {h: "Arbeitsblatt: die Aufgaben",
+    {h: "Arbeitsblatt: die Aufgaben", ansicht: "klasse-text",
+     pKlasse: ["Für Aufgabe 1 und 2 öffnest du das {{ml|Punkte-Labor}}, für Aufgabe 3 die {{prompting|Prompt-Werkstatt}}. Lies jede Aufgabe genau: Das erste Wort sagt dir, was du tun sollst, zum Beispiel „Beschreibe“ oder „Vergleiche“. Brauchst du Hilfe, frage deine Lehrkraft."],
      kurz: "Drei Aufgaben für die Gruppe, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "chart-scatter", text: "Aufgabe 1", sub: "Punkte lernen lassen"},
@@ -235,7 +238,7 @@ S["schule-stunde-1"] = {
       "**Aufgabe 3, Prompt-Werkstatt (Gruppe zu viert, Herausforderung):** **Vergleiche** (II) die Antworten von Prompt A (kurz) und Prompt B (ausführlich). Wähle dafür eine Aufgabe aus dem Alltag und drücke „Beide senden“. **Beurteile** (III), welche Antwort besser passt, und **entwickle** (III) eine Fassung von Prompt A, die fast so gut wird wie Prompt B.",
       "**Zusatz für Schnelle (Einzelarbeit, Herausforderung):** **Begründe** (III), warum die Entscheidung im Punkte-Labor schwerfällt. Drücke dafür „Beispieldaten“ und setze drei eigene Punkte an Stellen, an denen die Entscheidung schwerfällt.",
      ]},
-    {h: "Lösungshinweise",
+    {h: "Lösungshinweise", ansicht: "loesung",
      kurz: "Das Labor entscheidet nach den nächsten Beispielen, ein knapper Prompt lässt dem Modell Raum zum Raten.",
      visual: {typ: "vergleich",
       links: {titel: "Punkte-Labor", icon: "chart-scatter", farbe: "akzent", punkte: ["Nächste Nachbarn stimmen ab", "Kleines k: unruhige Grenze", "Großes k: ruhige Grenze"]},
@@ -246,10 +249,10 @@ S["schule-stunde-1"] = {
       "**Zu Aufgabe 3, Vergleiche (II), Beurteile (III), Entwickle (III):** Der Vergleich nennt Unterschiede, meist ist Prompt B genauer: Er nennt Rolle, Ziel, Ton und Form. Das Urteil sagt, welche Antwort besser passt, und stützt sich auf diese Unterschiede. Der neue Prompt A ergänzt mindestens eine der fehlenden Angaben. Es gibt keine Musterantwort, die Antworten des Modells wechseln. Zählt die Begründung der Gruppe.",
       "**Zum Zusatz, Begründe (III):** Eine gute Begründung nennt den Grund: Schwer fällt die Entscheidung dort, wo beide Farben gemischt liegen. Dort hat das Modell zu wenig klare Beispiele.",
      ]},
-    {h: "Gestufte Hilfen",
-     kurz: "Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 gibst du zuerst, Tipp 2 nur bei Bedarf.",
+    {h: "Gestufte Hilfen", ansicht: "loesung",
+     kurz: "Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 geben Sie zuerst, Tipp 2 nur bei Bedarf.",
      visual: {typ: "raster", spalten: 2, zellen: [
-      {icon: "lightbulb", text: "Tipp 1", sub: "gibst du zuerst"},
+      {icon: "lightbulb", text: "Tipp 1", sub: "geben Sie zuerst"},
       {icon: "key-round", text: "Tipp 2", sub: "nur bei Bedarf"}]},
      liste: [
       "**Tipp 1 zu Aufgabe 1:** Schau, welche Punkte in der Nähe des Mauspunkts liegen.",
@@ -259,7 +262,7 @@ S["schule-stunde-1"] = {
       "**Tipp 1 zu Aufgabe 3:** Lies beide Antworten nebeneinander: Was steht nur in Prompt B?",
       "**Tipp 2 zu Aufgabe 3:** Rolle, Ziel, Ton, Form: Welche dieser Angaben fehlt in Prompt A?",
      ]},
-    {h: "Differenzierung: leicht und schwer",
+    {h: "Differenzierung: leicht und schwer", ansicht: "lehrkraft",
      kurz: "Leichte Wege geben Sätze vor, schwere Wege verlangen eigene Begründungen.",
      visual: {typ: "vergleich",
       links: {titel: "Leichter", icon: "smile", farbe: "gruen", punkte: ["Knopf „Beispieldaten“ nutzen", "Lückensatz zur Entscheidung", "Prompt A nur um eine Angabe ergänzen"]},
@@ -268,7 +271,7 @@ S["schule-stunde-1"] = {
       "**Leichter:** Start mit „Beispieldaten“. Bei den Operatoren **Nenne** (I) und **Beschreibe** (I) bleiben: Satz ergänzen: „Das Labor entscheidet nach ___, weil ___.“ Bei Aufgabe 3 nur eine Angabe in Prompt A ergänzen, etwa den Ton.",
       "**Schwerer:** Mit **Begründe** (III) und **Beurteile** (III) arbeiten: Drei Farben, die sich überlappen: Wo macht die Fläche Fehler, und warum? Bei Aufgabe 3 einen neuen Prompt mit Rolle, Ziel, Kontext, Format und Grenzen schreiben.",
      ]},
-    {h: "Sicherung (10 Minuten): das Tafelbild",
+    {h: "Sicherung (10 Minuten): das Tafelbild", ansicht: "lehrkraft",
      kurz: "Erkennen, Lernen, Entscheiden: Ein Kreislauf aus Beispielen, Muster, Entscheidung und Prüfung.",
      visual: {typ: "kreis", mitte: "KI",
       knoten: [
@@ -277,10 +280,10 @@ S["schule-stunde-1"] = {
        {icon: "signpost", text: "Entscheiden"},
        {icon: "circle-check", text: "Prüfen, verbessern"}]},
      p: [
-      "Zeichne den Kreis an die Tafel. Die Gruppen ordnen ihre Notizen zu: Punkte setzen ist Beispiele sammeln, das Abstimmen der Nachbarn ist Muster nutzen, die Farbe an der Mausstelle ist die Entscheidung. Hat jemand dem Labor die Regel „links ist blau“ gesagt? Nein, es hat sie aus den Beispielen abgeleitet.",
+      "Zeichnen Sie den Kreis an die Tafel. Die Gruppen ordnen ihre Notizen zu: Punkte setzen ist Beispiele sammeln, das Abstimmen der Nachbarn ist Muster nutzen, die Farbe an der Mausstelle ist die Entscheidung. Hat jemand dem Labor die Regel „links ist blau“ gesagt? Nein, es hat sie aus den Beispielen abgeleitet.",
      ],
      merke: "Ein Modell lernt Muster aus Beispielen. Wer die Beispiele auswählt, bestimmt, was es lernt."},
-    {h: "Reflexion (10 Minuten)",
+    {h: "Reflexion (10 Minuten)", ansicht: "klasse-text",
      muster: [["Beispiele: Videovorschläge, Spamfilter, Autokorrektur, Playlists", "Gut: spart Zeit. Kritisch: Du siehst nicht, nach welchen Beispielen entschieden wurde", "Offene Frage: Zählt, dass die Begründung stimmig ist"], ["Das Modell kennt nur diese Ecke und entscheidet dort sicher", "Für alle anderen Bereiche rät es, die Entscheidungen werden schlecht", "Schiefe Beispiele führen zu schiefen Entscheidungen"], ["Das Modell rät, was im Prompt fehlt", "Es wirkt klug, weil es plausible Wörter wählt, nicht weil es dich versteht", "Rolle, Ziel, Ton und Form zu nennen lässt weniger Raum zum Raten"]],
      kurz: "Drei Fragen: zwei Minuten in der Gruppe, dann eine Runde im Plenum.",
      visual: {typ: "skala", links: "wenig verstanden", rechts: "gut verstanden", marker: 0.5, label: "Eigene Einschätzung per Handzeichen"},
@@ -324,10 +327,11 @@ S["schule-stunde-2"] = {
     "Du kannst am Netz-Spielplatz zeigen, dass Training ein Kreislauf aus Vorhersagen, Fehler messen und Nachjustieren ist.",
     "Du kannst beschreiben, was ein Netz tun muss, damit es ein schwieriges Muster lernt.",
   ],
-  kurz: "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebst du im Punkte-Labor und im Netz-Spielplatz.",
+  kurz: "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebt die Klasse im Punkte-Labor und im Netz-Spielplatz.",
+  kurzKlasse: "Heute erlebst du im Punkte-Labor und im Netz-Spielplatz, wie Daten, Training und Fehler zusammenhängen. Unten stehen die Aufgaben.",
   zusammenfassung: "KI 2 von 3 für Klasse 8: Wie lernt ein Computer? Die Klasse arbeitet mit dem Punkte-Labor und dem Netz-Spielplatz, beide ohne Kamera. Sie sieht, wie Daten und Fehler das Lernen verändern und warum Netze Zwischenschichten brauchen.",
   abschnitte: [
-    {h: "Der Zeitplan",
+    {h: "Der Zeitplan", ansicht: "lehrkraft",
      kurz: "Wieder 45 Minuten: Einstieg 5, Erarbeitung 20, Sicherung 10, Reflexion 10.",
      visual: {typ: "zeitachse", punkte: [
       {t: "5 Min", text: "Einstieg", icon: "lightbulb"},
@@ -337,17 +341,17 @@ S["schule-stunde-2"] = {
      p: [
       "Beide Labore rechnen im Browser, die Gruppen können gleichzeitig arbeiten. Die Stunde baut auf {{schule-stunde-1|KI 1}} auf.",
      ]},
-    {h: "Einstieg (5 Minuten)",
-     kurz: "Wie lernst du, einen Hund von einer Katze zu unterscheiden, und woher weiß es ein Computer?",
+    {h: "Einstieg (5 Minuten)", ansicht: "lehrkraft",
+     kurz: "Wie lernt ein Kind, einen Hund von einer Katze zu unterscheiden, und woher weiß es ein Computer?",
      visual: {typ: "ablauf", paket: true, schritte: [
       {icon: "images", text: "Viele Bilder", sub: "mit Etikett"},
       {icon: "brain-circuit", text: "Modell", sub: "stellt sich ein"},
       {icon: "circle-check", text: "Vorhersage", sub: "bei neuem Bild", farbe: "gruen"}]},
      p: [
-      "Kleine Kinder lernen durch Zeigen: „Das ist ein Hund.“ Ein Computer bekommt viele Beispiele mit Etikett ([[label|Label]]) und stellt sich selbst ein, das ist [[training|Training]]. Schreibe an die Tafel: Daten, Training, Fehler.",
+      "Kleine Kinder lernen durch Zeigen: „Das ist ein Hund.“ Ein Computer bekommt viele Beispiele mit Etikett ([[label|Label]]) und stellt sich selbst ein, das ist [[training|Training]]. Schreiben Sie an die Tafel: Daten, Training, Fehler.",
      ],
-     alltag: "Beim Fußballtraining wiederholst du einen Schuss, siehst, wo der Ball landet, und korrigierst. Ein Netz macht dasselbe mit Zahlen."},
-    {h: "Erarbeitung (20 Minuten)",
+     alltag: "Beim Fußballtraining wiederholt man einen Schuss, sieht, wo der Ball landet, und korrigiert. Ein Netz macht dasselbe mit Zahlen."},
+    {h: "Erarbeitung (20 Minuten)", ansicht: "lehrkraft",
      kurz: "Zwei Stationen: Daten im Punkte-Labor (8 Minuten), Netz im Spielplatz (12 Minuten).",
      visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "chart-scatter", text: "Punkte-Labor", sub: "Daten und Fehler"},
@@ -356,7 +360,8 @@ S["schule-stunde-2"] = {
      p: [
       "Punkte-Labor: Seite {{ml|Maschinelles Lernen}}. Netz-Spielplatz: Seite {{neuronale-netze|Neuronale Netze von Grund auf}}, mit Punktmenge, kleinem Netz und Entscheidungsfläche, die sich live verändert. Schnelle Gruppen lesen auf {{daten|Daten, der Rohstoff}} den Abschnitt zur Datenqualität.",
      ]},
-    {h: "Arbeitsblatt: die Aufgaben",
+    {h: "Arbeitsblatt: die Aufgaben", ansicht: "klasse-text",
+     pKlasse: ["Für Aufgabe 1 öffnest du das {{ml|Punkte-Labor}}, für Aufgabe 2 und 3 den {{neuronale-netze|Netz-Spielplatz}}. Lies jede Aufgabe genau: Das erste Wort sagt dir, was du tun sollst, zum Beispiel „Nenne“ oder „Begründe“. Brauchst du Hilfe, frage deine Lehrkraft."],
      kurz: "Drei Aufgaben zu Daten, Netz und Lernrate.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "chart-scatter", text: "Aufgabe 1", sub: "Falsche Beispiele"},
@@ -372,7 +377,7 @@ S["schule-stunde-2"] = {
       "**Aufgabe 3, Netz-Spielplatz (Gruppe zu viert, Herausforderung):** **Begründe** (III), bei welcher Einstellung der Lernrate das Netz stabil lernt. Stelle dafür die Lernrate sehr klein, dann sehr groß und beobachte den Verlust (die Kurve). **Erkläre** (II) in zwei Sätzen, was die Lernrate steuert.",
       "**Zusatz für Schnelle (Einzelarbeit, Herausforderung):** **Entwickle** (III) für die „Spirale“ ein Netz, das mehr als 90 Prozent der Testpunkte richtig trifft (im Labor: mehr als 36 von 40 Testpunkten, es steht unter „Treffer Test“). Probiere dafür Schichten und Neuronen aus und **vergleiche** (II) die Trainings- und die Testkurve.",
      ]},
-    {h: "Lösungshinweise",
+    {h: "Lösungshinweise", ansicht: "loesung",
      kurz: "Falsche Beispiele schaden bei kleinem k stark, schwierige Muster brauchen Zwischenschichten.",
      visual: {typ: "matrix", x: ["Zwei Wolken", "Schachbrett"], y: ["Ohne Schicht", "Mit Schicht"],
       zellen: [[{text: "gelingt", ton: "gut"}, {text: "scheitert", ton: "schlecht"}],
@@ -383,10 +388,10 @@ S["schule-stunde-2"] = {
       "**Zu Aufgabe 3, Begründe (III) und Erkläre (II):** Eine gute Begründung sagt, warum eine Einstellung stabil lernt und andere nicht: Eine sehr kleine Lernrate lässt das Netz kaum vorankommen, eine sehr große lässt den Verlust springen, das Netz findet keine stabile Lösung. Die Erklärung hält fest: Die Lernrate steuert die Schrittgröße beim Nachjustieren.",
       "**Zum Zusatz, Entwickle (III) und Vergleiche (II):** Das Ergebnis ist eine Einstellung (Schichten, Neuronen), bei der das Labor mehr als 36 von 40 Testpunkten richtig zählt (über 90 Prozent). Beim Vergleich der Kurven gilt: Fällt die Trainingskurve weiter, während die Testkurve steigt, hat das Netz die Beispiele eher auswendig gelernt ([[ueberanpassung|Überanpassung]]), vor allem mit sehr vielen Neuronen und wenigen Daten.",
      ]},
-    {h: "Gestufte Hilfen",
-     kurz: "Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 gibst du zuerst, Tipp 2 nur bei Bedarf.",
+    {h: "Gestufte Hilfen", ansicht: "loesung",
+     kurz: "Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 geben Sie zuerst, Tipp 2 nur bei Bedarf.",
      visual: {typ: "raster", spalten: 2, zellen: [
-      {icon: "lightbulb", text: "Tipp 1", sub: "gibst du zuerst"},
+      {icon: "lightbulb", text: "Tipp 1", sub: "geben Sie zuerst"},
       {icon: "key-round", text: "Tipp 2", sub: "nur bei Bedarf"}]},
      liste: [
       "**Tipp 1 zu Aufgabe 1:** Setze den falschen Punkt in die Mitte einer Gruppe und schau, welche Farbe um ihn herum entsteht.",
@@ -396,7 +401,7 @@ S["schule-stunde-2"] = {
       "**Tipp 1 zu Aufgabe 3:** Beobachte die Kurve bei jeder Einstellung: Fällt sie ruhig oder springt sie?",
       "**Tipp 2 zu Aufgabe 3:** Die Lernrate bestimmt, wie groß jeder Schritt beim Nachjustieren ist.",
      ]},
-    {h: "Differenzierung: leicht und schwer",
+    {h: "Differenzierung: leicht und schwer", ansicht: "lehrkraft",
      kurz: "Leichte Wege geben Einstellungen vor, schwere verlangen eigene Vermutungen.",
      visual: {typ: "vergleich",
       links: {titel: "Leichter", icon: "smile", farbe: "gruen", punkte: ["Einstellungen sind vorgegeben", "Lückentext zum Ergebnis", "Nur Aufgabe 1 und 2"]},
@@ -405,7 +410,7 @@ S["schule-stunde-2"] = {
       "**Leichter:** Die Lehrkraft nennt die Einstellungen, etwa „Schachbrett, 1 Schicht, 4 Neuronen“. Die Gruppe bleibt bei **Nenne** (I) und **Beschreibe** (I) und ergänzt: „Ohne Zwischenschicht stimmen nur etwa ___ Punkte, weil ___.“",
       "**Schwerer:** Erst eine Vermutung aufschreiben („Mit zwei Neuronen reicht es für das Schachbrett“), dann prüfen, **begründen** (III) und **beurteilen** (III), ob sie stimmt, und Trainings- und Testkurve unterscheiden.",
      ]},
-    {h: "Sicherung (10 Minuten): das Tafelbild",
+    {h: "Sicherung (10 Minuten): das Tafelbild", ansicht: "lehrkraft",
      kurz: "Training ist ein Kreislauf: vorhersagen, Fehler messen, nachjustieren, wiederholen.",
      visual: {typ: "kreis", mitte: "Training",
       knoten: [
@@ -414,10 +419,10 @@ S["schule-stunde-2"] = {
        {icon: "sliders-horizontal", text: "Nachjustieren"},
        {icon: "repeat", text: "Wiederholen"}]},
      p: [
-      "Zeichne den Kreis und ordne die Notizen zu. „Fehler messen“ heißt im Netz-Spielplatz Verlust, „Nachjustieren“ ändert die Gewichte der Verbindungen (Details: {{training|Wie ein Modell lernt}}). Verbinde mit Stunde 1: Die Beispiele sind die Daten, mit schlechten Daten lernt auch das beste Netz nichts Gutes.",
+      "Zeichnen Sie den Kreis und ordnen Sie die Notizen zu. „Fehler messen“ heißt im Netz-Spielplatz Verlust, „Nachjustieren“ ändert die Gewichte der Verbindungen (Details: {{training|Wie ein Modell lernt}}). Verbinden Sie mit Stunde 1: Die Beispiele sind die Daten, mit schlechten Daten lernt auch das beste Netz nichts Gutes.",
      ],
      merke: "Gute Daten und ein passendes Netz machen ein Modell stark. Fehlt eins davon, wird es schwach."},
-    {h: "Reflexion (10 Minuten)",
+    {h: "Reflexion (10 Minuten)", ansicht: "klasse-text",
      muster: [["Das Modell entscheidet bei bestimmten Gruppen oder Fällen auffällig schlechter", "Die Beispiele mit der Wirklichkeit vergleichen: Fehlen Gruppen, dominiert eine Gruppe?", "Mit neuen Beispielen testen, die nicht im Training vorkamen"], ["Gesundheit: eher nein, denn 5 Fehler auf 100 Fälle können schwere Folgen haben, ein Mensch muss prüfen", "Videoauswahl: eher ja, ein Fehler hat kaum Folgen", "Entscheidend ist, was ein Fehler kostet, nicht nur die Quote"], ["Das Modell trägt keine Verantwortung, es rechnet nur", "Verantwortlich sind Menschen: wer die Daten auswählt, das Modell einsetzt und die Entscheidung nutzt", "Wichtig sind prüfbare Entscheidungen und ein Weg für Einspruch"]],
      kurz: "Drei Fragen: Fehler in Daten, Grenzen von Netzen, Verantwortung für die Beispiele.",
      visual: {typ: "skala", links: "wenig sicher", rechts: "sehr sicher", marker: 0.5, label: "Wie sicher bist du bei Daten, Training, Fehler?"},
@@ -461,10 +466,11 @@ S["schule-stunde-3"] = {
     "Du kannst eine Antwort in drei Schritten prüfen: Quelle, zweite Quelle, Datum.",
     "Du kannst begründen, wann du einer KI-Antwort nicht allein vertrauen solltest.",
   ],
-  kurz: "45 oder 90 Minuten für Klasse 8: Du testest, wie ein Sprachmodell erfindet, und prüfst Antworten.",
+  kurz: "45 oder 90 Minuten für Klasse 8: Die Klasse testet, wie ein Sprachmodell erfindet, und prüft Antworten.",
+  kurzKlasse: "Heute testest du, wie ein Sprachmodell Dinge erfindet, und prüfst Antworten in drei Schritten. Unten stehen die Aufgaben.",
   zusammenfassung: "KI 3 von 3 für Klasse 8: Echt oder erfunden? Die Klasse testet im Chat, wie ein Sprachmodell Antworten erfindet (Halluzination), spielt das Risiko-Spiel und übt die Quellenprüfung in drei Schritten. Ohne Kamera, mit Zeitplan, Aufgaben und Lösungshinweisen.",
   abschnitte: [
-    {h: "Der Zeitplan",
+    {h: "Der Zeitplan", ansicht: "lehrkraft",
      kurz: "Einstieg 5, Erarbeitung 20, Sicherung 10, Reflexion 10 Minuten.",
      visual: {typ: "zeitachse", punkte: [
       {t: "5 Min", text: "Einstieg", icon: "lightbulb"},
@@ -474,17 +480,17 @@ S["schule-stunde-3"] = {
      p: [
       "Der Chat braucht das Sprachmodell: Die Gruppen stellen die Frage zeitlich versetzt, kurze Wartezeiten einplanen. Das Risiko-Spiel rechnet im Browser. Die Stunde baut auf {{schule-stunde-2|KI 2}} auf.",
      ],
-     alltag: "Vorbereitung für die Lehrkraft: Denke dir einen Buchtitel mit Autor aus und suche kurz im Netz, ob es das wirklich nicht gibt. Diesen Fall gibst du später der Klasse."},
-    {h: "Einstieg (5 Minuten)",
+     alltag: "Vorbereitung für die Lehrkraft: Denken Sie sich einen Buchtitel mit Autor aus und suchen Sie kurz im Netz, ob es das wirklich nicht gibt. Diesen Fall geben Sie später der Klasse."},
+    {h: "Einstieg (5 Minuten)", ansicht: "lehrkraft",
      kurz: "Zwei Aussagen an der Tafel, eine stimmt, eine ist erfunden: Die Klasse stimmt ab und begründet.",
      visual: {typ: "vergleich",
       links: {titel: "Aussage A", icon: "circle-help", farbe: "akzent", punkte: ["Klingt sicher", "Hat eine Zahl", "Nennt einen Namen"]},
       rechts: {titel: "Aussage B", icon: "circle-help", farbe: "orange", punkte: ["Klingt sicher", "Hat eine Zahl", "Nennt einen Namen"]},
       urteil: "Beide klingen gleich. Eine ist erfunden."},
      p: [
-      "Denke dir zwei gleich gebaute Sätze zu einem Thema der Klasse aus (Verein, Serie), einer stimmt, einer ist erfunden. Die Klasse merkt: Am Klang erkennt man es nicht.",
+      "Denken Sie sich zwei gleich gebaute Sätze zu einem Thema der Klasse aus (Verein, Serie), einer stimmt, einer ist erfunden. Die Klasse merkt: Am Klang erkennt man es nicht.",
      ]},
-    {h: "Erarbeitung (20 Minuten)",
+    {h: "Erarbeitung (20 Minuten)", ansicht: "lehrkraft",
      kurz: "Drei Schritte: erfundene Frage im Chat (8 Minuten), Risiko-Spiel (6 Minuten), Antwort prüfen (6 Minuten).",
      visual: {typ: "ablauf", paket: true, schritte: [
       {icon: "message-circle", text: "Chat", sub: "erfundene Frage"},
@@ -493,7 +499,8 @@ S["schule-stunde-3"] = {
      p: [
       "Chat: Seite {{chat|Sprachmodell im Chat}}. Risiko-Spiel: {{llm-grenzen|Grenzen und Risiken von Sprachmodellen}}. Zum Prüfen helfen {{echt-oder-ki|Echt oder KI?}} und {{quellen-pruefen|Quellen prüfen}}.",
      ]},
-    {h: "Arbeitsblatt: die Aufgaben",
+    {h: "Arbeitsblatt: die Aufgaben", ansicht: "klasse-text",
+     pKlasse: ["Für Aufgabe 1 brauchst du den {{chat|Chat}}, für Aufgabe 2 das Risiko-Spiel auf der Seite {{llm-grenzen|Grenzen von Sprachmodellen}}. Lies jede Aufgabe genau: Das erste Wort sagt dir, was du tun sollst, zum Beispiel „Beschreibe“ oder „Überprüfe“. Brauchst du Hilfe, frage deine Lehrkraft."],
      kurz: "Drei Aufgaben: erfinden lassen, im Spiel entscheiden, eine Antwort prüfen.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "message-circle", text: "Aufgabe 1", sub: "Erfundene Frage"},
@@ -509,22 +516,22 @@ S["schule-stunde-3"] = {
       "**Aufgabe 3, Prüfen (Einzelarbeit, Herausforderung):** **Überprüfe** (III) eine Behauptung aus Aufgabe 1 in drei Schritten: Wer ist die Quelle? Gibt es eine zweite, unabhängige Quelle? Von wann ist die Information? Schreibe das Ergebnis in drei Sätzen auf.",
       "**Zusatz für Schnelle (Einzelarbeit, Herausforderung):** **Entwickle** (III) eine Regel für deine Klasse: „Bevor ich eine KI-Antwort weitergebe, prüfe ich ___.“ **Vergleiche** (II) sie mit den Regeln der anderen Gruppen.",
      ]},
-    {h: "Lösungshinweise",
+    {h: "Lösungshinweise", ansicht: "loesung",
      kurz: "Ein Modell klingt sicher und erfindet trotzdem, prüfen heißt: Quelle, zweite Quelle, Datum.",
      visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "user-round", text: "Quelle", sub: "Wer sagt das?"},
       {icon: "copy", text: "Zweite Quelle", sub: "unabhängig"},
       {icon: "calendar", text: "Datum", sub: "noch aktuell?", farbe: "gruen"}]},
      liste: [
-      "**Zu Aufgabe 1, Beschreibe (I):** Beschrieben wird, was das Modell tatsächlich geantwortet hat. Beide Ergebnisse lehren etwas: Erfindet das Modell Autor und Jahr, ist das eine [[halluzination|Halluzination]], sagt es „kenne ich nicht“, hat es richtig reagiert. Die Antworten wechseln, teste den Fall vorher selbst.",
+      "**Zu Aufgabe 1, Beschreibe (I):** Beschrieben wird, was das Modell tatsächlich geantwortet hat. Beide Ergebnisse lehren etwas: Erfindet das Modell Autor und Jahr, ist das eine [[halluzination|Halluzination]], sagt es „kenne ich nicht“, hat es richtig reagiert. Die Antworten wechseln, testen Sie den Fall vorher selbst.",
       "**Zu Aufgabe 2, Nenne (I) und Erkläre (II):** Genannt werden die Karten mit falscher Einschätzung. Die Erklärung nutzt die Auflösung der Karte. Typisch für Erfundenes: sehr genaue Zahlen und Aktenzeichen ohne Beleg und ein selbstsicherer Ton.",
       "**Zu Aufgabe 3, Überprüfe (III):** Gut geprüft heißt: Quelle mit Namen, zweite Quelle, Datum, und am Ende steht ein Ergebnis. Bei Büchern helfen ein Bibliothekskatalog oder die Seite des Verlags. Das Modell um Bestätigung zu bitten ist keine Prüfung, es bestätigt oft die eigene Antwort.",
       "**Zum Zusatz, Entwickle (III) und Vergleiche (II):** Gute Regeln sind kurz und prüfbar, zum Beispiel „Zahlen und Namen immer in einer zweiten Quelle suchen“. Beim Vergleich fällt auf, welche Regeln mehrere Gruppen nennen.",
      ]},
-    {h: "Gestufte Hilfen",
-     kurz: "Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 gibst du zuerst, Tipp 2 nur bei Bedarf.",
+    {h: "Gestufte Hilfen", ansicht: "loesung",
+     kurz: "Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 geben Sie zuerst, Tipp 2 nur bei Bedarf.",
      visual: {typ: "raster", spalten: 2, zellen: [
-      {icon: "lightbulb", text: "Tipp 1", sub: "gibst du zuerst"},
+      {icon: "lightbulb", text: "Tipp 1", sub: "geben Sie zuerst"},
       {icon: "key-round", text: "Tipp 2", sub: "nur bei Bedarf"}]},
      liste: [
       "**Tipp 1 zu Aufgabe 1:** Lies die Antwort genau: Steht dort ein Autor und ein Jahr?",
@@ -534,7 +541,7 @@ S["schule-stunde-3"] = {
       "**Tipp 1 zu Aufgabe 3:** Die drei Fragen: Quelle, zweite Quelle, Datum.",
       "**Tipp 2 zu Aufgabe 3:** Bei Büchern helfen ein Bibliothekskatalog oder die Seite des Verlags.",
      ]},
-    {h: "Differenzierung: leicht und schwer",
+    {h: "Differenzierung: leicht und schwer", ansicht: "lehrkraft",
      kurz: "Leichte Wege geben Prüffragen vor, schwere Wege verlangen eigene Recherche.",
      visual: {typ: "vergleich",
       links: {titel: "Leichter", icon: "smile", farbe: "gruen", punkte: ["Prüffragen sind vorgegeben", "Antwort mit Lückentext", "Fall ist bereits ausgewählt"]},
@@ -543,17 +550,17 @@ S["schule-stunde-3"] = {
       "**Leichter:** Die drei Prüffragen stehen auf einer Karte. Die Gruppe bleibt bei **Nenne** (I) und **Beschreibe** (I) und füllt „Die Antwort ist ___, weil ___.“ aus.",
       "**Schwerer:** Die Gruppe sucht selbst eine Behauptung, die ein Modell erfunden haben könnte, prüft sie mit zwei Quellen, **begründet** (III) das Ergebnis und **beurteilt** (III) die Verlässlichkeit der Quellen.",
      ]},
-    {h: "Sicherung (10 Minuten): das Tafelbild",
+    {h: "Sicherung (10 Minuten): das Tafelbild", ansicht: "lehrkraft",
      kurz: "Eine KI-Antwort ist ein Vorschlag, kein Beweis: erst prüfen, dann weitergeben.",
      visual: {typ: "ablauf", paket: true, schritte: [
       {icon: "message-circle", text: "KI-Antwort", sub: "Vorschlag"},
       {icon: "search", text: "Prüfen", sub: "Quelle, zweite, Datum"},
       {icon: "circle-check", text: "Weitergeben", sub: "oder verwerfen", farbe: "gruen"}]},
      p: [
-      "Fasse zusammen: Ein Sprachmodell setzt Wörter nach Wahrscheinlichkeit zusammen und prüft keine Fakten. Auch Bilder und Stimmen lassen sich künstlich erzeugen ([[deepfake|Deepfake]]), siehe {{echt-oder-ki|Echt oder KI?}}.",
+      "Fassen Sie zusammen: Ein Sprachmodell setzt Wörter nach Wahrscheinlichkeit zusammen und prüft keine Fakten. Auch Bilder und Stimmen lassen sich künstlich erzeugen ([[deepfake|Deepfake]]), siehe {{echt-oder-ki|Echt oder KI?}}.",
      ],
-     merke: "Je wichtiger die Antwort, desto genauer prüfst du sie."},
-    {h: "Reflexion (10 Minuten)",
+     merke: "Je wichtiger die Antwort, desto genauer wird sie geprüft."},
+    {h: "Reflexion (10 Minuten)", ansicht: "klasse-text",
      muster: [["Eigene Erfahrung, es gibt keine Musterantwort", "Gut ist eine Antwort mit Folge (etwa weitergeleitet oder falsch gelernt) und einem künftigen Prüfschritt", "Prüfschritt: eine zweite unabhängige Quelle suchen"], ["Fair: Ideen sammeln, etwas erklären lassen, Rückmeldung holen, wenn die Schule es erlaubt und du es angibst", "Unfair: fertigen Text als eigene Leistung abgeben oder Quellen ungeprüft übernehmen", "Maßstab: Habe ich es danach selbst verstanden, und sage ich offen, was die KI getan hat?"], ["Passwörter, Adresse, Telefonnummer, Daten und Fotos anderer Personen", "Alles, was dich blamiert, wenn es später jemand liest", "Auch bei gut gemeinten Diensten verlässt du dich nur auf die Zusage des Betreibers"]],
      kurz: "Drei Fragen zum Alltag: Hausaufgaben, Soziale Medien, Verantwortung.",
      visual: {typ: "skala", links: "vertraue schnell", rechts: "prüfe immer", marker: 0.5, label: "Wo stehst du jetzt?"},
@@ -587,7 +594,7 @@ S["schule-stunde-3"] = {
 
 /* ------------------------------------------------------------------ Handreichung */
 S["schule-lehrkraefte"] = {
-  nav: "Handreichung Lehrkräfte", typ: "lektion", gruppe: "Für die Schule", titel: "Handreichung für Lehrkräfte", symbol: "graduation-cap",
+  anrede: "sie", nav: "Handreichung Lehrkräfte", typ: "lektion", gruppe: "Für die Schule", titel: "Handreichung für Lehrkräfte", symbol: "graduation-cap",
   lernziele: [
     "Sie können eine Stunde in zehn Minuten vorbereiten.",
     "Sie können Fachbegriffe und die häufigsten Schülerfragen kurz beantworten.",
@@ -641,7 +648,7 @@ S["schule-lehrkraefte"] = {
        ["{{medien-stunde-4|Medien 4: KI und Hausaufgaben}}", "Regeln für KI bei Hausaufgaben vorschlagen", "45 oder 90 Minuten", "keins"],
        ["{{medien-stunde-5|Medien 5: Datenschutz im Alltag}}", "App-Rechte und eigene Datenspuren prüfen", "45 oder 90 Minuten", "keins"],
        ["{{medien-stunde-6|Medien 6: Gute Fragen stellen}}", "Fragen mit Rolle, Aufgabe, Material, Format und Grenzen schreiben", "45 oder 90 Minuten", "Prompt-Werkstatt am Gruppengerät, höchstens 7 Geräte"],
-       ["{{medien-stunde-7|Medien 7: KI in deinem Alltag}}", "Zeigen, wo KI im Alltag arbeitet und wie ein Feed entscheidet", "45 oder 90 Minuten", "keins, Papier A3"],
+       ["{{medien-stunde-7|Medien 7: KI im Alltag}}", "Zeigen, wo KI im Alltag arbeitet und wie ein Feed entscheidet", "45 oder 90 Minuten", "keins, Papier A3"],
       ],
      }},
     {h: "Operatoren in den Aufgaben",
@@ -656,7 +663,7 @@ S["schule-lehrkraefte"] = {
      ],
      tabelle: {
       beschriftung: "Operatoren in den Arbeitsblättern (vereinfacht für Klasse 8)",
-      kopf: ["Operator", "Das sollst du tun", "Bereich"],
+      kopf: ["Operator", "Das sollst du tun (Wortlaut der Legende auf dem Arbeitsblatt)", "Bereich"],
       zeilen: [
        ["Nenne", "Gib etwas ohne Erklärung an: Wort, Zahl oder kurzer Satz.", "I"],
        ["Beschreibe", "Gib einen Sachverhalt sachlich, in eigenen Worten und ganzen Sätzen wieder.", "I"],
@@ -831,7 +838,7 @@ S["schule-lehrkraefte"] = {
       "**Operatoren, Quelle 3:** Operatoren im Bildungsplan 2016 Baden-Württemberg (Reproduktion, Reorganisation, Transfer und Bewertung), `lehrerfortbildung-bw.de/u_mks/kunst/gym/bp2016/fb4/3_oper/operatoren_30_05_15_spo.pdf`, abgerufen am 22.11.2026. Die Quellen 1 und 2 stammen aus der Oberstufe (Informatik, Deutsch), Quelle 3 aus dem Fach Kunst. Eine eigene Liste für Informatik in Klasse 8 war nicht dabei. Die Definitionen sind für Klasse 8 vereinfacht. Die Zuordnung kann je Bundesland und Fach leicht abweichen.",
       "**Operatoren, Quelle 4:** Hessisches Kultusministerium, Operatoren Datenverarbeitung (Landesabitur 2027), `kultus.hessen.de/sites/kultus.hessen.de/files/2026-08/la27-operatoren-dvwi.pdf`, abgerufen am 22.11.2026. Dort steht ordnen, einordnen und zuordnen im Bereich II („Sachverhalte begründet in einen genannten Zusammenhang stellen“). Daher steht „Ordne zu“ hier im Bereich II.",
       "**Gestaltung der Arbeitsblätter, Quellen:** Kriterienliste der TU Dresden (`bildungsportal.sachsen.de/opal/oer/4UW2UJeUWT4k`), Goethe-Institut (Arbeitsblätter für den Unterricht), Universität Frankfurt (Skript zu Arbeitsblättern), ISB Bayern (Kurzhandreichung zur Gestaltung von Arbeitsblättern), PH Niederösterreich (Methoden zur Differenzierung), Universität Halle (Kriterienkatalog Textdokument analog), BFIT-Bund (Leitfaden barrierefreie Textgestaltung), legasthenie.at (Fonts-Broschüre), LMU München (Lernzirkel mit QR-Stationen), PH St. Gallen (Sammelmappe mit QR-Codes). Recherchestand 22.11.2026, die Titel auf den Seiten der Einrichtungen suchen.",
-      "Stundenmaterial zur Medienkompetenz: sieben Einheiten von {{medien-stunde-1|Medien 1: Echt oder KI?}} bis {{medien-stunde-7|Medien 7: KI in deinem Alltag}}, dazu der {{elternabend|Elternabend}}. Operatoren und Aufbau der Blätter gelten dort genauso.",
+      "Stundenmaterial zur Medienkompetenz: sieben Einheiten von {{medien-stunde-1|Medien 1: Echt oder KI?}} bis {{medien-stunde-7|Medien 7: KI im Alltag}}, dazu der {{elternabend|Elternabend}}. Operatoren und Aufbau der Blätter gelten dort genauso.",
       "Im Labor: {{karte|Was ist KI?}}, {{llm-grenzen|Grenzen und Risiken von Sprachmodellen}} und {{verzerrung-ethik|Fairness, Verzerrung und Verantwortung}}.",
      ]},
   ],
@@ -848,7 +855,7 @@ S["schule-lehrkraefte"] = {
 
 /* ------------------------------------------------------------------ Schulleitung */
 S["schule-schulleitung"] = {
-  nav: "Info Schulleitung", typ: "lektion", gruppe: "Für die Schule", titel: "Information für die Schulleitung", symbol: "landmark",
+  anrede: "sie", nav: "Info Schulleitung", typ: "lektion", gruppe: "Für die Schule", titel: "Information für die Schulleitung", symbol: "landmark",
   downloads: [
     {text: "Zum Mitnehmen: Infoblatt Schulleitung", sub: "2 Seiten A4, Sie-Form, für Datenschutzbeauftragte und Schulträger", href: "/static/materialien/schulleitung-infoblatt.pdf"},
   ],
@@ -971,7 +978,7 @@ S["schule-schulleitung"] = {
 
 /* ------------------------------------------------------------------ Eltern */
 S["schule-eltern"] = {
-  nav: "Info Eltern", typ: "lektion", gruppe: "Für die Schule", titel: "Information für Eltern", symbol: "users",
+  anrede: "sie", nav: "Info Eltern", typ: "lektion", gruppe: "Für die Schule", titel: "Information für Eltern", symbol: "users",
   lernziele: [
     "Sie wissen, was Ihr Kind im KI-Labor im Unterricht macht.",
     "Sie wissen, welche Daten verarbeitet werden und welche nicht.",
