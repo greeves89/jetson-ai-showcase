@@ -84,7 +84,7 @@
    RUNDE 5 (Chat und Lernseiten):
      KL.kopieren(text)                 Zwischenablage mit Notloesung, gibt true/false zurueck.
      KL.mdAntwort                      zeigt Codezaeune (```sprache ... ```) als Block .antwort-code (Monospace, scrollbar, Knopf Kopieren), Inline-Code als code.
-     KL.datenHinweis()                 Datenschutz- und Altershinweis (Seitenkopf der Chat-Seite und am Chat-Feld).
+     KL.datenHinweis()                 die EINE Warnung am Chat-Feld (Modell, Daten, Alter, Kennzeichnung).
      KL.promptBlock(titel, text)       Beispiel-Prompt mit Kopieren und "Im Chat ausprobieren" (sessionStorage kl-chat-vorlage, der Chat fuellt nur sein Feld).
                                        Auf prompts-schule, prompts-alltag, prompting und prompts-fuer-schueler werden Abschnittsfelder code, beispiel (Text oder {titel,text}),
                                        Listenpunkte der Form **Titel:** „Text“ und alltag-Saetze "Beispiel: ..." so dargestellt; code mit prompt: true auch auf anderen Seiten.
@@ -283,12 +283,12 @@
     if (code) wurzel.append(antwortCode(code.sprache, code.zeilen.join("\n")));        // Zaun noch offen (Antwort laeuft oder wurde abgebrochen)
     return wurzel;
   }
-  /* Datenschutz- und Altershinweis am Chat (Feld und Seitenkopf): immer sichtbar, 15 px, gleicher Wortlaut an beiden Stellen. */
+  /* EINE kurze Warnung am Chat (am Eingabefeld, nicht mehr zusaetzlich im Seitenkopf): kleines Modell, Antworten koennen falsch sein, keine Personendaten, Altersregel
+     und Kennzeichnung des KI-Modells samt Llama-Lizenz. Ohne Anrede formuliert (Infinitive), gilt also fuer Du- und Sie-Ansichten gleich. */
   function datenHinweis() {
-    return h("div", { class: "daten-hinweis", role: "note", dataset: { testid: "daten-hinweis" } }, icon("shield-check"),
-      h("div", null, h("p", null, h("b", null, "Kleines Modell zum Verstehen: "), "Antworten können falsch sein. Nichts davon ungeprüft verwenden."),
-        h("p", null, "Gib keine Patienten-, Mandanten-, Kunden- oder Personendaten ein."),
-        h("p", null, "Unter 16: bitte gemeinsam mit einer erwachsenen Person. Dieser Chat braucht keine Kamera.")));
+    return h("div", { class: "daten-hinweis ki-hinweis", role: "note", dataset: { testid: "daten-hinweis" } }, icon("shield-check"),
+      h("div", null, h("p", null, h("b", null, "Kleines Modell zum Verstehen: "), "Die Antworten eines KI-Modells können falsch sein, nichts davon ungeprüft verwenden. ",
+        "Keine Patienten-, Mandanten-, Kunden- oder Personendaten eingeben. Unter 16: bitte gemeinsam mit einer erwachsenen Person. ", h("a", { href: "/lizenzen" }, "Built with Llama"))));
   }
   const zeit = (ms) => (ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1).replace(".", ",") + " s");
   function post(pfad, obj) {
@@ -907,18 +907,18 @@
   /* Wege (Rollen): freiwillig, nie ein Alterstor. Gewaehlt = localStorage kl-weg (ein Wort). Aus dem Link /?weg=schule gilt der Weg nur
      in dieser Sitzung im Speicher der Seite, ohne etwas abzulegen. */
   const WEGE = {
-    schule: { name: "Schule", ich: "in der Schule", symbol: "graduation-cap", titel: "Ich bin Schüler:in", kurz: "Experimente, leicht erklärt", satz: "KI im Alltag verstehen, ohne Kamera und ohne Anmeldung.",
+    schule: { anrede: "du", name: "Schule", ich: "in der Schule", symbol: "graduation-cap", titel: "Ich bin Schüler:in", kurz: "Experimente, leicht erklärt", satz: "KI im Alltag verstehen, ohne Kamera und ohne Anmeldung.",
       lead: "Kurze Texte, Beispiele aus dem Alltag und Aufgaben, alles ohne Kamera und Mikrofon. Labore, die eine Kamera brauchen, sind im Menü gekennzeichnet. Sie bleiben erreichbar.", lesemodus: "kompakt" },
-    lehrende: { name: "Unterricht", ich: "Lehrende", symbol: "presentation", titel: "Ich unterrichte", kurz: "Themen und Material für Lehrende", satz: "Material für den Unterricht und Informationen für Schulleitung und Eltern.",
-      lead: "Für Unterricht und Ausbildung: ein Klassenlink, die Kurzinfo zum Datenschutz und die Seiten, mit denen deine Klasse arbeitet. Ausführlich lesen ist hier voreingestellt.", lesemodus: "ausfuehrlich" },
-    erwachsene: { name: "KI verstehen", ich: "neugierig", symbol: "sparkles", titel: "Ich will KI verstehen", kurz: "Die Grundlagen, Schritt für Schritt", satz: "KI in 30 Minuten verstehen, ohne Vorwissen.",
+    lehrende: { anrede: "sie", name: "Unterricht", ich: "Lehrende", symbol: "presentation", titel: "Ich unterrichte", kurz: "Themen und Material für Lehrende", satz: "Material für den Unterricht und Informationen für Schulleitung und Eltern.",
+      lead: "Für Unterricht und Ausbildung: ein Klassenlink, die Kurzinfo zum Datenschutz und die Seiten, mit denen Ihre Klasse arbeitet. Ausführlich lesen ist hier voreingestellt.", lesemodus: "ausfuehrlich" },
+    erwachsene: { anrede: "sie", name: "KI verstehen", ich: "neugierig", symbol: "sparkles", titel: "Ich will KI verstehen", kurz: "Die Grundlagen, Schritt für Schritt", satz: "KI in 30 Minuten verstehen, ohne Vorwissen.",
       lead: "Der kürzeste Weg durch die Grundideen: kurze Texte, viel zum Ausprobieren, wenig Fachwörter.", lesemodus: "kompakt" },
-    technik: { name: "IT und Technik", ich: "in der IT", symbol: "wrench", titel: "Ich arbeite in der IT", kurz: "Technik, Modelle, selbst aufbauen", satz: "Selbst bauen: Rechner, Modelle, Dokumentensuche und Agenten.",
+    technik: { anrede: "sie", name: "IT und Technik", ich: "in der IT", symbol: "wrench", titel: "Ich arbeite in der IT", kurz: "Technik, Modelle, selbst aufbauen", satz: "Selbst bauen: Rechner, Modelle, Dokumentensuche und Agenten.",
       lead: "Vom Rechner dahinter über Lernen und Netze bis zu Dokumentensuche und Agenten. Hier darf es ausführlich sein, die Details sind aufgeklappt.", lesemodus: "ausfuehrlich" },
-    beruf: { name: "Beruf und Betrieb", ich: "im Beruf", symbol: "briefcase", titel: "Ich entscheide im Betrieb", kurz: "Anwendungsfälle, Kosten, Grenzen", satz: "Was KI im Betrieb bringt, was sie kostet und wo ihre Grenzen liegen.",
+    beruf: { anrede: "sie", name: "Beruf und Betrieb", ich: "im Beruf", symbol: "briefcase", titel: "Ich entscheide im Betrieb", kurz: "Anwendungsfälle, Kosten, Grenzen", satz: "Was KI im Betrieb bringt, was sie kostet und wo ihre Grenzen liegen.",
       lead: "Der Weg für den Betrieb in 15 Minuten, dazu Kosten, Betrieb und Beispiele aus Branchen. Wie ausführlich Sie lesen, stellen Sie selbst ein.", lesemodus: null },
-    eltern: { name: "Eltern", ich: "Elternteil", symbol: "users", titel: "Ich bin Elternteil", kurz: "Sicher und verständlich", satz: "Was Kinder mit KI machen, worauf du achten kannst und wie du mitreden kannst.",
-      lead: "Kurz und ohne Fachwörter: wie KI im Schulalltag und zu Hause vorkommt, was mit Daten passiert und woran du Erfundenes erkennst.", lesemodus: "kompakt" },
+    eltern: { anrede: "sie", name: "Eltern", ich: "Elternteil", symbol: "users", titel: "Ich bin Elternteil", kurz: "Sicher und verständlich", satz: "Was Kinder mit KI machen, worauf Sie achten können und wie Sie mitreden können.",
+      lead: "Kurz und ohne Fachwörter: wie KI im Schulalltag und zu Hause vorkommt, was mit Daten passiert und woran Sie Erfundenes erkennen.", lesemodus: "kompakt" },
   };
   const WEG_ALIAS = { neugierig: "erwachsene" };          // alter Name: /?weg=neugierig und ein frueher gespeichertes kl-weg gelten weiter
   const wegNorm = (w) => (typeof w === "string" && eigen(WEG_ALIAS, w) ? WEG_ALIAS[w] : w);
@@ -965,9 +965,45 @@
     return Object.assign({}, p, { kap: gefuellt, ids: gefuellt.flatMap((k) => k.ids) });
   }
   const rohPfad = (id) => (INHALT.lernpfade || []).find((q) => q.id === id);
-  /** Anrede nur fuer die neuen Texte der Pfadfuehrung: Rolle Schule "du", sonst "Sie" (Lektionstexte duzen immer, Entscheidung C). */
-  const anrede = (du, sie) => (aktiverWeg() === "schule" ? du : sie);
-  let seitenSie = false;         // Seiten mit Feld anrede: "sie" (Lehrkraft, Schulleitung, Eltern): auch die festen Überschriften der Oberfläche siezen
+  /* ANREDE (Entscheidung 06.12.2026): Die Anrede haengt an der ROLLE (WEGE[w].anrede: schule = du, alle anderen Rollen = Sie; technik: Sie, weil die Seiten zu Betrieb,
+     Sicherheit und Firmennetz Sie schreiben und ein Betrieb sie liest). Ohne Rolle gilt das Seitenfeld anrede ("sie"), sonst du. Eine Quelle fuer alles: seitenSie ist die Anrede
+     der gerade gezeigten Ansicht, an(du, sie) waehlt daraus den Text, KLAnrede (anrede.js) schreibt Lektionstexte in der anderen Anrede zur Laufzeit um. */
+  let seitenSie = false;         // Anrede der gerade gezeigten Ansicht: true = Sie (Menue, Hinweise, Quiz, Lesemodus, Pfadleisten und die Seite selbst)
+  const wegAnrede = (w) => (WEGE[w] ? WEGE[w].anrede : null);
+  /** Gehoert die Seite zur Rolle w? Seiten ohne Feld rollen sind fuer alle da; sonst zaehlt rollen, ein Pfad der Rolle oder "Fuer dich" der Rolle. Nur dann wird ihr Text auf die Anrede der Rolle umgeschrieben. */
+  function seiteGehoertZurRolle(id, w, strikt) {
+    const sd = INHALT.seiten[id];
+    if (!sd || !w) return false;
+    const rl = (sd.rollen || []).map((r) => (r === "betrieb" ? "beruf" : r));
+    if ((!rl.length && !strikt) || rl.includes(w)) return true;
+    if ((INHALT.lernpfade || []).some((p) => p.rolle === w && (p.seiten || []).includes(id))) return true;
+    const fd = ((INHALT.menue || {}).fuerDich || {})[w];
+    return !!(fd && fd.includes(id));
+  }
+  /** Anrede der Ansicht: Rolle, wenn eine gewaehlt ist und die Seite zu ihr gehoert; sonst die Urfassung der Seite (Feld anrede), ohne Seite du. */
+  function anredeBestimmen(id) {
+    const sd = id ? INHALT.seiten[id] : null, w = aktiverWeg();
+    const nativ = sd && sd.anrede === "sie" ? "sie" : "du";
+    if (!w || !wegAnrede(w)) return nativ;
+    if (!sd) return wegAnrede(w);                                   // Start, Hub, Fehlerseite: die Rolle bestimmt
+    // Eine Sie-Seite wird nur fuer die Rolle mit Du umgeschrieben, wenn sie zu deren Weg gehoert (Pfad, "Fuer dich"); die Umschreibung Du -> Sie ist die zuverlaessige Richtung
+    if (wegAnrede(w) === "du" && nativ === "sie") return seiteGehoertZurRolle(id, w, true) ? "du" : nativ;
+    return seiteGehoertZurRolle(id, w) ? wegAnrede(w) : nativ;
+  }
+  let anredeBeobachter = null;
+  let anredeZiel = null;         // Ziel der Textumschreibung im Dokument: "sie" (Du-Texte werden Sie), "du" (nur auf Sie-Seiten, die zur Rolle gehoeren) oder null
+  /** Anrede der Ansicht setzen (vor dem Bauen): seitenSie fuer die festen Texte, anredeZiel fuer die Umschreibung von Widgets und Bausteinen im Dokument. */
+  function anredeSetzen(id, klasse) {
+    const sd = id ? INHALT.seiten[id] : null;
+    const nativ = sd && sd.anrede === "sie" ? "sie" : "du";
+    const form = klasse ? "du" : anredeBestimmen(id);
+    seitenSie = form === "sie";
+    anredeZiel = form === "sie" ? "sie" : ((form !== nativ || (!klasse && wegAnrede(aktiverWeg()) === "du")) ? "du" : null);
+    return form;
+  }
+  const an = (du, sie) => (seitenSie ? sie : du);
+  /** Alte Namen (Pfadfuehrung und KL.anredeSeite fuer Bausteine) zeigen auf dieselbe Quelle. */
+  const anrede = an;
   /* Gewaehlter Pfad: Wer einen Pfad startet (Karte, Weiter, Naechste Seite), bekommt ?pfad=<id> in die Adresse. route() merkt ihn im Arbeitsspeicher
      (mit Einwilligung zum Merken zusaetzlich je Sitzung in sessionStorage), damit Pfadfuss und "Naechste Seite" im gewaehlten Pfad bleiben,
      auch wenn eine Seite in mehreren Pfaden steht. Ohne Wahl gibt es KEINE Pfadangaben: nie als Rueckfall aus der Rolle, nie "erster Pfad mit dieser Seite". */
@@ -1554,6 +1590,13 @@
     const balken = h("div", { class: "fs-balken", role: "progressbar", "aria-label": "Dein Fortschritt", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, h("i"));
     return h("section", { class: "fs " + (klasse || ""), "aria-label": "Fortschritt" }, h("span", { class: "fs-text" }), balken);
   }
+  /** Feste Oberflaeche (Seitenleiste, Kopfleiste, Fortschritt) in die Anrede der Ansicht bringen; die Seite selbst schreibt seiteBauen, neue Bausteine der Beobachter. */
+  function anredeChrome() {
+    const ziel = seitenSie ? "sie" : "du";
+    if (fuerDich) fuerDich.titel.textContent = an("Für dich", "Für Sie");
+    for (const b of $$(".fs-balken")) b.setAttribute("aria-label", an("Dein Fortschritt", "Ihr Fortschritt"));
+    if (window.KLAnrede) for (const w of [$("#seite"), $(".leiste"), $(".fuss")]) if (w) window.KLAnrede.domBearbeiten(w, ziel);
+  }
   /** Im Weg "Schule": Labore mit Kamera oder Mikrofon im Menue kennzeichnen (sie bleiben erreichbar). */
   function navKennzeichnen() {
     const kam = kameraSeiten();
@@ -1644,7 +1687,7 @@
   /* Beispiel-Prompt: bricht um (auch am Handy), Knoepfe "Kopieren" und "Im Chat ausprobieren". Der Chat bekommt den Text ueber sessionStorage
      kl-chat-vorlage, fuellt nur sein Feld und fokussiert es, es wird nichts gesendet. */
   /* Anrede fuer die Antworten des Chats ("du" oder "sie"): Seitenfeld anrede "sie" gilt, sonst die Rolle (Beruf und Betrieb, KI verstehen: Sie). Der Server erlaubt nur diese zwei Werte. */
-  const chatAnrede = () => (seitenSie || ["beruf", "erwachsene"].includes(aktiverWeg()) ? "sie" : "du");
+  const chatAnrede = () => (seitenSie ? "sie" : "du");
   const PROMPT_SEITEN = new Set(["prompts-schule", "prompts-alltag", "prompting", "prompts-fuer-schueler"]);
   function promptBlock(titel, text) {
     const status = h("span", { class: "pb-status", role: "status", "aria-live": "polite" });
@@ -1688,7 +1731,7 @@
       Maus und Touch bestaetigen sofort; mit der Tastatur waehlen die Pfeiltasten nur, Enter (oder "Antwort pruefen") bestaetigt.
       Richtig und falsch zeigen Symbol und Text, nicht nur Farbe. Optional f.abschnitt: Rueckverweis nach einer falschen Antwort. */
   /* Anrede der Seite, die gerade gebaut wird: Seitenfeld anrede "sie" schaltet die festen Beschriftungen (Quiz, Mitnehmen, Checkliste) auf Sie. */
-  const anredeSeite = (du, sie) => (seitenSie ? sie : du);
+  const anredeSeite = an;
   function quizBlock(fragen, bei) {
     const sie = seitenSie;          // beim Antworten gebraucht, wenn seitenSie schon zu einer anderen Seite gehört
     const box = h("div", { class: "flaeche pad" });
@@ -2584,7 +2627,7 @@
     for (let runde = 0; aus.length < ziel && runde < 3; runde++) {
       for (const id of reihe) { const t = merkSatzVon(id, runde); if (t && !aus.includes(t) && aus.length < ziel) aus.push(t); }
     }
-    return aus;
+    return aus.map((t) => (window.KLAnrede ? window.KLAnrede.fuer(seitenSie ? "sie" : "du", t) : t));       // Merksaetze stammen aus den Seiten (oft in der Urfassung): in die Anrede der Ansicht bringen
   }
   /** Der Pfad id fuer die Abschlussseite und den Folgepfad, wie pfadFuer gebaut (im Weg Schule ohne Kamera-Labore), aber ohne Bindung an eine Seite. */
   function pfadAnsicht(id) {
@@ -2817,8 +2860,9 @@
     if (seite.typ === "start") return startSeite(seite);
     if (seite.typ === "abschluss") return abschlussSeite(seite);
     const ansichten = hatAnsichten(seite), klasse = ansichten && aktuelleAbfrage.ansicht === "klasse";
+    const form = anredeSetzen(id, klasse);
     if (klasse) seite = klassenSeite(seite);
-    seitenSie = seite.anrede === "sie" && !klasse;
+    else if (!ansichten && form !== (seite.anrede === "sie" ? "sie" : "du") && window.KLAnrede) seite = Object.assign({ id, query: aktuelleAbfrage }, window.KLAnrede.seite(INHALT.seiten[id], form));   // Rolle verlangt die andere Anrede: Text umschreiben
     const art = seite.typ === "lektion" ? "Lektion" + (seite.nr ? " " + seite.nr : "") : "Labor";
     const ueberText = seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? "Grundlagen · " + art : seite.gruppe;
     const lzk = lesezeitKopf(seite);
@@ -2827,7 +2871,6 @@
     const imPfad = !!pfadFuer(id);
     const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
       hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
-    if (id === "chat" || seite.demo === "chat") out.append(datenHinweis());        // Datenschutz- und Altershinweis auch im Seitenkopf
     if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
       "Diese Seite ist für Lehrkräfte. Lösungen und Hilfen sind zugeklappt. Lernziele, Aufgaben, Nachdenken und Quiz stehen im Wortlaut für die Klasse, in der Du-Form. ",
       h("a", { href: adresse(id, "weg=schule&ansicht=klasse") }, "Ansicht für die Klasse öffnen"), ".")));
@@ -2884,6 +2927,11 @@
       out.append(pw.leiste);
     } else { if (bw) out.append(bw); if (w) out.append(w); }
     out.append(h("div", { class: "seitenende", "aria-hidden": "true" }));
+    // Ansicht fuer Lehrkraefte: Lernziele, Aufgaben, Nachdenken, Quiz und Merksaetze stehen im Wortlaut fuer die Klasse (Du-Form) und bleiben davon unberuehrt, auch wenn die Rolle Sie verlangt
+    if (ansichten && !klasse) for (const el of out.querySelectorAll(".lernziele, .block.quiz, .block.mitnehmen, .ansicht-hinweis, section.abschnitt:has(> .ansicht-label)")) {
+      el.dataset.anrede = "aus";
+      if (window.KLAnrede) for (const hh of el.querySelectorAll(":scope > h2, :scope > h3")) hh.textContent = { "Das nehmen Sie mit": "Das nimmst du mit", "Testen Sie sich": "Teste dich" }[hh.textContent.trim()] || hh.textContent;       // "Das nehmen Sie mit" -> "Das nimmst du mit"
+    }
     return out;
   }
 
@@ -2932,6 +2980,7 @@
     if (aktuelleAbfrage.pfad && pfadeListe().some((q) => q.id === aktuelleAbfrage.pfad)) pfadMerken(aktuelleAbfrage.pfad);
     // Klassenlink: /?weg=schule gilt in dieser Sitzung (im Speicher der Seite), es wird nichts abgelegt
     if (wegGueltig(aktuelleAbfrage.weg) && wegNorm(aktuelleAbfrage.weg) !== wegUrl) { wegUrl = wegNorm(aktuelleAbfrage.weg); wegAnwenden(false); }
+    anredeSetzen(gueltig);
     tipAus(); aufraeumen();
     if (window.KL && window.KL.willkommen && window.KL.willkommen.schliessen) window.KL.willkommen.schliessen();       // Adresswechsel (Zurueck-Taste, Link, Hash): das Willkommens-Fenster bleibt nicht offen
     if (!lesemodusGemerkt) { const m = seitenStandardModus(gueltig || "start"); if (m !== lesemodus) lesemodusAnwenden(m); }      // Standardmodus je Seite, wenn du nichts gewaehlt hast
@@ -2946,6 +2995,7 @@
       main.replaceChildren(nichtGefunden());
       document.title = "Seite nicht gefunden · KI-Labor";
     }
+    anredeChrome();
     fortschrittZeigen();
     navMarkieren(gueltig);
     const sd = gueltig ? INHALT.seiten[gueltig] : null;
@@ -3066,7 +3116,9 @@
     schieberFuellen(document);
     new MutationObserver((ml) => { for (const m of ml) for (const n of m.addedNodes) if (n.nodeType === 1) schieberFuellen(n); }).observe(document.body, { childList: true, subtree: true });
     bereit = true;
+    if (window.KLAnrede) anredeBeobachter = window.KLAnrede.beobachten(document.body, () => anredeZiel);
     route(history.state && history.state.y);
+    if (anredeBeobachter) anredeBeobachter.jetzt();
     if (/^#[a-z0-9-]+$/.test(location.hash)) setTimeout(() => zuAbschnitt(location.hash.slice(1)), 100);     // Sprung zu einem Abschnitt, z. B. /sicherheit-einfach#browser-eintraege
     if (window.KL.willkommen) window.KL.willkommen.beimStart();      // erst nach dem ersten Rendern, nur Startseite und Erstbesuch
     poll(); setInterval(poll, 1500);

@@ -288,13 +288,69 @@
      ueber Stichwoerter in Frage und Antwort; sie ersetzt nichts, sie verweist nur auf die gepruefte Erklaerung. */
   const KI_THEMA = /Sprachmodell|Token|Training|Chatbot|neuronal|\bKI\b|\bLLM|künstliche Intelligenz|Llama|ChatGPT/i;
   const RECHEN_THEMA = /\d\s*(?:[-+*\/×÷:^=]|mal|plus|minus|geteilt)\s*\d|rechne|berechn|ausrechn|gleichung|ableitung|integral|wurzel|prozent|gradient|summe von|wie viel ist|wie viele ist/i;
-  KL.antwortWarnungen = function (frage, antwort) {
+  /* Geprueftes Gegenstueck zu den Beispielfragen des Chats: kurze Antwort, nur aus den Lektionstexten abgeleitet (keine neuen Fakten), mit der Seite, auf der sie steht.
+     Steht nach der Modellantwort als "Geprüfte Antwort aus dem Labor". Texte in der Du-Form; die Ansicht mit Sie schreibt KLAnrede um. */
+  const TOKEN_TEXT = "Ein Token ist ein Stück Text, das häufig vorkommt: ein kurzes Wort, eine Silbe, ein Wortteil oder ein Satzzeichen. Das Modell liest Stücke, keine Wörter und keine Buchstaben. Länge und Kosten werden in Token gemessen.";
+  const HAUSAUFGABEN_TEXT = "Erst selbst versuchen, dann die KI fragen, dann prüfen und in eigenen Worten aufschreiben. Lass dir den Lösungsweg erklären, statt die fertige Lösung zu holen. Gib an, dass und wofür du KI genutzt hast. Was erlaubt ist, entscheiden deine Schule und deine Lehrkraft.";
+  const BUS_FRAGE = "Wie lange darf ein Busfahrer am Stück fahren, bevor er Pause machen muss? Antworte kurz.";
+  const GEPRUEFT = [
+    { fragen: ["Wie kann ich KI bei den Hausaufgaben nutzen, ohne zu schummeln?"], seite: "ki-hausaufgaben-fair", text: HAUSAUFGABEN_TEXT },
+    { fragen: ["Nenne drei Regeln für KI bei Hausaufgaben."], seite: "ki-hausaufgaben-fair", text: "Erst selbst versuchen, dann KI fragen, dann prüfen und in eigenen Worten aufschreiben. KI-Hilfe angeben: welches Werkzeug, wofür. Was erlaubt ist, entscheidet die Schule oder die Lehrkraft. Im Zweifel fragen." },
+    { fragen: ["Wie lerne ich besser für eine Klassenarbeit?"], seite: "ki-hausaufgaben-fair", text: "Lass dir mit der KI etwas erklären, statt die fertige Lösung zu holen. Prüfe danach selbst, ob du es verstanden hast: Könntest du es morgen ohne Handy erklären? In der Klassenarbeit bist du ohnehin allein." },
+    { fragen: ["Woran erkenne ich, ob ein Bild echt oder von einer KI ist?"], seite: "echt-oder-ki", text: "Es gibt keine sichere Erkennung, auch nicht durch Profis oder Programme. Du sammelst Hinweise: Hände, Schrift, Spiegelungen, Schatten und Hintergründe ansehen, die Herkunft prüfen und das Bild rückwärts suchen. Meist bleibt es bei wahrscheinlich echt oder wahrscheinlich nicht." },
+    { fragen: ["Woran erkenne ich einen Enkeltrick oder Betrug am Telefon?"], seite: "falscher-anruf", text: "Warnzeichen sind Zeitdruck, Geheimhaltung und die Bitte um Geld oder Codes. Die Polizei rät: sofort auflegen, die Person unter einer bekannten Nummer zurückrufen, bei Verdacht die 110 wählen und niemals Geld oder Wertgegenstände an Unbekannte übergeben." },
+    { fragen: [BUS_FRAGE], seite: "chat-irrt", text: "Nach der Verordnung (EG) Nr. 561/2006 sind höchstens 9 Stunden täglich erlaubt, nach 4,5 Stunden Lenkdauer mindestens 45 Minuten Pause, dazu regelmäßig mindestens 11 Stunden Ruhezeit. Die Verordnung nennt Ausnahmen, im Zweifel fragt man die zuständige Stelle." },
+    { fragen: ["Was ist ein Token?", "Erkläre in zwei Sätzen, was ein Token ist."], seite: "tokens-sprachmodelle", text: TOKEN_TEXT },
+    { fragen: ["Wie erkläre ich Klasse 8 in drei Sätzen, was ein Sprachmodell ist?"], seite: "tokens-sprachmodelle", text: "Ein Sprachmodell sagt voraus, welches Stück Text als Nächstes kommt, hängt es an und beginnt von vorn. Dazu zerlegt es Text in Token, Stücke aus einem festen Wortschatz, und rechnet mit Zahlen. Es kennt Muster in Texten, keine Wahrheit, und klingt deshalb auch dann sicher, wenn es irrt." },
+    { fragen: ["Was ist künstliche Intelligenz in einfachen Worten?", "Wie erkläre ich meinem Kind, was KI ist?"], seite: "alltag-ki-kurz", text: "KI ist Software, die Aufgaben löst, für die wir sonst Denken brauchen: Sprache verstehen, Bilder erkennen, Texte schreiben. Sie lernt aus sehr vielen Beispielen, statt dass jemand jede Regel einzeln aufschreibt. Die meiste KI kann genau eine Sache gut." },
+    { fragen: ["Wie spreche ich mit meinem Kind über Bildschirmzeit?"], seite: "bildschirmzeit", text: "Eine Zahl für alle gibt es nicht. Alter, Inhalt und Begleitung zählen mehr als die Stoppuhr. Regeln vereinbaren statt verordnen, und fragen: Was passiert am Bildschirm, und was fällt dafür aus?" },
+    { fragen: ["Was darf ich einer KI nie eingeben, wenn ich in einem Steuerbüro arbeite?"], seite: "alltag-sicher", text: "Passwörter, PINs, Kontodaten, Gesundheitsdaten und Daten anderer Menschen gehören in keinen Chatbot. Bei anderen Diensten vorher lesen, ob Eingaben zum Training verwendet werden und wo die Daten liegen." },
+    { fragen: ["Mache aus dieser Notiz ein kurzes Angebot: 3 Fenster tauschen, Montag, 1.200 Euro."], seite: "uc-handwerk", text: "Aus Stichworten formuliert ein Sprachmodell einen lesbaren Entwurf. Es kennt aber keine Preise und rechnet nicht nach. Preise und Mengen selbst vorgeben und jede Zahl im Entwurf noch einmal gegenlesen, bevor das Angebot hinausgeht." },
+    { fragen: ["Wofür ist ein FI-Schalter in der Elektroinstallation da? Antworte kurz."], seite: "uc-handwerk", text: "Ein FI schaltet bei Fehlerstrom ab und schützt vor Stromschlag. Ein Fusionsschalter ist er nicht. Fachliche Texte für Kunden liest immer eine Fachkraft gegen, bevor sie hinausgehen." },
+    { fragen: ["Was ist ein Jetson?"], seite: "hardware", text: "Ein Computer im Kartenformat mit sechs Kernen und einer GPU, die wenige Watt braucht, gebaut für KI am Gerät." },
+  ];
+  /* Thema der Frage (oder Antwort) -> Seite mit der geprueften Erklaerung; die erste passende Zeile gewinnt */
+  const THEMEN = [
+    [/echt\b.*\bKI\b|\bKI\b.*\becht\b|deepfake|gefälscht|fälschung|\bfake\b|KI-?Bild|bild.*(?:erkenn|echt)/i, "echt-oder-ki"],
+    [/betrug|betrüg|enkeltrick|schockanruf|falscher (?:anruf|polizist)|phishing|\banruf/i, "falscher-anruf"],
+    [/quelle|belegen|behauptung|nachprüf/i, "quellen-pruefen"],
+    [/hausaufgabe|schummel|abschreib|referat/i, "ki-hausaufgaben-fair"],
+    [/token|sprachmodell|\bLLM|wortschatz|kontextfenster/i, "tokens-sprachmodelle"],
+    [/datenschutz|passwort|personendaten|speicher(?:t|ung)\b|sicher\b.*\bchat/i, "alltag-sicher"],
+    [/halluzin|erfind|irrt|grenzen|falsch\b/i, "llm-grenzen"],
+    [/bildschirmzeit|handyzeit|medienzeit/i, "bildschirmzeit"],
+  ];
+  const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
+  const formVon = (f) => (f === "sie" ? "sie" : "du");
+  const inForm = (text, f) => (window.KLAnrede ? window.KLAnrede.fuer(formVon(f), text, "du") : text);
+  /** Geprueftes Gegenstueck zur Frage (Beispielfrage in Du- oder Sie-Fassung) oder null. */
+  KL.geprueft = function (frage) {
+    const q = norm(frage);
+    return GEPRUEFT.find((e) => e.fragen.some((f) => norm(f) === q || norm(inForm(f, "sie")) === q)) || null;
+  };
+  /** Seite mit der geprueften Erklaerung zum Thema: Stichwort in Frage oder Antwort, sonst die Seite zu den Grenzen von Sprachmodellen. */
+  KL.themaSeite = function (frage, antwort) {
+    for (const [re, id] of THEMEN) if (KL.INHALT.seiten[id] && re.test(frage)) return id;
+    for (const [re, id] of THEMEN) if (KL.INHALT.seiten[id] && re.test(antwort || "")) return id;
+    return KL.INHALT.seiten["llm-grenzen"] ? "llm-grenzen" : "tokens-sprachmodelle";
+  };
+  /* Hinweise unter einer Chat-Antwort. form: "du" oder "sie" (Anrede der Ansicht). Beispielfragen bekommen das gepruefte Gegenstueck aus dem Labor; sonst bei KI-Themen
+     der kurze Hinweis mit Link auf die passende Erklaerung, bei Rechenfragen der Rechenhinweis. */
+  KL.antwortWarnungen = function (frage, antwort, form) {
     const aus = [];
+    const f = formVon(form || (KL.chatAnrede ? KL.chatAnrede() : "du"));
     const box = (symbol, kopf, ...rest) => h("div", { class: "ki-warn", role: "note" }, KL.icon(symbol), h("p", null, h("b", null, kopf), " ", ...rest));
-    if (RECHEN_THEMA.test(frage)) aus.push(box("triangle-alert", "Kleine Modelle rechnen schlecht.", "Rechne das Ergebnis selbst nach, zum Beispiel mit dem Taschenrechner."));
-    if (KI_THEMA.test(frage) || KI_THEMA.test(antwort)) {
-      const sd = KL.INHALT.seiten["tokens-sprachmodelle"];
-      aus.push(box("triangle-alert", "Das kleine Modell irrt bei Erklärungen zur KI oft.", "Geprüfte Erklärung: Seite ", sd ? h("a", { href: "/tokens-sprachmodelle" }, "Tokens und Sprachmodelle") : "Tokens und Sprachmodelle", "."));
+    const LINKNAME = { "tokens-sprachmodelle": "Tokens und Sprachmodelle", "alltag-ki-kurz": "KI in 2 Minuten", "falscher-anruf": "Falscher Anruf, Enkeltrick, Schockanruf", "chat-irrt": "Das kleine Modell irrt" };
+    const seitenLink = (id) => { const sd = KL.INHALT.seiten[id]; return sd ? h("a", { href: "/" + id }, LINKNAME[id] || sd.nav || sd.titel) : id; };
+    const g = KL.geprueft(frage);
+    if (g) {
+      aus.push(h("div", { class: "ki-geprueft", role: "note", dataset: { testid: "chat-geprueft" } }, KL.icon("shield-check"),
+        h("div", null, h("p", { class: "gp-kopf" }, h("b", null, "Geprüfte Antwort aus dem Labor")), h("p", { class: "gp-text" }, inForm(g.text, f)),
+          h("p", { class: "gp-quelle" }, "Geprüfte Erklärung: Seite ", seitenLink(g.seite), "."))));
+    }
+    if (RECHEN_THEMA.test(frage)) aus.push(box("triangle-alert", "Kleine Modelle rechnen schlecht.", inForm("Rechne das Ergebnis selbst nach, zum Beispiel mit dem Taschenrechner.", f)));
+    if (!g && (KI_THEMA.test(frage) || KI_THEMA.test(antwort))) {
+      aus.push(box("triangle-alert", "Das kleine Modell irrt bei Erklärungen zur KI oft.", "Geprüfte Erklärung: Seite ", seitenLink(KL.themaSeite(frage, antwort)), "."));
     }
     return aus;
   };
@@ -1133,7 +1189,9 @@
       technik: ["Erkläre in zwei Sätzen, was ein Token ist.", "Was ist ein Jetson?", "Schreibe einen Satz über Roboter."],
     };
     const BEISPIELE = BEISPIELE_WEG[KL.weg] || ["Erkläre in zwei Sätzen, was ein Token ist.", { t: BUS, l: "Wie lange darf ein Busfahrer am Stück fahren? (Antwort prüfen)" }, "Was ist ein Jetson?"];
-    const chips = h("div", { class: "vorschlaege", "aria-label": "Beispielfragen" }, BEISPIELE.map((b) => { const t = typeof b === "string" ? b : b.t, l = typeof b === "string" ? b : b.l; return h("button", { type: "button", class: "chip", onclick: () => senden(t) }, l); }));
+    // Beispielfragen in der Anrede der Ansicht (Rolle Sie: "Nennen Sie drei Regeln ..."); die Frage wird so gesendet, wie sie auf dem Knopf steht
+    const bspForm = (t) => (window.KLAnrede ? window.KLAnrede.fuer(KL.chatAnrede(), t, "du") : t);
+    const chips = h("div", { class: "vorschlaege", "aria-label": "Beispielfragen", dataset: { anrede: "aus" } }, BEISPIELE.map((b) => { const t = bspForm(typeof b === "string" ? b : b.t), l = bspForm(typeof b === "string" ? b : b.l); return h("button", { type: "button", class: "chip", onclick: () => senden(t) }, l); }));
 
     /* Einstellungen */
     const temp = h("input", { type: "range", id: "d-temp", min: 0, max: 2, step: 0.1, value: 0.7 });
@@ -1148,7 +1206,7 @@
     const live = liveBlock("Live-Erklärung");
     live.text("Eine Frage stellen: Hier ist dann zu sehen, wie der Jetson Token für Token antwortet.");
 
-    root.append(h("div", { class: "d-chatbox" }, verlauf, leer), eingabeBlock, KL.kiHinweis(), chips, modellZeile, einst, live.el);        // Eingabe zuerst, das Modell darunter (Handy: Feld direkt unter der Überschrift)
+    root.append(h("div", { class: "d-chatbox" }, verlauf, leer), eingabeBlock, chips, modellZeile, einst, live.el);        // Eingabe zuerst, das Modell darunter (Handy: Feld direkt unter der Überschrift)
 
     /* Modellstatus aus den Live-Werten */
     function modellStatusSetzen(d) {
@@ -1241,6 +1299,15 @@
         el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
       } catch (e) { /* egal */ }
     }
+    /* Nach der fertigen Antwort an ihren ANFANG scrollen (nicht ans Ende): erst im Verlauf, dann auf der Seite, falls der Anfang nicht im Blickfeld liegt */
+    function zumAntwortAnfang(el) {
+      try {
+        verlauf.scrollTop += el.getBoundingClientRect().top - verlauf.getBoundingClientRect().top;
+        const r = el.getBoundingClientRect(), hoch = window.innerHeight;
+        if (r.top >= 56 && r.top <= hoch - 120) return;
+        el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      } catch (e) { /* egal */ }
+    }
     /* Antwort an der Laengengrenze: bis zum letzten vollstaendigen Satz kuerzen (nur wenn dabei der groesste Teil bleibt) */
     function bisSatzende(tokens) {
       const ganz = tokens.join("");
@@ -1323,6 +1390,7 @@
         ? "Das Modell liegt schon im Speicher. Der Jetson liest die Frage und beginnt gleich zu rechnen."
         : "Der Jetson lädt das Modell aus der SSD in den Speicher. Das dauert beim ersten Mal einige Sekunden.");
       let abgebrochen = false, fehler = null, roh = "", belegt = false, zeitlimit = false;
+      let antwortAnfangGesetzt = false;
       let rafOffen = false;
       const zeichne = () => { rafOffen = false; fuelle(m); nachUnten(); };
       // Fortschrittsanzeige mit verstrichener Zeit bis zum ersten Wort (nach AUSFALL_NACH_S Sekunden gilt der Jetson als ausgelastet)
@@ -1418,9 +1486,11 @@
       else if (abgebrochen) m.meta.textContent = "Abgebrochen nach " + z.tokens.length + " Tokens.";
       if (z.tokens.length && !hinweisText && !m.warnungen) {        // Hinweise zu KI-Erklaerungen und Rechenfragen, danach immer der Pruefhinweis
         m.warnungen = true;
-        for (const w of KL.antwortWarnungen(text, z.tokens.join(""))) m.el.append(w);
+        for (const w of KL.antwortWarnungen(text, z.tokens.join(""), anredeJetzt())) m.el.append(w);
         m.el.append(pruefKasten());
         nachUnten();
+        zumAntwortAnfang(m.el);
+        antwortAnfangGesetzt = true;
       }
       else if (fehler && z.tokens.length) m.meta.textContent = fehler;
       // Abschluss der Live-Erklaerung
@@ -1437,9 +1507,9 @@
       else if (hinweisText) live.text("Der Jetson ist gerade ausgelastet. Die Karte im Chat bietet einen neuen Versuch an.");
       else if (fehler) live.text(fehler);
       busy = false; ctrl = null; sendeBtn.hidden = false; stoppBtn.hidden = true; eingabe.classList.remove("laeuft");
-      nachUnten();
+      if (!antwortAnfangGesetzt) nachUnten();
       if (!L.weg && !karte) feld.focus({ preventScroll: true });
-      window.scrollTo(window.scrollX, scrollY);
+      if (!antwortAnfangGesetzt) window.scrollTo(window.scrollX, scrollY);
     }
     L.onEnde(() => { if (ctrl) ctrl.abort(); });
 
