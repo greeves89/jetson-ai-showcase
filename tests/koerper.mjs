@@ -64,7 +64,7 @@ pruefe(await page.locator(".ki-hinweis", { hasText: "Schätzungen" }).count() ==
 pruefe(/keine Diagnose/.test(await page.locator(".ki-hinweis").first().innerText()) && /nichts gespeichert/.test(await page.locator(".ki-hinweis").first().innerText()), "Kennzeichnung nennt Diagnose und Speichern");
 pruefe(await page.locator(".d-kh-modus").count() === 4, "vier Bedienmodi");
 pruefe(await page.locator(".kameras.d-koerper video").count() === 1, "Vorschau ist als gespiegelt gekennzeichnet (Klasse d-koerper)");
-const nav = await page.locator("#nav-treffer-koerperhaltung, a.nav[data-id=koerperhaltung]").count();
+const nav = await page.locator("a.nav[data-id=koerperhaltung]").count();
 pruefe(nav >= 1, "Seite steht im Menü");
 const kameraMarke = await page.locator("a.nav[data-id=koerperhaltung] small").count();
 pruefe(kameraMarke >= 1, "Seite ist im Menü als Kameraseite gekennzeichnet");

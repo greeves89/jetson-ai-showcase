@@ -36,7 +36,7 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.waitForSelector("#mein-pfad");
   const kapitel = await page.$$eval("#mein-pfad details.kapitel", (d) => d.map((x) => ({ offen: x.open, kopf: x.querySelector("summary").textContent.replace(/\s+/g, " ").trim() })));
   pruefe(kapitel.length === 4 && kapitel[0].offen && kapitel.slice(1).every((k) => !k.offen), "Mein Pfad: 4 Kapitel, nur das aktuelle offen: " + kapitel.map((k) => k.kopf).join(" | "));
-  pruefe(kapitel.every((k, i) => new RegExp("^Kapitel " + (i + 1) + ": .+0 von \\d+ · ca\\. \\d+ Min").test(k.kopf)), "jedes Kapitel nennt Namen, Stand und EINE Zeitsumme");
+  pruefe(kapitel.every((k, i) => new RegExp("^Kapitel " + (i + 1) + ": .+0 von \\d+ · (ca\\.|rund) \\d+ Min").test(k.kopf)), "jedes Kapitel nennt Namen, Stand und EINE Zeitsumme");
   const start = norm(await page.textContent("#mein-pfad a.pfad-start"));
   pruefe(/Mit Schritt 1 starten/.test(start) && /Kapitel 1 von 4 · Schritt 1 von 3/.test(start), "Startknopf: " + start);
   await page.click("#mein-pfad a.pfad-start");
@@ -71,7 +71,7 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   const saetze = await ende.locator(".merk-saetze li").allTextContents();
   pruefe(saetze.length === 3 && saetze.every((s) => s.length > 15 && s.length <= 175 && !/…$/.test(s)) && new Set(saetze).size === 3, "drei verschiedene ganze Merksätze: " + saetze.map(norm).join(" / "));
   const nk = norm(await page.textContent(".pfad-weiter a"));
-  pruefe(/^Weiter mit Kapitel 2: Wie KI lernt/.test(nk) && /Schritt 1 von 3 · ca\. \d+ Min/.test(nk), "Knopf Weiter mit Kapitel 2: " + nk);
+  pruefe(/^Weiter mit Kapitel 2: Wie KI lernt/.test(nk) && /Schritt 1 von 3 · (ca\.|rund) \d+ Min/.test(nk), "Knopf Weiter mit Kapitel 2: " + nk);
   // Merkblatt: print() wird aufgerufen, Druckansicht zeigt nur den Abschluss
   await page.evaluate(() => { window.__gedruckt = 0; window.print = () => { window.__gedruckt++; window.__klasse = document.documentElement.classList.contains("druck-merkblatt"); }; });
   await page.click(".kapitel-ende button:has-text('Merkblatt drucken')");

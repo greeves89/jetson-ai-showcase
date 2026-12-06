@@ -64,6 +64,8 @@ Falschantworten, eine kurze Erklärung, warum. Die Position der richtigen Antwor
   der Seitendefinition (sessionStorage `kl-chat-vorlage`, der Chat übernimmt höchstens 1000 Zeichen nur ins Feld, sendet nichts).
 - `videos: ["video-id", ...]`: ein bis drei Folgen je Seite. Video-IDs global eindeutig, `kebab-case`. Je Video im
   Strangdokument eine Skizze (Titel, Kernaussage, 4 bis 6 Szenen mit Bildidee). Die Videos selbst entstehen später.
+- Quellen und Adressen im Text als Link mit Kurztitel schreiben, `[Kurztitel](https://adresse)`, nicht als `code`. Lange Adressen laufen sonst über schmale Bildschirme.
+- Schriftgrößen in CSS nur in `rem` (1rem ist die Browser-Standardschrift), nicht unter `.875rem`.
 
 ## Selbstprüfung vor der Abgabe
 1. Jeden Abschnitt laut lesen. Füllwörter streichen.

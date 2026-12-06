@@ -1,6 +1,8 @@
 /* KI-Labor: Kern der Oberflaeche.
    Aufgaben: Router (echte Adressen /seite per History-API), Seitenleiste mit Live-Werten, Seitenaufbau aus content.js,
    Glossar-Erklaerungen, Video-Spieler mit Kapiteln.
+   GLOSSAR-FELD: #tip haengt direkt unter body (nie in der Seitenleiste, deren backdrop-filter es beschneidet), deckend; Maus-Hover, Tastaturfokus oder Tipp/Klick (haelt fest, noch einmal oder Esc oder Klick daneben schliesst).
+   SCHRIFT: Groessen in rem (1rem = Browser-Standardschrift), Untergrenze .875rem; keine festen px fuer Text.
 
    SCHNITTSTELLE FUER BAUSTEINE (widgets.js, demos.js, demo-whisper.js)
    ---------------------------------------------------------------------
@@ -59,6 +61,13 @@
      nach einer falschen Antwort fuehrt ein Link zurueck zu diesem Abschnitt.
    ZEITANGABEN: Lesezeit = Wortzahl des sichtbaren Lesemodus durch 160 je Minute. Unterrichtseinheiten (typ lektion, Gruppe "Für die Schule", Feld minuten
      oder Seiten-id mit "-stunde-N") zeigen "45 Minuten Unterricht" statt der Lesezeit, auf Karten und im Seitenkopf gleich.
+     Karten, Pfade und Reihen nennen EINE Summe aus Lesen, Video und Labor: "rund 50 Minuten" (rundMinuten, ab 20 Minuten auf 5 gerundet), nie "Lesen plus Video plus Labor".
+   STARTSEITE OHNE ROLLE (Entscheidung 06.12.2026): Hero, Schaufenster (#schaufenster: Punkte-Labor verkleinert mit Abstimmung der fuenf Nachbarn, laeuft von selbst, Anhalten-Knopf,
+     Pfeiltasten und Ziehen; daneben Watt, Temperatur, Auslastung aus KL.stats, fehlende Werte weg; "Alles hier rechnet auf diesem Gerät."; ohne Bewegung bei prefers-reduced-motion),
+     Rollenwahl in einer Zeile, drei Einstiegskarten, zugeklappt "Alle Pfade und Bereiche" (#weitere mit Lernpfaden und Bereichen). Mit Rolle bleibt die Startseite unveraendert.
+   VIDEOSPIELER: "Vollbild" legt den Container (Bild, Untertitelzeile, Knopf "Schließen", Hinweis "Handy quer halten" unten) in den Vollbildmodus; "Breiter" blendet die Seitenleiste aus
+     und begrenzt die Breite so, dass die Untertitelzeile im Fenster bleibt. "Text zum Video" (aufklappbar) laedt die VTT-Datei, Zeitmarken springen. Faellt /api/videos aus oder
+     antwortet nicht binnen 12 Sekunden, zeigt der Block eine Meldung mit "Neu laden".
    TEXTAUSZEICHNUNG KL.md: **fett**, `code`, [[glossar|Text]], {{seite|Text}} und [Text](Adresse). Adressen nur mit https:// oder / am Anfang
      (kein // und keine anderen Schemata, sonst bleibt es Klartext); alles wird zuerst escaped. Externe Adressen (https://) bekommen
      rel="noopener noreferrer" und target="_blank", die Klasse md-link ist am Handy mindestens 44 px hoch. Interne (/seite) laufen im Router.
@@ -92,7 +101,8 @@
      KAPITEL (Schritt 2, Entscheidung A, B, E): Pfade stehen in Kapiteln mit hoechstens 5 Schritten (INHALT.lernpfade[].kapitel, pfadBauen() liefert ids + kap). Anzeige
        "Kapitel 2 von 4 · Schritt 3 von 5" (kapitelText), "Mein Pfad" als Kapitelliste (aktuelles offen, Zeit je Kapitel EINE Summe aus gesamtMinuten). Im Pfad hakt NUR der
        Weiter-Knopf ab (gelesenMerken beim Klick; Scrollen und Lesezeit zaehlen dort nicht), Haken in "Mein Pfad" sind Knoepfe mit aria-pressed (gelesenZurueck). Der
-       Merken-Streifen (merkenStreifen) fragt beim ersten Pfadstart; Ja = merkenSetzen(true), Nein gilt nur fuer die Sitzung. Letzter Schritt eines Kapitels: kapitelEndeBlock
+       Merken-Streifen (merkenStreifen) fragt EINMAL je Sitzung (erste Pfadseite, auch unbeantwortet: sessionStorage kl-merken-gezeigt); Ja = merkenSetzen(true), Nein gilt nur fuer die Sitzung.
+       Im Pfad stehen Zurueck, Pfadtext und Fortschrittsbalken in EINER Zeile (zurueckZeile(pfadBalken)); Seitenkoepfe ausser der Startseite haben keine Symbolkachel. Letzter Schritt eines Kapitels: kapitelEndeBlock
        (drei Merksaetze, Merkblatt drucken, Weiter mit Kapitel n+1; im letzten Kapitel fuehrt der Weiter-Knopf auf die Abschlussseite). Am Handy steht der Weiter-Knopf sticky unten (laien.css).
      PFADABSCHLUSS: Die versteckte Seite /pfad-geschafft?pfad=<id> (Typ "abschluss", content-laien.js, abschlussSeite) zeigt "Geschafft", drei Merksaetze ueber den ganzen Pfad (merkSaetze),
        den eigenen Quizstand (quizStand: Schluessel kl-quiz-<seite>, nur im Browser, mit Einwilligung kl-merken dauerhaft, sonst sessionStorage; geschrieben beim Abschluss eines Quiz),
@@ -285,30 +295,53 @@
     return fetch(pfad, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj || {}) });
   }
 
-  /* ------------------------------------------------------------ Glossar-Erklaerung */
+  /* ------------------------------------------------------------ Glossar-Erklaerung
+     Das Feld haengt direkt unter body (nie in der Seitenleiste: deren backdrop-filter macht position:fixed relativ zur Leiste und overflow:hidden schneidet es ab).
+     Zeigen: Maus ueber dem Begriff, Tastaturfokus (nur :focus-visible) oder ein Tipp/Klick. Ein Tipp/Klick haelt es fest ("fest"); noch einmal tippen,
+     Esc oder ein Klick daneben schliesst es. Beim ersten Tipp erscheint es sofort (Beruehrung loest kein Hover aus). aria-describedby steht am Begriff, solange es offen ist. */
   const tip = h("div", { class: "tip", role: "tooltip", id: "tip" });
-  let tipFuer = null;
-  function tipZeigen(btn) {
+  let tipFuer = null, tipFest = false;
+  function tipPlatz() {
+    if (!tipFuer) return;
+    const r = tipFuer.getBoundingClientRect();
+    const vb = window.innerWidth, vh = window.innerHeight, rand = 8;
+    tip.style.left = "0px"; tip.style.top = "0px";
+    const b = tip.getBoundingClientRect();
+    const x = Math.min(Math.max(rand, r.left + r.width / 2 - b.width / 2), Math.max(rand, vb - b.width - rand));
+    let y = r.bottom + 8;
+    if (y + b.height > vh - rand) y = r.top - b.height - 8;                 // zu wenig Platz unten: darueber
+    y = Math.min(Math.max(rand, y), Math.max(rand, vh - b.height - rand));    // nie aus dem Bild
+    tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px";
+  }
+  function tipAus() {
+    if (tipFuer) tipFuer.removeAttribute("aria-describedby");
+    tip.classList.remove("auf", "fest"); tipFuer = null; tipFest = false;
+  }
+  function tipZeigen(btn, fest) {
     const g = INHALT.glossar[btn.dataset.gl];
     if (!g) return;
+    if (tipFuer && tipFuer !== btn) tipFuer.removeAttribute("aria-describedby");
     tip.replaceChildren(h("b", null, g[0]), g[1]);
-    const r = btn.getBoundingClientRect();
-    tip.style.left = "0px"; tip.style.top = "0px";
+    tipFuer = btn; tipFest = !!fest;
+    btn.setAttribute("aria-describedby", "tip");
+    tip.classList.toggle("fest", tipFest);
     tip.classList.add("auf");
-    const b = tip.getBoundingClientRect();
-    let x = Math.min(Math.max(8, r.left + r.width / 2 - b.width / 2), window.innerWidth - b.width - 8);
-    let y = r.bottom + 8;
-    if (y + b.height > window.innerHeight - 8) y = r.top - b.height - 8;
-    tip.style.left = x + "px"; tip.style.top = y + "px";
-    tipFuer = btn;
+    tipPlatz();
   }
-  function tipAus() { tip.classList.remove("auf"); tipFuer = null; }
-  document.addEventListener("pointerover", (e) => { const b = e.target.closest && e.target.closest(".gl"); if (b) tipZeigen(b); });
-  document.addEventListener("pointerout", (e) => { if (e.target.closest && e.target.closest(".gl")) tipAus(); });
-  document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest(".gl"); if (b) tipZeigen(b); });
-  document.addEventListener("focusout", tipAus);
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".gl"); if (b) { tipFuer === b ? tipAus() : tipZeigen(b); } else tipAus(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") tipAus(); });
+  const glVon = (e) => (e.target && e.target.closest ? e.target.closest(".gl") : null);
+  document.addEventListener("pointerover", (e) => { const b = glVon(e); if (b && e.pointerType === "mouse" && !tipFest) tipZeigen(b, false); });
+  document.addEventListener("pointerout", (e) => { if (glVon(e) && e.pointerType === "mouse" && !tipFest) tipAus(); });
+  document.addEventListener("focusin", (e) => { const b = glVon(e); if (b && !tipFest && b.matches(":focus-visible")) tipZeigen(b, false); });
+  document.addEventListener("focusout", (e) => { if (glVon(e) && !tipFest) tipAus(); });
+  document.addEventListener("click", (e) => {
+    const b = glVon(e);
+    if (b) { if (tipFuer === b && tipFest) tipAus(); else tipZeigen(b, true); return; }
+    if (tipFuer && !(e.target.closest && e.target.closest("#tip"))) tipAus();       // Klick daneben schliesst
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tipFuer) tipAus(); });
+  window.addEventListener("scroll", () => { if (tipFuer) { if (tipFuer.isConnected) tipPlatz(); else tipAus(); } }, { capture: true, passive: true });
+  window.addEventListener("resize", () => { if (tipFuer) tipPlatz(); });
+  window.addEventListener("popstate", tipAus);
 
   /* ------------------------------------------------------------ Live-Werte */
   const stats = {
@@ -373,18 +406,27 @@
   }
 
   /* ------------------------------------------------------------ Videos */
-  const manifestP = fetch("/api/videos", { cache: "no-cache" })
-    .then((r) => (r.ok ? r.json() : { videos: [] })).catch(() => ({ videos: [] }));
+  /** Videokatalog laden. Antwortet der Server nicht binnen 12 Sekunden oder mit einem Fehler, kommt { videos: [], fehler: true }: Der Videoblock zeigt dann eine
+   *  freundliche Meldung mit "Neu laden" (statt ewig "Das Video wird geladen"). Ein leerer Katalog ohne Fehler laesst den Block weg. */
+  function manifestLaden() {
+    const abbruch = new AbortController();
+    const frist = setTimeout(() => abbruch.abort(), 12000);
+    return fetch("/api/videos", { cache: "no-cache", signal: abbruch.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("status"))))
+      .then((j) => ({ videos: (j && j.videos) || [] }), () => ({ videos: [], fehler: true }))
+      .then((m) => { clearTimeout(frist); return m; });
+  }
+  let manifestP = manifestLaden();
   function mmss(t) { return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
   let untertitelAn = true;                                 // Untertitel an (Standard) oder aus, gilt fuer alle Videos dieser Sitzung
-  /** Grossansicht (Beamer, Laptop): Seitenleiste weg, Video in voller Inhaltsbreite (Klasse video-gross am body). Escape oder der Knopf stellen zurueck;
+  /** "Breiter" (Beamer, Laptop; Klasse video-gross am body): Seitenleiste weg, Video so gross, wie Bild, Untertitelzeile und Knoepfe ins Fenster passen. Escape oder der Knopf stellen zurueck;
    *  verschwindet der Videoblock (Seitenwechsel), faellt die Ansicht von selbst zurueck. */
   let grossBeobachter = null;
   function grossansichtSetzen(an, anker) {
     document.body.classList.toggle("video-gross", an);
     for (const b of $$(".gross-ansicht")) {
       b.setAttribute("aria-pressed", String(an));
-      const t = $("span", b); if (t) t.textContent = an ? "Großansicht beenden" : "Großansicht";
+      const t = $("span", b); if (t) t.textContent = an ? "Wieder schmaler" : "Breiter";
     }
     if (grossBeobachter) { grossBeobachter.disconnect(); grossBeobachter = null; }
     if (!an) return;
@@ -396,16 +438,66 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.body.classList.contains("video-gross") && !document.fullscreenElement) grossansichtSetzen(false);
   });
+  /** "Text zum Video": aufklappbares Transkript aus der VTT-Datei der Folge (wird erst beim Aufklappen geladen). Jede Zeitmarke ist ein Knopf und springt im Video dorthin.
+   *  Der Text kommt per textContent in die Seite (nie als HTML); Auszeichnungen der VTT-Datei werden entfernt. */
+  function vttZeilen(text) {
+    const zeit = (z) => { const t = z.replace(",", ".").split(":").map(Number); return t.length === 3 ? t[0] * 3600 + t[1] * 60 + t[2] : t[0] * 60 + t[1]; };
+    const out = [];
+    for (const block of String(text).replace(/\r/g, "").split(/\n{2,}/)) {
+      const z = block.split("\n"), i = z.findIndex((l) => l.includes("-->"));
+      if (i < 0) continue;
+      const von = zeit(z[i].split("-->")[0].trim());
+      const t = z.slice(i + 1).join(" ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (t && isFinite(von)) out.push({ t: von, text: t });
+    }
+    return out;
+  }
+  function transkriptBlock(vttUrl, video) {
+    const liste = h("ol", { class: "transkript-liste", "aria-label": "Text zum Video" });
+    const status = h("p", { class: "transkript-status", role: "status" });
+    const d = h("details", { class: "transkript" }, h("summary", null, icon("scroll-text"), h("span", null, "Text zum Video"), h("small", null, "zum Mitlesen und Nachschlagen")), status, liste);
+    let geladen = false, zeilen = [];
+    const laden = () => {
+      status.textContent = "Der Text wird geladen.";
+      fetch(vttUrl).then((r) => (r.ok ? r.text() : Promise.reject(new Error("status")))).then((t) => {
+        zeilen = vttZeilen(t);
+        if (!zeilen.length) { status.textContent = "Zu diesem Video gibt es keinen Text."; return; }
+        geladen = true; status.textContent = "";
+        liste.replaceChildren(...zeilen.map((z) => h("li", null, h("button", { type: "button", dataset: { t: z.t }, onclick: () => { video.currentTime = z.t; video.play().catch(() => {}); } },
+          h("span", { class: "t" }, mmss(z.t)), h("span", { class: "x" }, z.text)))));
+      }).catch(() => { status.textContent = "Der Text lässt sich gerade nicht laden. Zum Aufklappen noch einmal tippen."; });
+    };
+    d.addEventListener("toggle", () => { if (d.open && !geladen) laden(); });
+    video.addEventListener("timeupdate", () => {
+      if (!d.open || !geladen) return;
+      let aktiv = -1;
+      zeilen.forEach((z, j) => { if (video.currentTime >= z.t - 0.2) aktiv = j; });
+      Array.from(liste.children).forEach((li, j) => { const b = li.firstChild, an = j === aktiv; if ((b.getAttribute("aria-current") === "true") !== an) b.setAttribute("aria-current", an ? "true" : "false"); });
+    });
+    return d;
+  }
   function videoBlock(ids) {
     ids = [].concat(ids).filter(Boolean);
     const reihe = ids.length > 1;
     const wrap = h("section", { class: "block video-block", hidden: true }, h("h2", null, icon("play"), reihe ? "Videoreihe" : "Erklärvideo"));
     const flaeche = h("div", { class: "flaeche reihe" }, h("div", { class: "video leer" }, h("div", { class: "platz" }, icon("play"), h("div", null, h("b", null, "Das Video wird geladen")))));
     wrap.append(flaeche);
-    manifestP.then((m) => {
+    // Katalog nicht erreichbar (Zeitueberschreitung oder Serverfehler): freundliche Meldung statt "wird geladen", mit Knopf zum erneuten Laden
+    const fehlerAnzeige = () => {
+      wrap.hidden = false;
+      const knopf = h("button", { type: "button", class: "btn primary klein", onclick: () => {
+        knopf.disabled = true; knopf.replaceChildren(icon("refresh-cw"), "Wird geladen");
+        manifestP = manifestLaden();
+        manifestP.then((m) => { dauerMerken(m); fuellen(m); });
+      } }, icon("refresh-cw"), "Neu laden");
+      flaeche.replaceChildren(h("div", { class: "video leer video-fehler", role: "alert" }, h("div", { class: "platz" }, icon("cloud-off"),
+        h("div", null, h("b", null, "Das Video lässt sich gerade nicht laden."), h("p", null, "Die Verbindung zum Rechner ist langsam oder unterbrochen. Der Rest der Seite funktioniert, das Video kommt mit einem neuen Versuch."), knopf))));
+    };
+    const fuellen = (m) => {
+      if (m.fehler) { fehlerAnzeige(); return; }
       const fertig = ids.map((id) => (m.videos || []).find((x) => x.id === id)).filter(Boolean);
       const offen = ids.length - fertig.length;
-      if (!fertig.length) return;          // noch kein Video gebaut: Der Block bleibt weg, statt "Video folgt" zu zeigen
+      if (!fertig.length) { wrap.hidden = true; return; }          // noch kein Video gebaut: Der Block bleibt weg, statt "Video folgt" zu zeigen
       wrap.hidden = false;
       const zeigen = (i, abspielen) => {
         const v = fertig[i];
@@ -414,13 +506,13 @@
         const STILL = 3;
         // Poster: das Standbild der Folge (echtes Bild aus dem Video, <id>.jpg), damit vor dem Start nie ein graues oder schwarzes Bild steht. Die Wiedergabe beginnt immer
         // bei 0:00 (kein #t=3 in der Quelle). Fehlt das Poster, zeigt das Video ersatzweise sein Bild bei Sekunde 3 (nurVorschau), startet aber bei 0.
-        const video = h("video", { controls: true, preload: "metadata", playsinline: true, poster: basis + ".jpg", "aria-label": v.titel + " (Sprecherstimme KI-erzeugt)" },
+        const video = h("video", { controls: true, controlsList: "nofullscreen", preload: "metadata", playsinline: true, poster: basis + ".jpg", "aria-label": v.titel + " (Sprecherstimme KI-erzeugt)" },
           h("source", { src: basis + ".mp4", type: "video/mp4" }),
           h("track", { kind: "subtitles", srclang: "de", label: "Deutsch", src: basis + ".vtt", default: true }));
         const kap = (v.kapitel || []).map((k) => h("li", null,
           h("button", { type: "button", dataset: { t: k.t }, onclick: () => { video.currentTime = k.t; video.play(); } },
             h("span", { class: "t" }, mmss(k.t)), k.titel)));
-        // Untertitel: Im Bild verdecken sie Bildtext und Schlussbild. Darum laufen sie auf jeder Breite als Zeile UNTER dem Bild; nur im Vollbild bleibt es beim Untertitel des Browsers.
+        // Untertitel: Im Bild verdecken sie Bildtext und Schlussbild. Darum laufen sie auf jeder Breite als Zeile UNTER dem Bild, auch in unserem Vollbild (Bild und Zeile liegen im selben Container). Nur der System-Player (iPhone) zeichnet selbst.
         const unter = h("p", { class: "untertitel", "aria-hidden": "true", hidden: true });
         const spur = video.textTracks && video.textTracks[0];
         const schmal = window.matchMedia("(max-width: 600px)");
@@ -453,7 +545,7 @@
           const vb = (an) => () => { vollbild = an; unterModus(); };
           video.addEventListener("webkitbeginfullscreen", vb(true)); video.addEventListener("webkitendfullscreen", vb(false));
           const aufModus = () => { if (!video.isConnected) { schmal.removeEventListener("change", aufModus); document.removeEventListener("fullscreenchange", aufVoll); return; } unterModus(); };
-          const aufVoll = () => { if (!video.isConnected) { document.removeEventListener("fullscreenchange", aufVoll); return; } vollbild = !!document.fullscreenElement && document.fullscreenElement.contains(video); unterModus(); };
+          const aufVoll = () => { if (!video.isConnected) { document.removeEventListener("fullscreenchange", aufVoll); return; } vollbild = document.fullscreenElement === video; unterModus(); };          // nur wenn das Video allein im Vollbild steht (System-Player); unser Container nicht
           schmal.addEventListener("change", aufModus); document.addEventListener("fullscreenchange", aufVoll);
           unterModus();
         }
@@ -480,17 +572,20 @@
         video.addEventListener("seeked", () => { amEnde = false; });
         const kapListe = kap.length ? h("ol", { class: "kapitel", "aria-label": "Kapitel", tabindex: "0" }, kap) : null;
         const kapHinweis = kap.length ? h("p", { class: "kapitel-hinweis", hidden: true }, icon("chevron-down"), "Weitere Kapitel: nach unten scrollen") : null;
-        // Groß ansehen: Vollbild des Spielers (Handy: Querformat, wo der Browser es erlaubt, sonst Hinweis); iPhone ohne Element-Vollbild: der Player des Systems
+        // Vollbild: der Container "spieler-spalte" (Video, Untertitelzeile, Schliessen-Knopf, Hinweis) geht in den Vollbildmodus, nicht das Video allein. So rueckt die Untertitelzeile
+        // direkt unter das Bild (zentriert, auch im Hochformat) und es gibt einen sichtbaren Knopf "Schliessen". iPhone ohne Element-Vollbild: der Player des Systems.
         const spieler = h("div", { class: "spieler" });
-        const quer = h("p", { class: "spieler-hinweis", role: "status", hidden: true }, icon("smartphone"), "Handy quer halten, dann wird die Schrift größer.");
+        const quer = h("p", { class: "spieler-hinweis", role: "status", hidden: true }, icon("smartphone"), "Handy quer halten, dann wird das Bild größer.");
         let querZeit = 0;
-        const querZeigen = () => { quer.hidden = false; clearTimeout(querZeit); querZeit = setTimeout(() => { quer.hidden = true; }, 6000); };
+        const querZeigen = () => { quer.hidden = false; clearTimeout(querZeit); querZeit = setTimeout(() => { quer.hidden = true; }, 5000); };
         const handy = () => window.matchMedia("(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 500px)").matches;
-        const grossAnsehen = () => {
-          const anfordern = spieler.requestFullscreen || spieler.webkitRequestFullscreen;
+        const spalte = h("div", { class: "spieler-spalte" });
+        const vollbildZu = () => { const f = document.exitFullscreen || document.webkitExitFullscreen; if (f && (document.fullscreenElement || document.webkitFullscreenElement)) Promise.resolve(f.call(document)).catch(() => {}); };
+        const vollbildAn = () => {
+          const anfordern = spalte.requestFullscreen || spalte.webkitRequestFullscreen;
           const mobil = handy();
           if (anfordern && document.fullscreenEnabled !== false) {
-            Promise.resolve(anfordern.call(spieler)).then(() => {
+            Promise.resolve(anfordern.call(spalte)).then(() => {
               if (!mobil) return;
               const o = screen.orientation;
               if (o && o.lock) o.lock("landscape").catch(querZeigen); else querZeigen();
@@ -500,18 +595,22 @@
         };
         const entsperren = () => {
           if (!video.isConnected) { document.removeEventListener("fullscreenchange", entsperren); return; }
+          if (!document.fullscreenElement) quer.hidden = true;
           if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) { /* kein Lock aktiv */ } }
         };
         document.addEventListener("fullscreenchange", entsperren);
-        spieler.append(video, tipp, ende, quer);
+        spieler.append(video, tipp, ende);
         const grossAn = document.body.classList.contains("video-gross");
-        const grossKnopf = h("button", { type: "button", class: "btn klein primary gross-schalter", onclick: grossAnsehen }, icon("maximize-2"), h("span", null, "Groß ansehen"));
+        const grossKnopf = h("button", { type: "button", class: "btn klein primary gross-schalter", title: "Das Video füllt den ganzen Bildschirm (Schließen-Knopf oder Escape beenden es)", onclick: vollbildAn }, icon("maximize-2"), h("span", null, "Vollbild"));
         const ansichtKnopf = h("button", { type: "button", class: "btn klein gross-ansicht", "aria-pressed": String(grossAn),
-          title: "Seitenleiste ausblenden, Video in voller Breite (Escape zum Zurückkehren)", onclick: () => grossansichtSetzen(!document.body.classList.contains("video-gross"), video) },
-          icon("monitor-play"), h("span", null, grossAn ? "Großansicht beenden" : "Großansicht"));
+          title: "Seitenleiste ausblenden und das Bild verbreitern, die Seite bleibt sichtbar (Escape zum Zurückkehren)", onclick: () => grossansichtSetzen(!document.body.classList.contains("video-gross"), video) },
+          icon("arrow-left-right"), h("span", null, grossAn ? "Wieder schmaler" : "Breiter"));
         const knoepfe = h("div", { class: "spieler-knoepfe" }, grossKnopf, ansichtKnopf, utKnopf);
+        const zuKnopf = h("button", { type: "button", class: "btn klein vollbild-zu", onclick: vollbildZu }, icon("x"), "Schließen");
+        spalte.append(spieler, unter, knoepfe, zuKnopf, quer);
+        const transkript = transkriptBlock(basis + ".vtt", video);
         const kopf = h("div", { class: "video" + (kap.length ? "" : " leer") },
-          h("div", { class: "spieler-spalte" }, spieler, unter, knoepfe),
+          spalte,
           kap.length ? h("div", { class: "kapitel-box" }, kapListe, kapHinweis) : null);
         if (kapListe) {
           // Scroll-Hinweis: nur wenn die Liste laenger ist als der Platz; verschwindet am Listenende
@@ -521,7 +620,7 @@
           setTimeout(hinweisPruefen, 0); setTimeout(hinweisPruefen, 600);
         }
         // Kennzeichnung nach KI-Verordnung (Art. 50): zentral fuer jedes Video, nicht je Datei
-        const teile = [kopf, h("p", { class: "video-ki" }, icon("audio-lines"),
+        const teile = [kopf, transkript, h("p", { class: "video-ki" }, icon("audio-lines"),
           h("span", null, "Sprecherstimme KI-erzeugt. Mehr dazu unter ", h("a", { href: "/lizenzen" }, "Lizenzen und Quellen"), "."))];
         if (reihe) {
           teile.push(h("ol", { class: "folgen", "aria-label": "Folgen der Reihe" }, fertig.map((f, j) => h("li", null,
@@ -540,7 +639,9 @@
         if (abspielen) video.play().catch(() => {});
       };
       zeigen(0, false);
-    });
+    };
+    const spaet = setTimeout(() => { wrap.hidden = false; }, 1500);          // dauert der Katalog laenger, zeigt der Block "wird geladen" statt Leere
+    manifestP.then((m) => { clearTimeout(spaet); fuellen(m); });
     return wrap;
   }
 
@@ -616,10 +717,12 @@
   }
   /* Merken-Streifen (Entscheidung 03.12.2026, E): beim ersten Pfadstart eine schmale, nicht blockierende Frage am Seitenanfang, nie ueber "Weiter".
      Ja = merkenSetzen(true) (die vorhandene Einwilligung). Nein gilt nur fuer diese Sitzung (sessionStorage, sonst Arbeitsspeicher), danach kommt der Streifen nicht wieder. */
-  let merkenNein = false;
-  try { merkenNein = sessionStorage.getItem("kl-merken-nein") === "1"; } catch (e) { /* nur Arbeitsspeicher */ }
+  let merkenNein = false, merkenGezeigt = false;
+  try { merkenNein = sessionStorage.getItem("kl-merken-nein") === "1"; merkenGezeigt = sessionStorage.getItem("kl-merken-gezeigt") === "1"; } catch (e) { /* nur Arbeitsspeicher */ }
   function merkenStreifen() {
-    if (merken || merkenNein) return null;
+    if (merken || merkenNein || merkenGezeigt) return null;
+    merkenGezeigt = true;                                                       // nur EINMAL je Sitzung (erste Pfadseite), auch wenn er nicht beantwortet wird
+    try { sessionStorage.setItem("kl-merken-gezeigt", "1"); } catch (e) { /* nur Arbeitsspeicher */ }
     const schliessen = () => { for (const x of $$(".merken-streifen")) x.hidden = true; };
     return h("div", { class: "merken-streifen keine-druck", role: "region", "aria-label": "Fortschritt merken" },
       h("p", null, h("b", null, "Fortschritt auf diesem Gerät merken?"), " Es wird nichts gesendet."),
@@ -753,28 +856,27 @@
     const summe = (k) => z.reduce((n, x) => n + (x[k] || 0), 0);
     return summe("unterricht") + summe("lesen") + Math.round(summe("video") / 60) + summe("labor");      // Video wie in zeitText: erst alle Sekunden, dann runden
   };
-  /** Wirklich gerechnete Ueberschrift einer Reihe: "Für den Betrieb in 15 Minuten", solange die Summe der Seiten hoechstens 15 ist, sonst "Für den Betrieb in ca. 17 Minuten". */
+  /** Eine Minutenzahl als Klartext: "rund 50 Minuten". Ab 20 Minuten auf 5 gerundet, darunter genau; geschuetzte Leerzeichen, damit "Minuten" nie allein in der naechsten Zeile steht. */
+  const rundMinuten = (m) => {
+    const r = m >= 20 ? Math.round(m / 5) * 5 : Math.max(1, m);
+    return "rund\u00a0" + r + "\u00a0" + (r === 1 ? "Minute" : "Minuten");
+  };
+  /** Wirklich gerechnete Ueberschrift einer Reihe: "Für den Betrieb in 15 Minuten", solange die Summe der Seiten hoechstens 15 ist, sonst "Für den Betrieb in rund 20 Minuten". */
   function minutenTitel(ids, grundTitel) {
     const m = gesamtMinuten(ids);
     const g = grundTitel || "Für den Betrieb in 15 Minuten";
-    return m > 15 ? (/15 Minuten/.test(g) ? g.replace("15 Minuten", "ca. " + m + " Minuten") : "In ca. " + m + " Minuten") : g;
+    return m > 15 ? (/15 Minuten/.test(g) ? g.replace("15 Minuten", rundMinuten(m)) : "In " + rundMinuten(m)) : g;
   }
-  /** Einheitlicher Wortlaut: "ca. 9 Min Lesen, plus Video 1:30, plus Labor ca. 3 Min". Mehrere Seiten werden zusammengezaehlt. Jede Angabe ist ein Stueck mit
-      geschuetzten Leerzeichen, damit eine Zeile nie mit einem einzelnen "Min" endet (umbrochen wird nur an den Kommas). */
-  const stueck = (t) => t.replace(/ /g, "\u00a0");
+  /** Einheitlicher Wortlaut: EINE Summe aus Lesen, Video und Labor, z. B. "rund 50 Minuten" (Entscheidung 06.12.2026: keine Aufteilung in Lesen plus Video plus Labor).
+      Eine einzelne Unterrichtseinheit bleibt "45 Minuten Unterricht"; mischt eine Liste Unterricht mit anderen Seiten, zaehlt alles zusammen. */
   function zeitText(ids) {
     const z = [].concat(ids).map(seitenZeit);
     const unt = z.reduce((n, x) => n + (x.unterricht || 0), 0);
-    if (unt) {
-      const rest = z.filter((x) => !x.unterricht), lesenR = rest.reduce((n, x) => n + x.lesen, 0);
-      return stueck(unt + " Minuten Unterricht") + (lesenR ? ", " + stueck("plus ca. " + lesenR + " Min Lesen") : "");
-    }
-    const lesen = z.reduce((n, x) => n + x.lesen, 0), video = z.reduce((n, x) => n + x.video, 0), labor = z.reduce((n, x) => n + x.labor, 0);
-    const teile = [];
-    if (lesen) teile.push(stueck("ca. " + lesen + " Min Lesen"));
-    if (video) teile.push(stueck((teile.length ? "plus " : "") + "Video " + mmss(video)));
-    if (labor) teile.push(stueck((teile.length ? "plus " : "") + "Labor ca. " + labor + " Min"));
-    return teile.join(", ") || stueck("ca. 1 Min");
+    const rest = z.filter((x) => !x.unterricht);
+    const lesenR = rest.reduce((n, x) => n + x.lesen, 0), videoR = rest.reduce((n, x) => n + x.video, 0), laborR = rest.reduce((n, x) => n + x.labor, 0);
+    const restMin = lesenR + Math.round(videoR / 60) + laborR;
+    if (unt && !restMin) return unt + "\u00a0Minuten\u00a0Unterricht";
+    return rundMinuten(unt + restMin);
   }
   /** Textfeld, das immer zeitText(ids) zeigt (vor und nach sind feste Textteile davor und dahinter). */
   function zeitFeld(ids, vor, nach, klasse) {
@@ -796,10 +898,11 @@
       else if (f.sah) zeitFelder.splice(i, 1);           // Seite gewechselt: Feld ist weg
     }
   }
-  manifestP.then((m) => {
+  const dauerMerken = (m) => {
     for (const v of m.videos || []) if (v && v.id && v.dauer_s) videoDauer.set(v.id, v.dauer_s);
     zeitenAktualisieren();
-  });
+  };
+  manifestP.then(dauerMerken);
 
   /* Wege (Rollen): freiwillig, nie ein Alterstor. Gewaehlt = localStorage kl-weg (ein Wort). Aus dem Link /?weg=schule gilt der Weg nur
      in dieser Sitzung im Speicher der Seite, ohne etwas abzulegen. */
@@ -1281,7 +1384,7 @@
   function navEintrag(id, text) {
     const s = INHALT.seiten[id];
     // Leerzeichen vor dem Zusatz, damit auch der reine Text "Bilder erzeugen in Arbeit" lautet (nicht "Bilder erzeugenbald")
-    const el = h("a", { class: "nav", id: "nav-treffer-" + id, href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel),
+    const el = h("a", { class: "nav", href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel),
       kameraSeiten().has(id) ? h("span", { class: "kam", role: "img", title: kameraTitel(), "aria-label": kameraTitel() }, icon("camera")) : null,
       s.demo && s.typ !== "lektion" ? h("span", { class: "nav-labor", title: "Zum Ausprobieren", "aria-label": "Zum Ausprobieren" }, icon("flask-conical")) : null,
       s.anfaenger ? h("span", { class: "einst", role: "img", title: "Für Einsteiger", "aria-label": "Für Einsteiger" }, icon("smile")) : null,
@@ -1524,19 +1627,19 @@
   /** Codeblock mit Kopier-Knopf (Abschnittsfeld code). Text nur per textContent, nie als HTML. */
   function codeBlock(c) {
     const st = "margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.5 var(--mono);background:var(--flaeche2);color:var(--text);border-radius:0 0 10px 10px;white-space:pre;tab-size:2";
-    const status = h("span", { role: "status", "aria-live": "polite", style: "font-size:14px;color:var(--leise)" });
+    const status = h("span", { role: "status", "aria-live": "polite", style: "font-size:.875rem;color:var(--leise)" });
     let zurueck = 0;
     const knopf = h("button", { type: "button", class: "btn klein", style: "min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px", onclick: async () => {
       status.textContent = (await kopieren(c.text)) ? "Kopiert." : "Nicht kopiert. Markiere den Text und kopiere ihn mit Strg+C.";
       clearTimeout(zurueck); zurueck = setTimeout(() => { status.textContent = ""; }, 2500);
     } }, icon("copy"), "Kopieren");
     const kopf = h("div", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;padding:4px 6px 4px 14px;background:var(--flaeche3);border-radius:10px 10px 0 0" },
-      h("span", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px" },
+      h("span", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.9375rem" },
         h("b", null, c.titel || "Befehl"),
         c.sudo ? h("span", { class: "chip", style: "font-weight:600;color:var(--text);background:color-mix(in srgb,var(--orange) 22%,var(--flaeche))" }, "braucht sudo") : null),
       h("span", { style: "display:flex;align-items:center;gap:8px" }, status, knopf));
     const pre = h("pre", { style: st, tabindex: "0", role: "region", "aria-label": (c.titel || "Befehl") + ", Quelltext" }, h("code", { style: "background:none;padding:0;font-size:inherit" }, c.text));
-    return h("div", { class: "codeblock", style: "margin:14px 0" }, kopf, c.sudo ? h("p", { class: "kurz", style: "margin:6px 0 0;font-size:15px" }, "Warum sudo: " + c.sudo) : null, pre);
+    return h("div", { class: "codeblock", style: "margin:14px 0" }, kopf, c.sudo ? h("p", { class: "kurz", style: "margin:6px 0 0;font-size:.9375rem" }, "Warum sudo: " + c.sudo) : null, pre);
   }
   /* Beispiel-Prompt: bricht um (auch am Handy), Knoepfe "Kopieren" und "Im Chat ausprobieren". Der Chat bekommt den Text ueber sessionStorage
      kl-chat-vorlage, fuellt nur sein Feld und fokussiert es, es wird nichts gesendet. */
@@ -1789,7 +1892,7 @@
   /** o: { symbol, ueber, titel, lead, kennzahlen: [Knoten], unten: Knoten, gross } */
   function hero(o) {
     return h("header", { class: "hero" + (o.gross ? " gross" : "") },
-      o.ohneIcon ? null : h("div", { class: "hero-icon", "aria-hidden": "true" }, icon(o.symbol || "info")),
+      o.ohneIcon || !o.gross ? null : h("div", { class: "hero-icon", "aria-hidden": "true" }, icon(o.symbol || "info")),
       o.ueber ? h("p", { class: "ueber" }, o.ueber) : null,
       h("h1", null, o.titel),
       o.leadMd ? h("p", { class: "lead", html: md(o.leadMd) }) : h("p", { class: "lead" }, o.lead),
@@ -2050,7 +2153,7 @@
       const d = h("details", { class: "kapitel" + (fertig ? " fertig" : ""), dataset: { kapitel: String(i + 1) } },
         h("summary", null, h("span", { class: "pfad-haken" + (fertig ? " an" : ""), "aria-hidden": "true" }, fertig ? icon("check") : null),
           h("span", { class: "kapitel-name" }, h("b", null, "Kapitel " + (i + 1) + ": " + k.name),
-            h("small", null, n + " von " + k.ids.length + " · ", rechenFeld(() => "ca. " + gesamtMinuten(k.ids) + " Min")), fertig ? h("span", { class: "sr-nur" }, " (geschafft)") : null), icon("chevron")),
+            h("small", null, n + " von " + k.ids.length + " · ", rechenFeld(() => rundMinuten(gesamtMinuten(k.ids)))), fertig ? h("span", { class: "sr-nur" }, " (geschafft)") : null), icon("chevron")),
         pfadSchrittListe({ id: p.id, ids: k.ids }, aktuell, true));
       d.open = offen ? !!offen[i] : i === ki;
       return d;
@@ -2205,6 +2308,116 @@
     }
     return null;
   }
+  /* ------------------------------------------------------------ Schaufenster (Startseite ohne Rolle)
+     Oben links ein echtes Mini-Erlebnis ohne Modellanfrage: das Punkte-Labor verkleinert. Ein neuer Punkt wandert durch zwei Gruppen von Beispielen, die fuenf
+     naechsten Nachbarn stimmen ab (gleiches Verfahren wie das Labor auf der Seite "Maschinelles Lernen", gerechnet im Browser, nichts wird gesendet).
+     Daneben die Live-Werte des Rechners aus der vorhandenen Status-API (KL.stats): Watt, Temperatur, Auslastung; fehlende Werte fallen weg.
+     Die Bewegung laeuft von selbst, solange du nichts tust; sie hat einen Anhalten-Knopf, steht bei prefers-reduced-motion von Anfang an still
+     und stoppt, sobald man den Punkt anfasst (Maus, Touch, Pfeiltasten) oder die Seite verdeckt ist. Ein Foto des Geraets gibt es im Repo nicht
+     (nur KI-Bilder und Bildschirmfotos), darum bleibt der Platz leer statt mit einem erfundenen Bild gefuellt. */
+  const SF_B = 320, SF_H = 170, SF_K = 5;
+  function sfPunkte() {
+    let a = 7;
+    const zufall = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const streu = () => (zufall() + zufall() + zufall() - 1.5) * 2;           // grob normalverteilt um 0, Spanne -3..3
+    const pts = [];
+    for (let i = 0; i < 13; i++) pts.push({ c: 0, x: 104 + streu() * 36, y: 85 + streu() * 30 });
+    for (let i = 0; i < 13; i++) pts.push({ c: 1, x: 216 + streu() * 36, y: 85 + streu() * 30 });
+    for (const p of pts) { p.x = Math.min(SF_B - 14, Math.max(14, p.x)); p.y = Math.min(SF_H - 14, Math.max(14, p.y)); }
+    return pts;
+  }
+  const sfAbstimmen = (pts, x, y) => {
+    const nah = pts.map((p) => ({ p, d: (p.x - x) ** 2 + (p.y - y) ** 2 })).sort((u, v) => u.d - v.d).slice(0, SF_K);
+    const blau = nah.filter((n) => n.p.c === 0).length;
+    return { nah, blau, orange: SF_K - blau, sieger: blau > SF_K - blau ? 0 : 1 };
+  };
+  function schaufenster(chip) {
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; };
+    const pts = sfPunkte();
+    const svg = el("svg", { viewBox: "0 0 " + SF_B + " " + SF_H, class: "sf-feld", role: "application", tabindex: "0",
+      "aria-label": "Punkte-Labor, verkleinert. Der Ring ist ein neuer Punkt. Mit den Pfeiltasten verschieben, dann ändert sich die Abstimmung der fünf nächsten Nachbarn." });
+    const linien = el("g", { class: "sf-linien", "aria-hidden": "true" });
+    const marken = el("g", { "aria-hidden": "true" });
+    const punktForm = (p) => {
+      const e = p.c === 0 ? el("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 6, class: "sf-p sf-p0" }) : el("rect", { x: (p.x - 5.5).toFixed(1), y: (p.y - 5.5).toFixed(1), width: 11, height: 11, rx: 1.5, class: "sf-p sf-p1" });
+      p.el = e; return e;
+    };
+    marken.append(...pts.map(punktForm));
+    const ring = el("g", { class: "sf-neu", "aria-hidden": "true" });
+    const ringKreis = el("circle", { r: 11, class: "sf-ring" });
+    ring.append(ringKreis, el("circle", { r: 2.5, class: "sf-ring-kern" }));
+    svg.append(linien, marken, ring);
+    const satz = h("p", { class: "sf-satz", "aria-live": "off" });
+    let x = 160, y = 85, lauf = !matchMedia("(prefers-reduced-motion: reduce)").matches, zeit = 0, letzte = "", handlauf = false, raf = 0;
+    if (!lauf) { x = 138; y = 80; }
+    const zeigen = () => {
+      const a = sfAbstimmen(pts, x, y);
+      ring.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+      ringKreis.setAttribute("class", "sf-ring sf-ring" + a.sieger);
+      const nahSet = new Set(a.nah.map((n) => n.p));
+      for (const p of pts) p.el.classList.toggle("nah", nahSet.has(p));
+      linien.replaceChildren(...a.nah.map((n) => el("line", { x1: x.toFixed(1), y1: y.toFixed(1), x2: n.p.x.toFixed(1), y2: n.p.y.toFixed(1) })));
+      const text = a.sieger === 0
+        ? "Der neue Punkt wird blau eingeordnet: " + a.blau + " von " + SF_K + " Nachbarn sind blaue Kreise."
+        : "Der neue Punkt wird orange eingeordnet: " + a.orange + " von " + SF_K + " Nachbarn sind orange Quadrate.";
+      if (text !== letzte) { letzte = text; satz.textContent = text; }
+    };
+    const knopfText = h("span", null, "Anhalten");
+    const knopfIc = h("span", { class: "sf-ic", "aria-hidden": "true" }, icon("square"));
+    const knopf = h("button", { type: "button", class: "btn klein sf-knopf", "aria-pressed": "false", onclick: () => { if (lauf) stopp(); else starten(); } }, knopfIc, knopfText);
+    const knopfSync = () => { knopfText.textContent = lauf ? "Anhalten" : "Weiterlaufen lassen"; knopfIc.replaceChildren(icon(lauf ? "square" : "play")); knopf.setAttribute("aria-pressed", String(!lauf)); satz.setAttribute("aria-live", lauf ? "off" : "polite"); };
+    const takt = (t) => {
+      if (!lauf) return;
+      if (!svg.isConnected) { lauf = false; return; }
+      const z = t / 1000;
+      x = 160 + 100 * Math.sin(z * 0.42); y = 85 + 40 * Math.sin(z * 0.67 + 1);
+      if (t - zeit > 60) { zeit = t; zeigen(); }
+      raf = requestAnimationFrame(takt);
+    };
+    function starten() { lauf = true; knopfSync(); cancelAnimationFrame(raf); raf = requestAnimationFrame(takt); }
+    function stopp() { lauf = false; cancelAnimationFrame(raf); raf = 0; knopfSync(); }
+    // Anfassen: Maus oder Touch ziehen den Ring, Pfeiltasten schieben ihn; beides haelt die Bewegung an
+    const aufFeld = (e) => { const r = svg.getBoundingClientRect(); x = Math.min(SF_B - 8, Math.max(8, (e.clientX - r.left) / r.width * SF_B)); y = Math.min(SF_H - 8, Math.max(8, (e.clientY - r.top) / r.height * SF_H)); zeigen(); };
+    svg.addEventListener("pointerdown", (e) => { stopp(); handlauf = true; try { svg.setPointerCapture(e.pointerId); } catch (err) { /* ohne Capture reicht move */ } aufFeld(e); });
+    svg.addEventListener("pointermove", (e) => { if (handlauf) aufFeld(e); });
+    svg.addEventListener("pointerup", () => { handlauf = false; });
+    svg.addEventListener("pointercancel", () => { handlauf = false; });
+    svg.addEventListener("keydown", (e) => {
+      const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+      if (!d) return;
+      e.preventDefault(); stopp();
+      x = Math.min(SF_B - 8, Math.max(8, x + d[0])); y = Math.min(SF_H - 8, Math.max(8, y + d[1])); zeigen();
+    });
+    const verdeckt = () => { if (document.hidden && lauf) stopp(); };
+    document.addEventListener("visibilitychange", verdeckt);
+    const lab = h("div", { class: "flaeche pad sf-lab" },
+      h("h2", { id: "sf-titel" }, icon("chart-scatter"), "Zu wem gehört der Punkt?"),
+      h("p", { class: "sf-lead" }, "Fünf Beispiele stimmen ab, so ordnen einfache KI-Systeme Neues ein. Das rechnet in deinem Browser."),
+      svg, satz,
+      h("div", { class: "sf-fuss" }, knopf, h("a", { class: "textlink", href: adresse("ml") }, "Im Punkte-Labor selbst Punkte setzen", icon("chevron"))));
+    // Live-Werte: nur was der Rechner meldet (Leistung, Temperatur, Auslastung); fehlende Werte werden weggelassen
+    const WERTE = [["power_w", "zap", "Leistung", "W", 1], ["temp_c", "thermometer", "Temperatur", "°C", 0], ["gpu_pct", "gauge", "Auslastung", "%", 0]];
+    const werte = h("dl", { class: "sf-werte" });
+    const zahl = (v, nk) => Number(v).toLocaleString("de-DE", { minimumFractionDigits: nk, maximumFractionDigits: nk });
+    const werteZeigen = (d) => {
+      const da = d && d.frisch ? WERTE.filter(([k]) => typeof d[k] === "number" && isFinite(d[k])) : [];
+      werte.hidden = !da.length;
+      werte.replaceChildren(...da.map(([k, ic, name, einheit, nk]) => h("div", { class: "sf-wert" },
+        h("dt", null, icon(ic), name), h("dd", null, h("b", null, zahl(d[k], nk)), " " + einheit))));
+    };
+    werteZeigen(null);
+    montiert.push({ destroy: stats.on(werteZeigen) });
+    const rechner = h("div", { class: "sf-rechner" },
+      h("h2", { id: "sf-rechner" }, icon("cpu"), "Alles hier rechnet auf diesem Gerät."),
+      h("p", { class: "sf-lead" }, "Das meldet der Rechner gerade:"),
+      werte, chip,
+      h("a", { class: "textlink", href: adresse("hardware") }, "Mehr zum Rechner", icon("chevron")));
+    zeigen(); knopfSync();
+    if (lauf) raf = requestAnimationFrame(takt);
+    montiert.push({ destroy() { lauf = false; cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", verdeckt); } });
+    return h("section", { class: "block schaufenster", id: "schaufenster", "aria-label": "Schaufenster" }, lab, rechner);
+  }
   function startSeite(seite) {
     const w = aktiverWeg();
     const R = (INHALT.startRollen || {})[w || "ohne"] || {};
@@ -2253,8 +2466,8 @@
       cluster.map(([titel, gs]) => h("div", { class: "bereich-cluster" }, h("h3", { class: "pfad-gruppe" }, titel), h("div", { class: "bereich-raster" }, gs.map(bereichKachel)))));
     const wegZeile = wegBlock();          // genau einmal bauen: mit Rolle steht sie oben unter "Direkt zu", ohne Rolle in "Weitere Wege"
     const weitere = w ? null : h("details", { class: "weitere", id: "weitere" },
-      h("summary", null, icon("chevron"), h("span", null, "Weitere Wege"), h("small", null, "Rolle wählen, alle Bereiche")),
-      h("div", { class: "weitere-in" }, wegZeile, sAnfangen, sEntscheider, sBereiche));
+      h("summary", null, icon("chevron"), h("span", null, "Alle Pfade und Bereiche"), h("small", null, "Lernpfade, Bereiche, Rolle wählen")),
+      h("div", { class: "weitere-in" }, wegZeile, sPfade, sAnfangen, sEntscheider, sBereiche));
     const einstiege = w ? null : h("section", { class: "block einstiege", id: "einstiege" },
       h("div", { class: "karten karten-3" },
         karte({ symbol: "smile", kicker: "Einstieg", titel: "Neu hier?", text: "Drei Schritte, ohne Vorwissen.", meta: zeitFeld(anfangenFuer(seite).map((x) => x.id)), href: adresse(((anfangenFuer(seite) || [])[0] || { id: "start" }).id), knopf: "Hier anfangen" }),
@@ -2262,7 +2475,7 @@
         karte({ symbol: "phone-call", kicker: "Schutz", titel: "Schutz vor Betrug am Telefon", text: "Falscher Anruf: auflegen, selbst zurückrufen, im Zweifel 110.", meta: zeitFeld("falscher-anruf"), href: adresse("falscher-anruf"), knopf: "Ansehen" })));
     // Ohne gewaehlte Rolle stehen die sechs Rollen direkt unter der Ueberschrift (auch wenn das Willkommens-Fenster fehlt oder zu ist)
     const rollenZeile = w ? null : h("section", { class: "block rollen-zeile", id: "rollen-zeile", "aria-label": "Rolle wählen" },
-      h("p", { class: "rollen-lead" }, "Wofür bist du hier? Freiwillig, nichts wird gesendet."),
+      h("p", { class: "rollen-lead" }, "Wofür bist du hier?", h("small", null, "Freiwillig, nichts wird gesendet.")),
       h("div", { class: "rollen-chips", role: "group", "aria-label": "Rolle wählen" }, Object.entries(WEGE).map(([k, wg]) =>
         h("button", { type: "button", class: "chip rollen-chip", dataset: { weg: k }, onclick: () => wegWaehlen(k) }, icon(wg.symbol), wg.titel))));
     const fuss = h("section", { class: "block start-fuss" },
@@ -2274,11 +2487,12 @@
     const alleBlock = !w ? null : h("details", { class: "weitere alle-pfade", id: "alle-pfade" },
       h("summary", null, icon("chevron"), h("span", null, "Alle Pfade und Bereiche"), h("small", null, "Pfade, Bereiche, Hinweise")),
       h("div", { class: "weitere-in" }, weiterKarte(), ...(R.bloecke || []).map((b) => startBlock(b, w, R, seite)), sPfade, sAnfangen, sEntscheider, sBereiche, fuss));
-    return h("div", { class: "seitenbreite breit start" },
+    return h("div", { class: "seitenbreite breit start" + (w ? "" : " start-ohne") },
       hero({ ueber: w ? "KI-Labor · " + WEGE[w].name : "KI-Labor", titel: R.h1 || seite.titel, gross: true, ohneIcon: true,
         // Mit Rolle: nur der erste Satz und keine Abzeichen, damit Weiter und Direkt zu ohne Scrollen sichtbar sind (Entscheidung Navigation, 03.12.)
         ...(w ? { lead: ersterSatz(klar(R.satz || seite.kurz)) } : { leadMd: R.satz || seite.kurz, lead: klar(R.satz || seite.kurz),
-          kennzahlen: [kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung")] }), unten: h("div", { class: "hero-aktionen" }, chip) }),
+          kennzahlen: [kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung")] }), unten: w ? h("div", { class: "hero-aktionen" }, chip) : null }),
+      w ? null : schaufenster(chip),
       rollenZeile,
       einstiege,
       rp ? pfadKopfBlock(rp) : null,
@@ -2286,15 +2500,14 @@
       w ? wegZeile : null,
       alleBlock,
       w ? null : weiterKarte(),
-      w ? null : sPfade,
       weitere,
       w ? null : fuss);
   }
   /** Sichtbarer Zurueck-Knopf auf Unterseiten: einen Schritt zurueck, wenn man von einer Seite des Labors kommt, sonst zur Startseite. */
-  function zurueckZeile() {
+  function zurueckZeile(pfadZeile) {
     const intern = !!(history.state && history.state.i > 0);
-    return h("div", { class: "zurueck-zeile" }, h("a", { class: "zurueck", href: "/", title: intern ? null : "Zurück zur Startseite", onclick: (e) => { if (history.state && history.state.i > 0) { e.preventDefault(); history.back(); } } },
-      icon("arrow-left"), "Zurück"));
+    return h("div", { class: "zurueck-zeile" + (pfadZeile ? " mit-pfad" : "") }, h("a", { class: "zurueck", href: "/", title: intern ? null : "Zurück zur Startseite", onclick: (e) => { if (history.state && history.state.i > 0) { e.preventDefault(); history.back(); } } },
+      icon("arrow-left"), "Zurück"), pfadZeile || null);          // im Pfad steht die Pfadzeile (Text und Fortschrittsbalken) in derselben Zeile
   }
   /** Links zu Impressum und Datenschutzerklaerung (aus module.json), fuer die Seite "Ist das sicher?". */
   function rechtsBlock() {
@@ -2347,13 +2560,13 @@
     const anker = pf.rolle && pf.rolle === aktiverWeg() ? "mein-pfad" : "lernpfade";       // Pfad der gewählten Rolle: "Mein Pfad", sonst die Liste der Lernpfade
     const i = h("i"); i.style.width = Math.round((st.si + 1) / st.k.ids.length * 100) + "%";
     return h("div", { class: "pfad-balken keine-druck", dataset: { pfad: pf.id } },
-      h("p", { class: "pfad-weiter-info" }, "Pfad „" + pf.name + "“, " + kapitelText(pf, id) + ". ",
+      h("p", { class: "pfad-weiter-info" }, h("span", { class: "pfad-name" }, "Pfad „" + pf.name + "“, "), kapitelText(pf, id) + ". ",
         h("a", { class: "textlink pfad-uebersicht", href: "/#" + anker, onclick: (e) => {
           if (e.ctrlKey || e.metaKey || e.shiftKey) return;
           e.preventDefault();
           if (aktuelleId !== "start") navigiere({ id: "start", query: "" });
           setTimeout(() => zuAbschnitt(anker), 60);
-        } }, "Zur Pfadübersicht")),
+        } }, h("span", { class: "pfad-zur" }, "Zur "), "Pfadübersicht")),
       h("div", { class: "pf-balken", role: "progressbar", "aria-label": "Schritt im Kapitel", "aria-valuemin": "1", "aria-valuemax": String(st.k.ids.length), "aria-valuenow": String(st.si + 1) }, i));
   }
   /** Ein Satz je Seite als Merksatz: erster Punkt unter "mitnehmen", sonst ein "merke" der Abschnitte, sonst der erste Satz von "kurz". Kurze Saetze gehen vor. */
@@ -2497,7 +2710,7 @@
     return { ende, leiste: h("section", { class: "block pfad-weiter pfad-leiste", dataset: { pfad: pf.id } },
       h("a", { class: "pfad-start", href: adresse(nk.ids[0], pfadQuery(pf.id)), onclick: erledigt }, icon("route"),
         h("span", { class: "pfad-start-text" }, h("b", null, "Weiter mit Kapitel " + (st.ki + 2) + ": " + nk.name),
-          h("small", null, "Schritt 1 von " + nk.ids.length + " · ", rechenFeld(() => "ca. " + gesamtMinuten(nk.ids) + " Min"))), icon("arrow-right"))) };
+          h("small", null, "Schritt 1 von " + nk.ids.length + " · ", rechenFeld(() => rundMinuten(gesamtMinuten(nk.ids))))), icon("arrow-right"))) };
   }
   /** Ohne gewaehlten Pfad: vorherige und naechste Seite im Bereich des Menues (gleiche Reihenfolge wie dort). Kamera-Labore bleiben im Weg "Schule" aussen vor. */
   function bereichWeiterBlock(id) {
@@ -2612,7 +2825,7 @@
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
     const imPfad = !!pfadFuer(id);
-    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id), sprungDirekt(seite),
+    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
       hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
     if (id === "chat" || seite.demo === "chat") out.append(datenHinweis());        // Datenschutz- und Altershinweis auch im Seitenkopf
     if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
@@ -2838,7 +3051,8 @@
     const seitenleiste = $("#seite");
     seitenleiste.replaceChildren(
       h("div", { class: "marke" }, h("div", { class: "logo" }, icon("hardware")), h("div", null, h("b", null, "KI-Labor"), h("span", null, "kostenlos, live ausprobieren"))),
-      wegChip("weg-chip-seite"), menueKnopf(), navBauen(), liveBauen(), tip);
+      wegChip("weg-chip-seite"), menueKnopf(), navBauen(), liveBauen());
+    document.body.append(tip);        // Glossar-Feld direkt unter body (siehe Glossar-Erklaerung)
     fortschrittZeigen();
     wegAnwenden(false);
     fussErgaenzen();
