@@ -462,7 +462,7 @@
     return out;
   }
   function transkriptBlock(vttUrl, video) {
-    const liste = h("ol", { class: "transkript-liste", "aria-label": "Text zum Video" });
+    const liste = h("ol", { class: "transkript-liste", "aria-label": "Text zum Video", dataset: { anrede: "aus" } });      // Wortlaut der Stimme: nie auf Du/Sie umschreiben
     const status = h("p", { class: "transkript-status", role: "status" });
     const d = h("details", { class: "transkript" }, h("summary", null, icon("scroll-text"), h("span", null, "Text zum Video"), h("small", null, "zum Mitlesen und Nachschlagen")), status, liste);
     let geladen = false, zeilen = [];
@@ -522,7 +522,7 @@
           h("button", { type: "button", dataset: { t: k.t }, onclick: () => { video.currentTime = k.t; video.play(); } },
             h("span", { class: "t" }, mmss(k.t)), k.titel)));
         // Untertitel: Im Bild verdecken sie Bildtext und Schlussbild. Darum laufen sie auf jeder Breite als Zeile UNTER dem Bild, auch in unserem Vollbild (Bild und Zeile liegen im selben Container). Nur der System-Player (iPhone) zeichnet selbst.
-        const unter = h("p", { class: "untertitel", "aria-hidden": "true", hidden: true });
+        const unter = h("p", { class: "untertitel", "aria-hidden": "true", hidden: true, dataset: { anrede: "aus" } });      // Untertitel = Wortlaut der Stimme, nie umschreiben
         const spur = video.textTracks && video.textTracks[0];
         const schmal = window.matchMedia("(max-width: 600px)");
         let vollbild = false;

@@ -199,6 +199,9 @@ span.d-frage{font-size:.875rem;display:inline-flex;gap:8px;align-items:center;fl
 .daten-hinweis p{margin:0}
 .daten-hinweis p + p{margin-top:2px}
 .seitenbreite > .daten-hinweis{margin:12px 0}
+.fakten-kasten{display:flex;gap:12px;align-self:stretch;padding:12px 14px;border-radius:14px;border:2px solid var(--orange);background:color-mix(in srgb,var(--orange) 10%,var(--flaeche));font-size:1rem;line-height:1.45}
+.fakten-kasten .ic{width:24px;height:24px;flex:none;color:var(--orange);margin-top:2px}
+.fakten-kasten p{margin:0;min-width:0}
 .betrug-kasten{display:flex;gap:12px;align-self:stretch;padding:12px 14px;border-radius:14px;border:2px solid var(--orange);background:color-mix(in srgb,var(--orange) 10%,var(--flaeche));font-size:1rem;line-height:1.45}
 .betrug-kasten .ic{width:24px;height:24px;flex:none;color:var(--orange);margin-top:2px}
 .betrug-kasten .bk-titel{margin:0 0 4px;font-weight:700}

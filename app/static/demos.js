@@ -355,6 +355,24 @@
     return aus;
   };
 
+  /* Warnkasten UEBER der Antwort bei Fragen, auf die ein kleines Modell oft Falsches erfindet: Personen und Aemter, aktuelle Ereignisse, Zahlen und Statistiken,
+     Gesundheit, Recht, Geld. Erkennung ueber Stichwoerter in der FRAGE (sie ersetzt keine Pruefung, sie warnt nur vor dem Lesen). Anrede wie der Chat (KL.chatAnrede). */
+  const FAKTEN_THEMA = new RegExp("(?:" + [
+    "\\bwer (?:ist|war|sind|waren)\\b", "minister\\w*", "kanzler\\w*", "präsident\\w*", "bürgermeister\\w*", "abgeordnete\\w*", "vorsitzende\\w*", "politiker\\w*", "\\bCEO\\b",    // Personen und Aemter
+    "aktuell\\w*", "zurzeit", "derzeit", "momentan", "neueste\\w*", "diese woche", "dieses jahr", "letzte[nsrm]? (?:jahr|monat|woche)", "\\b20[12]\\d\\b", "wahlergebnis\\w*", "nachrichten",   // Aktuelles
+    "statistik\\w*", "einwohner\\w*", "bevölkerung", "umfrage\\w*", "\\bstudie\\w*", "wie viele (?:menschen|leute|prozent|personen)", "wie viel (?:kostet|kosten|verdient|beträgt|geld)", "wie hoch (?:ist|sind|liegt)", "\\d+\\s*prozent", "\\banteil\\b", "arbeitslos\\w*", "inflation\\w*", "zahlen (?:zu|zur|zum|über)",   // Zahlen und Statistiken
+    "krank\\w*", "symptom\\w*", "medikament\\w*", "dosis", "dosierung", "diagnose\\w*", "\\barzt\\b", "ärztin", "therapie\\w*", "schmerz\\w*", "impf\\w*", "nebenwirkung\\w*", "krebs", "diabetes", "blutdruck", "erkältung", "fieber",   // Gesundheit
+    "gesetz\\w*", "paragraf\\w*", "paragraph\\w*", "§", "rechtlich\\w*", "anspruch", "kündigung\\w*", "mietrecht", "mietvertrag", "\\burteil\\w*", "klage\\b", "erbschaft\\w*", "bußgeld\\w*", "\\banwalt\\w*", "\\bdarf ich\\b.*\\b(?:rechtlich|gesetzlich|legal)\\b",   // Recht
+    "\\brente\\w*", "\\bkredit\\w*", "zinsen", "\\baktie\\w*", "geldanlage", "geld anlegen", "investier\\w*", "\\bsteuer\\b", "steuererklärung\\w*", "steuerrecht\\w*", "steuersatz", "steuerklasse\\w*", "versicherung\\w*", "bürgergeld", "wohngeld", "kindergeld", "\\bbafög\\b", "\\bkrypto\\w*",   // Geld
+  ].join("|") + ")", "i");
+  KL.faktenThema = (frage) => FAKTEN_THEMA.test(String(frage || ""));
+  KL.faktenWarnung = function (frage, form) {
+    if (!KL.faktenThema(frage)) return null;
+    const sie = formVon(form || (KL.chatAnrede ? KL.chatAnrede() : "du")) === "sie";
+    return h("div", { class: "fakten-kasten", role: "note", dataset: { testid: "chat-fakten" } }, KL.icon("triangle-alert"),
+      h("p", null, h("b", null, "Kleine Modelle erfinden Namen und Zahlen."), " ", sie ? "Prüfen Sie das bei einer offiziellen Stelle." : "Prüfe das bei einer offiziellen Stelle."));
+  };
+
   /* Baustein fuer die Use-Case-Seiten (widget: "beispielstart"): Knopf, der das passende Labor mit dem Beispiel oeffnet. */
   KL.widgets.beispielstart = function (root, seite) {
     const id = String((seite && seite.id) || "").replace(/^uc-/, "");
@@ -1376,7 +1394,9 @@
       const scrollY = window.scrollY;                  // die Seite springt beim Absenden nicht
       eingabe.classList.add("laeuft");
       if (!erneut) neueNachricht("du", text);          // beim Wiederholen steht die Frage schon im Verlauf
-      if (!erneut && BETRUG.stichwort.test(text) && BETRUG.frage.test(text)) verlauf.append(betrugKasten());      // sofort, ohne auf das Modell zu warten
+      const betrugFrage = BETRUG.stichwort.test(text) && BETRUG.frage.test(text);
+      if (!erneut && betrugFrage) verlauf.append(betrugKasten());      // sofort, ohne auf das Modell zu warten
+      if (!erneut && !betrugFrage) { const fw = KL.faktenWarnung(text, anredeJetzt()); if (fw) verlauf.append(fw); }      // Namen, Zahlen, Gesundheit, Recht, Geld: Warnung steht UEBER der Antwort
       const m = neueNachricht("ki");
       window.scrollTo(window.scrollX, scrollY);
       requestAnimationFrame(() => zurAntwort(m.el));

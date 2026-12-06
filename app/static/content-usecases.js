@@ -1276,7 +1276,7 @@ S["uc-buero-protokoll"] = {
       },
       p: [
       "Zu erwarten ist: Der Jetson schreibt den Text im Großen und Ganzen mit. Bei Zahlen und Datumsangaben kann die Schreibweise abweichen, zum Beispiel Ziffern statt Wörter, und Fachwörter werden mitunter getrennt oder anders geschrieben.",
-      "Ehrlich dazu: Die Datei wurde bei der Erstellung des Beispiels nicht auf dem Jetson transkribiert. Es gibt also keine gemessene Fehlerquote. Der Originaltext dient Ihnen als Vergleich. Machen Sie sich selbst ein Bild: Zählen Sie die Stellen, an denen der Text vom Original abweicht, und bewerte, welche davon im Protokoll wehtäten.",
+      "Ehrlich dazu: Die Datei wurde bei der Erstellung des Beispiels nicht auf dem Jetson transkribiert. Es gibt also keine gemessene Fehlerquote. Der Originaltext dient Ihnen als Vergleich. Machen Sie sich selbst ein Bild: Zählen Sie die Stellen, an denen der Text vom Original abweicht, und bewerten Sie, welche davon im Protokoll wehtäten.",
       "Einordnung: Eine saubere Studioaufnahme mit einer klaren Stimme ist der Idealfall. Eine echte Besprechung mit Hall, Nebengeräuschen und durcheinandersprechenden Menschen ist schwerer. Und eine Zeile wie „bis zum Neunzehnten“ falsch zu schreiben, ändert die Aufgabe.",
     ], alltag: [
       "Ein Übersetzer im Urlaub versteht die Speisekarte im Großen. Beim Preis „achtzehn“ oder „achtzig“ fragen Sie zweimal nach. Wichtige Zahlen prüft man immer doppelt.",
