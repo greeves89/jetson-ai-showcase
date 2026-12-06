@@ -14,7 +14,7 @@ S.ueber = {
   zusammenfassung: "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch, Entwickler, als privates Lernprojekt auf einem Rechner in seinem Haus.",
   abschnitte: [
     {h: "Wer dahintersteht",
-     kurz: "Daniel Alisch, Entwickler, hat das KI-Labor als privates Lernprojekt gebaut. Es läuft auf einem Rechner in seinem Haus und kostet nichts. Mehr über ihn steht auf [daniel-alisch.site](https://daniel-alisch.site).",
+     kurz: "Daniel Alisch, Entwickler, hat das KI-Labor als privates Lernprojekt gebaut. Es läuft auf einem Rechner in seinem Haus und kostet nichts. Mehr über ihn steht auf [daniel-alisch.site](https://daniel-alisch.site). Du erreichst ihn direkt über die [Kontaktseite](https://daniel-alisch.site/#contact).",
      p: [
       "Daniel Alisch ist Entwickler. Das KI-Labor ist sein privates Lernprojekt, kein Angebot einer Firma. Er hat es gebaut, damit man künstliche Intelligenz selbst ausprobieren kann, statt nur darüber zu lesen.",
       "Der Rechner dahinter steht im eigenen Haus, im Heimnetz des Betreibers. Es gibt keine Cloud und keine externen KI-Dienste. Wie das Gerät aussieht und was es leistet, zeigt die Seite {{hardware|Hardware}}.",

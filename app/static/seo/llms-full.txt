@@ -114,17 +114,17 @@ Wer antwortet, was soll sie tun, wie soll es aussehen?
 
 ## Drei Beispiele zum Kopieren
 
-Einkauf, Brief an die Vermieterin, Urlaubsplan. Ersetze die Angaben durch deine.
+Einkauf, Brief an die Vermieterin, Urlaubsplan. Ersetzen Sie die Angaben durch Ihre.
 
 ## Dann prüfen
 
-Lass die KI am Ende ihre Unsicherheiten nennen, und prüfe trotzdem selbst.
+Lassen Sie die KI am Ende ihre Unsicherheiten nennen, und prüfen Sie trotzdem selbst.
 
 ## Das nimmst du mit
 
 - Wer, Was, Wie: Rolle, Aufgabe, Form.
-- Erfundene Beispiele reichen zum Üben. Gib keine privaten Daten ein.
-- Antworten prüfst du immer selbst.
+- Erfundene Beispiele reichen zum Üben. Geben Sie keine privaten Daten ein.
+- Antworten prüfen Sie immer selbst.
 
 Erklärvideo: Gute Fragen an die KI (1.3 Minuten), __BASIS__/static/videos/prompts-alltag.mp4, Untertitel: __BASIS__/static/videos/prompts-alltag.vtt
 
@@ -3185,15 +3185,15 @@ Was eine Kamera in der Qualitätsprüfung nicht kann, wer bei durchgelassenen Fe
 
 Licht, Glanz, neue Varianten und eine Fehlerquote, die ohne Testmenge nichts aussagt.
 
-Merke: Ob die Kamera für deine Teile reicht, zeigt nur ein Pilot mit deinen Teilen am echten Platz.
+Merke: Ob die Kamera für Ihre Teile reicht, zeigt nur ein Pilot mit Ihren Teilen am echten Platz.
 
 ## Wer haftet, wenn ein Fehlteil durchrutscht?
 
-Das ist eine Frage des Einzelfalls und keine für diese Seite. Frage Versicherung, Hersteller und Kunden, bevor die Kamera die Prüfung ersetzt.
+Das ist eine Frage des Einzelfalls und keine für diese Seite. Fragen Sie Versicherung, Hersteller und Kunden, bevor die Kamera die Prüfung ersetzt.
 
 ## Taktzeit: passt die Prüfung in den Takt?
 
-Aufnahme, Auswertung und Aussortieren müssen kürzer sein als der Takt. Beispielrechnung mit erfundenen Zahlen, miss im Pilot mit deiner Anlage.
+Aufnahme, Auswertung und Aussortieren müssen kürzer sein als der Takt. Beispielrechnung mit erfundenen Zahlen, messen Sie im Pilot an Ihrer Anlage.
 
 ## Datenschutz bei Bildern von Beschäftigten
 
@@ -3206,18 +3206,18 @@ Eine Beispielrechnung für Kameraprojekte steht auf Kosten und Energie, Abschnit
 ## Das nimmst du mit
 
 - Licht, Glanz, Varianten und Fehlerquote sind die Grenzen. Ein Pilot mit eigenen Teilen zeigt, ob es reicht.
-- Zur Haftung fragst du Versicherung, Hersteller und Kunden schriftlich. Diese Seite beurteilt sie nicht.
-- Aufnahme, Auswertung und Aussortieren müssen in den Takt passen. Bilder von Beschäftigten klärst du mit Datenschutz und Betriebsrat.
+- Zur Haftung fragen Sie Versicherung, Hersteller und Kunden schriftlich. Diese Seite beurteilt sie nicht.
+- Aufnahme, Auswertung und Aussortieren müssen in den Takt passen. Bilder von Beschäftigten klären Sie mit Datenschutz und Betriebsrat.
 
 ## Fragen und Antworten
 
-Frage: Ein Anbieter nennt 99 Prozent Erkennung. Was fragst du zuerst?
+Frage: Ein Anbieter nennt 99 Prozent Erkennung. Was fragen Sie zuerst?
 Antwort: Wie viele Testbilder, welche Fehlerarten und unter welchem Licht gemessen wurde. Eine Quote ohne Testmenge, Fehlerarten und Bedingungen sagt wenig. Bei wenigen Testbildern fällt ein einziger Fehler stark ins Gewicht.
 
 Frage: Die Linie läuft mit einem Teil alle 2 Sekunden. Aufnahme, Auswertung und Weiche brauchen zusammen 2 Sekunden. Was folgt?
-Antwort: Es gibt keine Reserve, du brauchst Tempo oder Stichproben. Die Prüfung darf nicht länger dauern als der Takt, und Reserve ist nötig. Hier hilft schnellere Auswertung, eine zweite Kamera oder Stichprobe.
+Antwort: Es gibt keine Reserve, Sie brauchen Tempo oder Stichproben. Die Prüfung darf nicht länger dauern als der Takt, und Reserve ist nötig. Hier hilft schnellere Auswertung, eine zweite Kamera oder Stichprobe.
 
-Frage: Auf den Bildern sind Hände der Prüfenden zu sehen. Was tust du?
+Frage: Auf den Bildern sind Hände der Prüfenden zu sehen. Was tun Sie?
 Antwort: Mit Datenschutz und Betriebsrat klären, ob das zulässig ist, oder den Bildausschnitt auf die Teile begrenzen. Erkennbare Beschäftigte machen Bilder zu personenbezogenen Daten. Am besten zeigen die Bilder nur Teile, sonst wird früh geklärt.
 
 Erklärvideo: Kameraprüfung: Grenzen (1.3 Minuten), __BASIS__/static/videos/kamera-grenzen.mp4, Untertitel: __BASIS__/static/videos/kamera-grenzen.vtt
@@ -4205,7 +4205,7 @@ Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Gr
 
 ## Wer dahintersteht
 
-Daniel Alisch, Entwickler, hat das KI-Labor als privates Lernprojekt gebaut. Es läuft auf einem Rechner in seinem Haus und kostet nichts. Mehr über ihn steht auf daniel-alisch.site.
+Daniel Alisch, Entwickler, hat das KI-Labor als privates Lernprojekt gebaut. Es läuft auf einem Rechner in seinem Haus und kostet nichts. Mehr über ihn steht auf daniel-alisch.site. Du erreichst ihn direkt über die Kontaktseite.
 
 ## Kontakt und Impressum
 

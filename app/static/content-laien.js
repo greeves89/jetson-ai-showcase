@@ -528,17 +528,17 @@ INHALT.lernpfade = [
    ]},
   {id: "schule-einstieg", rolle: "schule", name: "Schule: Einstieg", kurz: "Erst ausprobieren, dann prüfen und fair nutzen. Alles ohne Kamera und Mikrofon.",
    kapitel: [
-     {name: "Ausprobieren und prüfen", seiten: ["experimente", "echt-oder-ki", "ki-hausaufgaben-fair"]},
+     {name: "Ausprobieren und prüfen", seiten: ["ml", "echt-oder-ki", "ki-hausaufgaben-fair"]},
      {name: "Gut fragen", seiten: ["prompts-fuer-schueler", "prompts-schule", "schueler-alltag-ki"]},
-     {name: "Verstehen und belegen", seiten: ["ml", "quellen-pruefen", "referat", "datenschutz-im-alltag"]},
+     {name: "Verstehen und belegen", seiten: ["quellen-pruefen", "referat", "datenschutz-im-alltag"]},
    ]},
   {id: "schule-vertiefung", rolle: "schule", name: "Schule: Vertiefung", kurz: "Wie Daten, Netze und Training zusammenspielen, mit Rechnen und Ausprobieren.",
    kapitel: [
      {name: "Daten, Netze, Training", seiten: ["daten", "neuronale-netze", "training", "bewertung"]},
      {name: "Bilder und Fairness", seiten: ["bild-als-zahlen", "cnn-intuition", "verzerrung-ethik"]},
    ]},
-  {id: "beruf", rolle: "beruf", name: "Für den Betrieb in 15 Minuten", kurz: "Fünf Seiten für alle, die entscheiden müssen: Was ist KI, ein Praxisbeispiel aus dem Handwerk, Kosten, Datenschutz und der Einstieg. Danach geht es mit der Praxis weiter.",
-   seiten: ["alltag-ki-kurz", "uc-handwerk", "kosten-energie", "sicherheit-einfach", "ki-einfuehrung"]},
+  {id: "beruf", rolle: "beruf", name: "Für den Betrieb in 15 Minuten", kurz: "Vier Seiten für alle, die entscheiden müssen: Was ist KI, ein Praxisbeispiel aus dem Handwerk, Kosten und der Einstieg. Danach folgen Datenschutz und die Praxis.",
+   seiten: ["alltag-ki-kurz", "uc-handwerk", "kosten-energie", "ki-einfuehrung"]},
   {id: "beruf-praxis", rolle: "beruf", name: "KI im Betrieb: Praxis und Entscheidung", kurz: "Beispiele aus Handwerk, Fertigung und Büro, gut fragen, Kosten, Recht und Datenschutz. Am Ende steht deine Entscheidung mit sechs Fragen zum Abhaken.",
    kapitel: [
      {name: "Beispiele aus der Praxis", seiten: ["uc-handwerk", "uc-fertigung-sichtpruefung", "uc-buero-dokumente", "praxis-gesundheit"]},

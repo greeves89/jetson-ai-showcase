@@ -363,9 +363,9 @@
         wurzel.replaceChildren();
         if (modus === "lauf") { oben = h("div", { class: "kl-oben" }); unten = h("div", { class: "kl-unten" }); wurzel.append(oben, unten); formular(); }
       }
-      if (modus === "lauf") { oben.replaceChildren(...obenAnsicht()); return; }
+      if (modus === "lauf") { oben.replaceChildren(...obenAnsicht().filter(Boolean)); return; }
       if (document.activeElement && wurzel.contains(document.activeElement) && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-      wurzel.replaceChildren(...(modus === "ende" ? [endeAnsicht()] : startAnsicht()));
+      wurzel.replaceChildren(...(modus === "ende" ? [endeAnsicht()] : startAnsicht()).filter(Boolean));
     }
 
     function startAnsicht() {
@@ -412,7 +412,7 @@
         h("div", { class: "kl-form" }, h("label", { for: "kl-je" }, "Geräte je Netzwerkadresse"),
           h("select", { id: "kl-je", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { if (verb) verb.senden({ t: "je_adresse", n: Number(e.target.value) }); } },
             [[3, "3 (Standard, schützt vor Mehrfachstimmen)"], [10, "10"], [40, "40 (Schulnetz: alle Geräte hinter einer Adresse)"]].map(([n, text]) => h("option", { value: String(n), selected: n === ((stand && stand.je_adresse) || 3) }, text))),
-          h("p", { class: "leise" }, "Hinter einem Schulnetz teilen sich viele Geräte eine Adresse. Stelle den Wert vor dem Beitritt der Klasse auf 40, sonst weist der Dienst die weiteren Geräte ab.")),
+          h("p", { class: "leise" }, "Hinter einem Schulnetz teilen sich viele Geräte eine Adresse. Stellen Sie den Wert vor dem Beitritt der Klasse auf 40, sonst weist der Dienst die weiteren Geräte ab.")),
         artWahl(), artFormular() || "",
         h("div", { class: "kl-gefahr" },
           h("p", null, "Mit dem Beenden wird alles gelöscht: Code, Pseudonyme, Antworten. Sie bekommen ein Protokoll mit Prüfergebnissen."),
@@ -533,7 +533,7 @@
 
     function zeichnen() {
       if (document.activeElement && wurzel.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
-      wurzel.replaceChildren(...aufbau());
+      wurzel.replaceChildren(...aufbau().filter(Boolean));       // leere Platzhalter (null) sonst als Text "null" sichtbar
     }
 
     function aufbau() {
@@ -597,7 +597,7 @@
 
     function zeichnen() {
       if (document.activeElement && wurzel.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
-      wurzel.replaceChildren(...aufbau());
+      wurzel.replaceChildren(...aufbau().filter(Boolean));       // leere Platzhalter (null) sonst als Text "null" sichtbar
     }
 
     function aufbau() {

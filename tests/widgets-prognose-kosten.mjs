@@ -17,7 +17,7 @@ const rechne = ({ w, h, preis, kauf, cloud, pers, jahre }) => {
 };
 
 // Voreinstellungen: als Beispielannahmen markiert, Hinweis sichtbar
-assert.match(await page.textContent(".pg-annahme"), /Alle Werte sind deine Annahmen, keine Preise oder Messwerte/);
+assert.match(await page.textContent(".pg-annahme"), /Alle Werte sind Ihre Annahmen, keine Preise oder Messwerte/);
 const tags = await page.$$eval(wurzel + " .pg-tag", (els) => els.map((e) => e.textContent));
 assert.equal(tags.length, 7); assert.ok(tags.every((x) => x === "Beispielannahme"));
 
@@ -58,7 +58,7 @@ assert.match(await page.textContent('[data-pg="balken"]'), /Die Cloud ist um/);
 await feld("pers", "30");
 
 // Eingabeprüfung: leer, negativ, Text, zu große Laufzeit
-for (const [k, v, muster] of [["w", "", /Bitte gib eine Zahl ein/], ["w", "-5", /nicht negativ/], ["w", "abc", /Bitte eine Zahl/], ["h", "30", /höchstens 24/], ["jahre", "0", /größer als 0/]]) {
+for (const [k, v, muster] of [["w", "", /Bitte geben Sie eine Zahl ein/], ["w", "-5", /nicht negativ/], ["w", "abc", /Bitte eine Zahl/], ["h", "30", /höchstens 24/], ["jahre", "0", /größer als 0/]]) {
   await feld(k, v);
   assert.equal(await page.getAttribute(`[data-feld="${k}"]`, "aria-invalid"), "true", k + " " + v);
   assert.match(await page.locator(`.pg-feld:has([data-feld="${k}"]) .pg-fehler`).textContent(), muster);
@@ -119,7 +119,7 @@ nah(+kz.hand, kr.hand); nah(+kz.kamera, kr.kamera); nah(+kz.ersparnis, kr.ersp);
 assert.equal(await page.locator(`${kk} .pg-tag[data-herkunft="eigen"]`).count(), 9);
 // Komma als Dezimalzeichen und Grenzen
 await fk("lohn", "27,5"); ks.lohn = 27.5; nah(+(await dk()).hand, rk(ks).hand);
-for (const [k, v, muster] of [["stueck", "", /Bitte gib eine Zahl ein/], ["quote", "101", /höchstens 100/], ["tage", "32", /höchstens 31/], ["sekunden", "0", /größer als 0/], ["lohn", "-3", /nicht negativ/]]) {
+for (const [k, v, muster] of [["stueck", "", /Bitte geben Sie eine Zahl ein/], ["quote", "101", /höchstens 100/], ["tage", "32", /höchstens 31/], ["sekunden", "0", /größer als 0/], ["lohn", "-3", /nicht negativ/]]) {
   await fk(k, v);
   assert.equal(await page.getAttribute(`${kk} [data-feld="${k}"]`, "aria-invalid"), "true", k + " " + v);
   assert.match(await page.locator(`${kk} .pg-feld:has([data-feld="${k}"]) .pg-fehler`).textContent(), muster);

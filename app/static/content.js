@@ -33,12 +33,11 @@ start: {
   ],
   entscheider: {
     titel: "Für den Betrieb in 15 Minuten: Was bringt KI meinem Betrieb?",
-    lead: "Fünf feste Seiten für alle, die entscheiden müssen und keine Technik lernen wollen: Was KI ist, ein Praxisbeispiel aus dem Handwerk, was der Einsatz kostet, wie es mit dem Datenschutz steht und wie Sie den Einstieg planen. Die angezeigte Gesamtzeit rechnet Lesen, Videos und Labore zusammen und beträgt etwa 15 Minuten.",
+    lead: "Vier feste Seiten für alle, die entscheiden müssen und keine Technik lernen wollen: Was KI ist, ein Praxisbeispiel aus dem Handwerk, was der Einsatz kostet und wie Sie den Einstieg planen. Der Datenschutz folgt gleich danach im Pfad „KI im Betrieb“. Die angezeigte Gesamtzeit rechnet Lesen, Videos und Labore zusammen und beträgt etwa 15 Minuten.",
     schritte: [
       {id: "alltag-ki-kurz", h: "Was ist KI, und was nicht?", min: 2},
       {id: "uc-handwerk", h: "Praxisbeispiel Handwerk", min: 3},
       {id: "kosten-energie", h: "Was der Einsatz kostet", min: 3},
-      {id: "sicherheit-einfach", h: "Datenschutz: Ist das sicher?", min: 3},
       {id: "ki-einfuehrung", h: "Wie Sie den Einstieg planen", min: 4},
     ],
   },

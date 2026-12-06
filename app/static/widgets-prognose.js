@@ -1018,12 +1018,14 @@
   };
 
   /* ============================================================ 5. kosten-rechner */
+  /* Du oder Sie je nach Seite (Seitenfeld anrede: "sie"), siehe KL.anredeSeite in app.js */
+  const anr = (du, sie) => (KL.anredeSeite ? KL.anredeSeite(du, sie) : du);
   const KOSTEN_FELDER = [
     { k: "w", label: "Leistungsaufnahme", einheit: "Watt", start: "15", hilfe: "Was das Gerät beim Arbeiten zieht." },
     { k: "h", label: "Laufzeit pro Tag", einheit: "Stunden", start: "24", max: 24, hilfe: "Von 0 bis 24 Stunden." },
-    { k: "preis", label: "Strompreis", einheit: "€ je kWh", start: "0,30", hilfe: "Steht auf deiner Stromrechnung." },
+    { k: "preis", label: "Strompreis", einheit: "€ je kWh", start: "0,30", get hilfe() { return anr("Steht auf deiner Stromrechnung.", "Steht auf Ihrer Stromrechnung."); } },
     { k: "kauf", label: "Anschaffung", einheit: "€", start: "500", hilfe: "Einmalig, mit Zubehör." },
-    { k: "jahre", label: "Nutzungsdauer", einheit: "Jahre", start: "3", positiv: true, hilfe: "So lange rechnest du mit dem Gerät." },
+    { k: "jahre", label: "Nutzungsdauer", einheit: "Jahre", start: "3", positiv: true, get hilfe() { return anr("So lange rechnest du mit dem Gerät.", "So lange rechnen Sie mit dem Gerät."); } },
     { k: "cloud", label: "Alternative: Cloud pro Monat", einheit: "€", start: "50", hilfe: "Was dieselbe Aufgabe in der Cloud kostet." },
     { k: "pers", label: "Betreuung pro Monat", einheit: "€", start: "30", hilfe: "Personal, Pflege und Updates beim eigenen Betrieb. Beispielannahme: etwa eine halbe Stunde Arbeit pro Woche." },
   ];
@@ -1045,7 +1047,7 @@
     const monateText = (m) => (isFinite(m) ? fmt(m, 1) + " Monate" : "nie");
     function lies(f, text) {
       const t = String(text).trim().replace(/\s/g, "");
-      if (!t) return { fehler: "Bitte gib eine Zahl ein." };
+      if (!t) return { fehler: anr("Bitte gib eine Zahl ein.", "Bitte geben Sie eine Zahl ein.") };
       if (!/^\d+([.,]\d+)?$/.test(t)) return { fehler: /^-/.test(t) ? "Die Zahl darf nicht negativ sein." : "Bitte eine Zahl ohne Tausenderpunkt, mit Komma für Dezimalstellen." };
       const n = Number(t.replace(",", "."));
       if (f.positiv && n <= 0) return { fehler: "Die Zahl muss größer als 0 sein." };
@@ -1076,7 +1078,7 @@
       for (const f of KOSTEN_FELDER) {
         const t = tagEl[f.k], hk = herkunft[f.k];
         t.dataset.herkunft = hk;
-        t.textContent = hk === "beispiel" ? "Beispielannahme" : hk === "messwert" ? "Messwert, Momentwert" : "deine Eingabe";
+        t.textContent = hk === "beispiel" ? "Beispielannahme" : hk === "messwert" ? "Messwert, Momentwert" : anr("deine Eingabe", "Ihre Eingabe");
       }
     }
 
@@ -1085,7 +1087,7 @@
     let jetsonW = null;
     function jetsonAnzeige() {
       bJetson.disabled = jetsonW == null;
-      jetsonStatus.textContent = jetsonW == null ? "Gerade liegt kein Messwert vor. Gib die Leistung von Hand ein."
+      jetsonStatus.textContent = jetsonW == null ? anr("Gerade liegt kein Messwert vor. Gib die Leistung von Hand ein.", "Gerade liegt kein Messwert vor. Geben Sie die Leistung von Hand ein.")
         : "Der Jetson meldet gerade " + fmt(jetsonW, 1) + " Watt. Das ist ein Momentwert, kein Durchschnitt über den Tag.";
     }
     bJetson.addEventListener("click", () => {
@@ -1111,14 +1113,14 @@
     const sprich = sprecher(sr); ab.push(() => sprich.stop());
 
     root.append(
-      h("p", { class: "pg-annahme" }, icon("info"), h("span", null, h("b", null, "Alle Werte sind deine Annahmen, keine Preise oder Messwerte. "), "Die Beispielannahmen unten sind nur Startwerte zum Ausprobieren. Überschreibe sie mit deinen eigenen Zahlen.")),
+      h("p", { class: "pg-annahme" }, icon("info"), h("span", null, h("b", null, anr("Alle Werte sind deine Annahmen, keine Preise oder Messwerte. ", "Alle Werte sind Ihre Annahmen, keine Preise oder Messwerte. ")), anr("Die Beispielannahmen unten sind nur Startwerte zum Ausprobieren. Überschreibe sie mit deinen eigenen Zahlen.", "Die Beispielannahmen unten sind nur Startwerte zum Ausprobieren. Überschreiben Sie sie mit Ihren eigenen Zahlen."))),
       KL.gruppe("Annahmen", reihen, { fuss: jetsonStatus, aktion: [bJetson] }),
       h("div", { class: "messwerte pg-messwerte" }, kErsp.el, kAmort.el),
       satz, sr,
       h("div", { class: "pg-abschnitt" }, tabBox),
       h("div", { class: "pg-abschnitt" }, h("p", { class: "pg-ueber", id: "pg-balken-titel" }, "Gesamtkosten über die Nutzungsdauer"), balkenBox),
       h("div", { class: "pg-abschnitt" }, h("p", { class: "pg-ueber" }, "Was wäre, wenn: Monate bis zur Amortisation"), sensBox),
-      hinweis("Gerechnet wird mit 365 Tagen im Jahr und einem gleichbleibenden Verbrauch. Nicht enthalten sind Steuern, Zinsen, Preisänderungen, Ausfälle und Kosten für den Platz. Die Rechnung ist so gut wie deine Annahmen."));
+      hinweis("Gerechnet wird mit 365 Tagen im Jahr und einem gleichbleibenden Verbrauch. Nicht enthalten sind Steuern, Zinsen, Preisänderungen, Ausfälle und Kosten für den Platz. " + anr("Die Rechnung ist so gut wie deine Annahmen.", "Die Rechnung ist so gut wie Ihre Annahmen.")));
 
     /* ---- Rechnen und Zeichnen */
     function rechne() {
@@ -1126,7 +1128,7 @@
       root.dataset.gueltig = ok ? "1" : "0";
       if (!ok) {
         kErsp.set("bitte prüfen"); kAmort.set("bitte prüfen");
-        const t = "Bitte gib in den markierten Feldern eine Zahl von 0 aufwärts ein, dann rechne ich neu.";
+        const t = anr("Bitte gib in den markierten Feldern eine Zahl von 0 aufwärts ein, dann rechne ich neu.", "Bitte geben Sie in den markierten Feldern eine Zahl von 0 aufwärts ein, dann rechne ich neu.");
         satz.textContent = t; sprich.sag(t);
         tabBox.replaceChildren(); balkenBox.replaceChildren(); sensBox.replaceChildren();
         return;
@@ -1163,7 +1165,7 @@
       sensBox.replaceChildren(h("table", { class: "vergleich pg-tab-sens", "data-pg": "sensitivitaet" },
         h("caption", null, "Zeile: Strompreis, Spalte: Laufzeit pro Tag"),
         h("thead", null, h("tr", null, h("th", { scope: "col" }, "Strompreis"), stunden.map((x) => h("th", { scope: "col" }, x + " Std.")))),
-        h("tbody", null, faktoren.map((fa) => h("tr", null, h("th", { scope: "row" }, euro(V.preis * fa, 2) + " je kWh" + (fa === 1 ? " (deiner)" : "")),
+        h("tbody", null, faktoren.map((fa) => h("tr", null, h("th", { scope: "row" }, euro(V.preis * fa, 2) + " je kWh" + (fa === 1 ? anr(" (deiner)", " (Ihrer)") : "")),
           stunden.map((hh) => {
             const a = wert(fa, hh), mark = fa === 1 && hh === V.h;
             const anteil = isFinite(a) && hi > lo ? (a - lo) / (hi - lo) : 0;
@@ -1173,9 +1175,9 @@
       const doppelt = kostenRechnung({ ...V, preis: V.preis * 2 }).amort;
       let t = fmt(V.w, V.w % 1 ? 1 : 0) + " Watt über " + fmt(V.h, V.h % 1 ? 1 : 0) + " Stunden sind " + fmt(r.kwhTag, 2) + " Kilowattstunden am Tag. Bei " + euro(V.preis, 2) + " je Kilowattstunde macht das " + eur(r.tag) + " am Tag und " + eur(r.jahr) + " im Jahr. ";
       if (r.ersp > 0) {
-        t += "Die Cloud kostet " + eur(V.cloud) + " im Monat, der eigene Betrieb " + eur(r.lauf) + ". Du sparst " + eur(r.ersp) + " im Monat. Die Anschaffung von " + euro(V.kauf, V.kauf % 1 ? 2 : 0) + " ist nach " + fmt(r.amort, 1) + " Monaten wieder drin. ";
+        t += "Die Cloud kostet " + eur(V.cloud) + " im Monat, der eigene Betrieb " + eur(r.lauf) + ". " + anr("Du sparst ", "Sie sparen ") + eur(r.ersp) + " im Monat. Die Anschaffung von " + euro(V.kauf, V.kauf % 1 ? 2 : 0) + " ist nach " + fmt(r.amort, 1) + " Monaten wieder drin. ";
         t += r.amort > r.monate ? "Das ist länger als die geplante Nutzungsdauer von " + fmt(V.jahre, V.jahre % 1 ? 1 : 0) + " Jahren: Auf dem Papier lohnt es sich nicht. " : "Über die Nutzungsdauer bleiben " + eur(r.gesamtCloud - r.gesamtEigen) + " übrig. ";
-        if (V.preis > 0) t += isFinite(doppelt) ? "Verdoppelst du den Strompreis, dauert es " + fmt(doppelt, 1) + " statt " + fmt(r.amort, 1) + " Monate." : "Verdoppelst du den Strompreis, kommt die Anschaffung nie zurück.";
+        if (V.preis > 0) t += isFinite(doppelt) ? anr("Verdoppelst du den Strompreis", "Verdoppeln Sie den Strompreis") + ", dauert es " + fmt(doppelt, 1) + " statt " + fmt(r.amort, 1) + " Monate." : anr("Verdoppelst du den Strompreis", "Verdoppeln Sie den Strompreis") + ", kommt die Anschaffung nie zurück.";
       } else t += "Der eigene Betrieb kostet im Monat " + eur(r.lauf) + " und ist damit nicht günstiger als die Cloud mit " + eur(V.cloud) + ". Die Anschaffung kommt nie zurück.";
       satz.textContent = t.trim(); sprich.sag(t.trim());
     }
@@ -1216,7 +1218,7 @@
     const eur = (n) => euro(n, n !== 0 && Math.abs(n) < 1 ? 3 : 0);
     const lies = (f, text) => {
       const t = String(text).trim().replace(/\s/g, "");
-      if (!t) return { fehler: "Bitte gib eine Zahl ein." };
+      if (!t) return { fehler: anr("Bitte gib eine Zahl ein.", "Bitte geben Sie eine Zahl ein.") };
       if (!/^\d+([.,]\d+)?$/.test(t)) return { fehler: /^-/.test(t) ? "Die Zahl darf nicht negativ sein." : "Bitte eine Zahl ohne Tausenderpunkt, mit Komma für Dezimalstellen." };
       const n = Number(t.replace(",", "."));
       if (f.positiv && n <= 0) return { fehler: "Die Zahl muss größer als 0 sein." };
@@ -1234,7 +1236,7 @@
         herkunft[f.k] = "eigen";
         const r = lies(f, input.value);
         if (r.fehler) { fehler[f.k] = r.fehler; input.setAttribute("aria-invalid", "true"); } else { delete fehler[f.k]; V[f.k] = r.wert; input.removeAttribute("aria-invalid"); }
-        fe.textContent = fehler[f.k] || ""; tag.dataset.herkunft = "eigen"; tag.textContent = "deine Eingabe"; rechne();
+        fe.textContent = fehler[f.k] || ""; tag.dataset.herkunft = "eigen"; tag.textContent = anr("deine Eingabe", "Ihre Eingabe"); rechne();
       });
       eingaben[f.k] = input; tagEl[f.k] = tag; fehlerEl[f.k] = fe;
       reihen.push(h("div", { class: "pg-feld" }, h("label", { for: id }, f.label, tag),
@@ -1245,16 +1247,16 @@
     const rechnung = h("div", { class: "pg-rechnung", "data-pg": "rechnung" });
     const satz = h("p", { class: "erklaerung pg-satz", "data-pg": "satz" });
     root.append(
-      h("p", { class: "pg-annahme" }, icon("info"), h("span", null, h("b", null, "Beispielwerte, keine Preise. "), "Alle Startwerte sind erfunden. Die Fehlerquote der Kamera ist nicht enthalten: Teile, die das System fälschlich durchlässt, kosten meist mehr als die Handprüfung. Ob die Kamera wirklich den angenommenen Anteil übernimmt, zeigt nur ein Pilot mit deinen eigenen Teilen.")),
+      h("p", { class: "pg-annahme" }, icon("info"), h("span", null, h("b", null, "Beispielwerte, keine Preise. "), "Alle Startwerte sind erfunden. Die Fehlerquote der Kamera ist nicht enthalten: Teile, die das System fälschlich durchlässt, kosten meist mehr als die Handprüfung. Ob die Kamera wirklich den angenommenen Anteil übernimmt, zeigt nur ein Pilot mit " + anr("deinen", "Ihren") + " eigenen Teilen.")),
       KL.gruppe("Annahmen", reihen),
       h("div", { class: "messwerte pg-messwerte" }, kHand.el, kKamera.el, kAmort.el),
       satz, rechnung,
-      hinweis("Die Rechnung lässt Zinsen, Steuern, Ausfälle, Ersatzteile und Schulung aus. Sie ist so gut wie deine Annahmen, vor allem der Anteil, den die Kamera übernimmt."));
+      hinweis("Die Rechnung lässt Zinsen, Steuern, Ausfälle, Ersatzteile und Schulung aus. Sie ist so gut wie " + anr("deine", "Ihre") + " Annahmen, vor allem der Anteil, den die Kamera übernimmt."));
 
     function rechne() {
       const ok = KAMERA_FELDER.every((f) => !fehler[f.k]);
       root.dataset.gueltig = ok ? "1" : "0";
-      if (!ok) { kHand.set("bitte prüfen"); kKamera.set("bitte prüfen"); kAmort.set("bitte prüfen"); satz.textContent = "Bitte gib in den markierten Feldern eine Zahl ein, dann rechne ich neu."; rechnung.replaceChildren(); return; }
+      if (!ok) { kHand.set("bitte prüfen"); kKamera.set("bitte prüfen"); kAmort.set("bitte prüfen"); satz.textContent = anr("Bitte gib in den markierten Feldern eine Zahl ein, dann rechne ich neu.", "Bitte geben Sie in den markierten Feldern eine Zahl ein, dann rechne ich neu."); rechnung.replaceChildren(); return; }
       const r = kameraRechnung(V);
       kHand.set(eur(r.hand)); kKamera.set(eur(r.kamera)); kAmort.set(isFinite(r.amort) ? fmt(r.amort, 1) + " Monate" : "nie");
       Object.assign(root.dataset, { stunden: r.stunden.toFixed(6), hand: r.hand.toFixed(6), rest: r.rest.toFixed(6), gemeldet: r.gemeldet.toFixed(6), nachpruefung: r.nach.toFixed(6),
@@ -1268,7 +1270,7 @@
         h("li", null, h("b", null, "Kamerasystem pro Monat: "), "Pflege + Rest + Nachprüfung = " + eur(V.pflege) + " + " + eur(r.rest) + " + " + eur(r.nach) + " = ", h("b", null, eur(r.kamera))),
         h("li", null, h("b", null, "Amortisation: "), "(Einrichtung + Kamera und Rechner) ÷ Ersparnis pro Monat = " + eur(r.einmalig) + " ÷ " + eur(Math.max(r.ersp, 0)) + " = ", h("b", null, isFinite(r.amort) ? fmt(r.amort, 1) + " Monate" : "nie"))));
       satz.textContent = r.ersp > 0
-        ? "Die Handprüfung kostet " + eur(r.hand) + " im Monat, das Kamerasystem " + eur(r.kamera) + ". Du sparst " + eur(r.ersp) + " im Monat. Die Einmalkosten von " + eur(r.einmalig) + " sind nach " + fmt(r.amort, 1) + " Monaten wieder drin, wenn die Kamera wirklich " + zahl(V.anteil, 1) + " Prozent übernimmt. Fehlteile, die durchrutschen, sind nicht eingerechnet."
+        ? "Die Handprüfung kostet " + eur(r.hand) + " im Monat, das Kamerasystem " + eur(r.kamera) + ". " + anr("Du sparst ", "Sie sparen ") + eur(r.ersp) + " im Monat. Die Einmalkosten von " + eur(r.einmalig) + " sind nach " + fmt(r.amort, 1) + " Monaten wieder drin, wenn die Kamera wirklich " + zahl(V.anteil, 1) + " Prozent übernimmt. Fehlteile, die durchrutschen, sind nicht eingerechnet."
         : "Das Kamerasystem kostet im Monat " + eur(r.kamera) + " und ist damit nicht günstiger als die Handprüfung mit " + eur(r.hand) + ". Die Einmalkosten kommen nie zurück.";
     }
     rechne();
@@ -1290,8 +1292,8 @@
     const zaehle = () => { const n = boxen.filter((b) => b.checked).length; stand.textContent = n + " von " + punkte.length + " Fragen geklärt."; };
     const speichern = () => { if (KL.haken) KL.haken.schreiben(schluessel, boxen.map((b, i) => (b.checked ? i : -1)).filter((i) => i >= 0)); };
     const hinweisSpeicher = () => {
-      speichertext.textContent = KL.merken ? "Deine Haken bleiben in diesem Browser, solange „Fortschritt merken“ an ist."
-        : "Deine Haken bleiben, solange dieser Tab offen ist. Mit „Fortschritt merken“ in der Fußzeile bleiben sie auch danach.";
+      speichertext.textContent = KL.merken ? anr("Deine Haken", "Ihre Haken") + " bleiben in diesem Browser, solange „Fortschritt merken“ an ist."
+        : anr("Deine Haken", "Ihre Haken") + " bleiben, solange dieser Tab offen ist. Mit „Fortschritt merken“ in der Fußzeile bleiben sie auch danach.";
     };
     const liste = h("ol", { class: "drei-schritte checkliste", "data-testid": "checkliste" }, punkte.map((p, i) => {
       const id = neueId("check");
@@ -1305,7 +1307,7 @@
     document.addEventListener("kl-merken-geaendert", geaendert);
     root.append(c.lead ? h("p", { class: "drei-lead" }, c.lead) : null, liste, stand,
       h("div", { class: "zeile keine-druck" }, h("button", { type: "button", class: "btn", onclick: () => window.print() }, icon("printer"), "Seite drucken")),
-      h("p", { class: "pg-notiz keine-druck" }, "Zum Drucken oder Speichern als PDF nutzt du den Druckdialog deines Browsers. Auf Papier erscheinen die Haken als Kästchen."), speichertext);
+      h("p", { class: "pg-notiz keine-druck" }, anr("Zum Drucken oder Speichern als PDF nutzt du den Druckdialog deines Browsers.", "Zum Drucken oder Speichern als PDF nutzen Sie den Druckdialog Ihres Browsers.") + " Auf Papier erscheinen die Haken als Kästchen."), speichertext);
     if (KL.haken) for (const i of KL.haken.lesen(schluessel)) if (boxen[i]) boxen[i].checked = true;
     hinweisSpeicher();
     zaehle();

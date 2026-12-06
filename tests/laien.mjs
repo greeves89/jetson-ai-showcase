@@ -332,7 +332,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(await page.locator(".weg-kachel").count() === 0, "Nach der Wahl keine zweite Rollenauswahl auf der Startseite");
   pruefe(await page.locator("#lernpfade .pfad-karte").count() >= 6 && await page.locator("#lernpfade .pfad-karte[data-pfad=schule-einstieg]").count() === 1, "Pfade: Stufen und Rollenpfade");
   const schulPfad = await page.$$eval("#lernpfade .pfad-karte[data-pfad=schule-einstieg] .pfad-seiten a", (a) => a.map((x) => x.getAttribute("href").split("?")[0]));      // ?pfad= (gewählter Pfad) gehört nicht zur Seite
-  pruefe(schulPfad[0] === "/experimente" && schulPfad.every((h) => !/gesicht|objekt|anlernen|whisper|schule-start|lehrkraefte|schulleitung|stunde|eltern/.test(h)), "Schülerpfad: beginnt mit Experimenten, nichts für Lehrkräfte, keine Kamera-Labore");
+  pruefe(schulPfad[0] === "/ml" && schulPfad.every((h) => !/gesicht|objekt|anlernen|whisper|schule-start|lehrkraefte|schulleitung|stunde|eltern/.test(h)), "Schülerpfad: beginnt mit einem konkreten Labor (Punkte-Labor, nicht der Experimente-Liste), nichts für Lehrkräfte, keine Kamera-Labore");
   pruefe(await page.locator("#experimente .karte").count() === 6 && await page.locator("#empfohlen .karte").count() === 3, "Schule: sechs Experimente und drei Empfehlungen");
   await page.reload({ waitUntil: "load" });
   await page.waitForSelector(".weg-chip-leiste:not([hidden])");
