@@ -150,7 +150,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(!/Jetson|GPU|in diesem Netz/.test(kopf), "erster Bildschirm ohne Jetson, GPU, 'in diesem Netz'");
   pruefe(/Kostenlos/.test(kopf) && /Ohne Anmeldung/.test(kopf), "kostenlos und ohne Anmeldung sichtbar");
   const einstieg = await page.textContent("#einstiege");
-  pruefe(/Neu hier/.test(einstieg) && /In (15|ca\. \d+) Minuten/.test(einstieg) && /Alle Bereiche/.test(einstieg) && await page.locator("#einstiege .karte").count() === 3, "ohne Rolle: drei große Einstiege (Neu hier, In 15 Minuten, Alle Bereiche)");
+  pruefe(/Neu hier/.test(einstieg) && /Für den Betrieb in (15|ca\. \d+) Minuten/.test(einstieg) && /Schutz vor Betrug am Telefon/.test(einstieg) && await page.locator("#einstiege .karte").count() === 3, "ohne Rolle: drei große Einstiege (Neu hier, Für den Betrieb in 15 Minuten, Schutz vor Betrug am Telefon)");
   pruefe(await page.locator("#weitere").count() === 1 && await page.$eval("#weitere", (d) => !d.open), "Weitere Wege ist zugeklappt");
   pruefe(/Der Rechner (ist bereit|meldet sich)|Gerade viel los/.test(await page.textContent(".statuschip")), "Status in Klartext: " + (await page.textContent(".statuschip")).trim());
   pruefe((await page.$$eval("#anfangen .start-schritte li", (l) => l.length)) === 3, "drei Schritte unter Neu hier");
@@ -205,7 +205,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(await page.evaluate(() => document.activeElement.matches(".navkopf")), "Pfeil links springt zur Gruppe zurueck");
   // Zurueck-Knopf
   await oeffneSeite(page, "karte");
-  pruefe(/Zur Startseite/.test(await page.textContent(".zurueck")), "direkt gelandet: Zur Startseite");
+  pruefe(/Zurück/.test(await page.textContent(".zurueck")) && (await page.getAttribute(".zurueck", "title")) === "Zurück zur Startseite", "direkt gelandet: Zurück (Titel: zur Startseite), gleiche Beschriftung wie im Labor");
   await page.click("#inhalt .weiter a >> nth=0");
   await page.waitForTimeout(500);
   pruefe(/Zurück/.test(await page.textContent(".zurueck")), "nach einem Klick im Labor: Zurück");
@@ -328,7 +328,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await page.waitForSelector("#experimente");
   pruefe((await ls("kl-weg")) === "schule", "Wahl speichert genau ein Wort");
   pruefe(/Ich bin Schüler:in/.test(await page.textContent(".weg-chip-leiste")), "Kopfzeile: Rollenschild nennt die Rolle wie im Willkommens-Fenster");
-  pruefe(await page.locator("a.nav[data-id=gesicht] .kam:not([hidden])").count() === 1 && /braucht Kamera, im Unterricht nicht nötig/.test(await page.textContent("a.nav[data-id=gesicht]")), "Schulweg: Kamera-Labor im Menü gekennzeichnet");
+  pruefe(await page.locator("a.nav[data-id=gesicht] .kam:not([hidden])").count() === 1 && /im Unterricht nicht nötig/.test(await page.getAttribute("a.nav[data-id=gesicht] .kam", "aria-label")) && !/braucht Kamera/.test(await page.textContent("a.nav[data-id=gesicht]")), "Schulweg: Kamera-Labor im Menü mit Kamera-Symbol (title und aria-label statt Text) gekennzeichnet");
   pruefe(await page.locator(".weg-kachel").count() === 0, "Nach der Wahl keine zweite Rollenauswahl auf der Startseite");
   pruefe(await page.locator("#lernpfade .pfad-karte").count() >= 6 && await page.locator("#lernpfade .pfad-karte[data-pfad=schule-einstieg]").count() === 1, "Pfade: Stufen und Rollenpfade");
   const schulPfad = await page.$$eval("#lernpfade .pfad-karte[data-pfad=schule-einstieg] .pfad-seiten a", (a) => a.map((x) => x.getAttribute("href").split("?")[0]));      // ?pfad= (gewählter Pfad) gehört nicht zur Seite
@@ -373,12 +373,12 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(t.fehler.length === 0, "Konsole sauber " + t.fehler.join("; "));
   await t.schliessen();
 }
-{ // Handy: Lesemodus und Zur Startseite in einer Zeile
+{ // Handy: Lesemodus und Zurück in einer Zeile
   const t = await starte({ kamera: false, breite: 390, hoehe: 844 });
   const { page } = t;
   await oeffneSeite(page, "karte");
   const r = await page.evaluate(() => { const a = document.querySelector(".zurueck").getBoundingClientRect(), b = document.querySelector(".lesemodus").getBoundingClientRect(); return { a: a.top, b: b.top, w: Math.max(a.right, b.right) }; });
-  pruefe(Math.abs(r.a - r.b) < 30 && r.w <= 390, "Handy: Zur Startseite und Lesemodus in einer Zeile");
+  pruefe(Math.abs(r.a - r.b) < 30 && r.w <= 390, "Handy: Zurück und Lesemodus in einer Zeile");
   await t.schliessen();
 }
 /* ---- 6. Willkommens-Fenster (Erstbesuch), Eltern- und Technikweg, Fußzeile */

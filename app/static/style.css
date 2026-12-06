@@ -527,7 +527,8 @@ details.mehr>.mehr-in>:first-child{margin-top:0}
 
 /* ---------- Bewegung: Seitenwechsel ---------- */
 @keyframes herein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.seitenbreite{animation:herein .4s var(--feder) backwards}
+.seitenbreite{animation:herein .15s var(--feder) backwards}
+.seitenbreite.start{animation:none}
 
 /* ---------- Systemeinstellungen ---------- */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

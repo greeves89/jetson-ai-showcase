@@ -9,7 +9,7 @@ Lizenz der Inhalte: Texte und Grafiken stammen von Daniel Alisch, alle Rechte vo
 # KI in 2 Minuten: Was ist das?
 
 Adresse: __BASIS__/alltag-ki-kurz
-Bereich: Alltag in 15 Minuten. Stand: 2026-11-27.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.
 
@@ -40,7 +40,7 @@ Erklärvideo: KI in zwei Minuten (1.3 Minuten), __BASIS__/static/videos/ki-in-zw
 # Einen Chatbot nutzen und die Antwort prüfen
 
 Adresse: __BASIS__/alltag-chat
-Bereich: Alltag in 15 Minuten. Stand: 2026-11-27.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Im Chat des Labors stellst du eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Du prüfst sie gegen eine zweite Quelle und fragst bei Regeln mit Folgen die zuständige Stelle.
 
@@ -71,7 +71,7 @@ Erklärvideo: Chatbot nutzen, Antwort prüfen (1.2 Minuten), __BASIS__/static/vi
 # Betrug am Telefon und mit KI: das Wichtigste
 
 Adresse: __BASIS__/alltag-betrug
-Bereich: Alltag in 15 Minuten. Stand: 2026-11-27.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Bei einem verdächtigen Anruf mit Geldwunsch: auflegen, unter einer selbst bekannten Nummer zurückrufen, bei Verdacht die 110 wählen. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Ein Codewort in der Familie hilft.
 
@@ -102,7 +102,7 @@ Erklärvideo: Betrug am Telefon und mit KI (1.2 Minuten), __BASIS__/static/video
 # Gute Fragen an die KI: die Alltagskarte
 
 Adresse: __BASIS__/prompts-alltag
-Bereich: Alltag in 15 Minuten. Stand: 2026-11-27.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Eine gute Frage sagt, in welcher Rolle die KI antwortet (Wer), was sie tun soll (Was) und wie die Antwort aussehen soll (Wie). Drei Alltagsbeispiele: Einkauf, Brief an die Vermieterin, Urlaubsplan. Zum Schluss ein Satz, der ans Prüfen erinnert.
 
@@ -131,7 +131,7 @@ Erklärvideo: Gute Fragen an die KI (1.3 Minuten), __BASIS__/static/videos/promp
 # Ist das sicher? Die Kurzfassung
 
 Adresse: __BASIS__/alltag-sicher
-Bereich: Alltag in 15 Minuten. Stand: 2026-11-27.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Das Labor braucht kein Konto, speichert keine Kamerabilder und Aufnahmen, und eingetippte Texte verfallen nach 30 Minuten Ruhe. Passwörter, Kontodaten und Daten anderer gehören in keinen Chatbot. Die ausführliche Antwort steht auf Ist das sicher?
 
@@ -187,7 +187,7 @@ Erklärvideo: Experimente, leicht erklärt (1.3 Minuten), __BASIS__/static/video
 # Was ist KI?
 
 Adresse: __BASIS__/karte
-Bereich: Grundlagen. Stand: 2026-12-03.
+Bereich: Grundlagen. Stand: 2026-12-06.
 
 Kurz gesagt: KI ist ein Sammelbegriff, kein einzelnes Verfahren. Die meiste KI ist auf eine Aufgabe spezialisiert. Sprachmodelle sind breiter, aber keine allgemeine Intelligenz.
 
@@ -224,7 +224,7 @@ Erklärvideo: Was ist KI? (1.4 Minuten), __BASIS__/static/videos/was-ist-ki.mp4,
 # Maschinelles Lernen
 
 Adresse: __BASIS__/ml
-Bereich: Grundlagen. Stand: 2026-12-03.
+Bereich: Grundlagen. Stand: 2026-12-06.
 
 Kurz gesagt: Ein Modell besteht aus Zahlen, die im Training aus Beispielen entstehen. Training passiert einmal und ist teuer, Inferenz passiert ständig und ist günstig. Die Qualität der Beispiele bestimmt die Qualität des Modells.
 
@@ -269,7 +269,7 @@ Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschin
 # Generative KI
 
 Adresse: __BASIS__/genki
-Bereich: Grundlagen. Stand: 2026-12-03.
+Bereich: Grundlagen. Stand: 2026-12-06.
 
 Kurz gesagt: Ein Sprachmodell sagt immer nur das nächste Token voraus. Die Temperatur steuert, wie mutig es wählt. Was nicht im Kontext steht, weiß das Modell nicht.
 
@@ -306,7 +306,7 @@ Erklärvideo: Generative KI (1.4 Minuten), __BASIS__/static/videos/generative-ki
 # Robotik
 
 Adresse: __BASIS__/robotik
-Bereich: Grundlagen. Stand: 2026-12-03.
+Bereich: Grundlagen. Stand: 2026-12-06.
 
 Kurz gesagt: Roboter arbeiten im Kreis aus Wahrnehmen, Entscheiden und Handeln. KI liefert meist die Entscheidung aus Sensordaten. Schnelle Reaktion verlangt Rechenleistung direkt am Gerät.
 
@@ -339,7 +339,7 @@ Erklärvideo: Robotik (1.4 Minuten), __BASIS__/static/videos/robotik.mp4, Untert
 # KI im Business
 
 Adresse: __BASIS__/business
-Bereich: Grundlagen. Stand: 2026-12-03.
+Bereich: Grundlagen. Stand: 2026-12-06.
 
 Kurz gesagt: Gute Einsatzfelder haben klare Aufgaben, genug Daten und einen Menschen, der prüft. Lokal lohnt sich bei sensiblen Daten und schneller Reaktion. Fang klein an und miss gegen den heutigen Ablauf.
 
@@ -1022,7 +1022,7 @@ Erklärvideo: Fünf Fragen an ein Bild (1.4 Minuten), __BASIS__/static/videos/vi
 # Gesichtserkennung
 
 Adresse: __BASIS__/gesicht
-Bereich: Sehen. Stand: 2026-12-03.
+Bereich: Sehen. Stand: 2026-12-06.
 
 Kurz gesagt: Das Bild reist zum Jetson, ein kleines Netz findet Gesichter, das markierte Bild kommt zurück. Stufe drei, den Ausdruck zu deuten, probierst du im Labor Hände und Gesichter aus. Dort ist er eine Schätzung.
 
@@ -1426,7 +1426,7 @@ Erklärvideo: Text auf Papier lesen (1.3 Minuten), __BASIS__/static/videos/text-
 # Objekterkennung
 
 Adresse: __BASIS__/objekt
-Bereich: Sehen. Stand: 2026-12-03.
+Bereich: Sehen. Stand: 2026-12-06.
 
 Kurz gesagt: Das Netz betrachtet das ganze Bild einmal und sagt zugleich, wo etwas ist und was es ist. Jedes Objekt bekommt einen Rahmen, eine von 80 Klassen und eine Konfidenz zwischen 0 und 1. Ab welcher Konfidenz ein Rahmen erscheint, bestimmst du.
 
@@ -1461,7 +1461,7 @@ Erklärvideo: Objekterkennung (1.2 Minuten), __BASIS__/static/videos/objekterken
 # Bildmodell anlernen
 
 Adresse: __BASIS__/anlernen
-Bereich: Sehen. Stand: 2026-12-03.
+Bereich: Sehen. Stand: 2026-12-06.
 
 Kurz gesagt: Jedes Beispiel wird zu 1000 Zahlen und mit dem Klassennamen gespeichert. Ein neues Bild wird verglichen, die drei ähnlichsten Beispiele stimmen ab. Das Netz bleibt unverändert.
 
@@ -1484,7 +1484,7 @@ Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschin
 # Sprachmodell im Chat
 
 Adresse: __BASIS__/chat
-Bereich: Sprache. Stand: 2026-12-03.
+Bereich: Sprache. Stand: 2026-12-06.
 
 Kurz gesagt: Jedes farbige Stück ist ein Token, das das Modell einzeln gewählt hat. Das Modell wird einmal in den Speicher geladen, danach rechnet es Token für Token, größtenteils auf der GPU. Im Labor passen 4096 Token in den Kontext: Frage, Verlauf und Antwort zusammen.
 
@@ -1515,7 +1515,7 @@ Erklärvideo: Generative KI (1.4 Minuten), __BASIS__/static/videos/generative-ki
 # Sprache zu Text
 
 Adresse: __BASIS__/whisper
-Bereich: Sprache. Stand: 2026-12-03.
+Bereich: Sprache. Stand: 2026-12-06.
 
 Kurz gesagt: Ton wird in kurze Fenster zerlegt, zu einem Frequenzbild und von einem Netz in Text übersetzt. Ist die Rechenzeit kürzer als die Aufnahme, hält das Modell mit Live-Untertiteln mit.
 
@@ -2338,7 +2338,7 @@ Erklärvideo: Gut ist, was du misst (1.4 Minuten), __BASIS__/static/videos/rag-b
 # RAG-Werkstatt: Fragen an eigene Dokumente
 
 Adresse: __BASIS__/rag
-Bereich: Wissen und RAG. Stand: 2026-12-03.
+Bereich: Wissen und RAG. Stand: 2026-12-06.
 
 Kurz gesagt: Deine Dokumente stecken nicht im Modell. Ohne Nachschlagen würde es raten. Zerlegen, einbetten, suchen, antworten.
 
@@ -2503,7 +2503,7 @@ Erklärvideo: Planen, Schritte und Fehler (1.3 Minuten), __BASIS__/static/videos
 # Agent mit Werkzeugen
 
 Adresse: __BASIS__/agent
-Bereich: Agenten. Stand: 2026-12-03.
+Bereich: Agenten. Stand: 2026-12-06.
 
 Kurz gesagt: Das Modell entscheidet selbst, ob es ein Werkzeug aufruft oder antwortet. Aufruf, Ergebnis, neue Entscheidung. Nach höchstens fünf Runden endet die Schleife.
 
@@ -4048,7 +4048,7 @@ Erklärvideo: KI im Handwerk (1.3 Minuten), __BASIS__/static/videos/uc-handwerk.
 # Der Jetson und seine Hardware
 
 Adresse: __BASIS__/hardware
-Bereich: Der Rechner dahinter. Stand: 2026-12-03.
+Bereich: Der Rechner dahinter. Stand: 2026-12-06.
 
 Kurz gesagt: Der Jetson rechnet das Sprachmodell größtenteils auf einer GPU, andere Modelle laufen auf dem Prozessor. Der gemeinsame Speicher von 8 GB begrenzt die Modellgröße. Lokal bedeutet: keine Cloud, kurze Wege, Daten bleiben vor Ort.
 
@@ -4140,7 +4140,7 @@ Erklärvideo: Betrieb und Sicherheit (1.3 Minuten), __BASIS__/static/videos/betr
 # Ist das sicher? Was wird gespeichert?
 
 Adresse: __BASIS__/sicherheit-einfach
-Bereich: Der Rechner dahinter. Stand: 2026-12-03.
+Bereich: Der Rechner dahinter. Stand: 2026-12-06.
 
 Kurz gesagt: Kein Konto, keine Bezahlung, keine Werbung. Kamera und Mikrofon starten nur, wenn du ausdrücklich zustimmst, und lassen sich jederzeit stoppen. Bilder und Aufnahmen werden nicht gespeichert.
 
@@ -4197,15 +4197,15 @@ Erklärvideo: Ist das sicher? (1.3 Minuten), __BASIS__/static/videos/ist-das-sic
 # Über das KI-Labor
 
 Adresse: __BASIS__/ueber
-Bereich: Der Rechner dahinter. Stand: 2026-11-27.
+Bereich: Der Rechner dahinter. Stand: 2026-12-06.
 
-Kurz gesagt: Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch als Lernprojekt.
+Kurz gesagt: Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch, Entwickler, als privates Lernprojekt auf einem Rechner in seinem Haus.
 
 Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen.
 
 ## Wer dahintersteht
 
-Das KI-Labor ist ein Projekt von Daniel Alisch. Mehr über ihn steht auf seiner Hauptseite daniel-alisch.site.
+Daniel Alisch, Entwickler, hat das KI-Labor als privates Lernprojekt gebaut. Es läuft auf einem Rechner in seinem Haus und kostet nichts. Mehr über ihn steht auf daniel-alisch.site.
 
 ## Kontakt und Impressum
 
@@ -4238,7 +4238,7 @@ Jedes Labor zeigt die Verarbeitung in Schritten, mit der Zeit für jeden Schritt
 # Selbst auf einem Jetson aufbauen
 
 Adresse: __BASIS__/selbst-bauen
-Bereich: Der Rechner dahinter. Stand: 2026-11-27.
+Bereich: Der Rechner dahinter. Stand: 2026-12-06.
 
 Kurz gesagt: Das KI-Labor lässt sich auf einem eigenen NVIDIA Jetson Orin Nano mit 8 GB nachbauen. Der Weg: JetPack 6 flashen, Ollama 0.12.3 mit zwei Modellen einrichten, das Repo klonen und zwei Skripte starten, dazu ein freiwilliger Vorab-Check. Einzelne Schritte brauchen sudo. Rechne für den Aufbau mit einem halben bis ganzen Tag. Die Schritt-für-Schritt-Anleitung steht im Repo unter docs/selbst-aufbauen.md.
 

@@ -1,4 +1,4 @@
-/* Weg "In 15 Minuten: das Wichtigste" für Berufstätige und Alltagsmenschen (Rolle "erwachsene"): fünf kurze Seiten ohne Video und ohne Labor,
+/* Weg "KI im Alltag in 15 Minuten" für Berufstätige und Alltagsmenschen (Rolle "erwachsene"): fünf kurze Seiten ohne Video und ohne Labor,
    damit die angezeigte Zeit (Lesezeit der sichtbaren Texte) wirklich unter 15 Minuten bleibt. Der Pfad "alltag-15" steht in content-laien.js.
    Aussagen zu Betrug stammen aus der Seite "Falscher Anruf" (Polizeiliche Kriminalprävention, BSI, abgerufen am 22.11.2026),
    Aussagen zum Datenschutz aus der Seite "Ist das sicher?". Beispiele sind erfunden.
@@ -10,7 +10,7 @@ const S = {};
 const ROLLE = ["erwachsene"];
 
 S["alltag-ki-kurz"] = {
-  nav: "KI in 2 Minuten", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "KI in 2 Minuten: Was ist das?", symbol: "sparkles", rollen: ["erwachsene", "betrieb"],
+  nav: "KI in 2 Minuten", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "KI in 2 Minuten: Was ist das?", symbol: "sparkles", rollen: ["erwachsene", "betrieb"],
   kurz: "Was KI ist, wo du ihr täglich begegnest und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter.",
   zusammenfassung: "KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.",
   abschnitte: [
@@ -48,7 +48,7 @@ S["alltag-ki-kurz"] = {
 };
 
 S["alltag-chat"] = {
-  nav: "Chat nutzen und prüfen", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "Einen Chatbot nutzen und die Antwort prüfen", symbol: "message-square", rollen: ROLLE,
+  nav: "Chat nutzen und prüfen", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "Einen Chatbot nutzen und die Antwort prüfen", symbol: "message-square", rollen: ROLLE,
   kurz: "Eine Frage stellen, die Antwort prüfen, bevor du ihr traust. Das Labor hat dafür einen Chat.",
   zusammenfassung: "Im Chat des Labors stellst du eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Du prüfst sie gegen eine zweite Quelle und fragst bei Regeln mit Folgen die zuständige Stelle.",
   abschnitte: [
@@ -84,7 +84,7 @@ S["alltag-chat"] = {
 };
 
 S["alltag-betrug"] = {
-  nav: "Betrug erkennen", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "Betrug am Telefon und mit KI: das Wichtigste", symbol: "phone-call", rollen: ["erwachsene", "eltern"],
+  nav: "Betrug erkennen", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "Betrug am Telefon und mit KI: das Wichtigste", symbol: "phone-call", rollen: ["erwachsene", "eltern"],
   kurz: "Auflegen, selbst zurückrufen, bei Verdacht 110. Eine bekannte Stimme beweist nichts, denn KI kann Stimmen nachbauen. Das ist die Kurzfassung. Die ganze Seite mit Quiz und Quellen heißt „Falscher Anruf“.",
   zusammenfassung: "Bei einem verdächtigen Anruf mit Geldwunsch: auflegen, unter einer selbst bekannten Nummer zurückrufen, bei Verdacht die 110 wählen. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Ein Codewort in der Familie hilft.",
   abschnitte: [
@@ -120,7 +120,7 @@ S["alltag-betrug"] = {
 };
 
 S["prompts-alltag"] = {
-  nav: "Gute Fragen im Alltag", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "Gute Fragen an die KI: die Alltagskarte", symbol: "list-checks", rollen: ["erwachsene", "schule"],
+  nav: "Gute Fragen im Alltag", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "Gute Fragen an die KI: die Alltagskarte", symbol: "list-checks", rollen: ["erwachsene", "schule"],
   kurz: "Wer, Was, Wie: drei Bausteine, drei Beispiele zum Kopieren und ein Satz zum Prüfen.",
   zusammenfassung: "Eine gute Frage sagt, in welcher Rolle die KI antwortet (Wer), was sie tun soll (Was) und wie die Antwort aussehen soll (Wie). Drei Alltagsbeispiele: Einkauf, Brief an die Vermieterin, Urlaubsplan. Zum Schluss ein Satz, der ans Prüfen erinnert.",
   abschnitte: [
@@ -155,7 +155,7 @@ S["prompts-alltag"] = {
 };
 
 S["alltag-sicher"] = {
-  nav: "Datenschutz in 2 Minuten", typ: "lektion", gruppe: "Alltag in 15 Minuten", titel: "Ist das sicher? Die Kurzfassung", symbol: "shield-check", rollen: ROLLE,
+  nav: "Datenschutz in 2 Minuten", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "Ist das sicher? Die Kurzfassung", symbol: "shield-check", rollen: ROLLE,
   kurz: "Was das Labor speichert, was du nirgends eintippen solltest und wo die ganze Antwort steht.",
   zusammenfassung: "Das Labor braucht kein Konto, speichert keine Kamerabilder und Aufnahmen, und eingetippte Texte verfallen nach 30 Minuten Ruhe. Passwörter, Kontodaten und Daten anderer gehören in keinen Chatbot. Die ausführliche Antwort steht auf Ist das sicher?",
   abschnitte: [
@@ -190,7 +190,7 @@ S["alltag-sicher"] = {
 
 INHALT.registriere({
   seiten: S,
-  gruppen: [{ name: "Alltag in 15 Minuten", seiten: ["alltag-ki-kurz", "alltag-chat", "alltag-betrug", "prompts-alltag", "alltag-sicher"], nach: "Start" }],
+  gruppen: [{ name: "KI im Alltag in 15 Minuten", seiten: ["alltag-ki-kurz", "alltag-chat", "alltag-betrug", "prompts-alltag", "alltag-sicher"], nach: "Start" }],
 });
 
 /* Suchwörter für die neuen Seiten (Schlüssel ohne Umlaute, siehe content-laien.js) */

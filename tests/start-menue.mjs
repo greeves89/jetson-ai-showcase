@@ -1,5 +1,5 @@
 // node tests/start-menue.mjs: Startseite, Menue und Willkommens-Fenster.
-//   Hier anfangen oeffnet Schritt 1; Zeitsumme der Reihe "In 15 Minuten" wird aus den Seiten gerechnet (ueber 15: "In ca. N Minuten");
+//   Hier anfangen oeffnet Schritt 1; Zeitsumme der Reihe "Für den Betrieb in 15 Minuten" wird aus den Seiten gerechnet (ueber 15: "Für den Betrieb in ca. N Minuten");
 //   Rollenzeile mit sechs Chips ohne Willkommens-Fenster; Willkommens-Fenster und Menue bleiben bei Adresswechsel nicht offen;
 //   Seitenleiste: gleiche Ueberschrift mit und ohne Rolle, Gruppen stabil, "Ist das sicher?" als letzter Eintrag fuer Eltern, Betrieb, Schule.
 import { starte, URL_LABOR, oeffneSeite } from "./browser.mjs";
@@ -27,15 +27,15 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   };
   await oeffneSeite(page, "start");
   let z = await zeit();
-  pruefe(z.summe <= 15 ? z.titel === "In 15 Minuten" : z.titel === "In ca. " + z.summe + " Minuten", `Titel passt zur Summe der Seiten (${z.summe} Min): "${z.titel}"`);
+  pruefe(z.summe <= 15 ? z.titel === "Für den Betrieb in 15 Minuten" : z.titel === "Für den Betrieb in ca. " + z.summe + " Minuten", `Titel passt zur Summe der Seiten (${z.summe} Min): "${z.titel}"`);
   await page.evaluate(() => { const ids = Object.keys(window.KL.INHALT.seiten).filter((i) => !["start"].includes(i)).slice(0, 12); window.KL.INHALT.seiten.start.entscheider.schritte = ids.map((id) => ({ id, h: id })); });
   await page.evaluate(() => { history.pushState({ y: 0, i: 1 }, "", "/karte"); dispatchEvent(new PopStateEvent("popstate", { state: history.state })); }); await page.waitForTimeout(300);
   await page.click("a.nav[data-id='start']"); await page.waitForSelector("#einstiege");
   await page.waitForTimeout(800);
   z = await zeit();
-  pruefe(z.summe > 15 && z.titel === "In ca. " + z.summe + " Minuten", `lange Reihe: Titel nennt die gerechnete Summe statt 15 ("${z.titel}", Summe ${z.summe})`);
+  pruefe(z.summe > 15 && z.titel === "Für den Betrieb in ca. " + z.summe + " Minuten", `lange Reihe: Titel nennt die gerechnete Summe statt 15 ("${z.titel}", Summe ${z.summe})`);
   await page.evaluate(() => window.KL.wegWaehlen(null));          // Menü neu aufbauen
-  pruefe(/In ca\. \d+ Minuten/.test(await page.textContent("#seite")), "auch der Eintrag im Menü nennt die Summe");
+  pruefe(/Für den Betrieb in ca\. \d+ Minuten/.test(await page.textContent("#seite")), "auch der Eintrag im Menü nennt die Summe");
   pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
   await t.schliessen();
 }

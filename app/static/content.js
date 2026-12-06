@@ -32,13 +32,14 @@ start: {
     {id: "business", h: "Sehen, was es im Alltag bringt", p: "Beispiele aus Betrieben und die drei Fragen, die vor jedem Einsatz stehen."},
   ],
   entscheider: {
-    titel: "In 15 Minuten: Was bringt KI meinem Betrieb?",
-    lead: "Vier feste Seiten für alle, die entscheiden müssen und keine Technik lernen wollen. Die angezeigte Gesamtzeit rechnet Lesen, Videos und Labore zusammen und beträgt etwa 15 Minuten.",
+    titel: "Für den Betrieb in 15 Minuten: Was bringt KI meinem Betrieb?",
+    lead: "Fünf feste Seiten für alle, die entscheiden müssen und keine Technik lernen wollen: Was KI ist, ein Praxisbeispiel aus dem Handwerk, was der Einsatz kostet, wie es mit dem Datenschutz steht und wie Sie den Einstieg planen. Die angezeigte Gesamtzeit rechnet Lesen, Videos und Labore zusammen und beträgt etwa 15 Minuten.",
     schritte: [
       {id: "alltag-ki-kurz", h: "Was ist KI, und was nicht?", min: 2},
-      {id: "chat", h: "Ein Sprachmodell selbst befragen", min: 5},
-      {id: "business", h: "Wo KI im Betrieb hilft", min: 3},
-      {id: "ki-einfuehrung", h: "Wie du den Einstieg planst", min: 5},
+      {id: "uc-handwerk", h: "Praxisbeispiel Handwerk", min: 3},
+      {id: "kosten-energie", h: "Was der Einsatz kostet", min: 3},
+      {id: "sicherheit-einfach", h: "Datenschutz: Ist das sicher?", min: 3},
+      {id: "ki-einfuehrung", h: "Wie Sie den Einstieg planen", min: 4},
     ],
   },
   jetson: "Ein Jetson ist ein kleiner Spezialrechner für KI-Rechnungen, etwa so groß wie eine Handfläche. Er braucht wenig Strom und steht hier im Hintergrund, damit du bei jedem Versuch siehst, was er gerade tut.",
@@ -52,7 +53,7 @@ start: {
   bereiche: {
     "Grundlagen": {symbol: "karte", satz: "Was KI ist, wie Maschinen lernen und wo die Grenzen liegen."},
     "Sehen": {symbol: "gesicht", satz: "Wie ein Computer Bilder versteht: Gesichter, Hände, Körperhaltung, Objekte, Text auf Papier und eigene Modelle."},
-    "Alltag in 15 Minuten": {symbol: "alltag-ki-kurz", satz: "Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz."},
+    "KI im Alltag in 15 Minuten": {symbol: "alltag-ki-kurz", satz: "Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz."},
     "Experimente": {symbol: "experimente", satz: "Kleine Versuche, die du selbst nachmachst."},
     "Für die Schule": {symbol: "schule-start", satz: "Unterrichtseinheiten, Handreichungen und Infoblätter für Klassen, Lehrkräfte und Eltern."},
     "Medienkompetenz": {symbol: "echt-oder-ki", satz: "Bilder prüfen, Quellen bewerten, Datenschutz und KI bei Hausaufgaben."},
