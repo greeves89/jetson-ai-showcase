@@ -66,11 +66,17 @@
      Pfeiltasten und Ziehen; daneben Watt, Temperatur, Auslastung aus KL.stats, fehlende Werte weg; "Alles hier rechnet auf diesem Gerät."; ohne Bewegung bei prefers-reduced-motion),
      Rollenwahl in einer Zeile, drei Einstiegskarten, zugeklappt "Alle Pfade und Bereiche" (#weitere mit Lernpfaden und Bereichen). Mit Rolle bleibt die Startseite unveraendert.
    VIDEOSPIELER: "Vollbild" legt den Container (Bild, Untertitelzeile, Knopf "Schließen", Hinweis "Handy quer halten" unten) in den Vollbildmodus; "Breiter" blendet die Seitenleiste aus
-     und begrenzt die Breite so, dass die Untertitelzeile im Fenster bleibt. "Text zum Video" (aufklappbar) laedt die VTT-Datei, Zeitmarken springen. Faellt /api/videos aus oder
+     und begrenzt die Breite so, dass die Untertitelzeile im Fenster bleibt. Im Vollbild liegt der Fokus im Container (Leertaste und K = Pause oder Weiter, Pfeil links/rechts = 5 s), Untertitel ab 3,4 % der Hoehe (clamp, Beamer), beim Schliessen kehrt der Fokus auf den Vollbild-Knopf zurueck.
+     "Text zum Video" (aufklappbar) laedt die VTT-Datei, Zeitmarken springen. Faellt /api/videos aus oder
      antwortet nicht binnen 12 Sekunden, zeigt der Block eine Meldung mit "Neu laden".
    TEXTAUSZEICHNUNG KL.md: **fett**, `code`, [[glossar|Text]], {{seite|Text}} und [Text](Adresse). Adressen nur mit https:// oder / am Anfang
      (kein // und keine anderen Schemata, sonst bleibt es Klartext); alles wird zuerst escaped. Externe Adressen (https://) bekommen
      rel="noopener noreferrer" und target="_blank", die Klasse md-link ist am Handy mindestens 44 px hoch. Interne (/seite) laufen im Router.
+   BEGRIFFE AUTOMATISCH: begriffeMarkieren() macht Glossar-Begriffe bei der ersten Nennung in den Kernsaetzen (a.kurz) antippbar, widgetBegriffe() haengt Erklaerknoepfe an Reglerbeschriftungen;
+     BEGRIFF_NICHT haelt Alltagswoerter heraus, BEGRIFF_ALIAS nennt weitere Schreibweisen. Der Lesehinweis spricht von antippbaren Begriffen nur, wenn im sichtbaren Text welche stehen.
+     WORTWAHL JE GERAET: KL.geste("klicke", "tippe") liefert am Rechner mit Maus das erste, am Touchgeraet das zweite (wie KL.zeigerFein).
+   ABSCHNITTSFELD admin: [Absaetze] Technikdetails fuer Betreiber, immer zugeklappt unter "Für Admins: Technikdetails" (beide Lesemodi). code: [{..., umbruch: true, knopf: "Brief kopieren"}]
+     setzt normale Schrift mit Zeilenumbruch statt Quelltext in fester Breite und benennt den Knopf um (Briefe, Mustersaetze).
    BAUSTEIN IM ABSCHNITT: Abschnittsfeld widget: "name" haengt KL.widgets[name] unter den Text des Abschnitts (immer sichtbar), neben dem Seitenfeld widget.
      Beispiel: der Abschnitt "kamera" der Seite kosten-energie mit widget: "kosten-kamera" (Kostenrechner Handpruefung gegen Kamerasystem, widgets-prognose.js).
    CODEBLOECKE: Abschnittsfeld code: [{titel, sudo, text}] (nur bei Anleitungen, Beispiel: Seite selbst-bauen). text ist roher Text, der per
@@ -465,7 +471,7 @@
         geladen = true; status.textContent = "";
         liste.replaceChildren(...zeilen.map((z) => h("li", null, h("button", { type: "button", dataset: { t: z.t }, onclick: () => { video.currentTime = z.t; video.play().catch(() => {}); } },
           h("span", { class: "t" }, mmss(z.t)), h("span", { class: "x" }, z.text)))));
-      }).catch(() => { status.textContent = "Der Text lässt sich gerade nicht laden. Zum Aufklappen noch einmal tippen."; });
+      }).catch(() => { status.textContent = "Der Text lässt sich gerade nicht laden. Zum Aufklappen noch einmal " + geste("klicken", "tippen") + "."; });
     };
     d.addEventListener("toggle", () => { if (d.open && !geladen) laden(); });
     video.addEventListener("timeupdate", () => {
@@ -586,6 +592,7 @@
           const mobil = handy();
           if (anfordern && document.fullscreenEnabled !== false) {
             Promise.resolve(anfordern.call(spalte)).then(() => {
+              spalte.focus({ preventScroll: true });          // Fokus ins Vollbild, sonst bleibt er auf BODY und Leertaste und Pfeile wirken nicht
               if (!mobil) return;
               const o = screen.orientation;
               if (o && o.lock) o.lock("landscape").catch(querZeigen); else querZeigen();
@@ -593,8 +600,23 @@
           } else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); if (mobil) querZeigen(); }
           else if (mobil) querZeigen();
         };
+        // Tastatur im eigenen Vollbild: Leertaste (und K) = Pause oder Weiter, Pfeil links/rechts = 5 Sekunden zurueck/vor. Capture-Phase, damit die Steuerleiste des Browsers nicht doppelt schaltet;
+        // auf Knoepfen bleibt die Leertaste deren Klick.
+        spalte.tabIndex = -1;
+        spalte.addEventListener("keydown", (e) => {
+          if (document.fullscreenElement !== spalte && document.webkitFullscreenElement !== spalte) return;
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const t = e.target && e.target.tagName;
+          if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+          if ((e.key === " " || e.key === "k") && t !== "BUTTON") { e.preventDefault(); e.stopPropagation(); if (video.paused) video.play().catch(() => {}); else video.pause(); }
+          else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); video.currentTime = Math.max(0, Math.min(video.duration || 1e9, video.currentTime + (e.key === "ArrowRight" ? 5 : -5))); }
+        }, true);
+        let warVoll = false;
         const entsperren = () => {
           if (!video.isConnected) { document.removeEventListener("fullscreenchange", entsperren); return; }
+          const voll = document.fullscreenElement === spalte;
+          if (warVoll && !voll && !document.fullscreenElement && grossKnopf.isConnected) grossKnopf.focus({ preventScroll: true });          // zurueck auf den Knopf, der das Vollbild geoeffnet hat
+          warVoll = voll;
           if (!document.fullscreenElement) quer.hidden = true;
           if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) { /* kein Lock aktiv */ } }
         };
@@ -764,6 +786,8 @@
   };
   /** Feiner Zeiger (Maus, Trackpad)? Am Touchgeraet gibt es kein Ueberfahren, dort heissen Hinweise "Tippe ...". */
   const zeigerFein = () => !!(window.matchMedia && matchMedia("(pointer: fine)").matches);
+  /** Wort je Geraet: geste("klicke", "tippe") liefert am Rechner mit Maus das erste, am Touchgeraet das zweite (KL.geste fuer die Bausteine). */
+  const geste = (klick, tipp) => (zeigerFein() ? klick : tipp);
   function fortschrittLoeschen() {
     gelesen = new Set(); zuletzt = null;
     quizStand.leeren();
@@ -1670,19 +1694,21 @@
   }
   /** Codeblock mit Kopier-Knopf (Abschnittsfeld code). Text nur per textContent, nie als HTML. */
   function codeBlock(c) {
-    const st = "margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.5 var(--mono);background:var(--flaeche2);color:var(--text);border-radius:0 0 10px 10px;white-space:pre;tab-size:2";
+    // c.umbruch (Brieftexte, Mustersaetze): normale Schrift, bricht um und bleibt kopierbar; sonst Quelltext in fester Breite mit waagerechtem Scrollen
+    const st = c.umbruch ? "margin:0;padding:14px 16px;overflow-x:auto;font:1rem/1.6 var(--sans);background:var(--flaeche2);color:var(--text);border-radius:0 0 10px 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%"
+      : "margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.5 var(--mono);background:var(--flaeche2);color:var(--text);border-radius:0 0 10px 10px;white-space:pre;tab-size:2";
     const status = h("span", { role: "status", "aria-live": "polite", style: "font-size:.875rem;color:var(--leise)" });
     let zurueck = 0;
     const knopf = h("button", { type: "button", class: "btn klein", style: "min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px", onclick: async () => {
       status.textContent = (await kopieren(c.text)) ? "Kopiert." : "Nicht kopiert. Markiere den Text und kopiere ihn mit Strg+C.";
       clearTimeout(zurueck); zurueck = setTimeout(() => { status.textContent = ""; }, 2500);
-    } }, icon("copy"), "Kopieren");
+    } }, icon("copy"), c.knopf || "Kopieren");
     const kopf = h("div", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;padding:4px 6px 4px 14px;background:var(--flaeche3);border-radius:10px 10px 0 0" },
       h("span", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.9375rem" },
         h("b", null, c.titel || "Befehl"),
         c.sudo ? h("span", { class: "chip", style: "font-weight:600;color:var(--text);background:color-mix(in srgb,var(--orange) 22%,var(--flaeche))" }, "braucht sudo") : null),
       h("span", { style: "display:flex;align-items:center;gap:8px" }, status, knopf));
-    const pre = h("pre", { style: st, tabindex: "0", role: "region", "aria-label": (c.titel || "Befehl") + ", Quelltext" }, h("code", { style: "background:none;padding:0;font-size:inherit" }, c.text));
+    const pre = h("pre", { style: st, tabindex: "0", role: "region", "aria-label": (c.titel || "Befehl") + (c.umbruch ? "" : ", Quelltext") }, h("code", { style: "background:none;padding:0;font-size:inherit" + (c.umbruch ? ";font-family:inherit" : "") }, c.text));
     return h("div", { class: "codeblock", style: "margin:14px 0" }, kopf, c.sudo ? h("p", { class: "kurz", style: "margin:6px 0 0;font-size:.9375rem" }, "Warum sudo: " + c.sudo) : null, pre);
   }
   /* Beispiel-Prompt: bricht um (auch am Handy), Knoepfe "Kopieren" und "Im Chat ausprobieren". Der Chat bekommt den Text ueber sessionStorage
@@ -1824,16 +1850,16 @@
     zeitenAktualisieren();
   }
   /** Erklaert in einem Satz, was der Umschalter tut (steht unter der Seitenueberschrift und als Tooltip). */
-  function leseHilfe(m) {
+  function leseHilfe(m, mitBegriffen = true) {
     const sie = seitenSie;
     if (sie) {
       return m === "ausfuehrlich"
         ? "Sie lesen gerade genau: Alle Erklärungen sind aufgeklappt. Mit „Kurz lesen“ oben rechts bleiben nur die Kernsätze."
-        : "Sie lesen gerade kurz: Sie sehen die Kernsätze. Mit „Mehr dazu“ klappen Sie Einzelnes auf, mit „Genau lesen“ oben rechts alles. Unterstrichene Begriffe mit ? können Sie antippen, dann erscheint eine Erklärung.";
+        : "Sie lesen gerade kurz: Sie sehen die Kernsätze. Mit „Mehr dazu“ klappen Sie Einzelnes auf, mit „Genau lesen“ oben rechts alles." + (mitBegriffen ? " Unterstrichene Begriffe mit ? können Sie " + geste("anklicken", "antippen") + ", dann erscheint eine Erklärung." : "");
     }
     return m === "ausfuehrlich"
       ? "Du liest gerade genau: Alle Erklärungen sind aufgeklappt. Mit „Kurz lesen“ oben rechts bleiben nur die Kernsätze."
-      : "Du liest gerade kurz: Du siehst die Kernsätze. Mit „Mehr dazu“ klappst du Einzelnes auf, mit „Genau lesen“ oben rechts alles. Unterstrichene Begriffe mit ? kannst du antippen, dann erscheint eine Erklärung.";
+      : "Du liest gerade kurz: Du siehst die Kernsätze. Mit „Mehr dazu“ klappst du Einzelnes auf, mit „Genau lesen“ oben rechts alles." + (mitBegriffen ? " Unterstrichene Begriffe mit ? kannst du " + geste("anklicken", "antippen") + ", dann erscheint eine Erklärung." : "");
   }
   function lesemodusSchalter() {
     const knopf = (m, text, tipp) => h("button", { type: "button", dataset: { modus: m }, title: tipp, "aria-pressed": lesemodus === m ? "true" : "false", onclick: () => lesemodusSetzen(m) }, text);
@@ -1887,7 +1913,7 @@
       c.hidden = !w;
       if (!w) continue;
       $("b", c).textContent = WEGE[w].titel;           // wie im Willkommens-Fenster ("Ich will KI verstehen")
-      c.title = (wegUrl ? "Dieser Weg kommt aus dem Link und wird nicht gespeichert. " : "") + "Tippen, um den Weg zu ändern";
+      c.title = (wegUrl ? "Dieser Weg kommt aus dem Link und wird nicht gespeichert. " : "") + geste("Klicken", "Tippen") + ", um den Weg zu ändern";
       c.setAttribute("aria-label", WEGE[w].titel + ". Weg ändern");
     }
   }
@@ -2001,9 +2027,74 @@
     hilfeImSpeicher = true;
     try { if (merken) localStorage.setItem("kl-hilfe", "1"); else sessionStorage.setItem("kl-hilfe", "1"); } catch (e) { /* nur bis zum Neuladen */ }
   }
+  /* BEGRIFFE AUTOMATISCH: Im Kurz-Modus stehen die Kernsaetze (a.kurz) oft allein da, die [[Begriffe]] stehen in "Mehr dazu". Darum markiert begriffeMarkieren() Glossar-
+     Begriffe (Titel, Klammerform, Aliase) bei der ERSTEN Nennung in diesen Kernsaetzen als antippbare .gl; in Reglerbeschriftungen von Bausteinen haengt
+     widgetBegriffe() einen kleinen Erklaerknopf ans Ende der Beschriftung. Alltagswoerter (Filter, Index, Trend ...) bleiben aussen vor. */
+  const BEGRIFF_NICHT = new Set(["filter", "index", "trend", "schicht", "protokoll", "freigabe", "verlust", "gewicht", "maske", "schwelle", "dimension", "pipeline", "werkzeug", "kontrast", "aufloesung", "drift", "saisonmuster", "assistent", "cookie", "ueberlappung", "normalisierung", "pseudonym", "aktivierung", "epoche", "pose"]);
+  const BEGRIFF_ALIAS = { knn: ["k (Nachbarn)", "k-Nächste-Nachbarn"], label: ["Labels"] };
+  let begriffListe = null;
+  function begriffeListe() {
+    if (begriffListe) return begriffListe;
+    const t = new Map();           // Schreibweise -> Schluessel (laengere Schreibweisen zuerst gefunden)
+    const reg = (txt, k) => { txt = String(txt || "").trim(); if (txt.length >= 3 && !t.has(txt)) t.set(txt, k); };
+    for (const [k, g] of Object.entries(INHALT.glossar || {})) {
+      if (BEGRIFF_NICHT.has(k)) continue;
+      reg(g[0], k);
+      const m = /^(.*?)\s*\((.+)\)\s*$/.exec(g[0]);
+      if (m) { reg(m[1], k); reg(m[2], k); }
+      for (const a of BEGRIFF_ALIAS[k] || []) reg(a, k);
+    }
+    const namen = [...t.keys()].sort((a, b) => b.length - a.length);
+    const re = new RegExp("(?<![\\p{L}\\p{N}-])(" + namen.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?:e|en|es|n|s)?(?![\\p{L}\\p{N}-])", "gu");
+    begriffListe = { t, re };
+    return begriffListe;
+  }
+  /** Markiert in den Textknoten von wurzel die erste Nennung jedes Glossar-Begriffs (gesehen: Set der schon markierten Schluessel, max: Obergrenze fuer diesen Aufruf). */
+  function begriffeMarkieren(wurzel, gesehen, max) {
+    if (!wurzel || !INHALT.glossar) return 0;
+    const { t, re } = begriffeListe();
+    const knoten = [];
+    const lauf = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT);
+    for (let n = lauf.nextNode(); n; n = lauf.nextNode()) if (!(n.parentElement && n.parentElement.closest("button, a, code, pre, label, .gl"))) knoten.push(n);
+    let anzahl = 0;
+    for (const n of knoten) {
+      const text = n.nodeValue;
+      const teile = [];
+      let ab = 0;
+      re.lastIndex = 0;
+      for (let m = re.exec(text); m && anzahl < max; m = re.exec(text)) {
+        const k = t.get(m[1]);
+        if (!k || gesehen.has(k)) continue;
+        gesehen.add(k); anzahl++;
+        const ende = m.index + m[0].length;
+        teile.push(text.slice(ab, m.index), h("button", { type: "button", class: "gl", dataset: { gl: k } }, text.slice(m.index, ende)));
+        ab = ende;
+      }
+      if (teile.length) { teile.push(text.slice(ab)); n.replaceWith(...teile.filter((x) => x !== "")); }
+    }
+    return anzahl;
+  }
+  /** Reglerbeschriftungen der Bausteine: ein kleiner Erklaerknopf am Ende der Beschriftung (im Label bzw. in dessen Textspan, damit das Raster der Regler und Schalter
+      unveraendert bleibt), einmal je Begriff und Seite. Doppelte Aufrufe schaden nicht. */
+  function widgetBegriffe(wurzel) {
+    const { t, re } = begriffeListe();
+    const gesehen = new Set($$(".gl-info", wurzel).map((b) => b.dataset.gl));
+    for (const l of $$(".flaeche label", wurzel)) {
+      if (l.querySelector(".gl-info")) continue;
+      re.lastIndex = 0;
+      const m = re.exec(l.textContent || "");
+      const k = m && t.get(m[1]);
+      if (!k || gesehen.has(k)) continue;
+      gesehen.add(k);
+      const ziel = l.matches(".w-schalter") && l.lastElementChild && l.lastElementChild.tagName === "SPAN" ? l.lastElementChild : l;
+      ziel.append(h("button", { type: "button", class: "gl gl-info", dataset: { gl: k }, "aria-label": "Erklärung: " + INHALT.glossar[k][0] }));
+    }
+  }
   function abschnitte(seite) {
     const out = h("div", { class: "text" });
-    if ((seite.abschnitte || []).length && !hilfeSchonGesehen()) { out.append(h("p", { class: "lese-hilfe" }, icon("info"), h("span", { class: "lese-hilfe-text" }, leseHilfe(lesemodus)))); hilfeMerken(); }
+    const gesehenKurz = new Set();
+    let hilfeText = null;
+    if ((seite.abschnitte || []).length && !hilfeSchonGesehen()) { hilfeText = h("span", { class: "lese-hilfe-text" }, leseHilfe(lesemodus)); out.append(h("p", { class: "lese-hilfe" }, icon("info"), hilfeText)); hilfeMerken(); }
     if (seite.mathe === true || (seite.abschnitte || []).some((x) => x.mathe && x.mathe.p && x.mathe.p.length)) out.append(h("div", { class: "mathe-zeile" }, matheSchalter()));
     for (const a of seite.abschnitte || []) {
       const sec = h("section", { class: "abschnitt", id: a.id || null }, h("h2", { class: "abs" }, a.h));
@@ -2015,6 +2106,7 @@
       const quelle = (a.p && a.p[0]) || (a.alltag && [].concat(a.alltag)[0]) || a.merke || (a.liste && a.liste[0]) || "";
       if (a.kurz) sec.append(h("p", { class: "kurz", html: md(a.kurz) }));
       else if (quelle) sec.append(h("p", { class: "kurz auto" }, ersterSatz(quelle)));
+      if (sec.lastChild && sec.lastChild.classList && sec.lastChild.classList.contains("kurz")) begriffeMarkieren(sec.lastChild, gesehenKurz, 3);          // erste Nennung eines Fachworts im Kernsatz antippbar
       const mehr = [];
       for (const p of a.p || []) mehr.push(h("p", { html: md(p) }));
       const istPromptSeite = PROMPT_SEITEN.has(seite.id);
@@ -2035,6 +2127,8 @@
         if (a.offen) { mb.open = true; mb.classList.add("immer-offen"); }          // Feld offen: der Abschnitt bleibt auch im Kurz-Modus aufgeklappt
         sec.append(mb);
       }
+      // Abschnittsfeld admin: [Absaetze] Technikdetails fuer Betreiber und IT, immer zugeklappt (in beiden Lesemodi), damit oben nur verstaendlicher Text steht
+      if (a.admin && a.admin.length) sec.append(h("details", { class: "fuer-admins" }, h("summary", null, icon("chevron"), h("span", null, "Für Admins: Technikdetails")), h("div", { class: "fuer-admins-in" }, a.admin.map((t) => h("p", { html: md(t) })))));
       // Abschnittsfeld widget: ein Baustein (KL.widgets[name]) mitten im Abschnitt, immer sichtbar (nicht im Aufklapper), z. B. der Kostenrechner fuer Kameraprojekte
       if (a.widget) {
         const reg = (window.KL.widgets || {})[a.widget];
@@ -2049,6 +2143,8 @@
       if (a.ansicht === "loesung") out.append(h("details", { class: "nur-lehrkraft" }, h("summary", null, icon("lock"), h("span", null, "Nur für Lehrkräfte: " + a.h), icon("chevron")), sec));
       else out.append(sec);
     }
+    // Der Satz "Unterstrichene Begriffe antippen" gilt nur, wenn im sichtbaren Text welche stehen (Kurz lesen: ausserhalb von "Mehr dazu")
+    if (hilfeText && !$$(".gl", out).some((g) => !g.closest("details.mehr:not(.immer-offen)"))) hilfeText.textContent = leseHilfe(lesemodus, false);
     return out;
   }
   /** Checkliste "In 3 Schritten bei dir" (Use-Case-Seiten: seite.dreiSchritte). Haken sind nur zum Abhaken, nichts wird gespeichert. */
@@ -2259,7 +2355,7 @@
     const loeschen = h("button", { type: "button", class: "textlink fs-loeschen", onclick: (e) => {
       const b = e.currentTarget;
       if (b.dataset.sicher) { fortschrittLoeschen(); return; }
-      b.dataset.sicher = "1"; b.replaceChildren(icon("trash-2"), "Wirklich löschen? Noch einmal tippen");
+      b.dataset.sicher = "1"; b.replaceChildren(icon("trash-2"), "Wirklich löschen? Noch einmal " + geste("klicken", "tippen"));
     } }, icon("trash-2"), "Fortschritt löschen");
     return h("section", { class: "block weiter-karte", id: "weiter" },
       h("div", { class: "weiter-in" },
@@ -2863,8 +2959,9 @@
     const form = anredeSetzen(id, klasse);
     if (klasse) seite = klassenSeite(seite);
     else if (!ansichten && form !== (seite.anrede === "sie" ? "sie" : "du") && window.KLAnrede) seite = Object.assign({ id, query: aktuelleAbfrage }, window.KLAnrede.seite(INHALT.seiten[id], form));   // Rolle verlangt die andere Anrede: Text umschreiben
-    const art = seite.typ === "lektion" ? "Lektion" + (seite.nr ? " " + seite.nr : "") : "Labor";
-    const ueberText = seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? "Grundlagen · " + art : seite.gruppe;
+    // "Lektion N" nur mit echter Nummer und nicht im gewaehlten Pfad (dort zaehlt der Schritt "Schritt x von y", sonst stuende "Lektion 2" bei Schritt 1); sonst nur die Gruppe
+    const lektionsNr = seite.typ === "lektion" && seite.nr && !pfadFuer(id) ? "Lektion " + seite.nr : "";
+    const ueberText = seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? (lektionsNr ? "Grundlagen · " + lektionsNr : "Grundlagen") : seite.gruppe;
     const lzk = lesezeitKopf(seite);
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
@@ -2988,6 +3085,7 @@
     const main = $("#inhalt");
     if (gueltig) {
       main.replaceChildren(seiteBauen(gueltig));
+      widgetBegriffe(main); setTimeout(() => { if (main.isConnected) widgetBegriffe(main); }, 900);          // Bausteine bauen ihre Regler teils spaeter auf
       document.title = INHALT.seiten[gueltig].titel + " · KI-Labor";
       seiteBetreten(gueltig);
     } else {
@@ -3055,7 +3153,7 @@
     return h("div", { class: "g-zeile" + (stapel ? " g-stapel" : "") }, h(id ? "label" : "span", { class: "g-name", for: id || null }, beschriftung), h("div", { class: "g-steuer" }, steuer));
   }
 
-  window.KL = { $, $$, h, md, mdAntwort, zeigerFein, kopieren, datenHinweis, promptBlock, chatAnrede, gruppe, zeile, icon, hatIcon, post, stats, zeit, beispiele, widgets: {}, demos: {}, INHALT,
+  window.KL = { $, $$, h, md, mdAntwort, zeigerFein, geste, kopieren, datenHinweis, promptBlock, chatAnrede, gruppe, zeile, icon, hatIcon, post, stats, zeit, beispiele, widgets: {}, demos: {}, INHALT,
     /** Haengt ein Objekt mit destroy() an die aktuelle Seite: wird beim Seitenwechsel aufgeraeumt (wie ein Baustein). */
     montiere(m) { montiert.push(m); return m; },
     ersterSatz, klar,

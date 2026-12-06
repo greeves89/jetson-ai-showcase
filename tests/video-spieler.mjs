@@ -54,9 +54,26 @@ async function lauf(breite, hoehe, tag) {
     pruefe(tag + " Vollbild: Untertitelzeile direkt unter dem Bild", Math.abs(vb.uTop - vb.spBottom) < 2 && vb.uBottom <= vb.h, `Bild bis ${vb.spBottom}, Zeile ${vb.uTop} bis ${vb.uBottom} von ${vb.h}`);
     pruefe(tag + " Vollbild: Gruppe mittig, Schließen sichtbar", vb.zSichtbar && vb.spTop > 0 && (vb.h - vb.uBottom) > 0 && Math.abs(vb.spTop - (vb.h - vb.uBottom)) < 4);
     await t.page.screenshot({ path: `tests/ausgabe/video-${tag}-vollbild.png` });
+    // Beamer: Untertitel im Vollbild gross genug (mind. 3,2 % der Hoehe), Fokus im Vollbild, Leertaste und Pfeile wirken
+    const ut = await t.page.evaluate(() => { const u = document.fullscreenElement.querySelector(".untertitel"); u.hidden = false; if (!u.textContent) u.textContent = "Beispielzeile des Untertitels"; return { px: parseFloat(getComputedStyle(u).fontSize), h: innerHeight }; });
+    pruefe(tag + " Vollbild: Untertitel mind. 3,2 % der Höhe (Beamer)", (hoehe < 600 || breite < 600) ? ut.px >= 17.9 : ut.px / ut.h >= 0.032, ut.px.toFixed(1) + " px von " + ut.h);
+    const fok = await t.page.evaluate(() => { const a = document.activeElement; return a === document.fullscreenElement || document.fullscreenElement.contains(a); });
+    pruefe(tag + " Vollbild: Fokus liegt im Vollbild, nicht auf BODY", fok);
+    await v.evaluate((el) => { el.pause(); el.currentTime = 10; });
+    await t.page.keyboard.press("Space"); await t.page.waitForTimeout(250);
+    pruefe(tag + " Vollbild: Leertaste startet", await v.evaluate((el) => !el.paused));
+    await t.page.keyboard.press("Space"); await t.page.waitForTimeout(250);
+    pruefe(tag + " Vollbild: Leertaste pausiert", await v.evaluate((el) => el.paused));
+    const t0 = await v.evaluate((el) => el.currentTime);
+    await t.page.keyboard.press("ArrowRight"); await t.page.waitForTimeout(250);
+    const t1 = await v.evaluate((el) => el.currentTime);
+    await t.page.keyboard.press("ArrowLeft"); await t.page.waitForTimeout(250);
+    const t2 = await v.evaluate((el) => el.currentTime);
+    pruefe(tag + " Vollbild: Pfeil rechts +5 s, links -5 s", Math.abs(t1 - t0 - 5) < 0.6 && Math.abs(t1 - t2 - 5) < 0.6, `${t0.toFixed(1)} -> ${t1.toFixed(1)} -> ${t2.toFixed(1)}`);
     await t.page.locator(".vollbild-zu").click();
     await t.page.waitForTimeout(500);
     pruefe(tag + " Schließen beendet das Vollbild", await t.page.evaluate(() => !document.fullscreenElement));
+    pruefe(tag + " Schließen: Fokus zurück auf Vollbild-Knopf", await t.page.evaluate(() => document.activeElement && document.activeElement.classList.contains("gross-schalter")));
   }
   const kont = await t.page.locator(".video-block .untertitel").first().evaluate((el) => { const s = getComputedStyle(el); return s.color + " auf " + s.backgroundColor; });
   pruefe(tag + " Untertitelzeile weiss auf dunkel", /rgb\(255, 255, 255\) auf rgb\((17|0), (17|0), (17|0)\)/.test(kont), kont);

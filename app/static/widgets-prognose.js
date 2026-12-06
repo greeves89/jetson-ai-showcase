@@ -434,7 +434,7 @@
 
     /* ---- Oberfläche */
     const canvas = h("canvas", { class: "pg-canvas", tabindex: "0", role: "img", "aria-label": "Liniendiagramm der Zeitreihe mit Prognose und Unsicherheitsband. Mit den Pfeiltasten wählst du eine Stelle, mit Enter setzt du den gewählten Eingriff, mit Rücktaste nimmst du ihn zurück." });
-    const info = h("p", { class: "pg-cursorinfo", "data-pg": "cursor" }, "Klicke ins Diagramm, um einen Eingriff zu setzen.");
+    const info = h("p", { class: "pg-cursorinfo", "data-pg": "cursor" }, KL.geste("Klicke", "Tippe") + " ins Diagramm, um einen Eingriff zu setzen.");
     const satz = h("p", { class: "erklaerung pg-satz", "data-pg": "satz" });
     const sr = h("p", { class: "pg-sr", "aria-live": "polite" });
     const sprich = sprecher(sr); ab.push(() => sprich.stop());
@@ -595,7 +595,7 @@
     function cursorInfo() {
       const was = S.modus === "ausreisser" ? "Ausreißer" : "Ereignis";
       info.textContent = S.cur ? "Punkt " + (S.cur.t + 1) + (S.cur.t >= S.hist ? " (zurückgehalten)" : "") + ", Wert " + fmt(S.cur.v, 0) + ". Ein Klick setzt: " + was + "."
-        : "Klicke ins Diagramm, um die Stelle für einen Eingriff zu wählen. Zuletzt gewählt: " + was + ".";
+        : KL.geste("Klicke", "Tippe") + " ins Diagramm, um die Stelle für einen Eingriff zu wählen. Zuletzt gewählt: " + was + ".";
     }
 
     /* ---- Rechnen und Beschreiben */
@@ -888,7 +888,7 @@
     sV.input.dataset.pg = "vielfalt";
 
     root.append(
-      h("p", { class: "pg-leise" }, "Acht erfundene Personen haben zehn Wissensartikel von 1 bis 5 bewertet, die Person „Neu“ noch nichts. Klicke auf eine Zelle, um die Bewertung zu ändern, oder tippe eine Zahl von 0 bis 5. Wähle einen Namen, dann siehst du seine Empfehlungen."),
+      h("p", { class: "pg-leise" }, "Acht erfundene Personen haben zehn Wissensartikel von 1 bis 5 bewertet, die Person „Neu“ noch nichts. " + KL.geste("Klicke", "Tippe") + " auf eine Zelle, um die Bewertung zu ändern, oder tippe eine Zahl von 0 bis 5. Wähle einen Namen, dann siehst du seine Empfehlungen."),
       KL.gruppe("Empfehlung", [KL.zeile("Verfahren", gruppe.el, null, true), rK.el, sV.el]),
       tabBox,
       h("div", { class: "pg-legende", "aria-hidden": "true" },

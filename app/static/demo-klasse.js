@@ -421,7 +421,7 @@
             clearTimeout(bestaetigen); bestaetigen = 0;
             zaehlerVorher = zaehler ? zaehler.aktiv : null;
             zaehlerHolen().then((z) => { if (z) zaehlerVorher = z.aktiv; if (verb) verb.senden({ t: "beenden", code: d.code }); });
-          } }, icon("trash-2"), bestaetigen ? "Wirklich löschen? Noch einmal tippen" : "Sitzung beenden und löschen")));
+          } }, icon("trash-2"), bestaetigen ? "Wirklich löschen? Noch einmal " + KL.geste("klicken", "tippen") : "Sitzung beenden und löschen")));
     }
 
     // Wiederanmeldung nach Neuladen im selben Tab; Einstieg aus Quiz- oder Echt-oder-KI-Seite ueber ?quiz=<seite> oder ?eok=1

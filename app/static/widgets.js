@@ -254,16 +254,16 @@
     function erklaeren() {
       let s;
       const a = hover ? abstimmen(hover.x, hover.y, k) : null;
-      if (!pts.length) s = "Das Feld ist leer. Wähle eine Farbe und klicke ins Feld, oder lade die Beispieldaten. Jeder Punkt ist ein Beispiel, dessen Farbe bekannt ist.";
+      if (!pts.length) s = "Das Feld ist leer. Wähle eine Farbe und " + KL.geste("klicke", "tippe") + " ins Feld, oder lade die Beispieldaten. Jeder Punkt ist ein Beispiel, dessen Farbe bekannt ist.";
       else if (!a) {
         const eigene = pts.length - ausBeispiel;
         s = (ausBeispiel ? (eigene > 0 ? "Im Feld liegen " + pts.length + " Punkte: " + ausBeispiel + " aus den Beispieldaten und " + eigene + (eigene === 1 ? " eigener" : " eigene") + "." : "Im Feld liegen " + pts.length + " Punkte aus den Beispieldaten.")
           : "Du hast " + pts.length + (pts.length === 1 ? " Punkt" : " Punkte") + " gesetzt.")
           + (KL.zeigerFein() ? " Fahre mit dem Zeiger über das Feld" : " Tippe auf das Feld") + ": Der Rechner sucht dann die " + k + " nächsten Punkte und lässt sie abstimmen.";
       }
-      else if (a.m === 1) s = "Der Punkt unter deinem Zeiger hat als nächsten Nachbarn einen Punkt in " + NAMEN[a.sieger] + ". Dieser eine Nachbar entscheidet allein: " + NAMEN[a.sieger] + ".";
+      else if (a.m === 1) s = "Der Punkt " + KL.geste("unter deinem Zeiger", "an deiner Fingerspitze") + " hat als nächsten Nachbarn einen Punkt in " + NAMEN[a.sieger] + ". Dieser eine Nachbar entscheidet allein: " + NAMEN[a.sieger] + ".";
       else {
-        s = "Der Punkt unter deinem Zeiger hat unter seinen " + a.m + " nächsten Nachbarn " + liste(a.zaehl) + ". ";
+        s = "Der Punkt " + KL.geste("unter deinem Zeiger", "an deiner Fingerspitze") + " hat unter seinen " + a.m + " nächsten Nachbarn " + liste(a.zaehl) + ". ";
         s += a.gleichstand ? "Es steht unentschieden, deshalb entscheidet der nächste Nachbar: " + NAMEN[a.sieger] + "." : "Die Mehrheit gewinnt: " + NAMEN[a.sieger] + ".";
         if (a.m < k) s += " Es gibt erst " + a.m + " Punkte, mehr können nicht abstimmen.";
       }

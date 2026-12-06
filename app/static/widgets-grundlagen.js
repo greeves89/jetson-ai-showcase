@@ -765,7 +765,7 @@
 
     root.append(
       KL.gruppe("Gelände und Schrittweite", [KL.zeile("Landschaft", wLs.el), rLr.el, rMu.el, rTempo.el],
-        { fuss: "Eine Kugel rollt im Gelände bergab, so wie ein Modell beim Training seinen Fehler verkleinert. Klicke ins Bild, um den Startpunkt zu setzen.", aktion: [bStart, bSchritt, bReset] }),
+        { fuss: "Eine Kugel rollt im Gelände bergab, so wie ein Modell beim Training seinen Fehler verkleinert. " + KL.geste("Klicke", "Tippe") + " ins Bild, um den Startpunkt zu setzen.", aktion: [bStart, bSchritt, bReset] }),
       cv,
       h("div", { class: "gl-standreihe" }, chS, chW, chV, chL),
       erkl,
@@ -1330,7 +1330,7 @@
 
     const lb = leben(root, () => aktualisiere());
     bauTabelle(); basisNeu(); aktualisiere();
-    live.sofort("Klicke auf Zeilen, die dir falsch vorkommen, und wähle oben, was für ein Problem du vermutest. Dann prüfe.");
+    live.sofort(KL.geste("Klicke", "Tippe") + " auf Zeilen, die dir falsch vorkommen, und wähle oben, was für ein Problem du vermutest. Dann prüfe.");
     return { destroy() { live.ende(); lb.ende(); } };
   };
 })();

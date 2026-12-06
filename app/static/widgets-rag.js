@@ -391,6 +391,17 @@
       zeichne();
       eingabe.disabled = false;
     }
+    /* Trefferflaeche der Punkte: am schmalen Schirm ist die Karte stark verkleinert, die 14er Punkte sind dann nur wenige Pixel gross. Der Kreis waechst so, dass er
+       auf dem Schirm mindestens 24 px misst (Radius 12 px), nie kleiner als der Ring (13). Aussehen bleibt unveraendert (transparent). */
+    function trefferGroesse() {
+      const m = karte.getScreenCTM && karte.getScreenCTM();          // echter Massstab (viewBox -> Bildschirm), beruecksichtigt auch Rand und Seitenverhaeltnis
+      const sk = m ? m.a : karte.getBoundingClientRect().width / BREITE;
+      if (!sk) return;
+      const r = Math.max(13, 12.5 / sk);
+      for (const c of karte.querySelectorAll(".rr-treffer")) c.setAttribute("r", r.toFixed(1));
+    }
+    const ro = window.ResizeObserver ? new ResizeObserver(trefferGroesse) : null;
+    if (ro) ro.observe(karte);
     function pos(p) { return [klemme(sx(p.x), 12, BREITE - 12), klemme(sy(p.y), 12, HOEHE - 12)]; }
     function zeichne() {
       karte.replaceChildren();
@@ -409,6 +420,7 @@
         const istAuswahl = auswahl && auswahl.art === "beispiel" && auswahl.i === i;
         const g = svgEl("g", { class: "rr-pkt rr-g" + gi(p.gruppe) + (nachbarIdx.has(i) ? " rr-nachbar" : "") + (istAuswahl ? " rr-gewaehlt" : ""),
           tabindex: "0", role: "button", "aria-label": p.text + ", Thema " + gname(p.gruppe) + (nachbarIdx.has(i) ? ", nächster Nachbar" : ""), "aria-pressed": istAuswahl ? "true" : "false" });
+        g.append(svgEl("circle", { cx: x, cy: y, r: 13, class: "rr-treffer", fill: "transparent", stroke: "none" }));          // unsichtbare, groessere Trefferflaeche (mind. 24 px auf dem Schirm, siehe trefferGroesse)
         if (nachbarIdx.has(i) || istAuswahl) g.append(svgEl("circle", { cx: x, cy: y, r: 13, class: "rr-ring" }));
         const f = FORMEN[gi(p.gruppe) % FORMEN.length](x, y, 7); f.setAttribute("class", "rr-form"); g.append(f);
         g.addEventListener("pointerenter", () => { info.textContent = gname(p.gruppe) + ": " + p.text; });
@@ -418,6 +430,7 @@
         punkte.append(g);
       });
       karte.append(linien, punkte);
+      trefferGroesse();
       eigene.forEach((p) => {
         const [x, y] = pos(p);
         const aktiv = auswahl && auswahl.art === "eigen" && auswahl.nr === p.nr;
@@ -453,7 +466,7 @@
         statusText().textContent = "Dein Satz ist als Punkt " + eg.nr + " auf der Karte.";
         zeichne(); aktualisiere();
       } catch (e) {
-        if (e.name !== "AbortError") statusText().textContent = e.message + " Die Beispielsätze kannst du trotzdem antippen.";
+        if (e.name !== "AbortError") statusText().textContent = e.message + " Die Beispielsätze kannst du trotzdem " + KL.geste("anklicken", "antippen") + ".";
       } finally { laeuft = false; knopf.disabled = false; }
     }
     function zuruecksetzen() {
@@ -474,7 +487,7 @@
       liste.replaceChildren();
       if (!auswahl) {
         listenKopf.textContent = "Nächste Sätze";
-        liste.append(h("li", { class: "rr-leer" }, "Tippe einen Punkt an oder schreibe einen Satz. Hier erscheinen die nächsten Nachbarn."));
+        liste.append(h("li", { class: "rr-leer" }, KL.geste("Klicke", "Tippe") + " einen Punkt an oder schreibe einen Satz. Hier erscheinen die nächsten Nachbarn."));
         zeichneZahlen();
         const anteil = Math.round((K.karte.anteil[0] + K.karte.anteil[1]) * 100);
         live.sofort("Jeder Punkt ist ein Satz, die Form zeigt das Thema. Sätze mit ähnlichem Sinn liegen nah beieinander. Jeder Satz besteht aus ", b(K.dimension + " Zahlen"),
@@ -512,7 +525,7 @@
     eingabe.disabled = true; liste.append(h("li", { class: "rr-leer" }, "Lade …"));
     korpus().then((d) => { if (ac.signal.aborted) return; K = d; bauen(); aktualisiere(); statusText().textContent = "Die Karte zeigt " + K.saetze.length + " Beispielsätze. Einbetten braucht den Jetson, das Antippen der Punkte nicht."; })
       .catch(() => { statusText().textContent = "Die Beispieldaten konnten nicht geladen werden."; });
-    return { destroy() { ac.abort(); live.stop(); } };
+    return { destroy() { ac.abort(); live.stop(); if (ro) ro.disconnect(); } };
   };
 
   /* ============================================================ 2. Chunk-Labor */

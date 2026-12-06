@@ -798,6 +798,7 @@ recht: {
 },
 
 glossar: {
+  entscheidungsflaeche: ["Entscheidungsfläche", "Die Karte aller Punkte, für die das Verfahren eine Klasse vorhersagt. Die Farbe zeigt, welche Klasse an dieser Stelle gewinnen würde."],
   merkmal: ["Merkmal", "Eine Eigenschaft eines Beispiels, an der sich ein Modell orientiert, etwa Baujahr und Kilometerstand eines Autos."],
   strukturiert: ["Strukturierte Daten", "Daten in einem festen Raster, etwa Tabellen mit benannten Spalten."],
   unstrukturiert: ["Unstrukturierte Daten", "Daten ohne festes Raster, etwa Bilder, freier Text und Ton. Die Information steckt im Inhalt."],

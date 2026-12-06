@@ -95,7 +95,7 @@
         h("p", { class: "eok-frage" }, "Ist dieses Bild echt oder von einer KI erzeugt?"),
         bildBox(k, false),
         h("div", { class: "eok-wahlzeile", role: "group", "aria-label": "Deine Antwort" }, echtB, kiB),
-        h("p", { class: "eok-tasten" }, icon("info"), h("span", null, "Tastatur: 1 für Echt, 2 für KI, Enter für Weiter.")));
+        KL.zeigerFein() ? h("p", { class: "eok-tasten" }, icon("info"), h("span", null, "Tastatur: 1 für Echt, 2 für KI, Enter für Weiter.")) : null);
       stage.append(kiHinweis());
       live.textContent = "";
       if (fokusZiel === "frage") echtB.focus({ preventScroll: true });
