@@ -1,7 +1,7 @@
 // node tests/chat-wartezeit.mjs [hell]: Chat ohne echte Sprachmodell-Anfrage (alle Antworten abgefangen).
 //   Wartezeit-Ansage (ehrlich, aus gemessenen Antworten), Fortschrittsanzeige, gemeinsamer Rechnerstatus (Start, Seitenleiste, Chat),
 //   Ausfall nach 90 s und bei "Dem Jetson fehlt ...": Karte, Knopf, genau ein automatischer Versuch nach 20 s,
-//   Pruefhinweis "Stimmt das?" unter jeder Antwort, Beispielfragen je Rolle, Kontextlaenge, stabile Selektoren (data-testid).
+//   Pruefhinweis "Kann falsch sein" (eine Zeile) unter jeder Antwort, Beispielfragen je Rolle, Kontextlaenge, stabile Selektoren (data-testid).
 import { starte, oeffneSeite, URL_LABOR } from "./browser.mjs";
 let schlecht = 0;
 const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text); if (!ok) { schlecht++; process.exitCode = 1; } };
@@ -36,7 +36,8 @@ const stats = (w, gpu = 0) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: gpu, c
   const pk = page.locator('[data-testid="chat-antwort"] [data-testid="chat-pruefen"]');
   pruefe(await pk.count() === 1, "unter der Antwort steht der Prüfhinweis (auch bei einer Alltagsfrage)");
   const ptext = await pk.textContent();
-  pruefe(/Stimmt das\? Prüfe es:/.test(ptext) && /Woran würdest du merken, dass das falsch ist\?/.test(ptext), "Text: " + ptext.trim().slice(0, 90));
+  pruefe(/^\s*Kann falsch sein\. So prüfst du das\s*$/.test(ptext) && await pk.locator("p").count() === 1, "Prüfhinweis eine Zeile: " + ptext.trim().slice(0, 90));
+  pruefe(await page.locator('[data-testid="chat-erwartung"]').count() === 1 && /20 bis 60 Sekunden/.test(await page.textContent('[data-testid="chat-erwartung"]')), "Erwartung vor dem Absenden: meist 20 bis 60 Sekunden");
   pruefe(await pk.locator("a[href='/quellen-pruefen']").count() === 1, "Link auf die Seite quellen-pruefen");
   pruefe(await pk.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) >= 15), "Schrift mindestens 15 px");
   await page.screenshot({ path: "tests/ausgabe/chat-antwort-pruefen.png" });

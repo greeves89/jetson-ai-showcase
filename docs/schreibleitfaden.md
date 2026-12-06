@@ -29,7 +29,7 @@ Sie wollen verstehen, nicht auswendig lernen. Nach der Seite sollen sie jemand a
   Erwachsene und Ältere (alltag-*, falscher-anruf, sicherheit-einfach, datenschutz-im-alltag, chat-irrt) stehen
   durchgehend in der Sie-Form, nie gemischt. Seitenfeld `anrede: "sie"` stellt auch die festen Beschriftungen
   (Quiz, „Das nehmen Sie mit“, Checkliste) um. Oberflächen der Labore, die alle nutzen, werden neutral formuliert
-  (Infinitiv oder Imperativ ohne Pronomen). Eingaben an die KI (Prompts) und wörtliche Zitate bleiben unverändert.
+  (Infinitiv oder Imperativ ohne Pronomen). Eingaben an die KI (Prompts) und wörtliche Zitate bleiben unverändert. Beispiel-Prompts („Im Chat ausprobieren“) bitten um sachlichen Text ohne „Sehr geehrte“. Der Chat siezt oder duzt nach Seitenfeld `anrede` bzw. Rolle (Beruf und Betrieb, KI verstehen: Sie) und sendet das als `anrede` an den Server.
 - Fachbegriff erst erklären, dann benutzen. Bei der ersten Nennung `[[schluessel|Text]]` (Glossar). Neue Begriffe
   im Glossar der Seitendatei ergänzen (`glossar`).
 - **Keine Gedankenstriche** (– —). Bindestriche in Wörtern sind in Ordnung. **Keine Emojis.** Echte Umlaute.
