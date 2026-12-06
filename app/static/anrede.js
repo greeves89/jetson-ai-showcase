@@ -7,6 +7,10 @@
    KLAnrede.umformen(text, ziel, nativ)  gibt text unveraendert zurueck, wenn nativ === ziel.
    KLAnrede.seite(sd, ziel)  tiefe Kopie der Seitendaten mit umgeschriebenen Texten (zwischengespeichert je Objekt und Anrede).
    Nicht angefasst werden: Text in Anfuehrungszeichen („...“), Schreibmaschinenschrift (`...`), Seiten-IDs und Glossarschluessel in {{id|Text}} und [[schluessel]].
+   Sie-Fassung, Regeln: Klauseln mit Subjekt ich/wir/man/er sind keine Befehle ("Ich lege auf und rufe selbst an" bleibt); Verben nach "und" gehoeren zum Subjekt der Klausel
+   (auch ueber einen Nebensatz hinweg); eine Befehlsreihe wird ganz umgeformt ("Stelle ... ein und sieh zu" -> "Stellen Sie ... ein und sehen Sie zu"); nach einem Doppelpunkt
+   beginnt der Befehl gross; "bitte" ist nie ein Befehl; Zahlen wie 0,8 und 12:30 trennen keine Klauseln. Untertitel und Transkripte tragen data-anrede="aus" (Wortlaut der Stimme).
+   Pruefung: tests/anrede-zusie.mjs (Einheitstest), tests/anrede-grammatik.mjs (alle Seiten je Rolle, Fehlermuster in tests/anrede-muster.mjs).
    Das Modul laeuft auch ohne DOM (tests/anrede-pfade.mjs, scripts). */
 (function () {
   "use strict";
@@ -25,6 +29,7 @@
       .replace(/\{\{[a-z0-9-]+(?:\?[a-z0-9_=&-]+)?\|/g, ab)
       .replace(/\[\[[a-z0-9-]+\|/g, ab)
       .replace(/\]\]|\}\}/g, ab)
+      .replace(/\*\*rechne\*\*|\brechne(?=,\s*\**uhrzeit|:\s*\d)/g, ab)       // Werkzeugname im Agent-Labor, kein Befehl
       .replace(/https?:\/\/\S+/g, ab);
     return { t, zurueck: (s) => s.replace(/\u0001(\d+)\u0002/g, (m, i) => teile[+i]) };
   }
@@ -85,7 +90,7 @@
   /* ---------- Befehle: Infinitive; die Befehlsformen leitet das Modul ab ---------- */
   const BEFEHL_INF = ("ändern antworten anonymisieren beginnen beobachten bemerken behalten entschuldigen erklären fassen fragen gehen halten lassen legen lösen machen nennen nutzen prüfen " +
     "probieren rechnen sagen schauen schreiben setzen stellen streichen suchen sammeln testen tippen übernehmen verwenden vermeiden verdecken verbessern vergleichen zeigen planen " +
-    "kopieren wählen klicken öffnen achten beachten beantworten bitten überprüfen hinzufügen fügen drücken ziehen schieben starten stoppen laden speichern löschen kontrollieren " +
+    "kopieren wählen klicken öffnen achten beachten beantworten überprüfen hinzufügen fügen drücken ziehen schieben starten stoppen laden speichern löschen kontrollieren " +
     "ergänzen notieren markieren versuchen erstellen erzählen formulieren wiederholen ordnen überlegen scannen anfangen fangen messen raten bleiben bringen kommen finden suchen merken unterscheiden begründen beschreiben " +
     "entscheiden entwickeln erkennen erläutern ermitteln erstellen ersetzen fotografieren formulieren hören ignorieren informieren inspizieren leiten lernen melden nachfragen " +
     "ausprobieren abhaken abschließen anschauen ansehen antippen aufschreiben aussuchen auswählen beschließen bewerten blockieren denken diskutieren drehen einstellen einsetzen " +
@@ -133,25 +138,49 @@
   /* ---------- Du -> Sie ---------- */
   const DU_ERKENNEN = /\b(?:[Dd]u|[Dd]ich|[Dd]ir|[Dd]ein(?:e|en|em|er|es)?)\b/;
   const BEFEHL_TEST = new RegExp("\\b(?:" + Object.keys(BEFEHL).filter((k) => k.length > 2).map((k) => k.charAt(0).toUpperCase() + k.slice(1) + "|" + k).join("|") + ")\\b");
+  const KLAUSEL_TRENNER = /((?:(?<!\d)[.,:]|[.,:](?!\d)|[!?;\n])+\s*)/;
   function zuSieText(text) {
     if (!DU_ERKENNEN.test(text) && !BEFEHL_TEST.test(text)) return text;
     const { t, zurueck } = schuetzen(text);
-    const teile = t.split(/([.!?;:,\n]+\s*)/);       // Klauseln, die Trenner bleiben
+    const teile = t.split(KLAUSEL_TRENNER);       // Klauseln, die Trenner bleiben (Zahlen wie 0,8 oder 12:30 trennen nicht)
     const einWort = woerter(t).length === 1;
     let kontext = false;                              // in diesem Satz schon ein "du": spaetere Klauseln ohne eigenes "du" meinen dasselbe Subjekt (..., spuerst aber ...)
+    let fremd = false;                                // Subjekt des Satzes ist ich/wir/man/er: Verben danach sind keine Befehle und keine Du-Formen ("Ich lege auf und rufe selbst an")
+    let satzBefehl = false;                           // im Satz steht schon ein echter Befehl: Formen wie "Stelle" oder "Teile" (auch Hauptwoerter) gelten dann als Befehl
+    let satzStart = 0;
+    const urtext = teile.slice();
+    const redo = [];                                  // Klauseln dieses Satzes, bei denen "Stelle ..." oder "Teile ..." zunaechst offen blieb
     for (let i = 0; i < teile.length; i += 2) {
-      const r = klauselZuSie(teile[i], kontext, einWort);
+      const nachDP = i > 0 && /:/.test(teile[i - 1]);
+      const r = klauselZuSie(urtext[i], kontext, einWort, { fremd, erzwinge: satzBefehl, nachDP });
       teile[i] = r.text;
-      kontext = r.subjekt;
-      if (/[.!?;:\n]/.test(teile[i + 1] || "")) kontext = false;
+      if (r.nomenOffen) redo.push(i);
+      if (r.befehl) satzBefehl = true;
+      fremd = r.fremd || (!r.subjekt && !r.befehl && fremd && r.nebensatz);
+      kontext = r.subjekt || (kontext && r.nebensatz);   // ein Nebensatz ("..., was dort steht,") unterbricht das Subjekt nicht
+      if (/[.!?;:\n]/.test(teile[i + 1] || "") || i + 2 >= teile.length) {
+        if (satzBefehl) for (const j of redo) teile[j] = klauselZuSie(urtext[j], false, einWort, { erzwinge: true, nachDP: j > 0 && /:/.test(teile[j - 1]) }).text;
+        kontext = false; fremd = false; satzBefehl = false; redo.length = 0; satzStart = i + 2;
+      }
     }
     return zurueck(teile.join(""));
   }
-  function klauselZuSie(k, kontext, ganzEinWort) {
+  const SUBJEKT_ICH = /^(ich|wir|man|er)$/i;
+  const SUBJEKT_ARTIKEL = /^(der|die|das|ein|eine|jede|jeder|kein|keine|dieser|diese|viele|manche|alle|jemand|niemand)$/i;
+  function klauselZuSie(k, kontext, ganzEinWort, opt) {
+    opt = opt || {};
     if (!k) return { text: k, subjekt: kontext };
     const toks = woerter(k);
     if (!toks.length) return { text: k, subjekt: kontext };
-    let hatBefehl = false;
+    let hatBefehl = false, nomenOffen = -1;
+    // Nebensatz (wenn, dass, was, ...): kein eigenes Satzsubjekt, unterbricht das Subjekt des Hauptsatzes nicht
+    const nebensatz = SUBORD.test(toks[0].w) || (toks[1] && SUBORD.test(toks[1].w) && /^(und|oder|aber|auch|nur|wenn)$/i.test(toks[0].w));
+    // Hauptsatz mit eigenem Subjekt ich/wir/man/er (in den ersten drei Woertern, nicht nach einem Befehl am Satzanfang): "Ich lege auf und rufe selbst an"
+    let subjAb = -1;
+    if (!nebensatz && !(BEFEHL[toks[0].w.toLowerCase()] && !SUBJEKT_ICH.test(toks[0].w))) {
+      for (let q = 0; q < Math.min(toks.length, 3); q++) if (SUBJEKT_ICH.test(toks[q].w) || (q === 0 && SUBJEKT_ARTIKEL.test(toks[q].w) && toks.length > 2 && /^[A-ZÄÖÜ]/.test(toks[1].w))) { subjAb = q; break; }
+    }
+    const fremd = !!opt.fremd || subjAb >= 0;
     // Befehl: erstes Wort der Klausel oder Wort nach und/oder/dann ...
     const PRAEP = /^(im|in|bei|am|beim|zum|zur|vor|nach|ohne|mit|für|auf|sonst|dann|danach|zuerst|besser|lieber|also|nun|jetzt|erst)$/i;
     for (let n = 0; n < toks.length; n++) {
@@ -160,6 +189,7 @@
       const nachVerbinder = n > 0 && VERBINDER.test(toks[n - 1].w) && /^\s*$/.test(vorText) && /^[a-zäöüß]/.test(toks[n].w);
       const nachAngabe = !erst && !nachVerbinder && n >= 1 && n <= 4 && PRAEP.test(toks[0].w) && /^[a-zäöüß]/.test(toks[n].w) && !/[A-ZÄÖÜ]/.test(toks[n].w.charAt(0));
       if (!erst && !nachVerbinder && !nachAngabe) continue;
+      if (opt.fremd || (subjAb >= 0 && n > subjAb)) continue;     // Ich-Satz: "rufe", "lege" sind 1. Person, kein Befehl
       if (erst && toks.length === 1 && ganzEinWort) continue;   // ein einzelnes Wort ist eine Beschriftung, kein Befehl
       const l = toks[n].w.toLowerCase();
       let inf = BEFEHL[l];
@@ -170,9 +200,13 @@
       if (/^(ich|wir|man|er|Sie)$/.test(nx)) continue;
       if (/^(ist|sind|hat|haben|war|wird|kann|muss|liefert|gilt|steht|geht|hilft|zeigt|bleibt)$/.test(nx)) continue;
       if (erst && BEFEHL_UNSICHER.has(l) && !/^[a-zäöüß]/.test(nx)) continue;
-      if (erst && NOMEN_FORM.has(l) && !NACH_BEFEHL.test(nx) && !/^[a-z]$/.test(nx)) continue;
-      toks[n].neu = wieGross(toks[n].w, inf) + " Sie";
+      if (erst && NOMEN_FORM.has(l) && !NACH_BEFEHL.test(nx) && !/^[a-z]$/.test(nx) && !opt.erzwinge) { nomenOffen = n; continue; }
+      toks[n].neu = (opt.nachDP && n === 0 ? gross(inf) : wieGross(toks[n].w, inf)) + " Sie";
       hatBefehl = true;
+    }
+    if (nomenOffen >= 0 && hatBefehl) {           // "Stelle X ein und sieh zu": die Reihe ist ein Befehl von vorn bis hinten
+      const x = toks[nomenOffen], inf = BEFEHL[x.w.toLowerCase()];
+      x.neu = (opt.nachDP && nomenOffen === 0 ? gross(inf) : wieGross(x.w, inf)) + " Sie"; nomenOffen = -1;
     }
     const duIdx = toks.map((x, n) => (/^[Dd]u$/.test(x.w) ? n : -1)).filter((n) => n >= 0);
     // Verben zu "du"
@@ -200,7 +234,7 @@
     const subjekt = duIdx.length > 0 || hatBefehl || folge;
     aus = aus.replace(/\b[Dd]u\b/g, "Sie").replace(/\b[Dd]ein(e|en|em|er|es)?\b/g, (m, e) => "Ihr" + (e || ""));
     aus = aus.replace(/\b([Dd])i(ch|r)\b/g, (m, d, f) => (subjekt ? "sich" : f === "ch" ? "Sie" : "Ihnen"));
-    return { text: aus, subjekt: duIdx.length > 0 || folge };
+    return { text: aus, subjekt: duIdx.length > 0 || folge, befehl: hatBefehl, fremd: fremd && !duIdx.length && !hatBefehl, nebensatz, nomenOffen: nomenOffen >= 0 };
   }
 
   /* ---------- Sie -> Du ---------- */
@@ -426,6 +460,9 @@
     return { jetzt() { offen.add(wurzel); lauf(); } };
   }
 
-  const api = { zuSie: zuSieText, zuDu: zuDuText, umformen, seite, nativVon, fuer, reste, domBearbeiten, beobachten, duVerb, sieVerbDu };
+  /** Ist w eine Du-Befehlsform (frag, frage, lies, uebernimm)? Fuer Pruefungen (tests/anrede-muster.mjs). */
+  const duBefehlWort = (w) => { const l = String(w).toLowerCase(); return l.length > 2 && !!(BEFEHL[l] || unregMitVorsilbe(l)); };
+
+  const api = { duBefehlWort, zuSie: zuSieText, zuDu: zuDuText, umformen, seite, nativVon, fuer, reste, domBearbeiten, beobachten, duVerb, sieVerbDu };
   (typeof window !== "undefined" ? window : globalThis).KLAnrede = api;
 })();

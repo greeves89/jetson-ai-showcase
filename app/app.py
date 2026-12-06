@@ -418,7 +418,8 @@ def systemprompt(anrede, kurz, frage=""):
     teile = []
     if anrede in ANREDEN:
         teile.append("Antworte immer auf Deutsch. "
-                     + ("Sprich die Person durchgehend mit „Sie“ an und verwende nie „du“. " if anrede == "sie"
+                     + ("Sprich die Person durchgehend mit „Sie“ an und verwende nie „du“, „dein“, „dir“ oder „dich“. Schreibe Ratschläge als „Sie sollten …“ oder „Prüfen Sie …“, nie als „Du solltest …“ oder „Prüfe …“. "
+                        if anrede == "sie"
                         else "Sprich die Person durchgehend mit „du“ an und verwende nie „Sie“. ")
                      + "Beginne direkt mit der Antwort, ohne Briefanrede wie „Sehr geehrte“ oder „Liebe“ und ohne Grußformel am Ende.")
         if _BETRUG_FRAGE.search(frage or ""):
