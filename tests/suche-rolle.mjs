@@ -61,7 +61,7 @@ const ohneHa = await suche("Hausaufgaben Regeln");
 pruefe(pos(berufHa, "recht") < pos(berufHa, "ki-hausaufgaben-fair") && pos(ohneHa, "ki-hausaufgaben-fair") < pos(ohneHa, "recht"), "Betrieb: Betriebsseite (Recht) vor der Schulseite, ohne Rolle umgekehrt");
 await oeffne("schule");
 const schuleDaten = await suche("Datenschutz");
-pruefe(schuleDaten[0].id === "sicherheit-einfach", "Schule: erste Seite ist die Seite für die Schule (" + schuleDaten[0].id + ")");
+pruefe(["sicherheit-einfach", "datenschutz-im-alltag"].includes(schuleDaten[0].id), "Schule: erste Seite ist eine Seite für die Schule (Titeltreffer zählt stark) (" + schuleDaten[0].id + ")");
 // Feld rollen an der Seite hat Vorrang
 await oeffne("beruf");
 await page.evaluate(() => { window.KL.INHALT.seiten["llm-grenzen"].rollen = ["beruf"]; });

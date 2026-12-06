@@ -447,7 +447,7 @@ ${st.reflexion.slice(1).map((r, i) => frageNd(r, i + 1)).join("\n")}
     if (t === z) throw new Error(st.id + ": Lernziel beginnt nicht mit „Du kannst“");
     return `<tr><td>${md(t)}</td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td></tr>`;
   }).join("");
-  const url = `${BASIS}/${st.id}?weg=schule`;
+  const url = `${BASIS}/${st.id}?weg=schule&ansicht=klasse`;       // Klassenansicht: Aufgaben ohne Lösungen und Lehrkraft-Teile
   const q = qrSvg(url, 0.6);
   return seite(`Arbeitsblatt ${st.kenn}: ${st.titel}`, "arbeitsblatt", `
 <div class="kopfblock"><div class="links">

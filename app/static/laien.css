@@ -16,10 +16,11 @@
 /* ---------- Seitenleiste: groessere Gruppen, Einsteiger-Marke, "in Arbeit" ---------- */
 .navkopf{min-height:40px;font-size:15px;font-weight:600;color:var(--text)}
 .nav .nav-text{min-width:0}
-.nav .einst{margin-left:auto;flex:none;font-size:11px;font-weight:600;color:var(--gruen);background:color-mix(in srgb,var(--gruen) 14%,transparent);padding:1px 8px;border-radius:99px;white-space:nowrap}
+.nav .einst{margin-left:auto;flex:none;display:inline-flex;color:var(--gruen)}
+.nav .einst svg{width:14px;height:14px}
 .nav .einst + .ok,.nav .einst + .bald{margin-left:6px}
 .nav .bald{white-space:nowrap}
-.seite:focus-within .nav[aria-current=page] .einst{background:rgba(255,255,255,.25);color:#fff}
+.seite:focus-within .nav[aria-current=page] .einst{color:#fff}
 
 /* ---------- Suche: Begriffe, leerer Treffer mit Vorschlaegen ---------- */
 .such-ergebnis{margin:0 0 8px;padding:12px;border-radius:14px;background:var(--fuell);font-size:14px;line-height:1.4}
@@ -216,7 +217,9 @@ button.chip,button.klasse-btn.klasse-btn,.pfad-nav button,.btn.klein,.video .kap
 /* Hinweis im Weg "Schule": Labor mit Kamera oder Mikrofon */
 .kamera-hinweis{display:flex;gap:10px;align-items:flex-start;margin:0 0 20px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--orange) 12%,var(--flaeche));font-size:16px;line-height:1.45}
 .kamera-hinweis svg.ic{flex:none;margin-top:2px;color:var(--orange)}
-.nav .kam,.pfad-seiten .kam{display:block;font-size:11.5px;font-weight:500;line-height:1.3;color:var(--orange)}
+.pfad-seiten .kam{display:block;font-size:11.5px;font-weight:500;line-height:1.3;color:var(--orange)}
+.nav .kam{display:inline-flex;flex:none;margin-left:6px;color:var(--orange)}
+.nav .kam svg{width:13px;height:13px}
 .nav .kam[hidden]{display:none}
 .seite:focus-within .nav[aria-current=page] .kam{color:#fff}
 
@@ -516,6 +519,7 @@ html[data-mathe=aus] .mathe{display:none}
 
 /* Videos: Untertitel stehen als Zeile unter dem Bild (nicht im Bild, damit sie keinen Bildtext verdecken); die Spur selbst steht auf "showing".
    Im Vollbild entfaellt data-ut, dort zeichnet der Browser die Untertitel selbst. */
+video::cue{font-size:.8em;line-height:1.3;color:#fff;background:rgba(0,0,0,.55);text-shadow:none}      /* Vollbild und Browser-Untertitel: klein, halbtransparent, unten (Zeile ganz unten setzt app.js) */
 video[data-ut=unter]::cue{color:transparent;background:transparent;text-shadow:none}
 .video .ut-schalter{margin:8px 0 0 16px;align-self:flex-start}
 .video .ut-schalter[aria-pressed=false]{opacity:.8}
@@ -853,3 +857,44 @@ details.kapitel>.pfad-seiten{padding:0 10px 8px}
   html.druck-merkblatt .kapitel-ende h2{font-size:18pt!important;margin:0 0 2pt!important}
   html.druck-merkblatt .merk-saetze li{font-size:13pt;margin:0 0 8pt;break-inside:avoid}
 }
+
+/* ---------- Zwei Ansichten der Unterrichtsseiten: Lehrkraft und Klasse ---------- */
+.ansicht-hinweis{margin:0 0 16px}
+.ansicht-label{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:13.5px;color:var(--leise)}
+.ansicht-label .ic{flex:none;width:16px;height:16px}
+details.nur-lehrkraft{margin:0 0 24px;border-radius:var(--r2,14px);background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie2)}
+details.nur-lehrkraft>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none;font-weight:600}
+details.nur-lehrkraft>summary::-webkit-details-marker{display:none}
+details.nur-lehrkraft>summary .ic{flex:none;width:18px;height:18px}
+details.nur-lehrkraft>summary>.ic:last-child{margin-left:auto;width:14px;height:14px;transition:transform .25s var(--feder)}
+details.nur-lehrkraft[open]>summary>.ic:last-child{transform:rotate(90deg)}
+details.nur-lehrkraft>section.abschnitt{margin:0;padding:0 16px 16px}
+details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{details.nur-lehrkraft:not([open]){display:none}}
+
+/* Handy im Pfad: Die feste Weiter-Leiste darf ein Video nie verdecken. Seiten mit Video lassen sie am Seitenende statt fest unten stehen,
+   und Sprungziele des Videos landen mit Polster ueber ihr. */
+@media(max-width:600px){
+  .seitenbreite.im-pfad:has(.video-block:not([hidden])) .pfad-leiste{position:static}
+  .seitenbreite.im-pfad .video-block{scroll-margin-bottom:112px;padding-bottom:8px}
+}
+
+/* Touch: Textlinks im Fliesstext bekommen eine Tippflaeche von mindestens 44 px (senkrechtes Innenabstand eines Inline-Links
+   aendert die Zeilenhoehe nicht, vergroessert aber die Trefferflaeche). Links in der Fusszeile sind schon 44-px-Ziele (inline-flex). */
+@media(pointer:coarse){
+  #inhalt :is(p,li,td,dd,small)>a:not([class]){padding-block:12px}
+}
+/* ---------- Seitenleiste und Experimente: Zwischenüberschriften, Umschalter "Ohne Kamera" ---------- */
+.nav-unter{margin:10px 0 2px;padding:2px 10px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--leise)}
+.nav-unter[hidden]{display:none}
+.ohne-kamera-schalter{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:var(--fuell);color:var(--text);font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.ohne-kamera-schalter svg.ic{width:16px;height:16px;flex:none;color:var(--orange)}
+.ohne-kamera-schalter .ok-text{flex:1 1 auto}
+.ohne-kamera-schalter .ok-regler{position:relative;flex:none;width:36px;height:22px;border-radius:11px;background:var(--linie);transition:background .2s}
+.ohne-kamera-schalter .ok-regler::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.ohne-kamera-schalter[aria-checked=true] .ok-regler{background:var(--akzent)}
+.ohne-kamera-schalter[aria-checked=true] .ok-regler::after{transform:translateX(14px)}
+.ohne-kamera-schalter:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.nav-filter{margin:4px 0 8px}
+.experiment-filter{max-width:340px;margin:0 0 20px}
+@media (prefers-reduced-motion:reduce){.ohne-kamera-schalter .ok-regler,.ohne-kamera-schalter .ok-regler::after{transition:none}}

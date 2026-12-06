@@ -408,6 +408,7 @@
         const unterModus = () => {
           if (!spur) return;
           spur.mode = untertitelAn ? "showing" : "disabled";
+          for (const c of Array.from(spur.cues || [])) { try { c.snapToLines = true; c.line = -1; } catch (e) { /* ohne Unterstuetzung bleibt die Standardzeile unten */ } }      // Untertitel im Vollbild in die unterste Zeile (kleine Schrift: laien.css video::cue)
           if (untertitelAn && !vollbild) video.dataset.ut = "unter"; else delete video.dataset.ut;
           unterZeigen();
         };
@@ -458,9 +459,6 @@
               h("span", { class: "du" }, mmss(f.dauer_s || 0)))))));
           if (offen > 0) teile.push(h("p", { class: "folgen-info" }, offen === 1 ? "Eine weitere Folge ist in Arbeit." : offen + " weitere Folgen sind in Arbeit."));
         }
-        // Die Folgen enden mit "Mehr dazu auf der Seite ...": Der Verweis meint diese Seite, darum sagt der Hinweis, wo es weitergeht
-        teile.splice(1, 0, h("p", { class: "video-ki video-weiter" }, icon("arrow-down"),
-          h("span", null, "Der Verweis am Ende der Folge meint diese Seite: Unten stehen die Abschnitte zur Folge, mit Bildern und zum Ausprobieren.")));
         flaeche.replaceChildren(...teile);
         video.addEventListener("timeupdate", () => {
           const knoepfe = $$(".kapitel button", flaeche);
@@ -663,10 +661,11 @@
     const summe = (k) => z.reduce((n, x) => n + (x[k] || 0), 0);
     return summe("unterricht") + summe("lesen") + Math.round(summe("video") / 60) + summe("labor");      // Video wie in zeitText: erst alle Sekunden, dann runden
   };
-  /** Wirklich gerechnete Ueberschrift einer Reihe: "In 15 Minuten", solange die Summe der Seiten hoechstens 15 ist, sonst "In ca. 17 Minuten". */
+  /** Wirklich gerechnete Ueberschrift einer Reihe: "Für den Betrieb in 15 Minuten", solange die Summe der Seiten hoechstens 15 ist, sonst "Für den Betrieb in ca. 17 Minuten". */
   function minutenTitel(ids, grundTitel) {
     const m = gesamtMinuten(ids);
-    return m > 15 ? "In ca. " + m + " Minuten" : (grundTitel || "In 15 Minuten");
+    const g = grundTitel || "Für den Betrieb in 15 Minuten";
+    return m > 15 ? (/15 Minuten/.test(g) ? g.replace("15 Minuten", "ca. " + m + " Minuten") : "In ca. " + m + " Minuten") : g;
   }
   /** Einheitlicher Wortlaut: "ca. 9 Min Lesen, plus Video 1:30, plus Labor ca. 3 Min". Mehrere Seiten werden zusammengezaehlt. Jede Angabe ist ein Stueck mit
       geschuetzten Leerzeichen, damit eine Zeile nie mit einem einzelnen "Min" endet (umbrochen wird nur an den Kommas). */
@@ -722,7 +721,7 @@
     technik: { name: "IT und Technik", ich: "in der IT", symbol: "wrench", titel: "Ich arbeite in der IT", kurz: "Technik, Modelle, selbst aufbauen", satz: "Selbst bauen: Rechner, Modelle, Dokumentensuche und Agenten.",
       lead: "Vom Rechner dahinter über Lernen und Netze bis zu Dokumentensuche und Agenten. Hier darf es ausführlich sein, die Details sind aufgeklappt.", lesemodus: "ausfuehrlich" },
     beruf: { name: "Beruf und Betrieb", ich: "im Beruf", symbol: "briefcase", titel: "Ich entscheide im Betrieb", kurz: "Anwendungsfälle, Kosten, Grenzen", satz: "Was KI im Betrieb bringt, was sie kostet und wo ihre Grenzen liegen.",
-      lead: "Der Entscheider-Pfad in 15 Minuten, dazu Kosten, Betrieb und Beispiele aus Branchen. Wie ausführlich du liest, stellst du selbst ein.", lesemodus: null },
+      lead: "Der Weg für den Betrieb in 15 Minuten, dazu Kosten, Betrieb und Beispiele aus Branchen. Wie ausführlich Sie lesen, stellen Sie selbst ein.", lesemodus: null },
     eltern: { name: "Eltern", ich: "Elternteil", symbol: "users", titel: "Ich bin Elternteil", kurz: "Sicher und verständlich", satz: "Was Kinder mit KI machen, worauf du achten kannst und wie du mitreden kannst.",
       lead: "Kurz und ohne Fachwörter: wie KI im Schulalltag und zu Hause vorkommt, was mit Daten passiert und woran du Erfundenes erkennst.", lesemodus: "kompakt" },
   };
@@ -734,6 +733,21 @@
   const aktiverWeg = () => wegUrl || wegGespeichert;
   const kameraSeiten = () => new Set(INHALT.kameraSeiten || []);
   const kameraHinweis = "braucht Kamera, im Unterricht nicht nötig";
+  /** Text des kleinen Kamera-Symbols in der Seitenleiste (title und aria-label): im Weg Schule mit dem Unterrichtshinweis. */
+  const kameraTitel = () => (aktiverWeg() === "schule" ? "Braucht Kamera, im Unterricht nicht nötig" : "Braucht Kamera oder Mikrofon");
+  /* "Ohne Kamera": Umschalter in "Alle Bereiche" (Seitenleiste) und auf der Seite Experimente. Er blendet die Seiten aus INHALT.kameraSeiten
+     (Kamera oder Mikrofon) und die Gruppe "Sehen und Hören" aus; gemerkt wird nur die Einstellung selbst (localStorage kl-ohne-kamera). */
+  let ohneKamera = speicherLesen("kl-ohne-kamera") === "1";
+  function ohneKameraSetzen(an) {
+    ohneKamera = !!an;
+    speicherSchreiben("kl-ohne-kamera", ohneKamera ? "1" : null);
+    for (const b of $$(".ohne-kamera-schalter")) b.setAttribute("aria-checked", ohneKamera ? "true" : "false");
+    document.dispatchEvent(new CustomEvent("kl-ohne-kamera"));
+  }
+  function ohneKameraSchalter(klasse) {
+    return h("button", { type: "button", role: "switch", class: "ohne-kamera-schalter " + (klasse || ""), title: "Blendet Seiten aus, die Kamera oder Mikrofon brauchen", "aria-checked": ohneKamera ? "true" : "false", onclick: () => ohneKameraSetzen(!ohneKamera) },
+      icon("camera"), h("span", { class: "ok-text" }, "Ohne Kamera"), h("span", { class: "ok-regler", "aria-hidden": "true" }));
+  }
   const imSchulweg = (id) => aktiverWeg() === "schule" && kameraSeiten().has(id);
   /** Pfade mit nur bekannten Seiten (ids). Weniger als zwei Seiten: der Pfad fehlt noch und bleibt unsichtbar. */
   function pfadeListe() {
@@ -758,6 +772,7 @@
   const rohPfad = (id) => (INHALT.lernpfade || []).find((q) => q.id === id);
   /** Anrede nur fuer die neuen Texte der Pfadfuehrung: Rolle Schule "du", sonst "Sie" (Lektionstexte duzen immer, Entscheidung C). */
   const anrede = (du, sie) => (aktiverWeg() === "schule" ? du : sie);
+  let seitenSie = false;         // Seiten mit Feld anrede: "sie" (Lehrkraft, Schulleitung, Eltern): auch die festen Überschriften der Oberfläche siezen
   /* Gewaehlter Pfad: Wer einen Pfad startet (Karte, Weiter, Naechste Seite), bekommt ?pfad=<id> in die Adresse. route() merkt ihn im Arbeitsspeicher
      (mit Einwilligung zum Merken zusaetzlich je Sitzung in sessionStorage), damit Pfadfuss und "Naechste Seite" im gewaehlten Pfad bleiben,
      auch wenn eine Seite in mehreren Pfaden steht. Ohne Wahl gibt es KEINE Pfadangaben: nie als Rueckfall aus der Rolle, nie "erster Pfad mit dieser Seite". */
@@ -849,10 +864,10 @@
     for (const [id, sd] of Object.entries(INHALT.seiten)) {
       if (sd.versteckt) continue;       // versteckte Seiten sind erreichbar, aber nicht auffindbar
       const t = [];
-      textSammeln(sd.abschnitte, t, 0);
+      textSammeln((sd.abschnitte || []).filter((a) => a.ansicht !== "loesung"), t, 0);          // Loesungen der Stunden erscheinen nicht als Suchtreffer
       textSammeln([sd.mitnehmen, sd.business, sd.grenzen, sd.lernziele, (INHALT.lernzieleErgaenzung || {})[id], sd.pfad, sd.quiz, sd.downloads, sd.dreiSchritte, sd.zusammenfassung, sd.checkliste, sd.ueberSeite], t, 0);
       const koepfe = (sd.abschnitte || []).map((a) => a.h || "").join(" ");
-      seiten[id] = { titel: suchText(klar((sd.nav || "") + " " + sd.titel)), kopf: suchText(klar(koepfe)), kurz: suchText(klar(sd.kurz || "")), text: suchText(klar(t.join(" "))),
+      seiten[id] = { titel: suchText(klar((sd.nav || "") + " " + sd.titel)), navTitel: suchText(klar(sd.nav || sd.titel)), kopf: suchText(klar(koepfe)), kurz: suchText(klar(sd.kurz || "")), text: suchText(klar(t.join(" "))),
         saetze: satzListe([sd.kurz || "", ...t]), roh: JSON.stringify(sd) };
     }
     const begriffe = Object.entries(INHALT.glossar).map(([k, g]) => ({ k, titel: g[0], t: suchText(g[0]), erkl: suchText(g[1]) }));
@@ -1012,6 +1027,12 @@
     if (!au) { au = h("small", { class: "such-auszug" }); const ziel = $(".nav-text", eintrag.el); if (ziel) ziel.append(au); }
     au.textContent = t;
   }
+  /** Titeltreffer zaehlen stark: der Seitenname ist genau die Eingabe ("Was ist KI?") oder enthaelt sie als Wortgruppe ("Datenschutz im Alltag"). */
+  function titelBonus(ix, phrase) {
+    if (phrase.trim().length < 3) return 0;
+    if (ix.navTitel === phrase) return 40;
+    return ix.navTitel.includes(phrase) ? 20 : 0;
+  }
   function navSuche(text) {
     if (!suchIndex && text.trim()) suchIndex = suchIndexBauen();
     const q = suchWoerter(text);
@@ -1019,11 +1040,13 @@
     // Punkte je Seite; nur deutliche Treffer bleiben (ein Titel- oder Zieltreffer verdraengt Zufallsfunde im Fliesstext)
     // Mehrwort-Anfragen: Seiten mit ALLEN Woertern stehen vor Seiten mit einzelnen Woertern (die nur bei deutlichem Treffer in Titel, Ueberschrift oder Kurztext mitkommen)
     const punkte = new Map(), teilTreffer = new Set();
-    let beste = 0, besteTeil = 0;
+    let beste = 0, besteTeil = 0, titelTreffer = false;
+    const phrase = suchText(text);
     if (q.length) {
       for (const gr of navGruppen) if (!gr.sammel) for (const a of gr.eintraege) {
         const ix = suchIndex.seiten[a.id];
         const r = ix ? suchPunkte(q, a.id === "start" ? [[ix.titel, 8]] : [[ix.titel, 10], [ix.kopf, 4], [ix.kurz, 3], [ix.text, 1]], a.id, true) : { summe: 0, n: 0 };
+        if (ix && a.id !== "start" && r.n === q.length) { const b = titelBonus(ix, phrase); if (b) { r.summe += b; titelTreffer = true; } }
         if (r.n === q.length) { punkte.set(a, r.summe); beste = Math.max(beste, r.summe); }
         else if (q.length > 1 && r.n > 0) { punkte.set(a, r.summe); teilTreffer.add(a); besteTeil = Math.max(besteTeil, r.summe); }
         else punkte.set(a, 0);
@@ -1041,7 +1064,7 @@
       for (const a of gr.eintraege) {
         const roh = q.length ? punkte.get(a) || 0 : 1;
         const teil = teilTreffer.has(a);
-        const ok = teil ? teilErlaubt.has(a) : roh >= grenze;
+        const ok = (teil ? teilErlaubt.has(a) : roh >= grenze) && !(ohneKamera && kameraSeiten().has(a.id) && a.id !== aktuelleId);
         const p = teil ? roh * rollenGewicht(a.id) : roh * rollenGewicht(a.id) + (q.length ? 1000 : 0);     // volle Treffer immer vor Teiltreffern, darin zaehlt die Rolle
         a.p = q.length ? p : 0;
         a.el.dataset.treffer = q.length && ok ? (teil ? "teil" : "voll") : "";
@@ -1051,12 +1074,14 @@
         else if (ok) teilAnzahl++;
       }
       treffer += inGruppe;
+      const nSichtbar = gr.eintraege.filter((x) => !(ohneKamera && kameraSeiten().has(x.id) && x.id !== aktuelleId)).length;
+      gr.nEl.textContent = String(nSichtbar); gr.nEl.setAttribute("aria-label", nSichtbar + " Seiten");
       if (q.length) {
         gr.sec.hidden = inGruppe === 0;
         gr.liste.hidden = inGruppe === 0;
         gr.kopf.setAttribute("aria-expanded", inGruppe ? "true" : "false");
       } else {
-        gr.sec.hidden = !!gr.verborgen;
+        gr.sec.hidden = !!gr.verborgen || !gr.eintraege.some((x) => !x.el.hidden);
         const aktiv = gr.eintraege.some((x) => x.el.getAttribute("aria-current") === "page");
         const offen = gespeichert.has(gr.name) || aktiv;
         gr.liste.hidden = !offen;
@@ -1071,7 +1096,7 @@
     for (const gr of navGruppen) {
       if (gr.sammel) continue;
       const eintraege = sortiert ? gr.eintraege.map((e, i) => [e, i]).sort((x, y) => y[0].p - x[0].p || x[1] - y[1]).map(([e]) => e) : gr.eintraege;
-      gr.liste.append(...eintraege.map((e) => e.el));
+      gr.fuellen(eintraege, !sortiert);
     }
     if (alle) {
       // Suche: "Fuer dich" weg, "Alle Bereiche" offen; ohne Suche wieder wie zuvor
@@ -1101,6 +1126,9 @@
       ? pfadeListe().map((p) => [p, suchPunkte(q, [[suchText(klar(p.name)), 10], [suchText(p.id.replace(/-/g, " ")), 10], [suchText(klar(p.kurz || "")), 3]])]).filter(([, pt]) => pt >= 10).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([p]) => p)
       : [];
     suchErgebnisBlock(text, begriffe, treffer, pfade);
+    // Gibt es Seiten, deren Name zur Eingabe passt, stehen sie vor Lernpfaden und Glossar (die Karten rutschen unter die Seitenliste)
+    const kasten = $("#such-ergebnis");
+    if (kasten && nav && fuerDich && alle) { if (titelTreffer && q.length) alle.sec.after(kasten); else nav.insertBefore(kasten, fuerDich.sec); }
     const sucheEl = $("#nav-suche"); if (sucheEl) sucheEl.setAttribute("aria-expanded", q.length && (treffer || pfade.length) ? "true" : "false");
     if (leerEl) leerEl.hidden = true;
   }
@@ -1154,16 +1182,17 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menue-offen")) menueSchalten(false); });
 
   /* Menue: Suche, "Fuer dich" (je Rolle hoechstens sechs Seiten, offen) und der zugeklappte Block "Alle Bereiche" (Akkordeon der Gruppen).
-     Ohne Rolle steht statt "Fuer dich" der "Einstieg": Start, Neu hier, In 15 Minuten. */
+     Ohne Rolle steht statt "Fuer dich" der "Einstieg": Start, Neu hier, Für den Betrieb in 15 Minuten. */
   let fuerDich = null, alle = null;
   let rolleBlock = null;                       // "Rolle ändern" unter "Alle Bereiche", nur mit gewaehlter Rolle sichtbar
   /** Ein Menueeintrag (Link) fuer eine Seite. */
   function navEintrag(id, text) {
     const s = INHALT.seiten[id];
     // Leerzeichen vor dem Zusatz, damit auch der reine Text "Bilder erzeugen in Arbeit" lautet (nicht "Bilder erzeugenbald")
-    const el = h("a", { class: "nav", id: "nav-treffer-" + id, href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel, kameraSeiten().has(id) ? [" ", h("small", { class: "kam", hidden: true }, kameraHinweis)] : null),
+    const el = h("a", { class: "nav", id: "nav-treffer-" + id, href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel),
+      kameraSeiten().has(id) ? h("span", { class: "kam", role: "img", title: kameraTitel(), "aria-label": kameraTitel() }, icon("camera")) : null,
       s.demo && s.typ !== "lektion" ? h("span", { class: "nav-labor", title: "Zum Ausprobieren", "aria-label": "Zum Ausprobieren" }, icon("flask-conical")) : null,
-      s.anfaenger ? [" ", h("span", { class: "einst" }, "Einsteiger")] : null,
+      s.anfaenger ? h("span", { class: "einst", role: "img", title: "Für Einsteiger", "aria-label": "Für Einsteiger" }, icon("smile")) : null,
       s.status === "bald" ? [" ", h("span", { class: "bald" }, "in Arbeit")] : h("span", { class: "ok", hidden: true }, icon("check")));
     return { el, id, haystack: ((s.nav || "") + " " + s.titel + " " + (s.kurz || "")).toLowerCase() };
   }
@@ -1182,7 +1211,7 @@
   function navPfadAktualisieren() {
     for (const el of $$("a.nav-pfad")) { const rp = rollenPfad(el.dataset.rolle); if (rp) navPfadSetzen(el, rp); }
   }
-  /** Eintrag, der zu einem Abschnitt der Startseite fuehrt (Neu hier, In 15 Minuten). */
+  /** Eintrag, der zu einem Abschnitt der Startseite fuehrt (Neu hier, Für den Betrieb in 15 Minuten). */
   function navAnker(symbol, text, anker) {
     return h("a", { class: "nav", href: "/#" + anker, onclick: (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -1211,7 +1240,7 @@
       for (const e of einstiegeFuer(w).slice(0, 3)) eintraege.push(navEintrag(e.id, e.titel).el);
     } else {
       const st = INHALT.seiten.start;
-      eintraege.push(navAnker("smile", "Neu hier", "anfangen"), navAnker("briefcase", rechenFeld(() => minutenTitel((st.entscheider.schritte || []).map((x) => x.id), ((st.entscheider && st.entscheider.titel) || "In 15 Minuten").split(":")[0])), "entscheider"),
+      eintraege.push(navAnker("smile", "Neu hier", "anfangen"), navAnker("briefcase", rechenFeld(() => minutenTitel((st.entscheider.schritte || []).map((x) => x.id), ((st.entscheider && st.entscheider.titel) || "Für den Betrieb in 15 Minuten").split(":")[0])), "entscheider"),
         navAnker("route", "Lernpfade", "lernpfade"), navAnker("user-round", "Rolle wählen", "rollen-zeile"));
     }
     fuerDich.liste.replaceChildren(...eintraege);
@@ -1268,16 +1297,39 @@
         onkeydown: suchTasten }));
     const nav = h("nav", { class: "navscroll", id: "nav-liste", "aria-label": "Lernpfad" });
     nav.addEventListener("keydown", navTasten);
+    // Nach der Auswahl eines Treffers wird das Suchfeld geleert; der Bereich der Seite klappt wieder wie ohne Suche auf
+    nav.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a");
+      const feld = $("#nav-suche");
+      if (!a || !feld || !feld.value || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      setTimeout(() => { feld.value = ""; suchAktiv = -1; suchMarkieren(null); navSuche(""); if (aktuelleId) navMarkieren(aktuelleId); }, 0);
+    });
+    document.addEventListener("kl-ohne-kamera", () => { const f = $("#nav-suche"); navSuche(f ? f.value : ""); if (aktuelleId) navMarkieren(aktuelleId); });
     nav.append(fortschrittLeiste("nav-fortschritt"), h("div", { id: "such-ergebnis", class: "such-ergebnis", "aria-live": "polite", hidden: true }));
     navGruppen = [];
     const gespeichert = navOffenLesen();
     const bauen = (name, seiten, sammel, nr) => {
       const liste = h("div", { class: "navliste" });
       const zahl = h("span", { class: "gr-zahl", hidden: true });
-      const kopf = h("button", { type: "button", class: "navkopf", "aria-expanded": "true" }, h("span", null, name, zahl), h("span", { class: "nav-n", "aria-label": seiten.length + " Seiten" }, String(seiten.length)), icon("chevron"));
+      const nEl = h("span", { class: "nav-n", "aria-label": seiten.length + " Seiten" }, String(seiten.length));
+      const kopf = h("button", { type: "button", class: "navkopf", "aria-expanded": "true" }, h("span", null, name, zahl), nEl, icon("chevron"));
       const sec = h("div", { class: "navgruppe" }, h("h2", null, kopf), liste);
-      const gr = { name, sec, kopf, liste, eintraege: [], zahl, ids: seiten.filter(zaehlbar), sammel, nr };
-      for (const id of seiten) { const e = navEintrag(id); liste.append(e.el); gr.eintraege.push(e); }
+      const gr = { name, sec, kopf, liste, eintraege: [], zahl, nEl, ids: seiten.filter(zaehlbar), sammel, nr };
+      for (const id of seiten) { const e = navEintrag(id); gr.eintraege.push(e); }
+      /* Untergruppen (INHALT.menue.untergruppen, z. B. "Für die Schule"): kleine Zwischenüberschriften in der Liste. Nur ohne Suche; die Suche sortiert nach Treffer. */
+      const unter = (((INHALT.menue || {}).untergruppen) || {})[name];
+      const koepfe = unter ? unter.map((u) => ({ el: h("h3", { class: "nav-unter" }, u.name), ids: new Set(u.seiten) })) : [];
+      gr.fuellen = (reihe, mitKoepfe) => {
+        if (!mitKoepfe || !koepfe.length) { liste.replaceChildren(...reihe.map((e) => e.el)); return; }
+        const kids = reihe.filter((e) => !koepfe.some((k) => k.ids.has(e.id))).map((e) => e.el);
+        for (const k of koepfe) {
+          const mit = reihe.filter((e) => k.ids.has(e.id));
+          k.el.hidden = !mit.some((e) => !e.el.hidden);
+          kids.push(k.el, ...mit.map((e) => e.el));
+        }
+        liste.replaceChildren(...kids);
+      };
+      gr.fuellen(gr.eintraege, true);
       kopf.addEventListener("click", () => gruppeOeffnen(gr, kopf.getAttribute("aria-expanded") !== "true", true, true));
       gruppeOeffnen(gr, gespeichert.has(name) && !navGruppen.some((x) => x.kopf.getAttribute("aria-expanded") === "true"), false);     // Voreinstellung: nur die vom Besucher geoeffneten Gruppen; die der aktuellen Seite folgt in navMarkieren
       navGruppen.push(gr);
@@ -1288,7 +1340,7 @@
     fuerDich = { titel: h("h2", { class: "nav-titel" }, "Für dich"), liste: h("div", { class: "navliste" }) };
     fuerDich.sec = h("div", { class: "navgruppe nav-fuerdich" }, fuerDich.titel, fuerDich.liste);
     const kopf = h("button", { type: "button", class: "navkopf nav-alle", "aria-expanded": "false", "aria-controls": "nav-alle-inhalt" }, h("span", null, "Alle Bereiche"), icon("chevron"));
-    const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true });
+    const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true }, ohneKameraSchalter("nav-filter"));
     alle = { kopf, inhalt, offen: false, sec: h("div", { class: "navgruppe nav-alle-block" }, h("h2", null, kopf), inhalt) };
     kopf.addEventListener("click", () => alleOeffnen(kopf.getAttribute("aria-expanded") !== "true"));
     rolleBlock = h("div", { class: "navgruppe nav-rolle", hidden: true }, h("a", { class: "nav nav-rolle-link", href: "/", onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); wegAendern(); } }, icon("user-round"), h("span", { class: "nav-text" }, "Rolle ändern")));
@@ -1305,8 +1357,7 @@
   /** Im Weg "Schule": Labore mit Kamera oder Mikrofon im Menue kennzeichnen (sie bleiben erreichbar). */
   function navKennzeichnen() {
     const kam = kameraSeiten();
-    const an = aktiverWeg() === "schule";
-    for (const a of $$(".nav")) { const k = $(".kam", a); if (k) k.hidden = !(an && kam.has(a.dataset.id)); }
+    for (const a of $$(".nav")) { const k = $(".kam", a); if (k) { const t = kameraTitel(); k.hidden = !kam.has(a.dataset.id); k.title = t; k.setAttribute("aria-label", t); } }
   }
   function navMarkieren(id) {
     $$(".nav").forEach((a) => {
@@ -1435,10 +1486,9 @@
       Maus und Touch bestaetigen sofort; mit der Tastatur waehlen die Pfeiltasten nur, Enter (oder "Antwort pruefen") bestaetigt.
       Richtig und falsch zeigen Symbol und Text, nicht nur Farbe. Optional f.abschnitt: Rueckverweis nach einer falschen Antwort. */
   /* Anrede der Seite, die gerade gebaut wird: Seitenfeld anrede "sie" schaltet die festen Beschriftungen (Quiz, Mitnehmen, Checkliste) auf Sie. */
-  let bauSie = false;
-  const anredeSeite = (du, sie) => (bauSie ? sie : du);
+  const anredeSeite = (du, sie) => (seitenSie ? sie : du);
   function quizBlock(fragen, bei) {
-    const sie = bauSie;          // wird beim Antworten gebraucht, wenn bauSie schon zu einer anderen Seite gehoeren kann
+    const sie = seitenSie;          // beim Antworten gebraucht, wenn seitenSie schon zu einer anderen Seite gehört
     const box = h("div", { class: "flaeche pad" });
     function aufbauen() {
       const richtig = new Set(), beantwortet = new Set();
@@ -1463,7 +1513,7 @@
             const k = Number($("input", l).value);
             l.classList.toggle("richtig", k === f.richtig); l.classList.toggle("falsch", k === j && !ok);
             if (k === f.richtig || (k === j && !ok)) $(".quiz-text", l).append(h("span", { class: "quiz-marke " + (k === f.richtig ? "ja" : "nein") },
-              icon(k === f.richtig ? "check" : "x"), h("span", null, k === f.richtig ? "Richtig" : (sie ? "Ihre Wahl, falsch" : "Deine Wahl, falsch"))));
+              icon(k === f.richtig ? "check" : "x"), h("span", null, k === f.richtig ? "Richtig" : (seitenSie ? "Ihre Wahl, falsch" : "Deine Wahl, falsch"))));
           });
           $$("input", fs).forEach((x) => { x.disabled = true; });
           rueck.replaceChildren(icon(ok ? "check" : "circle-x"), h("span", null, (ok ? "Richtig. " : "Nicht ganz. ") + f.erklaerung));
@@ -1498,7 +1548,7 @@
       box.replaceChildren(tipp, ...felder, h("div", { class: "quiz-fuss" }, ergebnis, nochmal));
     }
     aufbauen();
-    return h("section", { class: "block quiz" }, h("h2", null, icon("check"), (sie ? "Testen Sie sich" : "Teste dich")), box);
+    return h("section", { class: "block quiz" }, h("h2", null, icon("check"), seitenSie ? "Testen Sie sich" : "Teste dich"), box);
   }
   /* ------------------------------------------------------------ Lesemodus (Kompakt | Ausfuehrlich) */
   const MODI = ["kompakt", "ausfuehrlich"];
@@ -1529,7 +1579,7 @@
   }
   /** Erklaert in einem Satz, was der Umschalter tut (steht unter der Seitenueberschrift und als Tooltip). */
   function leseHilfe(m) {
-    const sie = !!(aktuelleId && INHALT.seiten[aktuelleId] && INHALT.seiten[aktuelleId].anrede === "sie");
+    const sie = seitenSie;
     if (sie) {
       return m === "ausfuehrlich"
         ? "Sie lesen gerade genau: Alle Erklärungen sind aufgeklappt. Mit „Kurz lesen“ oben rechts bleiben nur die Kernsätze."
@@ -1711,6 +1761,7 @@
     if (seite.mathe === true || (seite.abschnitte || []).some((x) => x.mathe && x.mathe.p && x.mathe.p.length)) out.append(h("div", { class: "mathe-zeile" }, matheSchalter()));
     for (const a of seite.abschnitte || []) {
       const sec = h("section", { class: "abschnitt", id: a.id || null }, h("h2", { class: "abs" }, a.h));
+      if (a.ansicht === "klasse-text" && !seite.ansichtKlasse) sec.append(h("p", { class: "ansicht-label" }, icon("users"), "Wortlaut für die Klasse (Du-Form)"));
       if (a.visual && window.KL.visual) {
         const bild = window.KL.visual(a.visual);
         if (bild) sec.append(bild);
@@ -1748,7 +1799,9 @@
       }
       // "Mit Mathe": steht ausserhalb des Aufklappers, damit der Schalter in jedem Lesemodus wirkt; ohne Schalter bleibt es ausgeblendet (CSS)
       if (a.mathe && a.mathe.p && a.mathe.p.length) sec.append(h("aside", { class: "mathe" }, h("b", null, icon("sigma"), "Mit Mathe"), a.mathe.p.map((t) => h("p", { html: md(t) }))));
-      out.append(sec);
+      // Lösungen und Hilfen (ansicht "loesung"): in der Lehrkraft-Ansicht zugeklappt in einem Block "Nur für Lehrkräfte" (die Klassenansicht baut sie gar nicht erst auf)
+      if (a.ansicht === "loesung") out.append(h("details", { class: "nur-lehrkraft" }, h("summary", null, icon("lock"), h("span", null, "Nur für Lehrkräfte: " + a.h), icon("chevron")), sec));
+      else out.append(sec);
     }
     return out;
   }
@@ -1832,13 +1885,17 @@
   }
   /** Seite "Experimente": zwei Gruppen mit Überschrift, je ein Raster. Die Gruppe mit Kamera und Mikrofon nennt den Altershinweis. */
   function experimenteGruppen() {
-    const wrap = h("div", { class: "experiment-gruppen" });
+    const wrap = h("div", { class: "experiment-gruppen" }, ohneKameraSchalter("experiment-filter"));
+    const filtern = () => { for (const sec of $$("section[id^=experimente-]", wrap)) sec.hidden = ohneKamera && sec.id === "experimente-sinne"; };
+    document.addEventListener("kl-ohne-kamera", filtern);
+    montiert.push({ destroy: () => document.removeEventListener("kl-ohne-kamera", filtern) });
     for (const g of INHALT.experimentGruppen || [{ id: "denken", h: "Experimente", symbol: "flask-conical", satz: "" }]) {
       const raster = experimenteRaster(0, g.id);
       if (!raster.children.length) continue;
       wrap.append(h("section", { class: "block", id: "experimente-" + g.id }, h("h2", null, icon(g.symbol), g.h), g.satz ? h("p", { class: "lead" }, g.satz) : null,
         g.id === "sinne" && INHALT.alterHinweis ? h("div", { class: "hinweis" }, icon("users"), h("p", null, h("strong", null, "Ab wann? "), INHALT.alterHinweis)) : null, raster));
     }
+    filtern();
     return wrap;
   }
   /** Schrittliste eines Pfades mit Haken (Pfadkarte und Startseite mit Rolle); aktuell: Seiten-ID des naechsten offenen Schritts, wird markiert.
@@ -2071,7 +2128,7 @@
       rollen.length ? h("details", { class: "pfade-rollen", id: "pfade-rollen" }, h("summary", null, icon("chevron"), h("span", null, "Nach Rolle"), h("small", null, rollen.length + " Pfade, z. B. Schule, Eltern, Betrieb")),
         h("div", { class: "karten karten-2" }, rollen.map(pfadKarte))) : null) : null;
     /* Alle Bereiche: in vier Gruppen statt dreizehn gleicher Karten; jede Kachel ist ein Link (kein eigener Knopf je Kachel). */
-    const CLUSTER = [["Zum Einstieg", ["Alltag in 15 Minuten", "Grundlagen", "Experimente"]],
+    const CLUSTER = [["Zum Einstieg", ["KI im Alltag in 15 Minuten", "Grundlagen", "Experimente"]],
       ["Verstehen und ausprobieren", ["Sehen", "Sprache", "Wissen und RAG", "Agenten", "Daten und Prognosen"]],
       ["Im Betrieb", ["KI im Betrieb", "Business-Use-Cases", "Der Rechner dahinter"]],
       ["Schule und Familie", ["Für die Schule", "Medienkompetenz"]]];
@@ -2085,7 +2142,6 @@
         h("span", { class: "bk-zahl" }, g.seiten.length + (g.seiten.length === 1 ? " Seite" : " Seiten")), icon("chevron"));
     };
     const alleGruppen = INHALT.gruppen.filter((g) => g.seiten.length && g.name !== "Start");
-    const kacheln = alleGruppen;
     const verteilt = new Set(CLUSTER.flatMap(([, n]) => n));
     const cluster = [...CLUSTER, ["Weiteres", alleGruppen.filter((g) => !verteilt.has(g.name)).map((g) => g.name)]]
       .map(([titel, namen]) => [titel, namen.map((n) => alleGruppen.find((g) => g.name === n)).filter(Boolean)]).filter(([, gs]) => gs.length);
@@ -2098,8 +2154,8 @@
     const einstiege = w ? null : h("section", { class: "block einstiege", id: "einstiege" },
       h("div", { class: "karten karten-3" },
         karte({ symbol: "smile", kicker: "Einstieg", titel: "Neu hier?", text: "Drei Schritte, ohne Vorwissen.", meta: zeitFeld(anfangenFuer(seite).map((x) => x.id)), href: adresse(((anfangenFuer(seite) || [])[0] || { id: "start" }).id), knopf: "Hier anfangen" }),
-        karte({ symbol: "briefcase", kicker: "Für Entscheider", titel: rechenFeld(() => minutenTitel(schrittIds)), text: "Was KI einem Betrieb bringt, in vier Seiten.", meta: zeitFeld(schrittIds), href: "#entscheider", knopf: "Überblick", onclick: zuWeitere("entscheider") }),
-        karte({ symbol: "layers", kicker: "Orientierung", titel: "Alle Bereiche", text: "Alle Themen auf einen Blick.", meta: kacheln.length + " Bereiche", href: "#bereiche", knopf: "Ansehen", onclick: zuWeitere("bereiche") })));
+        karte({ symbol: "briefcase", kicker: "Für Entscheider", titel: rechenFeld(() => minutenTitel(schrittIds)), text: "Was KI einem Betrieb bringt, in fünf Seiten.", meta: zeitFeld(schrittIds), href: "#entscheider", knopf: "Überblick", onclick: zuWeitere("entscheider") }),
+        karte({ symbol: "phone-call", kicker: "Schutz", titel: "Schutz vor Betrug am Telefon", text: "Falscher Anruf: auflegen, selbst zurückrufen, im Zweifel 110.", meta: zeitFeld("falscher-anruf"), href: adresse("falscher-anruf"), knopf: "Ansehen" })));
     // Ohne gewaehlte Rolle stehen die sechs Rollen direkt unter der Ueberschrift (auch wenn das Willkommens-Fenster fehlt oder zu ist)
     const rollenZeile = w ? null : h("section", { class: "block rollen-zeile", id: "rollen-zeile", "aria-label": "Rolle wählen" },
       h("p", { class: "rollen-lead" }, "Wofür bist du hier? Freiwillig, nichts wird gesendet."),
@@ -2133,8 +2189,8 @@
   /** Sichtbarer Zurueck-Knopf auf Unterseiten: einen Schritt zurueck, wenn man von einer Seite des Labors kommt, sonst zur Startseite. */
   function zurueckZeile() {
     const intern = !!(history.state && history.state.i > 0);
-    return h("div", { class: "zurueck-zeile" }, h("a", { class: "zurueck", href: "/", onclick: (e) => { if (history.state && history.state.i > 0) { e.preventDefault(); history.back(); } } },
-      icon("arrow-left"), intern ? "Zurück" : "Zur Startseite"));
+    return h("div", { class: "zurueck-zeile" }, h("a", { class: "zurueck", href: "/", title: intern ? null : "Zurück zur Startseite", onclick: (e) => { if (history.state && history.state.i > 0) { e.preventDefault(); history.back(); } } },
+      icon("arrow-left"), "Zurück"));
   }
   /** Links zu Impressum und Datenschutzerklaerung (aus module.json), fuer die Seite "Ist das sicher?". */
   function rechtsBlock() {
@@ -2184,9 +2240,16 @@
     const pf = pfadFuer(id);
     if (!pf) return null;
     const st = kapitelStand(pf, id);
+    const anker = pf.rolle && pf.rolle === aktiverWeg() ? "mein-pfad" : "lernpfade";       // Pfad der gewählten Rolle: "Mein Pfad", sonst die Liste der Lernpfade
     const i = h("i"); i.style.width = Math.round((st.si + 1) / st.k.ids.length * 100) + "%";
     return h("div", { class: "pfad-balken keine-druck", dataset: { pfad: pf.id } },
-      h("p", { class: "pfad-weiter-info" }, "Pfad „" + pf.name + "“, " + kapitelText(pf, id) + "."),
+      h("p", { class: "pfad-weiter-info" }, "Pfad „" + pf.name + "“, " + kapitelText(pf, id) + ". ",
+        h("a", { class: "textlink pfad-uebersicht", href: "/#" + anker, onclick: (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          if (aktuelleId !== "start") navigiere({ id: "start", query: "" });
+          setTimeout(() => zuAbschnitt(anker), 60);
+        } }, "Zur Pfadübersicht")),
       h("div", { class: "pf-balken", role: "progressbar", "aria-label": "Schritt im Kapitel", "aria-valuemin": "1", "aria-valuemax": String(st.k.ids.length), "aria-valuenow": String(st.si + 1) }, i));
   }
   /** Ein Satz je Seite als Merksatz: erster Punkt unter "mitnehmen", sonst ein "merke" der Abschnitte, sonst der erste Satz von "kurz". Kurze Saetze gehen vor. */
@@ -2353,10 +2416,26 @@
     for (const d of $$("details:not([open])")) { d.setAttribute("data-druck-offen", "1"); d.open = true; }
   });
   window.addEventListener("afterprint", () => { for (const d of $$("details[data-druck-offen]")) { d.open = false; d.removeAttribute("data-druck-offen"); } });
+  /** Zwei Ansichten einer Unterrichtsseite. Abschnittsfeld ansicht: "lehrkraft" (nur Lehrkraft-Ansicht), "loesung" (Lösungen und Hilfen: nur Lehrkraft-Ansicht, dort
+      zugeklappt unter "Nur für Lehrkräfte"), "klasse-text" (Wortlaut für die Klasse in der Du-Form; Feld pKlasse ersetzt in der Klassenansicht die Absätze p). Seitenfeld kurzKlasse
+      ersetzt den Lead. Die Klassenansicht (Adresse mit ?ansicht=klasse, nutzt der QR-Code auf dem Arbeitsblatt) zeigt Lernziele, Aufgaben, Nachdenken und Quiz ohne
+      Lehrkraft-Teile, Lösungsblatt-Links und weiterführende Verweise. Kein Zugriffsschutz: Die PDFs bleiben unter ihrer Dateiadresse erreichbar (nur noindex). */
+  const hatAnsichten = (sd) => (sd.abschnitte || []).some((a) => a.ansicht);
+  const LEHRKRAFT_DATEI = /\/loesung-[^/]*$/;
+  function klassenSeite(sd) {
+    return Object.assign({}, sd, {
+      ansichtKlasse: true,
+      abschnitte: sd.abschnitte.filter((a) => a.ansicht !== "lehrkraft" && a.ansicht !== "loesung").map((a) => (a.pKlasse ? Object.assign({}, a, { p: a.pKlasse }) : a)),
+      downloads: (sd.downloads || []).filter((d) => !LEHRKRAFT_DATEI.test(String(d.href))),
+      kurz: sd.kurzKlasse || sd.kurz, weiter: null, videos: [], video: null,      // die Videos der Stunden sind Unterrichtsplanung für Lehrkräfte
+    });
+  }
   function seiteBauen(id) {
-    const seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
-    bauSie = seite.anrede === "sie";
+    let seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
     if (seite.typ === "start") return startSeite(seite);
+    const ansichten = hatAnsichten(seite), klasse = ansichten && aktuelleAbfrage.ansicht === "klasse";
+    if (klasse) seite = klassenSeite(seite);
+    seitenSie = seite.anrede === "sie" && !klasse;
     const art = seite.typ === "lektion" ? "Lektion" + (seite.nr ? " " + seite.nr : "") : "Labor";
     const ueberText = seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? "Grundlagen · " + art : seite.gruppe;
     const lzk = lesezeitKopf(seite);
@@ -2366,6 +2445,9 @@
     const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(), pfadBalken(id), sprungDirekt(seite),
       hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
     if (id === "chat" || seite.demo === "chat") out.append(datenHinweis());        // Datenschutz- und Altershinweis auch im Seitenkopf
+    if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
+      "Diese Seite ist für Lehrkräfte. Lösungen und Hilfen sind zugeklappt. Lernziele, Aufgaben, Nachdenken und Quiz stehen im Wortlaut für die Klasse, in der Du-Form. ",
+      h("a", { href: adresse(id, "weg=schule&ansicht=klasse") }, "Ansicht für die Klasse öffnen"), ".")));
     const lzb = lernzieleBlock(seite); if (lzb) out.append(lzb);
     // Seitenfeld downloads: [{text, sub?, href}] als Knöpfe direkt unter dem Kopf (nur Dateien unter /static/)
     const dls = (seite.downloads || []).filter((d) => d && typeof d.href === "string" && d.href.startsWith("/static/") && !d.href.startsWith("//"));
@@ -2391,7 +2473,7 @@
     if (seite.demo) out.append(baustein("demos", seite.demo, seite, "Live ausprobieren", "live"));
     out.append(abschnitte(seite));
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
-    if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, anredeSeite("Das nimmst du mit", "Das nehmen Sie mit")), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
+    if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, seitenSie ? "Das nehmen Sie mit" : "Das nimmst du mit"), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
     if (seite.quiz && seite.quiz.length) {
       const qb = quizBlock(seite.quiz, () => gelesenMerken(id));
       if (seite.typ === "arbeitsblatt" || seite.quizDruck) qb.classList.add("quiz-druck");        // nur ein Arbeitsblatt-Quiz kommt aufs Papier
@@ -2411,7 +2493,7 @@
     if (seite.rechtslinks) out.append(rechtsBlock());
     const d3 = dreiSchritteBlock(seite.dreiSchritte); if (d3) out.append(d3);
     // Nur im aktiv gewaehlten Pfad: genau EIN grosser Knopf "Weiter", alle anderen Verweise liegen zugeklappt unter "Mehr Seiten"
-    const pw = pfadWeiterBlock(id), bw = bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
+    const pw = klasse ? null : pfadWeiterBlock(id), bw = klasse ? null : bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
     if (pw) {
       // Reihenfolge: Abschluss (nur am Kapitelende), "Mehr Seiten", zuletzt der Weiter-Knopf (am Handy fest unten, am Ende der Seite wieder an seinem Platz)
       if (pw.ende) out.append(pw.ende);

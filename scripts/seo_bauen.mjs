@@ -182,7 +182,7 @@ function fragment(id) {
   const ueber = s.typ === "lektion" && s.gruppe === "Grundlagen" ? "Grundlagen · " + art : s.gruppe;
   o.push('<div class="seitenbreite"><p class="ueber">' + esc(ueber) + "</p><h1>" + md(s.titel) + "</h1>" + kurzGesagt(s) + '<p class="lead">' + md(s.kurz) + "</p>");
   o.push('<div class="text">');
-  for (const a of s.abschnitte || []) {
+  for (const a of (s.abschnitte || []).filter((x) => x.ansicht !== "loesung")) {          // Lösungen der Stunden stehen nicht im Rohtext für Suchmaschinen
     o.push('<h2 class="abs">' + md(a.h) + "</h2>");
     if (a.visual) o.push(bild(a.visual));
     if (a.kurz) o.push('<p class="kurz">' + md(a.kurz) + "</p>");
@@ -443,7 +443,7 @@ function llmsVoll() {
       const s = INHALT.seiten[i];
       const zf = zusammenfassungAus(s);
       o.push("# " + klar(s.titel), "", "Adresse: " + url(i), "Bereich: " + g.name + ". Stand: " + geaendert(i) + ".", "", ...(zf ? ["Kurz gesagt: " + zf, ""] : []), klar(s.kurz), "");
-      for (const a of s.abschnitte || []) {
+      for (const a of (s.abschnitte || []).filter((x) => x.ansicht !== "loesung")) {
         o.push("## " + klar(a.h), "");
         if (a.kurz) o.push(klar(a.kurz), "");
         if (a.merke) o.push("Merke: " + klar(a.merke), "");

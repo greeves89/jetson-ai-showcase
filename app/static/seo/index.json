@@ -85,7 +85,7 @@
        "courseMode": "online"
       },
       "teaches": [
-       "Alltag in 15 Minuten: Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz.",
+       "KI im Alltag in 15 Minuten: Fünf kurze Seiten für Berufstätige: KI, Chat, Betrug, gute Fragen, Datenschutz.",
        "Experimente: Kleine Versuche, die du selbst nachmachst.",
        "Grundlagen: Was KI ist, wie Maschinen lernen und wo die Grenzen liegen.",
        "Sehen: Wie ein Computer Bilder versteht: Gesichter, Hände, Körperhaltung, Objekte, Text auf Papier und eigene Modelle.",
@@ -151,8 +151,8 @@
      },
      {
       "@type": "ItemList",
-      "@id": "__BASIS__/#bereich-alltag-in-15-minuten",
-      "name": "Alltag in 15 Minuten",
+      "@id": "__BASIS__/#bereich-ki-im-alltag-in-15-minuten",
+      "name": "KI im Alltag in 15 Minuten",
       "numberOfItems": 5,
       "itemListElement": [
        {
@@ -774,7 +774,7 @@
        {
         "@type": "ListItem",
         "position": 14,
-        "name": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+        "name": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
         "url": "__BASIS__/medien-stunde-7"
        },
        {
@@ -2528,7 +2528,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -2711,7 +2711,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Im Chat des Labors stellen Sie eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Sie prüfen sie gegen eine zweite Quelle und fragen bei Regeln mit Folgen die zuständige Stelle.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -2882,7 +2882,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Bei einem verdächtigen Anruf mit Geldwunsch: auflegen, unter einer selbst bekannten Nummer zurückrufen, bei Verdacht die 110 wählen. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Ein Codewort in der Familie hilft.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -3053,7 +3053,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Eine gute Frage sagt, in welcher Rolle die KI antwortet (Wer), was sie tun soll (Was) und wie die Antwort aussehen soll (Wie). Drei Alltagsbeispiele: Einkauf, Brief an die Vermieterin, Urlaubsplan. Zum Schluss ein Satz, der ans Prüfen erinnert.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -3224,7 +3224,7 @@
       "isAccessibleForFree": true,
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Lektion",
-      "articleSection": "Alltag in 15 Minuten",
+      "articleSection": "KI im Alltag in 15 Minuten",
       "abstract": "Das Labor braucht kein Konto, speichert keine Kamerabilder und Aufnahmen, und eingetippte Texte verfallen nach 30 Minuten Ruhe. Passwörter, Kontodaten und Daten anderer gehören in keinen Chatbot. Die ausführliche Antwort steht auf Ist das sicher?",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
@@ -18530,7 +18530,7 @@
   "ueber": {
    "titel": "Über das KI-Labor",
    "ueberschrift": "Über das KI-Labor",
-   "beschreibung": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Das KI-Labor ist ein Projekt von Daniel Alisch.",
+   "beschreibung": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Es läuft auf einem Rechner in seinem Haus und kostet nichts.",
    "typ": "seite",
    "datei": "content-ueber.js",
    "bild": "/static/og/standard.png",
@@ -18572,7 +18572,7 @@
       "@id": "__BASIS__/ueber#artikel",
       "headline": "Über das KI-Labor",
       "name": "Über das KI-Labor",
-      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Das KI-Labor ist ein Projekt von Daniel Alisch.",
+      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Es läuft auf einem Rechner in seinem Haus und kostet nichts.",
       "url": "__BASIS__/ueber",
       "mainEntityOfPage": {
        "@id": "__BASIS__/ueber"
@@ -18582,7 +18582,7 @@
       "educationalLevel": "Einsteiger",
       "learningResourceType": "Hintergrund",
       "articleSection": "Der Rechner dahinter",
-      "abstract": "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch als Lernprojekt.",
+      "abstract": "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch, Entwickler, als privates Lernprojekt auf einem Rechner in seinem Haus.",
       "copyrightHolder": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18590,7 +18590,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18644,7 +18644,7 @@
       "@id": "__BASIS__/ueber",
       "name": "Über das KI-Labor",
       "url": "__BASIS__/ueber",
-      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Das KI-Labor ist ein Projekt von Daniel Alisch.",
+      "description": "Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen. Es läuft auf einem Rechner in seinem Haus und kostet nichts.",
       "inLanguage": "de",
       "isPartOf": {
        "@id": "__BASIS__/#website"
@@ -18654,7 +18654,7 @@
       },
       "primaryImageOfPage": "__BASIS__/static/og/standard.png",
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "about": {
        "@id": "https://daniel-alisch.site/#person"
       },
@@ -18729,7 +18729,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19300,7 +19300,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19478,7 +19478,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19612,7 +19612,7 @@
   "schule-stunde-2": {
    "titel": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
    "ueberschrift": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
-   "beschreibung": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebst du im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
+   "beschreibung": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebt die Klasse im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
    "typ": "seite",
    "datei": "content-schule.js",
    "bild": "/static/og/standard.png",
@@ -19654,7 +19654,7 @@
       "@id": "__BASIS__/schule-stunde-2#artikel",
       "headline": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
       "name": "KI 2: Wie lernt ein Computer? Daten, Training, Fehler",
-      "description": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebst du im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
+      "description": "45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebt die Klasse im Punkte-Labor und im Netz-Spielplatz. Drei Aufgaben zu Daten, Netz und Lernrate.",
       "url": "__BASIS__/schule-stunde-2",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -19673,7 +19673,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19824,7 +19824,7 @@
   "schule-stunde-3": {
    "titel": "KI 3: Echt oder erfunden? KI prüfen · KI-Labor",
    "ueberschrift": "KI 3: Echt oder erfunden? KI prüfen",
-   "beschreibung": "45 oder 90 Minuten für Klasse 8: Du testest, wie ein Sprachmodell erfindet, und prüfst Antworten. Ein Sprachmodell kann überzeugend erfinden.",
+   "beschreibung": "45 oder 90 Minuten für Klasse 8: Die Klasse testet, wie ein Sprachmodell erfindet, und prüft Antworten. Ein Sprachmodell kann überzeugend erfinden.",
    "typ": "seite",
    "datei": "content-schule.js",
    "bild": "/static/og/standard.png",
@@ -19866,7 +19866,7 @@
       "@id": "__BASIS__/schule-stunde-3#artikel",
       "headline": "KI 3: Echt oder erfunden? KI prüfen",
       "name": "KI 3: Echt oder erfunden? KI prüfen",
-      "description": "45 oder 90 Minuten für Klasse 8: Du testest, wie ein Sprachmodell erfindet, und prüfst Antworten. Ein Sprachmodell kann überzeugend erfinden.",
+      "description": "45 oder 90 Minuten für Klasse 8: Die Klasse testet, wie ein Sprachmodell erfindet, und prüft Antworten. Ein Sprachmodell kann überzeugend erfinden.",
       "url": "__BASIS__/schule-stunde-3",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -19885,7 +19885,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20092,7 +20092,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20315,7 +20315,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20479,7 +20479,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20643,7 +20643,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20873,7 +20873,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21103,7 +21103,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21333,7 +21333,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21563,7 +21563,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21793,7 +21793,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -21967,8 +21967,8 @@
    }
   },
   "medien-stunde-7": {
-   "titel": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
-   "ueberschrift": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+   "titel": "Medien-Einheit 7: KI im Alltag, Poster-Runde · KI-Labor",
+   "ueberschrift": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
    "beschreibung": "45 oder 90 Minuten für Klasse 8, ohne Gerät: Die Gruppen zeichnen Poster zu KI in ihrem Tag und beurteilen sie in einer Runde.",
    "typ": "seite",
    "datei": "content-schule-medien.js",
@@ -22009,8 +22009,8 @@
        "LearningResource"
       ],
       "@id": "__BASIS__/medien-stunde-7#artikel",
-      "headline": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
-      "name": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+      "headline": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
+      "name": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
       "description": "45 oder 90 Minuten für Klasse 8, ohne Gerät: Die Gruppen zeichnen Poster zu KI in ihrem Tag und beurteilen sie in einer Runde.",
       "url": "__BASIS__/medien-stunde-7",
       "mainEntityOfPage": {
@@ -22030,7 +22030,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22072,7 +22072,7 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde",
+        "name": "Medien-Einheit 7: KI im Alltag, Poster-Runde",
         "item": "__BASIS__/medien-stunde-7"
        }
       ]
@@ -22232,7 +22232,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22396,7 +22396,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22536,7 +22536,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22676,7 +22676,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22847,7 +22847,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23066,7 +23066,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23198,7 +23198,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-06",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26918,7 +26918,7 @@
    ]
   },
   {
-   "name": "Alltag in 15 Minuten",
+   "name": "KI im Alltag in 15 Minuten",
    "seiten": [
     "alltag-ki-kurz",
     "alltag-chat",

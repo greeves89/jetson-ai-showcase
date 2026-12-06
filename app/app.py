@@ -1077,6 +1077,9 @@ _seo_stand = {"stamp": None, "daten": None}
 _FREIE_ADRESSEN = ("http://", "https://")
 
 
+_LOESUNGSBLAETTER = ("/static/materialien/loesung-",)
+
+
 class _RobotsKopf:
     """Reiner ASGI-Wrapper: setzt X-Robots-Tag, wo die Antwort keinen eigenen hat (intern ueberall, sonst nur /api/)."""
 
@@ -1091,7 +1094,9 @@ class _RobotsKopf:
         async def senden(nachricht):
             if nachricht["type"] == "http.response.start":
                 kopf = MutableHeaders(scope=nachricht)
-                if "x-robots-tag" not in kopf and (not _OEFFENTLICH or pfad.startswith(("/api/", "/ws/"))):
+                if pfad.startswith(_LOESUNGSBLAETTER):          # Loesungsblaetter nie in Suchmaschinen (kein Zugriffsschutz: per Dateiadresse bleiben sie erreichbar)
+                    kopf["X-Robots-Tag"] = "noindex, nofollow"
+                elif "x-robots-tag" not in kopf and (not _OEFFENTLICH or pfad.startswith(("/api/", "/ws/"))):
                     kopf["X-Robots-Tag"] = "noindex, nofollow"
                 if pfad.startswith("/static/") and nachricht.get("status") in (200, 206, 304) and "cache-control" not in kopf:
                     if b"v=" in scope.get("query_string", b""):      # Versionsparameter (?v=<Stand>): aendert sich mit jedem Stand
@@ -1329,7 +1334,7 @@ _KI_CRAWLER = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-S
 def robots_txt(request: Request):
     from fastapi.responses import PlainTextResponse
     if _OEFFENTLICH:
-        regeln = "Allow: /\nDisallow: /api/\nDisallow: /ws/\n"
+        regeln = "Allow: /\nDisallow: /api/\nDisallow: /ws/\nDisallow: /static/materialien/loesung-\n"
         gruppen = ["User-agent: *\n" + regeln] + [f"User-agent: {name}\n{regeln}" for name in _KI_CRAWLER]
         text = "\n".join(gruppen) + f"\nSitemap: {_basis_url(request)}/sitemap.xml\n"
     else:

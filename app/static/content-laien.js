@@ -537,8 +537,8 @@ INHALT.lernpfade = [
      {name: "Daten, Netze, Training", seiten: ["daten", "neuronale-netze", "training", "bewertung"]},
      {name: "Bilder und Fairness", seiten: ["bild-als-zahlen", "cnn-intuition", "verzerrung-ethik"]},
    ]},
-  {id: "beruf", rolle: "beruf", name: "KI im Betrieb: In 15 Minuten", kurz: "Vier Seiten für alle, die entscheiden müssen: Was ist KI in zwei Minuten, selbst ausprobieren, wo sie im Betrieb hilft und wie du den Einstieg planst. Danach geht es mit der Praxis weiter.",
-   seiten: ["alltag-ki-kurz", "chat", "business", "ki-einfuehrung"]},
+  {id: "beruf", rolle: "beruf", name: "Für den Betrieb in 15 Minuten", kurz: "Fünf Seiten für alle, die entscheiden müssen: Was ist KI, ein Praxisbeispiel aus dem Handwerk, Kosten, Datenschutz und der Einstieg. Danach geht es mit der Praxis weiter.",
+   seiten: ["alltag-ki-kurz", "uc-handwerk", "kosten-energie", "sicherheit-einfach", "ki-einfuehrung"]},
   {id: "beruf-praxis", rolle: "beruf", name: "KI im Betrieb: Praxis und Entscheidung", kurz: "Beispiele aus Handwerk, Fertigung und Büro, gut fragen, Kosten, Recht und Datenschutz. Am Ende steht deine Entscheidung mit sechs Fragen zum Abhaken.",
    kapitel: [
      {name: "Beispiele aus der Praxis", seiten: ["uc-handwerk", "uc-fertigung-sichtpruefung", "uc-buero-dokumente", "praxis-gesundheit"]},
@@ -555,7 +555,7 @@ INHALT.lernpfade = [
    ]},
 ];
 INHALT.lernpfade.push(
-  {id: "alltag-15", rolle: "erwachsene", name: "In 15 Minuten: das Wichtigste", get kurz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause, ohne Video und Labor: was KI ist, einen Chat nutzen und prüfen, Betrug erkennen, besser fragen, ist das sicher? Für Berufstätige und alle ohne Vorwissen."; },
+  {id: "alltag-15", rolle: "erwachsene", name: "KI im Alltag in 15 Minuten", get kurz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause, ohne Video und Labor: was KI ist, einen Chat nutzen und prüfen, Betrug erkennen, besser fragen, ist das sicher? Für Berufstätige und alle ohne Vorwissen."; },
    seiten: ["alltag-ki-kurz", "alltag-chat", "alltag-betrug", "prompts-alltag", "alltag-sicher"],
    vorn: ["erwachsene"]},
   {id: "eltern", rolle: "eltern", name: "Für Eltern", kurz: "Wie KI im Alltag von Kindern vorkommt, was mit Daten passiert und wie Sie darüber sprechen. Zum Ausprobieren zusammen, ohne Kamera.",
@@ -623,7 +623,7 @@ INHALT.menue = {
   reihenfolge: {
     schule: ["Experimente", "Medienkompetenz", "Grundlagen", "Oberstufe und Abitur"],
     lehrende: ["Für die Schule", "Medienkompetenz", "Grundlagen", "Oberstufe und Abitur"],
-    erwachsene: ["Alltag in 15 Minuten", "Medienkompetenz", "Sicherheit", "Grundlagen", "Sprache", "Oberstufe und Abitur"],
+    erwachsene: ["KI im Alltag in 15 Minuten", "Medienkompetenz", "Sicherheit", "Grundlagen", "Sprache", "Oberstufe und Abitur"],
     technik: ["Der Rechner dahinter", "Wissen und RAG", "Agenten", "Sprache", "Sehen", "Oberstufe und Abitur"],
     beruf: ["KI im Betrieb", "Business-Use-Cases", "Sicherheit", "Sprache"],
     eltern: ["Medienkompetenz", "Sicherheit", "Für die Schule", "Grundlagen"],
@@ -631,6 +631,14 @@ INHALT.menue = {
   sammel: {
     Sicherheit: ["sicherheit-einfach", "datenschutz-im-alltag", "agenten-sicherheit", "recht"],
     "Oberstufe und Abitur": ["neuronale-netze", "training", "bewertung", "rag-embedding", "tokens-sprachmodelle", "verzerrung-ethik", "quellen-pruefen"],
+  },
+  /* Zwischenüberschriften in einer langen Gruppe der Seitenleiste (app.js navBauen, gr.fuellen); Seiten ohne Eintrag stehen oben ohne Überschrift. */
+  untergruppen: {
+    "Für die Schule": [
+      {name: "Für Lehrkräfte", seiten: ["schule-start", "schule-lehrkraefte", "schule-faecher", "schule-schulleitung", "schule-eltern", "elternabend", "ki-schule-ueberblick", "ki-schule-einstieg", "klassenmodus", "klasse-mitmachen", "klasse-wand"]},
+      {name: "KI-Stunden", seiten: ["schule-stunde-1", "schule-stunde-2", "schule-stunde-3"]},
+      {name: "Medienkompetenz", seiten: ["medien-stunde-1", "medien-stunde-2", "medien-stunde-3", "medien-stunde-4", "medien-stunde-5", "medien-stunde-6", "medien-stunde-7"]},
+    ],
   },
 };
 /* Zahl der Seiten eines Pfades aus den Pfaddaten, damit Startseitentext und "Schritt n von m" nie auseinanderlaufen */
@@ -675,7 +683,7 @@ INHALT.startRollen = {
   erwachsene: {h1: "KI verstehen, Schritt für Schritt", get satz() { return pfadSatz("erwachsene", "zuerst der Schutz vor Betrug am Telefon, dann die Grundlagen, danach Fälschungen erkennen, zum Schluss Datenschutz. Ohne Vorwissen."); },
     bloecke: ["empfohlen"], pfad: "erwachsene",
     empfohlen: [
-      {id: "alltag-ki-kurz", h: "In 15 Minuten: das Wichtigste", get satz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause: KI, Chat prüfen, Betrug erkennen, besser fragen, Datenschutz."; }},
+      {id: "alltag-ki-kurz", h: "KI im Alltag in 15 Minuten", get satz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause: KI, Chat prüfen, Betrug erkennen, besser fragen, Datenschutz."; }},
       {id: "karte", satz: "Eine Landkarte der Begriffe in zwei Minuten."},
       {id: "falscher-anruf", satz: "Auflegen, zurückrufen, 110: Schutz vor Enkeltrick und Schockanruf."},
       {id: "echt-oder-ki", satz: "Woran du gefälschte Bilder, Texte und Stimmen erkennst."},
@@ -695,7 +703,7 @@ INHALT.startRollen = {
       {id: "hardware", satz: "Der Rechner dahinter, mit Messwerten live."},
       {id: "lizenzen", h: "Modelle und Lizenzen", satz: "Welche Modelle hier laufen und unter welcher Lizenz."}],
     repo: {titel: "Quellcode auf GitHub", satz: "Das Repo ist öffentlich, mit Anleitung und Vorab-Check.", href: "https://github.com/greeves89/jetson-ai-showcase", knopf: "Repo öffnen"}},
-  beruf: {h1: "Was KI deinem Betrieb bringt", satz: "Einsatzfälle aus Handwerk, Fertigung, Büro und Praxis, der Überblick in 15 Minuten und am Ende deine Entscheidung.",
+  beruf: {h1: "Was KI Ihrem Betrieb bringt", satz: "Einsatzfälle aus Handwerk, Fertigung, Büro und Praxis, der Überblick in 15 Minuten und am Ende Ihre Entscheidung.",
     bloecke: ["minuten", "empfohlen"],
     empfohlen: [
       {id: "praxis-gesundheit", h: "KI in der Arztpraxis", satz: "Für Praxen, Zahnärzte und Therapeuten: was KI bringt, was nicht hineingehört und was Schweigepflicht und DSGVO verlangen."},

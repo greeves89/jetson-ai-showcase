@@ -9,7 +9,7 @@ Lizenz der Inhalte: Texte und Grafiken stammen von Daniel Alisch, alle Rechte vo
 # KI in 2 Minuten: Was ist das?
 
 Adresse: __BASIS__/alltag-ki-kurz
-Bereich: Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.
 
@@ -40,7 +40,7 @@ Erklärvideo: KI in zwei Minuten (1.3 Minuten), __BASIS__/static/videos/ki-in-zw
 # Einen Chatbot nutzen und die Antwort prüfen
 
 Adresse: __BASIS__/alltag-chat
-Bereich: Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Im Chat des Labors stellen Sie eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Sie prüfen sie gegen eine zweite Quelle und fragen bei Regeln mit Folgen die zuständige Stelle.
 
@@ -71,7 +71,7 @@ Erklärvideo: Chatbot nutzen, Antwort prüfen (1.2 Minuten), __BASIS__/static/vi
 # Betrug am Telefon und mit KI: das Wichtigste
 
 Adresse: __BASIS__/alltag-betrug
-Bereich: Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Bei einem verdächtigen Anruf mit Geldwunsch: auflegen, unter einer selbst bekannten Nummer zurückrufen, bei Verdacht die 110 wählen. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Ein Codewort in der Familie hilft.
 
@@ -102,7 +102,7 @@ Erklärvideo: Betrug am Telefon und mit KI (1.2 Minuten), __BASIS__/static/video
 # Gute Fragen an die KI: die Alltagskarte
 
 Adresse: __BASIS__/prompts-alltag
-Bereich: Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Eine gute Frage sagt, in welcher Rolle die KI antwortet (Wer), was sie tun soll (Was) und wie die Antwort aussehen soll (Wie). Drei Alltagsbeispiele: Einkauf, Brief an die Vermieterin, Urlaubsplan. Zum Schluss ein Satz, der ans Prüfen erinnert.
 
@@ -131,7 +131,7 @@ Erklärvideo: Gute Fragen an die KI (1.3 Minuten), __BASIS__/static/videos/promp
 # Ist das sicher? Die Kurzfassung
 
 Adresse: __BASIS__/alltag-sicher
-Bereich: Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
 
 Kurz gesagt: Das Labor braucht kein Konto, speichert keine Kamerabilder und Aufnahmen, und eingetippte Texte verfallen nach 30 Minuten Ruhe. Passwörter, Kontodaten und Daten anderer gehören in keinen Chatbot. Die ausführliche Antwort steht auf Ist das sicher?
 
@@ -4197,15 +4197,15 @@ Erklärvideo: Ist das sicher? (1.3 Minuten), __BASIS__/static/videos/ist-das-sic
 # Über das KI-Labor
 
 Adresse: __BASIS__/ueber
-Bereich: Der Rechner dahinter. Stand: 2026-11-27.
+Bereich: Der Rechner dahinter. Stand: 2026-12-06.
 
-Kurz gesagt: Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch als Lernprojekt.
+Kurz gesagt: Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano, der nur wenige Watt aufnimmt, und nutzt keine externen KI-Dienste. Gebaut hat es Daniel Alisch, Entwickler, als privates Lernprojekt auf einem Rechner in seinem Haus.
 
 Wer hinter dem KI-Labor steht, was es ist, wie die Labore arbeiten und wo die Grenzen liegen.
 
 ## Wer dahintersteht
 
-Das KI-Labor ist ein Projekt von Daniel Alisch. Mehr über ihn steht auf seiner Hauptseite daniel-alisch.site.
+Daniel Alisch, Entwickler, hat das KI-Labor als privates Lernprojekt gebaut. Es läuft auf einem Rechner in seinem Haus und kostet nichts. Mehr über ihn steht auf daniel-alisch.site.
 
 ## Kontakt und Impressum
 
@@ -4238,7 +4238,7 @@ Jedes Labor zeigt die Verarbeitung in Schritten, mit der Zeit für jeden Schritt
 # Selbst auf einem Jetson aufbauen
 
 Adresse: __BASIS__/selbst-bauen
-Bereich: Der Rechner dahinter. Stand: 2026-11-27.
+Bereich: Der Rechner dahinter. Stand: 2026-12-06.
 
 Kurz gesagt: Das KI-Labor lässt sich auf einem eigenen NVIDIA Jetson Orin Nano mit 8 GB nachbauen. Der Weg: JetPack 6 flashen, Ollama 0.12.3 mit zwei Modellen einrichten, das Repo klonen und zwei Skripte starten, dazu ein freiwilliger Vorab-Check. Einzelne Schritte brauchen sudo. Rechne für den Aufbau mit einem halben bis ganzen Tag. Die Schritt-für-Schritt-Anleitung steht im Repo unter docs/selbst-aufbauen.md.
 
@@ -4398,7 +4398,7 @@ Erklärvideo: Wie das Labor aufgebaut ist (1.3 Minuten), __BASIS__/static/videos
 # KI im Unterricht: Einstieg für Klassen und Lehrkräfte
 
 Adresse: __BASIS__/schule-start
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch. Für Klasse 8 gibt es drei Stunden von je 45 Minuten, die ohne Konto, Kamera und Mikrofon auskommen. Der Klassenlink lautet /?weg=schule.
 
@@ -4406,7 +4406,7 @@ Kostenlos und ohne Konto: drei Stunden für Klasse 8 und die Technik, die dafür
 
 ## Was das Labor ist
 
-Ein Lernangebot zum Ausprobieren: Du verstehst KI, indem du Punkte setzt, ein Netz trainierst und ein Sprachmodell fragst.
+Ein Lernangebot zum Ausprobieren: Die Klasse versteht KI, indem sie Punkte setzt, ein Netz trainiert und ein Sprachmodell fragt.
 
 Merke: Es ist ein Lernprojekt. Es zeigt, wie KI arbeitet. Es ist kein Werkzeug für Hausaufgaben.
 
@@ -4428,7 +4428,7 @@ Kein Konto, keine Abfrage von Name, Alter oder Klasse, keine dauerhafte Speicher
 
 Merke: Stand: 22.11.2026. Verbindlich sind Impressum und Datenschutzerklärung des Betreibers, sie sind unten in der Fußzeile verlinkt.
 
-## Was ihr nicht braucht
+## Was Sie nicht brauchen
 
 Kamera, Mikrofon und Gesichtserkennung sind im Unterricht nicht nötig und nicht vorgesehen.
 
@@ -4443,7 +4443,7 @@ Erklärvideo: KI im Unterricht (1.3 Minuten), __BASIS__/static/videos/schule-sta
 # KI 1: Was ist KI? Erkennen, Lernen, Entscheiden
 
 Adresse: __BASIS__/schule-stunde-1
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: KI 1 von 3 für Klasse 8: Was ist KI? Die Klasse erlebt im Punkte-Labor, dass ein Modell aus Beispielen lernt, und verbessert in der Prompt-Werkstatt eine Frage an ein Sprachmodell. Mit Zeitplan, Aufgaben, Lösungshinweisen und Tafelbild.
 
@@ -4463,7 +4463,7 @@ KMK-Kompetenzbereiche: Analysieren und Reflektieren; Problemlösen und Handeln. 
 
 ## Einstieg (5 Minuten)
 
-Die Frage an die Klasse: Wo steckt KI schon in deinem Tag?
+Die Frage an die Klasse: Wo steckt KI schon im Tagesablauf?
 
 ## Erarbeitung (20 Minuten)
 
@@ -4472,14 +4472,6 @@ Zwei Stationen: Punkte-Labor (12 Minuten) und Prompt-Werkstatt (8 Minuten), die 
 ## Arbeitsblatt: die Aufgaben
 
 Drei Aufgaben für die Gruppe, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
-
-## Lösungshinweise
-
-Das Labor entscheidet nach den nächsten Beispielen, ein knapper Prompt lässt dem Modell Raum zum Raten.
-
-## Gestufte Hilfen
-
-Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 gibst du zuerst, Tipp 2 nur bei Bedarf.
 
 ## Differenzierung: leicht und schwer
 
@@ -4517,11 +4509,11 @@ Erklärvideo: KI 1: Was ist KI? (1.3 Minuten), __BASIS__/static/videos/schule-st
 # KI 2: Wie lernt ein Computer? Daten, Training, Fehler
 
 Adresse: __BASIS__/schule-stunde-2
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: KI 2 von 3 für Klasse 8: Wie lernt ein Computer? Die Klasse arbeitet mit dem Punkte-Labor und dem Netz-Spielplatz, beide ohne Kamera. Sie sieht, wie Daten und Fehler das Lernen verändern und warum Netze Zwischenschichten brauchen.
 
-45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebst du im Punkte-Labor und im Netz-Spielplatz.
+45 oder 90 Minuten für Klasse 8: Daten, Training und Fehler erlebt die Klasse im Punkte-Labor und im Netz-Spielplatz.
 
 ## Einzelstunde oder Doppelstunde
 
@@ -4537,7 +4529,7 @@ KMK-Kompetenzbereiche: Analysieren und Reflektieren; Problemlösen und Handeln. 
 
 ## Einstieg (5 Minuten)
 
-Wie lernst du, einen Hund von einer Katze zu unterscheiden, und woher weiß es ein Computer?
+Wie lernt ein Kind, einen Hund von einer Katze zu unterscheiden, und woher weiß es ein Computer?
 
 ## Erarbeitung (20 Minuten)
 
@@ -4546,14 +4538,6 @@ Zwei Stationen: Daten im Punkte-Labor (8 Minuten), Netz im Spielplatz (12 Minute
 ## Arbeitsblatt: die Aufgaben
 
 Drei Aufgaben zu Daten, Netz und Lernrate.
-
-## Lösungshinweise
-
-Falsche Beispiele schaden bei kleinem k stark, schwierige Muster brauchen Zwischenschichten.
-
-## Gestufte Hilfen
-
-Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 gibst du zuerst, Tipp 2 nur bei Bedarf.
 
 ## Differenzierung: leicht und schwer
 
@@ -4591,11 +4575,11 @@ Erklärvideo: KI 2: Wie lernt ein Computer? (1.3 Minuten), __BASIS__/static/vide
 # KI 3: Echt oder erfunden? KI prüfen
 
 Adresse: __BASIS__/schule-stunde-3
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: KI 3 von 3 für Klasse 8: Echt oder erfunden? Die Klasse testet im Chat, wie ein Sprachmodell Antworten erfindet (Halluzination), spielt das Risiko-Spiel und übt die Quellenprüfung in drei Schritten. Ohne Kamera, mit Zeitplan, Aufgaben und Lösungshinweisen.
 
-45 oder 90 Minuten für Klasse 8: Du testest, wie ein Sprachmodell erfindet, und prüfst Antworten.
+45 oder 90 Minuten für Klasse 8: Die Klasse testet, wie ein Sprachmodell erfindet, und prüft Antworten.
 
 ## Einzelstunde oder Doppelstunde
 
@@ -4621,14 +4605,6 @@ Drei Schritte: erfundene Frage im Chat (8 Minuten), Risiko-Spiel (6 Minuten), An
 
 Drei Aufgaben: erfinden lassen, im Spiel entscheiden, eine Antwort prüfen.
 
-## Lösungshinweise
-
-Ein Modell klingt sicher und erfindet trotzdem, prüfen heißt: Quelle, zweite Quelle, Datum.
-
-## Gestufte Hilfen
-
-Zu jeder Aufgabe zwei Tipps, auch als Hilfekarten im Lösungsblatt: Tipp 1 gibst du zuerst, Tipp 2 nur bei Bedarf.
-
 ## Differenzierung: leicht und schwer
 
 Leichte Wege geben Prüffragen vor, schwere Wege verlangen eigene Recherche.
@@ -4637,7 +4613,7 @@ Leichte Wege geben Prüffragen vor, schwere Wege verlangen eigene Recherche.
 
 Eine KI-Antwort ist ein Vorschlag, kein Beweis: erst prüfen, dann weitergeben.
 
-Merke: Je wichtiger die Antwort, desto genauer prüfst du sie.
+Merke: Je wichtiger die Antwort, desto genauer wird sie geprüft.
 
 ## Reflexion (10 Minuten)
 
@@ -4665,7 +4641,7 @@ Erklärvideo: KI 3: Echt oder erfunden? (1.2 Minuten), __BASIS__/static/videos/s
 # Handreichung für Lehrkräfte
 
 Adresse: __BASIS__/schule-lehrkraefte
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Handreichung für Lehrkräfte zu den drei KI-Stunden und den sieben Medien-Einheiten in Klasse 8: Lernziele nach den Stufen Verstehen, Anwenden, Erstellen und Bewerten, Übersicht der Medien-Einheiten, Pläne für Einzel- und Doppelstunde (45 oder 90 Minuten), Lehrplanbezug und Bezug zur KMK-Strategie, Kamera und Mikrofon am Schulgerät sperren, Anpassung für Klasse 7 und 9, Vorbereitung, Fachbegriffe, häufige Schülerfragen mit Antworten, Stolperstellen und Quellen zum Weiterlesen.
 
@@ -4738,7 +4714,7 @@ Erklärvideo: Handreichung für Lehrkräfte (1.4 Minuten), __BASIS__/static/vide
 # Information für die Schulleitung
 
 Adresse: __BASIS__/schule-schulleitung
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Information in einfacher Sprache für Schulleitungen zum KI-Labor: kostenloses Angebot ohne Konto, welche Daten verarbeitet werden und welche nicht, Verantwortlicher und Hosting, Kamera und Mikrofon im Unterricht nicht vorgesehen. Die Schule entscheidet über den Einsatz und klärt die Rechtsgrundlage. Kein Rechtsrat, Stand 22.11.2026.
 
@@ -4789,7 +4765,7 @@ Erklärvideo: Information für die Schulleitung (1.3 Minuten), __BASIS__/static/
 # Information für Eltern
 
 Adresse: __BASIS__/schule-eltern
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Kurzinfo für Eltern in einfacher Sprache: Die Klasse nutzt das kostenlose KI-Labor im Unterricht. Es braucht kein Konto, es gibt keine Kamera und kein Mikrofon im Unterricht. Eingaben werden nicht dauerhaft gespeichert. Stand 22.11.2026, kein Rechtsrat.
 
@@ -4832,7 +4808,7 @@ Erklärvideo: Information für Eltern (1.2 Minuten), __BASIS__/static/videos/sch
 # Medien-Einheit 1: Echt oder KI? Bilder sortieren und begründen
 
 Adresse: __BASIS__/medien-stunde-1
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Medien-Einheit 1 für Klasse 8: Echt oder KI? Die Klasse sortiert ein Set aus zwölf Bildkarten (echte Fotos und KI-Bilder), sucht Hinweise und lernt, warum es keine sichere Erkennung gibt. Mit Zeitplan, Aufgaben, Lösungshinweisen, Tafelbild und druckbarem Kartenset.
 
@@ -4852,7 +4828,7 @@ KMK-Kompetenzbereiche: Analysieren und Reflektieren; Suchen, Verarbeiten und Auf
 
 ## Einstieg (5 Minuten)
 
-Video ansehen, etwa 2,5 Minuten, dann die Frage: Wie sicher bist du bei einem Bild?
+Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, wie sicher sie bei einem Bild ist.
 
 ## Erarbeitung (20 Minuten)
 
@@ -4862,14 +4838,6 @@ Drei Schritte: Karten sortieren (7 Minuten), Hinweise suchen (7 Minuten), Prüfw
 
 Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
 
-## Lösungshinweise
-
-Gute KI-Bilder sind oft fehlerfrei, echte Fotos haben manchmal Fehler: Nur Herkunft und Kontext helfen.
-
-## Gestufte Hilfen
-
-Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.
-
 ## Differenzierung: leicht und schwer
 
 Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
@@ -4878,7 +4846,7 @@ Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
 
 Hinweise sammeln, Herkunft prüfen, Wahrscheinlichkeit schätzen: Echt oder KI ist selten ein Ja oder Nein.
 
-Merke: Echt oder KI ist selten ein Ja oder Nein. Du sammelst Hinweise und schätzt die Wahrscheinlichkeit.
+Merke: Echt oder KI ist selten ein Ja oder Nein. Man sammelt Hinweise und schätzt die Wahrscheinlichkeit.
 
 ## Reflexion (10 Minuten)
 
@@ -4906,7 +4874,7 @@ Erklärvideo: Echt oder KI? (2.5 Minuten), __BASIS__/static/videos/echt-oder-ki.
 # Medien-Einheit 2: Quellen prüfen, eine Behauptung gegenprüfen
 
 Adresse: __BASIS__/medien-stunde-2
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Medien-Einheit 2 für Klasse 8: Quellen prüfen. Eine Behauptung wird an drei Quellen gegengeprüft: Chat-Antwort, ein Beitrag und eine Behörden- oder Fachseite. Seitwärtslesen und die vier Züge Stopp, Urheber, andere Berichte, Zurückverfolgen. Mit Aufgaben und Lösungshinweisen.
 
@@ -4926,7 +4894,7 @@ KMK-Kompetenzbereiche: Suchen, Verarbeiten und Aufbewahren. Passende Themen im L
 
 ## Einstieg (5 Minuten)
 
-Video ansehen, etwa 2,5 Minuten, dann die Frage: Eine Meldung im Klassenchat, was tust du zuerst?
+Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, was sie bei einer Meldung im Klassenchat zuerst tut.
 
 ## Erarbeitung (20 Minuten)
 
@@ -4935,14 +4903,6 @@ Drei Schritte: Chat fragen (6 Minuten), seitwärts lesen (8 Minuten), Gegenprobe
 ## Arbeitsblatt: die Aufgaben
 
 Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
-
-## Lösungshinweise
-
-Der Chat ist ein Wegweiser, keine Quelle: Das Original suchst du selbst.
-
-## Gestufte Hilfen
-
-Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.
 
 ## Differenzierung: leicht und schwer
 
@@ -4980,7 +4940,7 @@ Erklärvideo: Quellen prüfen (2.5 Minuten), __BASIS__/static/videos/quellen-pru
 # Medien-Einheit 3: Fake News und Deepfakes, einen Fall analysieren
 
 Adresse: __BASIS__/medien-stunde-3
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Medien-Einheit 3 für Klasse 8: Fake News und Deepfakes. Die Klasse analysiert einen erfundenen Fall (eine Cheap Fake) nach Entstehung, Verbreitung und Nutzen und beurteilt ein Dilemma zu einer KI-erzeugten Stimme: Einwilligung, Persönlichkeitsrecht, Schaden, Gegenmaßnahmen. Beide Fälle sind erfunden, es gibt keine Anleitung zum Fälschen. Mit Hinweisen für den Fall, dass jemand betroffen ist.
 
@@ -5010,14 +4970,6 @@ Drei Schritte: Entstehung klären (6 Minuten), Nutzen und Verbreitung (8 Minuten
 
 Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
 
-## Lösungshinweise
-
-Viele Fälschungen brauchen keine KI. Nicht weiterleiten ist die stärkste Gegenmaßnahme.
-
-## Gestufte Hilfen
-
-Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.
-
 ## Differenzierung: leicht und schwer
 
 Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
@@ -5026,7 +4978,7 @@ Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
 
 Fälschungen leben von Gefühlen und Teilen. Prüfen, nicht weiterleiten und notfalls melden.
 
-Merke: Nicht jede falsche Meldung ist eine Lüge. Aber jede, die du weiterleitest, trägt deinen Namen.
+Merke: Nicht jede falsche Meldung ist eine Lüge. Aber jede, die man weiterleitet, trägt den eigenen Namen.
 
 ## Reflexion (10 Minuten)
 
@@ -5054,7 +5006,7 @@ Erklärvideo: Fake News und Deepfakes (2.4 Minuten), __BASIS__/static/videos/fak
 # Medien-Einheit 4: KI und Hausaufgaben, Klassenregeln entwickeln
 
 Adresse: __BASIS__/medien-stunde-4
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Medien-Einheit 4 für Klasse 8: KI und Hausaufgaben. Die Klasse sortiert Beispiele nach erlaubt, genannt und verboten, übt die Faustfrage und die Angabe von KI-Hilfe und entwickelt Regelvorschläge. Welche Regeln gelten, entscheidet die Schule.
 
@@ -5074,7 +5026,7 @@ KMK-Kompetenzbereiche: Produzieren und Präsentieren; Analysieren und Reflektier
 
 ## Einstieg (5 Minuten)
 
-Video ansehen, etwa 2,5 Minuten, dann die Faustfrage: Hast du danach mehr verstanden, oder nur etwas abgegeben?
+Video ansehen, etwa 2,5 Minuten, dann die Faustfrage: Hat man danach mehr verstanden, oder nur etwas abgegeben?
 
 ## Erarbeitung (20 Minuten)
 
@@ -5084,14 +5036,6 @@ Drei Schritte: Beispiele sortieren (6 Minuten), Faustfrage anwenden (8 Minuten),
 
 Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
 
-## Lösungshinweise
-
-Es kommt nicht auf das Werkzeug an, sondern darauf, wer das Denken macht und ob du es offen sagst.
-
-## Gestufte Hilfen
-
-Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.
-
 ## Differenzierung: leicht und schwer
 
 Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
@@ -5100,7 +5044,7 @@ Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
 
 Erst selbst versuchen, dann KI fragen, dann prüfen und in eigenen Worten aufschreiben.
 
-Merke: KI darf dir helfen, es zu verstehen. Das Verstehen selbst kann sie dir nicht abnehmen.
+Merke: KI darf beim Verstehen helfen. Das Verstehen selbst kann sie niemandem abnehmen.
 
 ## Reflexion (10 Minuten)
 
@@ -5128,7 +5072,7 @@ Erklärvideo: KI und Hausaufgaben (2.2 Minuten), __BASIS__/static/videos/ki-haus
 # Medien-Einheit 5: Datenschutz im Alltag, App-Rechte und Datenspuren
 
 Adresse: __BASIS__/medien-stunde-5
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Medien-Einheit 5 für Klasse 8: Datenschutz im Alltag. Die Klasse sammelt Datenspuren, entscheidet über App-Freigaben für Kamera, Mikrofon und Standort an erfundenen Beispiel-Apps und entwickelt eine Faustregel für Chatbots. Ohne Kamera, kein Zeigen privater Einstellungen.
 
@@ -5148,7 +5092,7 @@ KMK-Kompetenzbereiche: Schützen und sicher Agieren. Passende Themen im Lehrplan
 
 ## Einstieg (5 Minuten)
 
-Video ansehen, etwa 2,5 Minuten, dann die Frage: Welche Daten entstehen, wenn du eine App öffnest?
+Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, welche Daten beim Öffnen einer App entstehen.
 
 ## Erarbeitung (20 Minuten)
 
@@ -5158,23 +5102,15 @@ Drei Schritte: Datenspuren sammeln (6 Minuten), App-Rechte prüfen (8 Minuten), 
 
 Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
 
-## Lösungshinweise
-
-Daten entstehen auch nebenbei. Gib Freigaben nur, wenn die App sie für ihren Zweck braucht.
-
-## Gestufte Hilfen
-
-Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.
-
 ## Differenzierung: leicht und schwer
 
 Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
 
 ## Sicherung (10 Minuten): das Tafelbild
 
-Mehr Daten entstehen, als du eintippst: Frage bei jeder Freigabe nach dem Zweck.
+Mehr Daten entstehen, als man eintippt: Bei jeder Freigabe nach dem Zweck fragen.
 
-Merke: Was du in ein Eingabefeld tippst, behandle wie eine Postkarte, nicht wie einen Brief.
+Merke: Was in ein Eingabefeld getippt wird, ist wie eine Postkarte, nicht wie ein Brief.
 
 ## Reflexion (10 Minuten)
 
@@ -5202,7 +5138,7 @@ Erklärvideo: Datenschutz im Alltag (2.3 Minuten), __BASIS__/static/videos/daten
 # Medien-Einheit 6: Gute Fragen stellen, Prompts verbessern
 
 Adresse: __BASIS__/medien-stunde-6
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Medien-Einheit 6 für Klasse 8: Gute Fragen stellen. Alle schreiben zuerst eine Frage auf Papier und verbessern sie mit den fünf Bausteinen. In der Prompt-Werkstatt vergleicht die Gruppe die Antworten auf beide Fassungen. Einzelarbeit, ohne Kamera.
 
@@ -5222,7 +5158,7 @@ KMK-Kompetenzbereiche: Produzieren und Präsentieren; Problemlösen und Handeln.
 
 ## Einstieg (5 Minuten)
 
-Video ansehen, etwa 2,5 Minuten, dann die Frage: Was bestellst du im Imbiss, wenn du nur „Döner“ sagst?
+Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, was im Imbiss ankommt, wenn man nur „Döner“ sagt.
 
 ## Erarbeitung (20 Minuten)
 
@@ -5232,14 +5168,6 @@ Drei Schritte: Frage schreiben (6 Minuten), Antworten vergleichen (8 Minuten), p
 
 Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
 
-## Lösungshinweise
-
-Eine bessere Frage sagt, was fehlen würde. Das Modell rät sonst, und ein sicherer Ton beweist nichts.
-
-## Gestufte Hilfen
-
-Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.
-
 ## Differenzierung: leicht und schwer
 
 Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
@@ -5248,7 +5176,7 @@ Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
 
 Die erste Antwort ist ein Entwurf: nachfragen, prüfen, erst dann nutzen.
 
-Merke: Erst prüfen, dann nutzen. Was du nicht erklären kannst, hast du nicht verstanden.
+Merke: Erst prüfen, dann nutzen. Was man nicht erklären kann, hat man nicht verstanden.
 
 ## Reflexion (10 Minuten)
 
@@ -5273,10 +5201,10 @@ Antwort: Ich suche die Zahl in einer zweiten, unabhängigen Quelle. Ein sicherer
 
 Erklärvideo: Gute Prompts für die Schule (2.2 Minuten), __BASIS__/static/videos/prompts-fuer-schueler.mp4, Untertitel: __BASIS__/static/videos/prompts-fuer-schueler.vtt
 
-# Medien-Einheit 7: KI in deinem Alltag, Poster-Runde
+# Medien-Einheit 7: KI im Alltag, Poster-Runde
 
 Adresse: __BASIS__/medien-stunde-7
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Medien-Einheit 7 für Klasse 8: Wo steckt KI in meinem Tag? Die Gruppen gestalten ein Poster, erklären, wie ein Feed entscheidet, und beurteilen in einer Poster-Runde, was wirklich KI ist. Kein Video nötig, ohne Kamera.
 
@@ -5296,7 +5224,7 @@ KMK-Kompetenzbereiche: Analysieren und Reflektieren. Passende Themen im Lehrplan
 
 ## Einstieg (5 Minuten)
 
-Die Frage an die Klasse: Wo steckt KI schon in deinem Tag? Beispiele an der Tafel sammeln.
+Die Frage an die Klasse: Wo steckt KI schon im Tagesablauf? Beispiele an der Tafel sammeln.
 
 ## Erarbeitung (20 Minuten)
 
@@ -5306,14 +5234,6 @@ Drei Schritte: Poster zeichnen (6 Minuten), Feed erklären (8 Minuten), Poster-R
 
 Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).
 
-## Lösungshinweise
-
-Ein Feed rät, was dich festhält, nicht, was gut für dich ist. Du kannst ihn lenken.
-
-## Gestufte Hilfen
-
-Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.
-
 ## Differenzierung: leicht und schwer
 
 Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
@@ -5322,7 +5242,7 @@ Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.
 
 KI steckt dort, wo aus Daten gelernt wird: im Feed, in Playlists, Filtern, Übersetzern und Tastaturen.
 
-Merke: Dein Feed ist kein Schicksal. Du kannst ihn beeinflussen, bewusst oder durch Einstellungen.
+Merke: Ein Feed ist kein Schicksal. Man kann ihn beeinflussen, bewusst oder durch Einstellungen.
 
 ## Reflexion (10 Minuten)
 
@@ -5350,7 +5270,7 @@ Erklärvideo: KI in deinem Alltag (1.2 Minuten), __BASIS__/static/videos/ki-im-s
 # Elternabend: Info-Blatt, Gesprächsleitfaden, Fragen und Antworten
 
 Adresse: __BASIS__/elternabend
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Paket für den Elternabend zu KI und Medienkompetenz in Klasse 8: Info-Blatt (eine Seite A4, Sie-Form), Gesprächsleitfaden für Lehrkräfte und Fragen mit Antworten. Alle Angaben stammen aus den Seiten des KI-Labors, Stand 22.11.2026, kein Rechtsrat.
 
@@ -5379,7 +5299,7 @@ Erklärvideo: Elternabend (1.2 Minuten), __BASIS__/static/videos/elternabend.mp4
 # KI für Schulen: Was gibt es und wie fange ich an?
 
 Adresse: __BASIS__/ki-schule-ueberblick
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Orientierung für Lehrkräfte, Schulleitungen, Eltern und Schulträger: vier Wege zu KI an Schulen (Angebote der Länder, kommerzielle Bildungsangebote, Selbstbetrieb auf eigener Hardware, Fortbildung), ein Kriterien-Check für den Kauf und der belegte Stand der Förderung. Mit Quellen und Abrufdatum 22.11.2026. Kein Rechtsrat.
 
@@ -5457,7 +5377,7 @@ Antwort: KI wird nur im Zusammenhang mit Lehrkräftefortbildung genannt. Laut Bu
 # KI an der Schule: In 7 Schritten starten
 
 Adresse: __BASIS__/ki-schule-einstieg
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Sieben Schritte für den Start mit KI an einer Schule: Ziel klären, Schulleitung, Datenschutzbeauftragte und Schulträger einbinden, Rechtsgrundlage und Einwilligungen klären, kleine Pilotklasse, Lehrkräfte schulen, Regeln für Schüler, auswerten und entscheiden. Mit Checkliste und Zeitplan als Vorschlag. Kein Rechtsrat.
 
@@ -5517,7 +5437,7 @@ Antwort: Ob das Ziel erreicht wurde und was der Betrieb über drei Jahre kostet.
 # Welche Fächer passen? Einsatz in Mathe, Informatik, Biologie, Deutsch, Ethik und Geschichte
 
 Adresse: __BASIS__/schule-faecher
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Fachbezug für Lehrkräfte: Wo KI im Unterricht in Mathe (Abstand und Wahrscheinlichkeit, Fehlerrechnung), Informatik (Daten, Training, Test), Biologie (Mustererkennung, Neuron als Analogie mit Grenzen), Deutsch (Textqualität, Quellenkritik), Ethik (Verzerrung, Deepfake-Dilemma) und Geschichte (Quellenkritik und Fälschungen) anknüpft, je mit passender Seite im Labor. Vorschlag, kein Lehrplan, für kein Bundesland geprüft.
 
@@ -5572,7 +5492,7 @@ Erklärvideo: Welche Fächer passen? (1.3 Minuten), __BASIS__/static/videos/schu
 # Klassenmodus: gemeinsam abstimmen, ohne Namen
 
 Adresse: __BASIS__/klassenmodus
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Klassenmodus des KI-Labors für Lehrkräfte: eine Sitzung mit Kurzcode ohne Konto, Zufallsnamen statt Namen, Abstimmungen, Skalen, Schätzfragen, Quizfragen aus den Lektionen, Echt oder KI und Prompt-Vergleich, Ergebnis nur als Summe an der Wand, kleine-Zahlen-Schutz, Speicherung nur im Arbeitsspeicher, Löschung nach höchstens zwei Stunden oder per Knopf, signiertes Löschprotokoll, Hinweise für Schulleitung und Eltern, Ablauf einer 45-Minuten-Stunde.
 
@@ -5647,7 +5567,7 @@ Erklärvideo: Klassenmodus (1.3 Minuten), __BASIS__/static/videos/klassenmodus.m
 # Mitmachen: Code eingeben und abstimmen
 
 Adresse: __BASIS__/klasse-mitmachen
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Seite für Schülerinnen und Schüler zum Mitmachen im Klassenmodus: Code eingeben, Zufallsname, Antworten per Auswahl, Ergebnis der Klasse, was mit den Antworten passiert, Hilfe bei Problemen.
 
@@ -5684,7 +5604,7 @@ Antwort: Du prüfst die acht Zeichen und fragst im Zweifel deine Lehrkraft. Fals
 # Die Wand für den Beamer
 
 Adresse: __BASIS__/klasse-wand
-Bereich: Für die Schule. Stand: 2026-11-27.
+Bereich: Für die Schule. Stand: 2026-12-06.
 
 Kurz gesagt: Wand-Ansicht des Klassenmodus für den Beamer: Warteansicht mit Code, Fortschritt, Ergebnis als Balken, Vollbild.
 

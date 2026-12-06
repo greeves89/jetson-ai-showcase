@@ -10,6 +10,9 @@
 
 const S = {};
 
+/** Texte der Klassenansicht (Adresse mit ?ansicht=klasse, vom Klassenlink und QR-Code auf dem Arbeitsblatt): du-Form, ohne Lehrkraft-Teile. */
+const KURZ_KLASSE = "Deine Aufgaben für die Stunde: Arbeite mit deiner Gruppe oder allein, so wie es an der Aufgabe steht. Danach kommen Nachdenken und ein kleines Quiz.";
+const AUFGABEN_KLASSE = "Lies jede Aufgabe genau. Das erste Wort sagt dir, was du tun sollst, zum Beispiel „Beschreibe“ oder „Erkläre“. Die Legende am Ende des Arbeitsblatts hilft dabei. Brauchst du Hilfe, frage deine Lehrkraft.";
 const AUFGABEN_HINWEIS = "Jede Aufgabe beginnt mit einem Operator, das Kürzel zeigt den Bereich (I bis III). Tabelle: {{schule-lehrkraefte|Handreichung}}.";
 
 /** Baut eine Einheit im Aufbau der KI-Stunden aus einer kurzen Beschreibung (alle Texte stehen in den Aufrufen unten). */
@@ -18,34 +21,35 @@ function einheit(c) {
     .concat([`**Zusatz für Schnelle (${c.zusatz.sozial}, ${c.zusatz.niveau}):** ${c.zusatz.text}`]);
   const tipps = c.aufgaben.flatMap((a, i) => [`**Tipp 1 zu Aufgabe ${i + 1}:** ${a.tipps[0]}`, `**Tipp 2 zu Aufgabe ${i + 1}:** ${a.tipps[1]}`]);
   const ab = [
-    {h: "Der Zeitplan", kurz: "Einstieg 5, Erarbeitung 20, Sicherung 10, Reflexion 10 Minuten.",
+    {h: "Der Zeitplan", ansicht: "lehrkraft", kurz: "Einstieg 5, Erarbeitung 20, Sicherung 10, Reflexion 10 Minuten.",
      visual: {typ: "zeitachse", punkte: [
       {t: "5 Min", text: "Einstieg", icon: "lightbulb"},
       {t: "20 Min", text: "Erarbeitung", icon: c.icon},
       {t: "10 Min", text: "Sicherung", icon: "clipboard-check"},
       {t: "10 Min", text: "Reflexion", icon: "message-circle"}]},
      p: c.zeitP, alltag: c.vorbereitung},
-    Object.assign({h: "Einstieg (5 Minuten)"}, c.einstieg),
-    Object.assign({h: "Erarbeitung (20 Minuten)"}, c.erarbeitung),
-    {h: "Arbeitsblatt: die Aufgaben", kurz: "Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).",
+    Object.assign({h: "Einstieg (5 Minuten)", ansicht: "lehrkraft"}, c.einstieg),
+    Object.assign({h: "Erarbeitung (20 Minuten)", ansicht: "lehrkraft"}, c.erarbeitung),
+    {h: "Arbeitsblatt: die Aufgaben", ansicht: "klasse-text", pKlasse: AUFGABEN_KLASSE, kurz: "Drei Aufgaben und ein Zusatz, gedruckt auf dem vierseitigen Arbeitsblatt (zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz und Legende).",
      visual: {typ: "raster", spalten: 3, zellen: c.aufgaben.map((a, i) => ({icon: a.icon, text: "Aufgabe " + (i + 1), sub: a.ort}))},
      p: [AUFGABEN_HINWEIS], liste: aufg},
-    {h: "Lösungshinweise", kurz: c.loesKurz, visual: c.loesVisual, liste: c.loesungen},
-    {h: "Gestufte Hilfen", kurz: "Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.",
-     visual: {typ: "raster", spalten: 2, zellen: [{icon: "lightbulb", text: "Tipp 1", sub: "gibst du zuerst"}, {icon: "key-round", text: "Tipp 2", sub: "nur bei Bedarf"}]},
+    {h: "Lösungshinweise", ansicht: "loesung", kurz: c.loesKurz, visual: c.loesVisual, liste: c.loesungen},
+    {h: "Gestufte Hilfen", ansicht: "loesung", kurz: "Zwei Tipps je Aufgabe, auch als Hilfekarten im Lösungsblatt: Tipp 1 zuerst, Tipp 2 nur bei Bedarf.",
+     visual: {typ: "raster", spalten: 2, zellen: [{icon: "lightbulb", text: "Tipp 1", sub: "geben Sie zuerst"}, {icon: "key-round", text: "Tipp 2", sub: "nur bei Bedarf"}]},
      liste: tipps},
-    {h: "Differenzierung: leicht und schwer", kurz: "Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.",
+    {h: "Differenzierung: leicht und schwer", ansicht: "lehrkraft", kurz: "Leichte Wege geben Sätze vor, schwere verlangen eigene Begründungen.",
      visual: {typ: "vergleich",
       links: {titel: "Leichter", icon: "smile", farbe: "gruen", punkte: c.diff.leichtPunkte},
       rechts: {titel: "Schwerer", icon: "flame", farbe: "orange", punkte: c.diff.schwerPunkte}},
      liste: [`**Leichter:** ${c.diff.leicht}`, `**Schwerer:** ${c.diff.schwer}`]},
-    Object.assign({h: "Sicherung (10 Minuten): das Tafelbild"}, c.sicherung),
-    {h: "Reflexion (10 Minuten)", kurz: c.reflexionKurz, muster: c.reflexionMuster,
+    Object.assign({h: "Sicherung (10 Minuten): das Tafelbild", ansicht: "lehrkraft"}, c.sicherung),
+    {h: "Reflexion (10 Minuten)", ansicht: "klasse-text", kurz: c.reflexionKurz, muster: c.reflexionMuster,
      visual: {typ: "skala", links: c.skala[0], rechts: c.skala[1], marker: 0.5, label: c.skala[2]},
      liste: c.reflexion},
   ];
   return {
     nav: c.nav, typ: "lektion", gruppe: "Für die Schule", titel: c.titel, symbol: c.symbol,
+    kurzKlasse: KURZ_KLASSE,
     downloads: c.downloads,
     lernziele: c.lernziele, kurz: c.kurz, zusammenfassung: c.zusammenfassung,
     abschnitte: ab, mitnehmen: c.mitnehmen, quiz: c.quiz, weiter: c.weiter,
@@ -69,14 +73,14 @@ S["medien-stunde-1"] = einheit({
   kurz: "45 oder 90 Minuten für Klasse 8, ohne Kamera und ohne Gerät: Die Klasse sortiert zwölf Bildkarten und begründet ihr Urteil.",
   zusammenfassung: "Medien-Einheit 1 für Klasse 8: Echt oder KI? Die Klasse sortiert ein Set aus zwölf Bildkarten (echte Fotos und KI-Bilder), sucht Hinweise und lernt, warum es keine sichere Erkennung gibt. Mit Zeitplan, Aufgaben, Lösungshinweisen, Tafelbild und druckbarem Kartenset.",
   zeitP: ["Vierergruppen, ein ausgedrucktes Kartenset je Gruppe (Download oben). Es braucht kein Gerät, Kamera und Mikrofon bleiben aus. Das Video steht oben auf dieser Seite, es liegt auch auf der Seite {{echt-oder-ki|Echt oder KI?}}"],
-  vorbereitung: "Vorbereitung: Kartenset zweimal ausdrucken und ausschneiden. Die Auflösung steht nur im Lösungsblatt, gib sie erst in der Sicherung bekannt.",
+  vorbereitung: "Vorbereitung: Kartenset zweimal ausdrucken und ausschneiden. Die Auflösung steht nur im Lösungsblatt, geben Sie sie erst in der Sicherung bekannt.",
   einstieg: {
-    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage: Wie sicher bist du bei einem Bild?",
+    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, wie sicher sie bei einem Bild ist.",
     visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "video", text: "Video ansehen", sub: "etwa 2,5 Minuten"},
       {icon: "circle-help", text: "Frage", sub: "Wie sicher bist du?"},
       {icon: "hand", text: "Handzeichen", sub: "für die Reflexion", farbe: "gruen"}]},
-    p: ["Zeige das Video oben auf dieser Seite (es liegt auch auf der Seite {{echt-oder-ki|Echt oder KI?}}) und frage danach: Wer ist sicher, dass er KI-Bilder erkennt? Merke dir die Handzeichen, die Frage kommt in der Reflexion zurück."]},
+    p: ["Zeigen Sie das Video oben auf dieser Seite (es liegt auch auf der Seite {{echt-oder-ki|Echt oder KI?}}) und fragen Sie danach: Wer ist sicher, dass er KI-Bilder erkennt? Merken Sie sich die Handzeichen, die Frage kommt in der Reflexion zurück."]},
   erarbeitung: {
     kurz: "Drei Schritte: Karten sortieren (7 Minuten), Hinweise suchen (7 Minuten), Prüfweg wählen (6 Minuten).",
     visual: {typ: "ablauf", paket: false, schritte: [
@@ -94,10 +98,10 @@ S["medien-stunde-1"] = einheit({
   ],
   zusatz: {sozial: "Einzelarbeit", niveau: "Herausforderung", text: "**Vergleiche** (II) deine Stapel mit denen einer anderen Gruppe und **begründe** (III), bei welcher Karte ihr euch uneins seid."},
   loesKurz: "Gute KI-Bilder sind oft fehlerfrei, echte Fotos haben manchmal Fehler: Nur Herkunft und Kontext helfen.",
-  loesVisual: {typ: "matrix", x: ["Es ist echt", "Es ist KI"], y: ["Ich sage: echt", "Ich sage: KI"], xtitel: "Was es wirklich ist", ytitel: "Was du sagst",
+  loesVisual: {typ: "matrix", x: ["Es ist echt", "Es ist KI"], y: ["Ich sage: echt", "Ich sage: KI"], xtitel: "Was es wirklich ist", ytitel: "Was die Gruppe sagt",
    zellen: [[{text: "Richtig", ton: "gut"}, {text: "Reingefallen", ton: "schlecht"}], [{text: "Falscher Verdacht", ton: "schlecht"}, {text: "Richtig", ton: "gut"}]]},
   loesungen: [
-    "**Zu Aufgabe 1, Ordne zu (II):** Die Stapel sind Einschätzungen, keine Fakten. Einige Karten liegen normalerweise falsch. Löse erst nach Aufgabe 3 mit dem Lösungsblatt auf.",
+    "**Zu Aufgabe 1, Ordne zu (II):** Die Stapel sind Einschätzungen, keine Fakten. Einige Karten liegen normalerweise falsch. Lösen Sie erst nach Aufgabe 3 mit dem Lösungsblatt auf.",
     "**Zu Aufgabe 2, Beschreibe (I) und Erkläre (II):** Eine gute Beschreibung nennt Stelle und Beobachtung, zum Beispiel Spiegelung, Licht oder Hintergrund. Die Erklärung nennt den Grund: Ein Fehler ist ein Hinweis, aber kein Beweis, denn auch echte Fotos sind manchmal verwackelt oder bearbeitet, und gute KI-Bilder sind oft fehlerfrei.",
     "**Zu Aufgabe 3, Beurteile (III) und Entwickle (III):** Gut ist ein Urteil mit Wahrscheinlichkeit statt „sicher“. Ein guter Prüfweg fragt: Wer hat das Bild zuerst veröffentlicht? Was zeigt die Rückwärtssuche? Berichten andere darüber?",
     "**Zum Zusatz, Vergleiche (II) und Begründe (III):** Unterschiede zeigen, dass gute Bilder Gruppen auseinanderbringen. Das ist das Lernziel, nicht ein Fehler der Gruppen.",
@@ -106,7 +110,7 @@ S["medien-stunde-1"] = einheit({
     leichtPunkte: ["Nur die Karten 1 bis 6", "Satz zur Karte ergänzen", "Stapel „unklar“ ist erlaubt"],
     schwerPunkte: ["Alle zwölf Karten", "Prüfweg für jede unklare Karte", "Urteil mit Wahrscheinlichkeit"],
     leicht: "Nur die Karten 1 bis 6 verteilen. Bei **Beschreibe** (I) bleiben: „Ich halte Karte ___ für KI, weil ___.“",
-    schwer: "Alle zwölf Karten, dazu **beurteile** (III) die Sicherheit jedes Urteils in Prozent und gib zu jedem Urteil an, welche Quelle du zuerst prüfen würdest und warum.",
+    schwer: "Alle zwölf Karten, dazu **beurteile** (III) die Sicherheit jedes Urteils in Prozent, mit Quelle und Grund für den ersten Prüfschritt.",
   },
   sicherung: {
     kurz: "Hinweise sammeln, Herkunft prüfen, Wahrscheinlichkeit schätzen: Echt oder KI ist selten ein Ja oder Nein.",
@@ -114,8 +118,8 @@ S["medien-stunde-1"] = einheit({
       {icon: "search", text: "Hinweise sammeln", sub: "am Bild"},
       {icon: "route", text: "Herkunft prüfen", sub: "Quelle, Kontext"},
       {icon: "scale", text: "Schätzen", sub: "wahrscheinlich, nicht sicher", farbe: "gruen"}]},
-    p: ["Löse die Karten mit dem Lösungsblatt auf und zähle, wie viele Gruppen alle richtig hatten. Ergebnis an die Tafel: Wer überall richtig lag, hatte Glück oder Übung, das Prinzip bleibt Prüfen."],
-    merke: "Echt oder KI ist selten ein Ja oder Nein. Du sammelst Hinweise und schätzt die Wahrscheinlichkeit."},
+    p: ["Lösen Sie die Karten mit dem Lösungsblatt auf und zählen Sie, wie viele Gruppen alle richtig hatten. Ergebnis an die Tafel: Wer überall richtig lag, hatte Glück oder Übung, das Prinzip bleibt Prüfen."],
+    merke: "Echt oder KI ist selten ein Ja oder Nein. Man sammelt Hinweise und schätzt die Wahrscheinlichkeit."},
   reflexionMuster: [["Meist war die Sicherheit am Anfang höher als die Trefferquote", "Veränderung: vom Bauchgefühl zu Hinweisen, Herkunft und Wahrscheinlichkeit", "Offene Frage, die Begründung zählt"], ["Auch echte Beweise verlieren dann an Wert", "Wer alles anzweifelt, kann nichts mehr klären, das nützt den Fälschern", "Besser: abgestuft prüfen und Wahrscheinlichkeiten schätzen"], ["Eigenes Beispiel, der Weg zählt", "Prüfweg: Wer hat es zuerst veröffentlicht? Was zeigt die Rückwärtssuche? Berichten andere darüber?", "Das Urteil mit „wahrscheinlich“ formulieren"]],
   reflexionKurz: "Drei Fragen: Sicherheit, Folgen, Prüfen im Alltag.",
   skala: ["unsicher", "sicher", "Wie sicher bist du jetzt bei Bildern?"],
@@ -158,14 +162,14 @@ S["medien-stunde-2"] = einheit({
   kurz: "45 oder 90 Minuten für Klasse 8: Die Klasse prüft eine Behauptung mit drei Quellen und übt Seitwärtslesen.",
   zusammenfassung: "Medien-Einheit 2 für Klasse 8: Quellen prüfen. Eine Behauptung wird an drei Quellen gegengeprüft: Chat-Antwort, ein Beitrag und eine Behörden- oder Fachseite. Seitwärtslesen und die vier Züge Stopp, Urheber, andere Berichte, Zurückverfolgen. Mit Aufgaben und Lösungshinweisen.",
   zeitP: ["Vierergruppen, ein Gerät je Gruppe mit Browser. Die Chat-Frage braucht das Sprachmodell, die Gruppen fragen versetzt. Das Video steht oben auf dieser Seite, es liegt auch auf der Seite {{quellen-pruefen|Quellen prüfen}}."],
-  vorbereitung: "Vorbereitung: Wähle eine Behauptung, die du in einer verlässlichen Quelle belegen kannst, und teste vorher, was der Chat dazu antwortet. Lege einen Beitrag ohne Autor und eine Behörden- oder Fachseite zum Thema bereit.",
+  vorbereitung: "Vorbereitung: Wählen Sie eine Behauptung, die Sie in einer verlässlichen Quelle belegen können, und testen Sie vorher, was der Chat dazu antwortet. Legen Sie einen Beitrag ohne Autor und eine Behörden- oder Fachseite zum Thema bereit.",
   einstieg: {
-    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage: Eine Meldung im Klassenchat, was tust du zuerst?",
+    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, was sie bei einer Meldung im Klassenchat zuerst tut.",
     visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "video", text: "Video ansehen", sub: "etwa 2,5 Minuten"},
       {icon: "message-circle", text: "Klassenchat", sub: "Meldung kommt an"},
       {icon: "hand", text: "Stopp", sub: "erst denken", farbe: "gruen"}]},
-    p: ["Zeige das Video oben auf dieser Seite (es liegt auch auf der Seite {{quellen-pruefen|Quellen prüfen}}). Frage danach: Wer leitet Meldungen sofort weiter? Das erste Wort der vier Züge ist Stopp."]},
+    p: ["Zeigen Sie das Video oben auf dieser Seite (es liegt auch auf der Seite {{quellen-pruefen|Quellen prüfen}}). Fragen Sie danach: Wer leitet Meldungen sofort weiter? Das erste Wort der vier Züge ist Stopp."]},
   erarbeitung: {
     kurz: "Drei Schritte: Chat fragen (6 Minuten), seitwärts lesen (8 Minuten), Gegenprobe (6 Minuten).",
     visual: {typ: "ablauf", paket: true, schritte: [
@@ -182,7 +186,7 @@ S["medien-stunde-2"] = einheit({
      text: "**Überprüfe** (III) die Behauptung an drei Quellen: Chat, Beitrag, Behörden- oder Fachseite. **Beurteile** (III), welche Quelle am verlässlichsten ist, und stütze dein Urteil auf Gründe."},
   ],
   zusatz: {sozial: "Einzelarbeit", niveau: "Herausforderung", text: "**Entwickle** (III) eine Merkkarte mit den vier Zügen Stopp, Urheber, andere Berichte, Zurückverfolgen und **vergleiche** (II) sie mit der Karte einer anderen Gruppe."},
-  loesKurz: "Der Chat ist ein Wegweiser, keine Quelle: Das Original suchst du selbst.",
+  loesKurz: "Der Chat ist ein Wegweiser, keine Quelle: Das Original sucht die Klasse selbst.",
   loesVisual: {typ: "ablauf", paket: false, schritte: [
     {icon: "hand", text: "Stopp", sub: "erste Reaktion"},
     {icon: "user-round", text: "Urheber", sub: "wer, wozu?"},
@@ -206,7 +210,7 @@ S["medien-stunde-2"] = einheit({
       {icon: "message-circle", text: "Behauptung", sub: "Chat, Beitrag"},
       {icon: "files", text: "Seitwärts lesen", sub: "Quelle prüfen"},
       {icon: "circle-check", text: "Urteil", sub: "mit Grund", farbe: "gruen"}]},
-    p: ["Sammle an der Tafel, welche Quelle am verlässlichsten war und warum. Halte fest: Eine Behauptung wird nicht wahrer, weil sie oft auftaucht. Es zählt, ob die Berichte selbst recherchiert haben."],
+    p: ["Sammeln Sie an der Tafel, welche Quelle am verlässlichsten war und warum. Halten Sie fest: Eine Behauptung wird nicht wahrer, weil sie oft auftaucht. Es zählt, ob die Berichte selbst recherchiert haben."],
     merke: "Nicht auf der Seite nach Beweisen suchen, dass die Seite stimmt. Woanders nachsehen."},
   reflexionMuster: [["Eigene Erfahrung, es gibt keine Musterantwort", "Vor dem Weiterleiten Quelle, Datum und unabhängige Bestätigung prüfen", "Im Zweifel nicht weiterleiten"], ["Wer verdient oder gewinnt etwas: Klicks, Werbung, Stimmen, Aufmerksamkeit", "Das kann Überschrift und Auswahl der Fakten beeinflussen", "Interesse heißt nicht falsch, aber genauer prüfen"], ["Chat: Ideen sammeln, Begriffe erklären lassen, Suchwörter finden", "Original: Zahlen, Zitate, Namen und Quellen prüfen", "Der Chat kann Quellen erfinden, darum nie als Beleg angeben"]],
   reflexionKurz: "Drei Fragen: Weitergeben, Interesse, Chat als Quelle.",
@@ -250,13 +254,13 @@ S["medien-stunde-3"] = einheit({
   kurz: "45 oder 90 Minuten für Klasse 8, ohne Kamera: Ein erfundener Fall zeigt Entstehung und Nutzen, ein Dilemma zu einer KI-Stimme die Frage nach Einwilligung und Schaden.",
   zusammenfassung: "Medien-Einheit 3 für Klasse 8: Fake News und Deepfakes. Die Klasse analysiert einen erfundenen Fall (eine Cheap Fake) nach Entstehung, Verbreitung und Nutzen und beurteilt ein Dilemma zu einer KI-erzeugten Stimme: Einwilligung, Persönlichkeitsrecht, Schaden, Gegenmaßnahmen. Beide Fälle sind erfunden, es gibt keine Anleitung zum Fälschen. Mit Hinweisen für den Fall, dass jemand betroffen ist.",
   zeitP: ["Vierergruppen, kein Gerät nötig. Das Video steht oben auf dieser Seite, es liegt auch auf der Seite {{fake-news-deepfakes|Fake News und Deepfakes}}. Der Fall ist erfunden, es gibt keine Anleitung zum Fälschen."],
-  vorbereitung: "Vorbereitung: Lies auf der Seite den Abschnitt „Wenn es dich selbst trifft“. Nenne bei Bedarf Hilfe: Nummer gegen Kummer (116 111), JUUUPORT.",
+  vorbereitung: "Vorbereitung: Lesen Sie auf der Seite den Abschnitt „Wenn es dich selbst trifft“. Nennen Sie bei Bedarf Hilfe: Nummer gegen Kummer (116 111), JUUUPORT.",
   einstieg: {
     kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage: Was ist der Unterschied zwischen Irrtum und Absicht?",
     visual: {typ: "vergleich",
      links: {titel: "Falschinformation", icon: "circle-help", farbe: "akzent", punkte: ["Falsch", "Ohne böse Absicht"]},
      rechts: {titel: "Desinformation", icon: "triangle-alert", farbe: "orange", punkte: ["Falsch", "Mit Absicht verbreitet"]}},
-    p: ["Zeige das Video oben auf dieser Seite (es liegt auch auf der Seite {{fake-news-deepfakes|Fake News und Deepfakes}}). Schreibe die beiden Begriffe an die Tafel und frage, warum die Unterscheidung für die Reaktion wichtig ist."]},
+    p: ["Zeigen Sie das Video oben auf dieser Seite (es liegt auch auf der Seite {{fake-news-deepfakes|Fake News und Deepfakes}}). Schreiben Sie die beiden Begriffe an die Tafel und fragen Sie, warum die Unterscheidung für die Reaktion wichtig ist."]},
   erarbeitung: {
     kurz: "Drei Schritte: Entstehung klären (6 Minuten), Nutzen und Verbreitung (8 Minuten), Dilemma zu einer KI-Stimme (6 Minuten).",
     visual: {typ: "ablauf", paket: false, schritte: [
@@ -297,8 +301,8 @@ S["medien-stunde-3"] = einheit({
       {icon: "triangle-alert", text: "Meldung", sub: "löst Gefühl aus"},
       {icon: "search", text: "Kurz prüfen", sub: "eine Minute"},
       {icon: "shield-check", text: "Nicht teilen", sub: "oder melden", farbe: "gruen"}]},
-    p: ["Fasse zusammen: Wer eine Fälschung teilt, um sich aufzuregen, verbreitet sie trotzdem. Fälschungen echter Menschen verletzen Rechte, auch als Spaß mit Mitschülern oder Lehrkräften. Bei KI-Stimmen und KI-Videos gibt es Hinweise (etwa seltsame Betonung oder Details, die nicht stimmen), aber keine sichere Erkennung. Gute Fälschungen fallen nicht auf, darum zählen Herkunft und Kontext wie in Medien 1 und 2."],
-    merke: "Nicht jede falsche Meldung ist eine Lüge. Aber jede, die du weiterleitest, trägt deinen Namen."},
+    p: ["Fassen Sie zusammen: Wer eine Fälschung teilt, um sich aufzuregen, verbreitet sie trotzdem. Fälschungen echter Menschen verletzen Rechte, auch als Spaß mit Mitschülern oder Lehrkräften. Bei KI-Stimmen und KI-Videos gibt es Hinweise (etwa seltsame Betonung oder Details, die nicht stimmen), aber keine sichere Erkennung. Gute Fälschungen fallen nicht auf, darum zählen Herkunft und Kontext wie in Medien 1 und 2."],
+    merke: "Nicht jede falsche Meldung ist eine Lüge. Aber jede, die man weiterleitet, trägt den eigenen Namen."},
   reflexionMuster: [["Eigene Erfahrung, es gibt keine Musterantwort", "Starke Gefühle sind ein Warnsignal: erst prüfen, dann teilen", "Prüffragen: Quelle, Datum, Bestätigung durch andere"], ["Man vertraut Freunden und prüft weniger", "Meldungen verbreiten sich schnell und ohne Einordnung", "Eine Richtigstellung erreicht selten alle, die die Meldung gesehen haben"], ["Eltern, Lehrkraft, Vertrauenslehrkraft oder Schulsozialarbeit", "Beratung: Nummer gegen Kummer (116 111), JUUUPORT", "Beweise sichern und den Inhalt bei der Plattform melden"]],
   reflexionKurz: "Drei Fragen: Gefühle, Gruppenchat, Hilfe.",
   skala: ["leite schnell weiter", "prüfe erst", "Wo stehst du jetzt?"],
@@ -341,14 +345,14 @@ S["medien-stunde-4"] = einheit({
   kurz: "45 oder 90 Minuten für Klasse 8, ohne Gerät: Die Klasse entwickelt Regelvorschläge für KI bei Hausaufgaben.",
   zusammenfassung: "Medien-Einheit 4 für Klasse 8: KI und Hausaufgaben. Die Klasse sortiert Beispiele nach erlaubt, genannt und verboten, übt die Faustfrage und die Angabe von KI-Hilfe und entwickelt Regelvorschläge. Welche Regeln gelten, entscheidet die Schule.",
   zeitP: ["Vierergruppen, kein Gerät nötig. Das Video steht oben auf dieser Seite, es liegt auch auf der Seite {{ki-hausaufgaben-fair|KI bei Hausaufgaben}}. Die Regeln der Schule gehen vor: Die Ergebnisse der Klasse sind Vorschläge."],
-  vorbereitung: "Vorbereitung: Kläre vorher, was an deiner Schule zu KI bei Hausaufgaben gilt. Was erlaubt ist, entscheidet die Schule oder Lehrkraft, nicht die Technik.",
+  vorbereitung: "Vorbereitung: Klären Sie vorher, was an Ihrer Schule zu KI bei Hausaufgaben gilt. Was erlaubt ist, entscheidet die Schule oder Lehrkraft, nicht die Technik.",
   einstieg: {
-    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Faustfrage: Hast du danach mehr verstanden, oder nur etwas abgegeben?",
+    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Faustfrage: Hat man danach mehr verstanden, oder nur etwas abgegeben?",
     visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "video", text: "Video ansehen", sub: "etwa 2,5 Minuten"},
       {icon: "circle-help", text: "Faustfrage", sub: "mehr verstanden?"},
       {icon: "hand", text: "Handzeichen", sub: "Wer nutzt KI?", farbe: "gruen"}]},
-    p: ["Zeige das Video oben auf dieser Seite (es liegt auch auf der Seite {{ki-hausaufgaben-fair|KI bei Hausaufgaben}}). Schreibe die Faustfrage an die Tafel. Frage ohne Vorwurf, wer KI schon für Hausaufgaben nutzt."]},
+    p: ["Zeigen Sie das Video oben auf dieser Seite (es liegt auch auf der Seite {{ki-hausaufgaben-fair|KI bei Hausaufgaben}}). Schreiben Sie die Faustfrage an die Tafel. Fragen Sie ohne Vorwurf, wer KI schon für Hausaufgaben nutzt."]},
   erarbeitung: {
     kurz: "Drei Schritte: Beispiele sortieren (6 Minuten), Faustfrage anwenden (8 Minuten), Klassenregeln schreiben (6 Minuten).",
     visual: {typ: "ablauf", paket: false, schritte: [
@@ -365,12 +369,12 @@ S["medien-stunde-4"] = einheit({
      text: "**Entwickle** (III) drei Regelvorschläge für deine Klasse zu erlaubt, genannt und verboten. **Begründe** (III), warum die Regeln fair sind."},
   ],
   zusatz: {sozial: "Einzelarbeit", niveau: "Herausforderung", text: "**Beurteile** (III), welche Frage an die Lehrkraft für eure Klasse am wichtigsten ist: Welche Aufgaben darf ich mit KI-Hilfe machen? Wie kennzeichne ich die Nutzung? Was passiert, wenn ich etwas übernommen habe?"},
-  loesKurz: "Es kommt nicht auf das Werkzeug an, sondern darauf, wer das Denken macht und ob du es offen sagst.",
+  loesKurz: "Es kommt nicht auf das Werkzeug an, sondern darauf, wer das Denken macht und ob es offen gesagt wird.",
   loesVisual: {typ: "kreis", mitte: "Fair",
    knoten: [{icon: "pencil", text: "Selbst versuchen"}, {icon: "bot", text: "KI fragen"}, {icon: "search", text: "Prüfen"}, {icon: "notebook-pen", text: "Eigene Worte"}]},
   loesungen: [
     "**Zu Aufgabe 1, Nenne (I):** Genannt werden fünf Beispiele, zum Beispiel Stoff erklären lassen, abfragen lassen, Rechenweg prüfen, Gliederung vorschlagen, fertige Lösung holen. Die Zuordnung ist ein Vorschlag, die Schule entscheidet.",
-    "**Zu Aufgabe 2, Erkläre (II) und Beschreibe (I):** Hilft: Du versuchst selbst und vergleichst dann. Nimmt ab: Du holst direkt die Lösung, es fehlt der Lernschritt. Eine Angabe könnte lauten: „Für die Gliederung habe ich ein KI-Programm (Name, Datum) befragt. Den Text habe ich selbst geschrieben.“",
+    "**Zu Aufgabe 2, Erkläre (II) und Beschreibe (I):** Hilft: Man versucht selbst und vergleicht dann. Nimmt ab: Man holt direkt die Lösung, es fehlt der Lernschritt. Eine Angabe könnte lauten: „Für die Gliederung habe ich ein KI-Programm (Name, Datum) befragt. Den Text habe ich selbst geschrieben.“",
     "**Zu Aufgabe 3, Entwickle (III) und Begründe (III):** Gute Regeln sind kurz, prüfbar und für alle gleich. Beispiel: Verschwiegene Hilfe ist Täuschung, offen angegebene Hilfe ist selten ein Problem. Verboten ist, KI-Text als eigene Leistung abzugeben.",
     "**Zum Zusatz, Beurteile (III):** Es gibt keine richtige Antwort, zählt die Begründung. Die Fragen vorab zu stellen schützt beide Seiten.",
   ],
@@ -384,8 +388,8 @@ S["medien-stunde-4"] = einheit({
     kurz: "Erst selbst versuchen, dann KI fragen, dann prüfen und in eigenen Worten aufschreiben.",
     visual: {typ: "kreis", mitte: "Fair",
      knoten: [{icon: "pencil", text: "Selbst versuchen"}, {icon: "bot", text: "KI fragen"}, {icon: "search", text: "Prüfen"}, {icon: "notebook-pen", text: "Eigene Worte"}]},
-    p: ["Sammle die Regelvorschläge der Gruppen an der Tafel. Streiche gemeinsam, was mit den Regeln der Schule nicht geht. Gib an, was die Klasse als Regelvorschlag an die Schule geben kann."],
-    merke: "KI darf dir helfen, es zu verstehen. Das Verstehen selbst kann sie dir nicht abnehmen."},
+    p: ["Sammeln Sie die Regelvorschläge der Gruppen an der Tafel. Streichen Sie gemeinsam, was mit den Regeln der Schule nicht geht. Geben Sie an, was die Klasse als Regelvorschlag an die Schule geben kann."],
+    merke: "KI darf beim Verstehen helfen. Das Verstehen selbst kann sie niemandem abnehmen."},
   reflexionMuster: [["Prüfstein für Verstehen: Kann ich es mit eigenen Worten ohne Hilfe erklären?", "Wenn nicht, wurde nur abgegeben und nicht gelernt", "Dann noch einmal selbst versuchen oder die Erklärung nachvollziehen"], ["Offenheit schützt vor dem Vorwurf der Täuschung", "Die Lehrkraft kann den eigenen Anteil richtig einschätzen", "Man übt saubere Quellenangaben"], ["Eine klare Aussage, wann KI erlaubt ist und wann nicht", "Wie die Nutzung angegeben werden soll", "Eine Ansprechperson bei Unsicherheit"]],
   reflexionKurz: "Drei Fragen: Lernen, Angabe, Vertrauen.",
   skala: ["unsicher bei den Regeln", "sicher bei den Regeln", "Wie klar sind dir die Regeln?"],
@@ -430,12 +434,12 @@ S["medien-stunde-5"] = einheit({
   zeitP: ["Einzel- und Partnerarbeit, kein Gerät nötig. Das Video steht oben auf dieser Seite, es liegt auch auf der Seite {{datenschutz-im-alltag|Datenschutz im Alltag}}. Niemand muss eigene Einstellungen oder Apps zeigen."],
   vorbereitung: "Vorbereitung: Die Stunde ist ein Überblick und keine Rechtsberatung. Bei der Einwilligung gilt nach der Seite: In Deutschland liegt die Grenze bei 16 Jahren für Online-Dienste, darunter sind die Eltern beteiligt.",
   einstieg: {
-    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage: Welche Daten entstehen, wenn du eine App öffnest?",
+    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, welche Daten beim Öffnen einer App entstehen.",
     visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "clock", text: "Wie lange", sub: "du ein Video siehst"},
       {icon: "map-pin", text: "Wo", sub: "du dich befindest"},
       {icon: "smartphone", text: "Womit", sub: "welches Gerät"}]},
-    p: ["Zeige das Video oben auf dieser Seite (es liegt auch auf der Seite {{datenschutz-im-alltag|Datenschutz im Alltag}}). Sammle an der Tafel, was Apps nebenbei sammeln. Frage: Ist das immer schlimm? Nein, Navigation braucht den Standort."]},
+    p: ["Zeigen Sie das Video oben auf dieser Seite (es liegt auch auf der Seite {{datenschutz-im-alltag|Datenschutz im Alltag}}). Sammeln Sie an der Tafel, was Apps nebenbei sammeln. Fragen Sie: Ist das immer schlimm? Nein, Navigation braucht den Standort."]},
   erarbeitung: {
     kurz: "Drei Schritte: Datenspuren sammeln (6 Minuten), App-Rechte prüfen (8 Minuten), Chatbot-Regel (6 Minuten).",
     visual: {typ: "ablauf", paket: false, schritte: [
@@ -452,13 +456,13 @@ S["medien-stunde-5"] = einheit({
      text: "**Entwickle** (III) eine Faustregel, was du keinem Chatbot eingibst, mit drei Beispielen. **Begründe** (III), warum du Eingaben wie eine Postkarte behandelst."},
   ],
   zusatz: {sozial: "Einzelarbeit", niveau: "Herausforderung", text: "**Überprüfe** (III) die Seite „Ist das sicher?“ im Labor: Welche Angaben zu Daten stehen dort, welche Frage bleibt für dich offen?"},
-  loesKurz: "Daten entstehen auch nebenbei. Gib Freigaben nur, wenn die App sie für ihren Zweck braucht.",
+  loesKurz: "Daten entstehen auch nebenbei. Freigaben gibt man nur, wenn die App sie für ihren Zweck braucht.",
   loesVisual: {typ: "matrix", x: ["Taschenlampe", "Navigation"], y: ["Standort", "Kontakte"],
    zellen: [[{text: "nicht nötig", ton: "schlecht"}, {text: "nötig", ton: "gut"}], [{text: "nicht nötig", ton: "schlecht"}, {text: "nicht nötig", ton: "schlecht"}]]},
   loesungen: [
-    "**Zu Aufgabe 1, Nenne (I):** Genannt werden zum Beispiel wie lange du ein Video siehst, wo du dich befindest, welches Gerät du nutzt, was du likest oder teilst und welche Vorlieben die App ableitet. Wichtig ist, dass du weißt, was gesammelt wird, und Nein sagen kannst.",
-    "**Zu Aufgabe 2, Vergleiche (II) und Beschreibe (I):** Die Navigations-App braucht den Standort, die Taschenlampe keine Freigabe von Standort und Kontakten. Zurücknehmen kannst du Freigaben jederzeit in den Einstellungen des Geräts, prüfe sie ab und zu.",
-    "**Zu Aufgabe 3, Entwickle (III) und Begründe (III):** Eine gute Regel: Gib nur ein, was dich nicht blamiert, wenn es später jemand liest. Dazu zählen Passwörter, Adressen, Fotos von anderen, Gesundheitsangaben und Daten, die nicht dir gehören. Bei vielen Chatbots werden Eingaben gespeichert.",
+    "**Zu Aufgabe 1, Nenne (I):** Genannt werden zum Beispiel wie lange man ein Video sieht, wo man sich befindet, welches Gerät man nutzt, was man liket oder teilt und welche Vorlieben die App ableitet. Wichtig ist, dass man weiß, was gesammelt wird, und Nein sagen kann.",
+    "**Zu Aufgabe 2, Vergleiche (II) und Beschreibe (I):** Die Navigations-App braucht den Standort, die Taschenlampe keine Freigabe von Standort und Kontakten. Zurücknehmen lassen sich Freigaben jederzeit in den Einstellungen des Geräts, ein Blick darauf ab und zu lohnt sich.",
+    "**Zu Aufgabe 3, Entwickle (III) und Begründe (III):** Eine gute Regel: Nur eingeben, was nicht blamiert, wenn es später jemand liest. Dazu zählen Passwörter, Adressen, Fotos von anderen, Gesundheitsangaben und Daten, die nicht der eigenen Person gehören. Bei vielen Chatbots werden Eingaben gespeichert.",
     "**Zum Zusatz, Überprüfe (III):** Die Seite sagt: Kein Konto, keine externen KI-Dienste, Eingaben werden nach den Angaben des Labors nur im Arbeitsspeicher verarbeitet. Eine offene Frage ist zulässig, die Datenschutzerklärung des Betreibers ist verbindlich.",
   ],
   diff: {
@@ -468,13 +472,13 @@ S["medien-stunde-5"] = einheit({
     schwer: "Die Gruppe entwirft eine eigene erfundene App, **vergleicht** (II) Zweck und gewünschte Rechte und **beurteilt** (III), welche Freigabe sie nicht geben würde.",
   },
   sicherung: {
-    kurz: "Mehr Daten entstehen, als du eintippst: Frage bei jeder Freigabe nach dem Zweck.",
+    kurz: "Mehr Daten entstehen, als man eintippt: Bei jeder Freigabe nach dem Zweck fragen.",
     visual: {typ: "ablauf", paket: true, schritte: [
       {icon: "smartphone", text: "App fragt", sub: "Kamera, Standort"},
       {icon: "circle-help", text: "Zweck?", sub: "braucht sie das?"},
       {icon: "toggle-right", text: "Ja oder Nein", sub: "jederzeit änderbar", farbe: "gruen"}]},
-    p: ["Sammle an der Tafel die Faustregeln der Klasse für Chatbots. Verbinde mit dem Labor: Das KI-Labor braucht kein Konto, Kamera und Mikrofon schalten sich nie von allein ein."],
-    merke: "Was du in ein Eingabefeld tippst, behandle wie eine Postkarte, nicht wie einen Brief."},
+    p: ["Sammeln Sie an der Tafel die Faustregeln der Klasse für Chatbots. Verbinden Sie mit dem Labor: Das KI-Labor braucht kein Konto, Kamera und Mikrofon schalten sich nie von allein ein."],
+    merke: "Was in ein Eingabefeld getippt wird, ist wie eine Postkarte, nicht wie ein Brief."},
   reflexionMuster: [["Eigene Erfahrung, es gibt keine Musterantwort", "Gründe: Zeitdruck, lange Texte, ohne Zustimmung geht es nicht weiter", "Besser: Auswahl prüfen und nicht nötige Freigaben ablehnen"], ["Eigene Auswahl, etwa Kontakte, Standort oder Mikrofon", "Maßstab: Braucht die App das für ihren Zweck?", "Weg: Einstellungen des Geräts"], ["Passwörter, Adresse, Namen anderer, Peinliches", "Unklar ist, wer Eingaben später sieht oder speichert", "Faustregel: nichts eingeben, was nicht öffentlich werden dürfte"]],
   reflexionKurz: "Drei Fragen: Nein sagen, Passwörter, Chat.",
   skala: ["gebe schnell frei", "prüfe jede Freigabe", "Wo stehst du jetzt?"],
@@ -517,14 +521,14 @@ S["medien-stunde-6"] = einheit({
   kurz: "45 oder 90 Minuten für Klasse 8, in Einzelarbeit und ohne Kamera: Die Prompt-Werkstatt zeigt, wie eine bessere Frage die Antwort verändert.",
   zusammenfassung: "Medien-Einheit 6 für Klasse 8: Gute Fragen stellen. Alle schreiben zuerst eine Frage auf Papier und verbessern sie mit den fünf Bausteinen. In der Prompt-Werkstatt vergleicht die Gruppe die Antworten auf beide Fassungen. Einzelarbeit, ohne Kamera.",
   zeitP: ["Einzelarbeit: Jede und jeder schreibt zuerst auf Papier. Gesendet wird in der Prompt-Werkstatt am Gruppengerät, nacheinander und versetzt, denn der Rechner beantwortet höchstens zwei Anfragen gleichzeitig, weitere warten der Reihe nach (bei mehr als etwa sieben Geräten wird es zäh). Das Video steht oben auf dieser Seite, es liegt auch auf der Seite {{prompts-fuer-schueler|Gute Fragen an die KI stellen}}."],
-  vorbereitung: "Vorbereitung: Probiere „Beide senden“ in der Prompt-Werkstatt (Seite prompting) mit einer eigenen Frage aus. Gruppen, die warten, schreiben schon die nächste Frage auf Papier.",
+  vorbereitung: "Vorbereitung: Probieren Sie „Beide senden“ in der Prompt-Werkstatt (Seite prompting) mit einer eigenen Frage aus. Gruppen, die warten, schreiben schon die nächste Frage auf Papier.",
   einstieg: {
-    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage: Was bestellst du im Imbiss, wenn du nur „Döner“ sagst?",
+    kurz: "Video ansehen, etwa 2,5 Minuten, dann die Frage an die Klasse, was im Imbiss ankommt, wenn man nur „Döner“ sagt.",
     visual: {typ: "ablauf", paket: false, schritte: [
       {icon: "video", text: "Video ansehen", sub: "etwa 2,5 Minuten"},
       {icon: "message-circle", text: "Döner", sub: "ohne Angaben"},
       {icon: "message-square", text: "Mit Angaben", sub: "ohne Zwiebeln, scharf", farbe: "gruen"}]},
-    p: ["Zeige das Video oben auf dieser Seite (es liegt auch auf der Seite {{prompts-fuer-schueler|Gute Fragen an die KI stellen}}). Das Modell ergänzt Fehlendes mit dem Üblichen. Je mehr du sagst, was du willst, desto besser trifft es."]},
+    p: ["Zeigen Sie das Video oben auf dieser Seite (es liegt auch auf der Seite {{prompts-fuer-schueler|Gute Fragen an die KI stellen}}). Das Modell ergänzt Fehlendes mit dem Üblichen. Je genauer die Klasse sagt, was sie will, desto besser trifft es."]},
   erarbeitung: {
     kurz: "Drei Schritte: Frage schreiben (6 Minuten), Antworten vergleichen (8 Minuten), prüfen und nachfragen (6 Minuten).",
     visual: {typ: "ablauf", paket: false, schritte: [
@@ -547,14 +551,14 @@ S["medien-stunde-6"] = einheit({
     {icon: "list", text: "Format", sub: "wie aussehen?"}, {icon: "ban", text: "Grenzen", sub: "was vermeiden?"}]},
   loesungen: [
     "**Zu Aufgabe 1, Nenne (I):** Rolle, Aufgabe, Material, Format, Grenzen. Nicht immer alle, aber meist zwei bis drei. Eine gute Frage nennt auch das Niveau, dann passt die Sprache.",
-    "**Zu Aufgabe 2, Vergleiche (II) und Erkläre (II):** Meist ist Antwort B genauer und passt besser zu Form und Niveau. Die Erklärung nennt den Baustein: Ein Modell hat kein Bild von dir und ergänzt Fehlendes mit dem Wahrscheinlichen. Es gibt keine Musterantwort, die Antworten wechseln.",
+    "**Zu Aufgabe 2, Vergleiche (II) und Erkläre (II):** Meist ist Antwort B genauer und passt besser zu Form und Niveau. Die Erklärung nennt den Baustein: Ein Modell hat kein Bild von der Person und ergänzt Fehlendes mit dem Wahrscheinlichen. Es gibt keine Musterantwort, die Antworten wechseln.",
     "**Zu Aufgabe 3, Überprüfe (III), Entwickle (III) und Beurteile (III):** Gut geprüft heißt: Zahl oder Name in einer zweiten Quelle suchen. Das Urteil sagt, ob die Antwort brauchbar ist, und nennt den Grund. Wer etwas nicht erklären kann, hat es nicht verstanden: Dann hilft Nachfragen mehr als Abschreiben.",
-    "**Zum Zusatz, Begründe (III):** Der Zusatz hält das Denken bei dir: Die KI gibt einen Anstoß und nimmt die Lösung nicht vorweg.",
+    "**Zum Zusatz, Begründe (III):** Der Zusatz hält das Denken bei der Schülerin oder dem Schüler: Die KI gibt einen Anstoß und nimmt die Lösung nicht vorweg.",
   ],
   diff: {
     leichtPunkte: ["Prompt A ist vorgegeben", "Nur einen Baustein ergänzen", "Lückensatz zur Antwort"],
     schwerPunkte: ["Prompt B von null schreiben", "Alle fünf Bausteine nutzen", "Zwei Nachfragen testen"],
-    leicht: "Prompt A ist vorgegeben, du ergänzt nur einen Baustein, etwa das Format. Bei **Nenne** (I) bleiben: „Die Antwort B ist besser, weil ___.“",
+    leicht: "Prompt A ist vorgegeben, die Gruppe ergänzt nur einen Baustein, etwa das Format. Bei **Nenne** (I) bleiben: „Die Antwort B ist besser, weil ___.“",
     schwer: "Prompt B mit allen fünf Bausteinen schreiben, zwei Nachfragen testen und **beurteilen** (III), welche die Antwort stärker verbessert.",
   },
   sicherung: {
@@ -563,8 +567,8 @@ S["medien-stunde-6"] = einheit({
       {icon: "pencil", text: "Frage mit Bausteinen", sub: "Rolle, Format, Grenzen"},
       {icon: "message-circle", text: "Antwort", sub: "Entwurf"},
       {icon: "search", text: "Prüfen", sub: "dann nutzen", farbe: "gruen"}]},
-    p: ["Sammle an der Tafel, welche Bausteine am meisten verändert haben. Verbinde mit KI 1 der KI-Reihe: Ein genauer Prompt lässt weniger Raum zum Raten."],
-    merke: "Erst prüfen, dann nutzen. Was du nicht erklären kannst, hast du nicht verstanden."},
+    p: ["Sammeln Sie an der Tafel, welche Bausteine am meisten verändert haben. Verbinden Sie mit KI 1 der KI-Reihe: Ein genauer Prompt lässt weniger Raum zum Raten."],
+    merke: "Erst prüfen, dann nutzen. Was man nicht erklären kann, hat man nicht verstanden."},
   reflexionMuster: [["Eigene Auswahl: Ziel, Niveau, Länge, Format oder Beispiel", "Fehlt der Baustein, muss das Modell raten", "Eine Nachfrage verbessert die Antwort"], ["Erst selbst versuchen, dann Rückmeldung holen", "Nach Erklärungen oder Übungsaufgaben fragen, nicht nach der fertigen Lösung", "Die Antwort prüfen und in eigenen Worten wiedergeben"], ["Zahlen, Namen und Quellen", "Eine zweite unabhängige Quelle suchen", "Ein sicherer Ton ist kein Beweis"]],
   reflexionKurz: "Drei Fragen: Bausteine, Trainer, Prüfen.",
   skala: ["knappe Fragen", "klare Fragen", "Wie fragst du künftig?"],
@@ -597,7 +601,7 @@ S["medien-stunde-6"] = einheit({
 
 /* ------------------------------------------------------------------ Einheit 7 */
 S["medien-stunde-7"] = einheit({
-  nav: "Medien 7: KI in deinem Alltag", titel: "Medien-Einheit 7: KI in deinem Alltag, Poster-Runde", symbol: "smartphone", icon: "layout-dashboard",
+  nav: "Medien 7: KI im Alltag", titel: "Medien-Einheit 7: KI im Alltag, Poster-Runde", symbol: "smartphone", icon: "layout-dashboard",
   downloads: blaetter("", 7),
   lernziele: [
     "Du kannst fünf Stellen in deinem Tag nennen, an denen KI arbeitet.",
@@ -607,9 +611,9 @@ S["medien-stunde-7"] = einheit({
   kurz: "45 oder 90 Minuten für Klasse 8, ohne Gerät: Die Gruppen zeichnen Poster zu KI in ihrem Tag und beurteilen sie in einer Runde.",
   zusammenfassung: "Medien-Einheit 7 für Klasse 8: Wo steckt KI in meinem Tag? Die Gruppen gestalten ein Poster, erklären, wie ein Feed entscheidet, und beurteilen in einer Poster-Runde, was wirklich KI ist. Kein Video nötig, ohne Kamera.",
   zeitP: ["Vierergruppen, ein Blatt A3 und Stifte je Gruppe, kein Gerät nötig. Grundlage ist die Seite {{schueler-alltag-ki|KI in deinem Alltag}}. Diese Einheit hat kein Video, der Einstieg läuft über die Beispiele."],
-  vorbereitung: "Vorbereitung: A3-Blätter, Stifte und Klebepunkte bereitlegen. Hänge die fertigen Poster im Raum auf, für die Runde.",
+  vorbereitung: "Vorbereitung: A3-Blätter, Stifte und Klebepunkte bereitlegen. Hängen Sie die fertigen Poster im Raum auf, für die Runde.",
   einstieg: {
-    kurz: "Die Frage an die Klasse: Wo steckt KI schon in deinem Tag? Beispiele an der Tafel sammeln.",
+    kurz: "Die Frage an die Klasse: Wo steckt KI schon im Tagesablauf? Beispiele an der Tafel sammeln.",
     visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "video", text: "Feed", sub: "Videos für dich"},
       {icon: "music", text: "Playlist", sub: "Songs für dich"},
@@ -617,7 +621,7 @@ S["medien-stunde-7"] = einheit({
       {icon: "languages", text: "Übersetzer", sub: "Text in andere Sprache"},
       {icon: "type", text: "Tastatur", sub: "sagt Wörter voraus"},
       {icon: "gamepad-2", text: "Spiele", sub: "Gruppen nach Können"}]},
-    p: ["Sammle Beispiele und frage: Woran erkennst du, dass es KI ist? Nicht alles, was schlau wirkt, ist KI: Manche Spielgegner folgen festen Regeln. KI hat aus Beispielen gelernt."]},
+    p: ["Sammeln Sie Beispiele und fragen Sie: Woran erkennt man, dass es KI ist? Nicht alles, was schlau wirkt, ist KI: Manche Spielgegner folgen festen Regeln. KI hat aus Beispielen gelernt."]},
   erarbeitung: {
     kurz: "Drei Schritte: Poster zeichnen (6 Minuten), Feed erklären (8 Minuten), Poster-Runde (6 Minuten).",
     visual: {typ: "ablauf", paket: false, schritte: [
@@ -634,14 +638,14 @@ S["medien-stunde-7"] = einheit({
      text: "**Beurteile** (III) an einem fremden Poster, ob alle Beispiele wirklich KI sind. Gib zu jedem Urteil den Grund an und nenne das Beispiel, bei dem du zweifelst: Hat die Software aus Beispielen gelernt, oder folgt sie festen Regeln?"},
   ],
   zusatz: {sozial: "Einzelarbeit", niveau: "Herausforderung", text: "**Entwickle** (III) eine Regel für deinen eigenen Feed in einem Satz und **vergleiche** (II) sie mit der Regel deiner Sitznachbarin oder deines Sitznachbarn."},
-  loesKurz: "Ein Feed rät, was dich festhält, nicht, was gut für dich ist. Du kannst ihn lenken.",
+  loesKurz: "Ein Feed rät, was festhält, nicht, was gut tut. Man kann ihn lenken.",
   loesVisual: {typ: "ablauf", paket: true, schritte: [
     {icon: "eye", text: "Du siehst an", sub: "likest, teilst"},
     {icon: "brain-circuit", text: "Modell schätzt", sub: "was dich festhält"},
     {icon: "radio", text: "Feed zeigt mehr", sub: "vom Gleichen", farbe: "orange"}]},
   loesungen: [
     "**Zu Aufgabe 1, Nenne (I):** Genannt werden fünf Stellen, zum Beispiel Feed, Playlist, Kamerafilter, Übersetzer, Tastaturvorschläge, Spielgegner. Das sind dieselben Verfahren wie im Labor, nur groß und im Hintergrund.",
-    "**Zu Aufgabe 2, Erkläre (II) und Beschreibe (I):** Plattformen erklären öffentlich, dass Empfehlungen auf Signalen beruhen: was du ansiehst, likest, teilst oder kommentierst, Angaben zum Video und Geräteeinstellungen. Der Feed sagt, was dich wahrscheinlich festhält. Einstellungen: „Nicht interessiert“, „Weniger davon“, Verlauf zurücksetzen.",
+    "**Zu Aufgabe 2, Erkläre (II) und Beschreibe (I):** Plattformen erklären öffentlich, dass Empfehlungen auf Signalen beruhen: was man ansieht, liket, teilt oder kommentiert, Angaben zum Video und Geräteeinstellungen. Der Feed sagt, was wahrscheinlich festhält. Einstellungen: „Nicht interessiert“, „Weniger davon“, Verlauf zurücksetzen.",
     "**Zu Aufgabe 3, Beurteile (III):** Der Unterschied: Hat die Software aus Beispielen gelernt, oder hat jemand die Regeln aufgeschrieben? Bei manchen Beispielen weiß man es nicht, denn Anbieter erklären das oft nicht genau. Dieses Ergebnis ist zulässig.",
     "**Zum Zusatz, Entwickle (III) und Vergleiche (II):** Gute Regeln sind kurz, zum Beispiel „Ich wähle bei Videos, die ich nicht mehr sehen will, immer Nicht interessiert.“",
   ],
@@ -655,8 +659,8 @@ S["medien-stunde-7"] = einheit({
     kurz: "KI steckt dort, wo aus Daten gelernt wird: im Feed, in Playlists, Filtern, Übersetzern und Tastaturen.",
     visual: {typ: "kreis", mitte: "Mein Tag",
      knoten: [{icon: "eye", text: "Du handelst"}, {icon: "database", text: "Daten entstehen"}, {icon: "brain-circuit", text: "Modell lernt"}, {icon: "radio", text: "Vorschlag"}]},
-    p: ["Ordne die Posterbeispiele den vier Stationen des Kreises zu. Halte fest: Nicht alles, was schlau wirkt, ist KI, und dein Feed ist kein Schicksal."],
-    merke: "Dein Feed ist kein Schicksal. Du kannst ihn beeinflussen, bewusst oder durch Einstellungen."},
+    p: ["Ordnen Sie die Posterbeispiele den vier Stationen des Kreises zu. Halten Sie fest: Nicht alles, was schlau wirkt, ist KI, und der Feed ist kein Schicksal."],
+    merke: "Ein Feed ist kein Schicksal. Man kann ihn beeinflussen, bewusst oder durch Einstellungen."},
   reflexionMuster: [["Eigene Erfahrung, es gibt keine Musterantwort", "Der Feed verstärkt, was man ansieht und wie lange man bleibt", "Gegensteuern: bewusst anders klicken, „Nicht interessiert“ wählen"], ["Der Feed lernt aus dem neuen Verhalten und wird breiter und unruhiger", "Er passt dann weniger genau auf dich, weil er weniger Muster findet", "Das zeigt: Dein Verhalten steuert den Feed"], ["Konkrete Änderung, die man heute umsetzen kann: „Nicht interessiert“ wählen, Zeitlimit setzen, Empfehlungen prüfen", "Wichtig ist ein Schritt, den man wirklich tut"]],
   reflexionKurz: "Drei Fragen: Feed, Gewohnheit, Einstellungen.",
   skala: ["Feed bestimmt mich", "ich bestimme den Feed", "Wer steuert wen?"],
@@ -689,7 +693,7 @@ S["medien-stunde-7"] = einheit({
 
 /* ------------------------------------------------------------------ Elternabend */
 S["elternabend"] = {
-  nav: "Elternabend", typ: "lektion", gruppe: "Für die Schule", titel: "Elternabend: Info-Blatt, Gesprächsleitfaden, Fragen und Antworten", symbol: "users",
+  anrede: "sie", nav: "Elternabend", typ: "lektion", gruppe: "Für die Schule", titel: "Elternabend: Info-Blatt, Gesprächsleitfaden, Fragen und Antworten", symbol: "users",
   downloads: [
     {text: "Info-Blatt für Eltern", sub: "1 Seite A4, Sie-Form, zum Austeilen", href: "/static/materialien/elternabend-infoblatt.pdf"},
     {text: "Leitfaden und Fragen für Lehrkräfte", sub: "1 Seite A4, nur für Lehrkräfte", href: "/static/materialien/elternabend-leitfaden.pdf"},
