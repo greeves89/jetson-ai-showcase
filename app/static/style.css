@@ -11,6 +11,7 @@
   /* Ein Akzent (Systemblau), Text/Linien und Fuellung getrennt, damit weisse Schrift 4,5:1 erreicht */
   --akzent:#0066cc;--akzent-h:#0058b0;--akzent-fl:#0066cc;--auf-akzent:#ffffff;
   /* Semantik (Status) */
+  --rand-bedien:#7b7b81;       /* Rand/Ring von Bedienflaechen (WCAG 1.4.11, mind. 3:1 gegen jeden Grund von #fff bis #e5e5ea) */
   --gruen:#10652a;--orange:#9a5200;--rot:#c4001a;--schalter:#34c759;
   --rot-text:#b00016;          /* Rot als Schrift auf Rot-Tint */
   --link-getoent:#004f9f;      /* Links in getoenten Kaesten (Hinweis, Urteil, Antwort): 4,5:1 auch auf Gruen-/Orange-Tint */
@@ -31,6 +32,7 @@
   --bg:#000;--flaeche:#1c1c1e;--flaeche2:#2c2c2e;--flaeche3:#3a3a3c;
   --text:#f5f5f7;--leise:#aeaeb2;--linie:rgba(255,255,255,.18);--linie2:rgba(255,255,255,.1);
   --akzent:#2997ff;--akzent-h:#4aa8ff;--akzent-fl:#0071e3;
+  --rand-bedien:#8e8e93;       /* mind. 3:1 gegen #000 bis #3a3a3c */
   --gruen:#40d968;--orange:#ff9f0a;--rot:#ff453a;--schalter:#30d158;
   --rot-text:#ff7066;
   --link-getoent:#85c7ff;
@@ -68,7 +70,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:
 .navsuche{position:relative;padding:0 4px 8px}
 .navsuche svg.ic{position:absolute;left:16px;top:10px;width:16px;height:16px;color:var(--leise);pointer-events:none}
 .navsuche input[type=search]{width:100%;height:36px;background:var(--fuell);color:var(--text);border:0;border-radius:10px;padding:0 12px 0 38px!important;font:inherit;font-size:.9375rem;letter-spacing:-.016em;outline:none;transition:box-shadow .25s var(--feder)}
-.navsuche input[type=search]:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--akzent) 45%,transparent)}
+.navsuche input[type=search]:focus{box-shadow:inset 0 0 0 1px var(--akzent),0 0 0 2px var(--akzent)}
 .navsuche input::placeholder{color:var(--leise)}
 .navscroll{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 4px 44px;scroll-padding-bottom:44px;scrollbar-width:thin}   /* Luft unten: der letzte Eintrag steht frei ueber der Leiste "Rechner live" */
 .navgruppe{margin-top:8px}
@@ -98,8 +100,8 @@ code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:
 .mini{margin-top:8px}
 .mini .z{display:flex;justify-content:space-between;color:var(--leise);font-size:.875rem}
 .mini .z b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
-.balken{height:4px;border-radius:2px;background:var(--flaeche3);margin-top:4px;overflow:hidden}
-.balken>i{display:block;height:100%;width:0;background:var(--akzent-fl);border-radius:2px;transition:width .5s var(--feder)}
+.balken{height:6px;border-radius:3px;background:var(--flaeche3);box-shadow:inset 0 0 0 1px var(--rand-bedien);margin-top:4px;overflow:hidden}
+.balken>i{display:block;height:100%;width:0;background:var(--akzent-fl);border-radius:3px;transition:width .5s var(--feder)}
 .balken.gruen>i{background:var(--gruen)}.balken.warn>i{background:var(--rot)}
 .livebox .modell{margin-top:8px;color:var(--leise);font-size:.875rem;line-height:1.35}
 
@@ -121,7 +123,7 @@ main{min-width:0;padding:calc(var(--leiste) + 16px) clamp(24px,5vw,72px) 96px;ou
 /* Auswahlschalter (Segmented Control) */
 .lesemodus{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:2px;border-radius:99px;
   background:var(--glas);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);
-  box-shadow:inset 0 0 0 1px var(--glas-kante),var(--glas-schatten)}
+  box-shadow:inset 0 0 0 1px var(--rand-bedien),var(--glas-schatten)}
 .lesemodus::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 2);border-radius:99px;background:var(--seg-daumen);
   box-shadow:0 1px 4px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.04);transform:translateX(calc(var(--i,0) * 100%));transition:transform .4s var(--feder)}
 .lesemodus button{position:relative;appearance:none;border:0;background:none;padding:0 20px;border-radius:99px;font-size:.9375rem;font-weight:600;letter-spacing:-.016em;color:var(--leise);cursor:pointer;min-height:40px;transition:color .25s var(--feder)}
@@ -151,7 +153,8 @@ h1{font-size:clamp(2.125rem,5vw,3.25rem);line-height:1.08;letter-spacing:-.034em
 .kennzahl.kennzahl-text{background:none;padding:0;min-height:24px;border-radius:0;gap:6px;font-size:.9375rem;font-weight:400;color:var(--leise)}
 .kennzahl.kennzahl-text svg.ic{width:14px;height:14px}
 .kennzahl.kennzahl-text + .kennzahl.kennzahl-text::before{content:"·";margin-right:8px;color:var(--leise);font-weight:700}
-.kennzahl.kennzahl-link{color:var(--akzent);text-decoration:none;cursor:pointer;min-height:32px}
+.kennzahl.kennzahl-link{position:relative;color:var(--akzent);text-decoration:none;cursor:pointer}      /* gleiche Zeilenhoehe wie der Klartext; Trefferflaeche waechst unsichtbar (::after) */
+.kennzahl.kennzahl-link::after{content:"";position:absolute;inset:-4px -6px}
 .kennzahl.kennzahl-link:hover{text-decoration:underline;text-underline-offset:3px}
 @media(pointer:coarse){.kennzahl.kennzahl-link{min-height:44px}}
 .kennzahlen:has(.kennzahl-text){align-items:center;gap:4px 8px}
@@ -188,6 +191,7 @@ h2.abs{font-size:1.75rem;line-height:1.14;letter-spacing:-.028em;font-weight:700
 /* Schaltflaechen: Pille, 44 px Zielhoehe. Primaer gefuellt, Sekundaer grau, Getoent, Schlicht */
 .btn{appearance:none;border:0;background:var(--fuell);color:var(--text);border-radius:99px;min-height:44px;padding:0 24px;font-size:1rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:transform .3s var(--feder),background .25s var(--feder);letter-spacing:-.016em;text-decoration:none;-webkit-user-select:none;user-select:none}
 .btn:hover{background:var(--flaeche3);text-decoration:none}
+.btn:not(.primary):not(.tint):not(.plain):not(.aktiv){box-shadow:inset 0 0 0 1px var(--rand-bedien)}      /* Sekundaerknopf: Rand statt nur graue Flaeche */
 .btn:active{transform:scale(.98)}
 .btn.primary{background:var(--akzent-fl);color:var(--auf-akzent)}.btn.primary:hover{background:var(--akzent-h)}
 .btn.tint{background:color-mix(in srgb,var(--akzent) 14%,transparent);color:var(--akzent)}
@@ -200,6 +204,7 @@ h2.abs{font-size:1.75rem;line-height:1.14;letter-spacing:-.028em;font-weight:700
 .textlink svg.ic{width:16px;height:16px;stroke-width:2.4;transition:transform .3s var(--feder)}
 .textlink:hover{text-decoration:none}.textlink:hover svg.ic{transform:translateX(3px)}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px;border-radius:99px;background:var(--fuell);font-size:.875rem;color:var(--leise);border:0;cursor:default;letter-spacing:-.01em}
+button.chip,a.chip:not(.w-bsp){box-shadow:inset 0 0 0 1px var(--rand-bedien)}
 button.chip{cursor:pointer;min-height:32px;transition:background .25s var(--feder),transform .3s var(--feder)}button.chip:hover{background:var(--flaeche3);color:var(--text)}button.chip:active{transform:scale(.97)}
 .chip.live{background:color-mix(in srgb,var(--gruen) 16%,var(--flaeche));color:var(--gruen)}
 .chip.warn{background:color-mix(in srgb,var(--orange) 16%,var(--flaeche));color:var(--orange)}
@@ -217,7 +222,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color
 input[type=range]:disabled{opacity:.4;cursor:not-allowed}
 /* Eingabefelder */
 input[type=text],input[type=search],textarea,select{background:var(--fuell);color:var(--text);border:0;border-radius:12px;padding:12px 16px;min-height:44px;font:inherit;font-size:1.0625rem;letter-spacing:-.022em;outline:none;width:100%;transition:box-shadow .25s var(--feder),background .25s var(--feder)}
-input[type=text]:focus,input[type=search]:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--akzent) 45%,transparent)}
+input[type=text],input[type=search],input[type=number],textarea,select{box-shadow:inset 0 0 0 1px var(--rand-bedien)}
+input[type=text]:focus,input[type=search]:focus,input[type=number]:focus,textarea:focus,select:focus{box-shadow:inset 0 0 0 1px var(--akzent),0 0 0 2px var(--akzent)}      /* Fokusring deckend (WCAG 1.4.11), nicht 45 % Deckkraft */
 input::placeholder,textarea::placeholder{color:var(--leise)}
 textarea{resize:vertical}
 select{width:auto;padding:0 16px;appearance:none}
@@ -375,7 +381,7 @@ select{width:auto;padding:0 16px;appearance:none}
 /* ---------- Spielplaetze ---------- */
 canvas.spiel{width:100%;display:block;border-radius:var(--r2);background:var(--flaeche2);touch-action:none;cursor:crosshair}
 .werkzeuge{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.klasse-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--fuell);border:0;box-shadow:inset 0 0 0 2px transparent;cursor:pointer;font-size:.9375rem;font-weight:500;transition:box-shadow .25s var(--feder),transform .3s var(--feder)}
+.klasse-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--fuell);border:0;box-shadow:inset 0 0 0 1px var(--rand-bedien);cursor:pointer;font-size:.9375rem;font-weight:500;transition:box-shadow .25s var(--feder),transform .3s var(--feder)}
 .klasse-btn:active{transform:scale(.98)}
 .klasse-btn i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .klasse-btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--text)}
@@ -510,7 +516,7 @@ table.vergleich thead th{font-size:.875rem;font-weight:600;color:var(--leise);bo
 table.vergleich tbody th{font-weight:600;white-space:nowrap}
 .quiz-frage{border:0;padding:0;margin:0 0 24px}
 .quiz-frage legend{font-weight:600;font-size:1.0625rem;padding:0;margin-bottom:8px;line-height:1.4}
-.quiz-frage label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 16px;margin-bottom:8px;border-radius:14px;background:var(--flaeche2);cursor:pointer;font-size:1rem;line-height:1.4;box-shadow:inset 0 0 0 1.5px transparent;transition:background .2s var(--feder)}
+.quiz-frage label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 16px;margin-bottom:8px;border-radius:14px;background:var(--flaeche2);cursor:pointer;font-size:1rem;line-height:1.4;box-shadow:inset 0 0 0 1px var(--rand-bedien);transition:background .2s var(--feder)}
 .quiz-frage label:hover{background:var(--flaeche3)}
 .quiz-frage input{margin-top:3px;accent-color:var(--akzent-fl)}
 .quiz-frage label.richtig{box-shadow:inset 0 0 0 1.5px var(--gruen);background:color-mix(in srgb,var(--gruen) 14%,var(--flaeche2))}

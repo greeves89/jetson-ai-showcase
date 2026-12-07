@@ -37,7 +37,7 @@
 
 /* ---------- Seitenkopf: Zurueck, Lesehilfe, "in Arbeit" ---------- */
 .zurueck-zeile{margin:0 0 8px}
-.zurueck{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:99px;background:var(--flaeche);color:var(--text);font-weight:500;font-size:1rem}
+.zurueck{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:99px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--rand-bedien);color:var(--text);font-weight:500;font-size:1rem}
 .zurueck:hover{background:var(--flaeche3);text-decoration:none}
 .zurueck svg.ic{color:var(--akzent)}
 .text .lese-hilfe{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;padding:12px 16px;border-radius:14px;background:var(--flaeche);font-size:.9375rem;line-height:1.45;color:var(--leise);max-width:66ch}
@@ -136,11 +136,11 @@ dialog.wk[open]{animation:wk-ein .22s var(--feder);display:flex;flex-direction:c
 dialog.wk h2:focus{outline:none}
 dialog.wk h2{margin:0 52px 6px 0;font-size:1.5rem;line-height:1.2;font-weight:700;letter-spacing:-.026em}
 .wk-satz{margin:0 0 18px;font-size:1rem;line-height:1.4;color:var(--leise)}
-.wk-x{appearance:none;position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:99px;background:var(--fuell);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.wk-x{appearance:none;position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:99px;background:var(--fuell);box-shadow:inset 0 0 0 1px var(--rand-bedien);color:var(--text);display:grid;place-items:center;cursor:pointer}
 .wk-x:hover{background:var(--flaeche3)}
 .wk-x svg.ic{width:20px;height:20px}
 .wk-wege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.wk-weg{appearance:none;display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border:0;border-radius:var(--r2);background:var(--fuell);color:var(--text);text-align:left;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1.5px transparent;transition:background .2s var(--feder),transform .2s var(--feder)}
+.wk-weg{appearance:none;display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border:0;border-radius:var(--r2);background:var(--fuell);color:var(--text);text-align:left;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--rand-bedien);transition:background .2s var(--feder),transform .2s var(--feder)}
 .wk-weg:hover{background:var(--flaeche3)}
 .wk-weg:active{transform:scale(.985)}
 .wk-weg.aktiv{box-shadow:inset 0 0 0 2px var(--akzent)}
@@ -240,7 +240,7 @@ button.chip,button.klasse-btn.klasse-btn,.pfad-nav button,.btn.klein,.video .kap
 /* Fortschritt: Menue oben, Karte "Weiter" */
 .fs{margin:4px 4px 12px;padding:10px 12px;border-radius:12px;background:var(--fuell)}
 .fs-text{display:block;margin-bottom:6px;font-size:.875rem;font-weight:600;color:var(--text)}
-.fs-balken,.pf-balken{height:6px;border-radius:99px;background:var(--linie2);overflow:hidden}
+.fs-balken,.pf-balken{height:8px;border-radius:99px;background:var(--linie2);box-shadow:inset 0 0 0 1px var(--rand-bedien);overflow:hidden}
 .fs-balken i,.pf-balken i{display:block;height:100%;width:0;border-radius:99px;background:var(--gruen);transition:width .5s var(--feder)}
 .gr-zahl{margin-left:8px;font-size:.875rem;font-weight:600;color:var(--gruen)}
 .gr-zahl[hidden]{display:none}
@@ -317,9 +317,9 @@ body.pfad-modus .nav-fortschritt,body.pfad-modus .gr-zahl{display:none}
 
 /* Mit Mathe: der Kasten ist nur sichtbar, wenn der Schalter an ist */
 .mathe-zeile{margin:0 0 16px}
-.mathe-schalter{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 16px;border:0;border-radius:99px;background:var(--fuell);color:var(--text);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+.mathe-schalter{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 16px;border:0;border-radius:99px;background:var(--fuell);box-shadow:inset 0 0 0 1px var(--rand-bedien);color:var(--text);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
 .mathe-schalter svg.ic{color:var(--akzent);width:18px;height:18px}
-.mathe-knopf{position:relative;width:40px;height:24px;border-radius:99px;background:var(--seg-spur);transition:background .25s var(--feder)}
+.mathe-knopf{position:relative;width:40px;height:24px;border-radius:99px;background:var(--seg-spur);box-shadow:inset 0 0 0 1px var(--rand-bedien);transition:background .25s var(--feder)}
 .mathe-knopf::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .3s var(--feder)}
 .mathe-schalter[aria-checked=true] .mathe-knopf{background:var(--schalter)}
 .mathe-schalter[aria-checked=true] .mathe-knopf::after{transform:translateX(16px)}
@@ -662,8 +662,7 @@ body.video-gross .video .kapitel-box{min-height:0}
 details.mehr.immer-offen>summary{display:none}
 
 /* Touch-Ziele: auf Handy und Tablet mindestens 44 px (Fusszeile, Tabellenlinks, Schieber, Aufklapper, Pruefkaestchen, Sprungmarke) */
-.kennzahl-sprung{text-decoration:none;min-height:44px;cursor:pointer}
-.kennzahl-sprung:hover{background:var(--flaeche3);text-decoration:none}
+.kennzahl-sprung{cursor:pointer}
 @media(pointer:coarse),(max-width:960px){
   #inhalt table a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
   .fuss a,.fuss-lizenz a{display:inline-flex;align-items:center;min-height:44px}
@@ -1074,10 +1073,10 @@ details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;ov
 /* ---------- Seitenleiste und Experimente: Zwischenüberschriften, Umschalter "Ohne Kamera" ---------- */
 .nav-unter{margin:10px 0 2px;padding:2px 10px;font-size:.875rem;font-weight:600;letter-spacing:.02em;color:var(--leise)}
 .nav-unter[hidden]{display:none}
-.ohne-kamera-schalter{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:var(--fuell);color:var(--text);font:inherit;font-size:.875rem;font-weight:500;text-align:left;cursor:pointer}
+.ohne-kamera-schalter{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:var(--fuell);box-shadow:inset 0 0 0 1px var(--rand-bedien);color:var(--text);font:inherit;font-size:.875rem;font-weight:500;text-align:left;cursor:pointer}
 .ohne-kamera-schalter svg.ic{width:16px;height:16px;flex:none;color:var(--orange)}
 .ohne-kamera-schalter .ok-text{flex:1 1 auto}
-.ohne-kamera-schalter .ok-regler{position:relative;flex:none;width:36px;height:22px;border-radius:11px;background:var(--linie);transition:background .2s}
+.ohne-kamera-schalter .ok-regler{position:relative;flex:none;width:36px;height:22px;border-radius:11px;background:var(--linie);box-shadow:inset 0 0 0 1px var(--rand-bedien);transition:background .2s}
 .ohne-kamera-schalter .ok-regler::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
 .ohne-kamera-schalter[aria-checked=true] .ok-regler{background:var(--akzent)}
 .ohne-kamera-schalter[aria-checked=true] .ok-regler::after{transform:translateX(14px)}
@@ -1253,4 +1252,22 @@ details.fuer-admins .fuer-admins-in{padding:0 16px 12px;overflow-wrap:anywhere}
 @media(max-height:600px){
   dialog.wk .wk-weg{min-height:46px}
   dialog.wk .wk-klein{display:none}
+
+/* ---------- Lange Adressen in Quellenlisten und Absaetzen brechen um (Seitenueberlauf am Handy, z. B. Schul-Ueberblick bei 390 px) ---------- */
+.text :is(li,p,dd,figcaption){overflow-wrap:break-word}
+
+/* ---------- Trefferflaeche mindestens 24 px auch mit feinem Zeiger (WCAG 2.5.8): unsichtbar im Pseudo-Element, das Layout bleibt gleich. Handy/Touch: 44 px (siehe oben und style.css) ---------- */
+.gl{position:relative}
+.gl::before{content:"";position:absolute;inset:-4px -3px}
+
+/* Suche: sichtbarer Kuerzel-Hinweis im leeren, nicht fokussierten Feld (nur mit feinem Zeiger) */
+.such-kuerzel{position:absolute;right:16px;top:8px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;border:1px solid var(--rand-bedien);font:inherit;font-size:.75rem;font-weight:600;line-height:1;color:var(--leise);pointer-events:none}
+.navsuche:focus-within .such-kuerzel,.navsuche:has(input:not(:placeholder-shown)) .such-kuerzel{display:none}
+@media(pointer:coarse){.such-kuerzel{display:none}}
+@media(max-width:600px){.such-kuerzel{top:12px}}
+
+/* Fusszeile am Handy: Links stehen in einer umbrechenden Reihe mit Abstand statt mit Trennpunkten, die am Zeilenende allein stehen */
+@media(max-width:960px){
+  .fuss-autor,.fuss-lizenz,.fuss-speicher{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+  .fuss-autor>span[aria-hidden],.fuss-lizenz>span[aria-hidden],.fuss-speicher>span[aria-hidden]{display:none}
 }

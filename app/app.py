@@ -1356,7 +1356,7 @@ def _fuss_html(seite):
             ziel = _frei(seite.get(schluessel))
             if ziel:
                 links.append(f'<a href="{escape(ziel)}">{beschriftung}</a>')
-        teile.append("<p>Ein Projekt von " + name + ("".join(" <span aria-hidden=\"true\">·</span> " + l for l in links)) + "</p>")
+        teile.append("<p class=\"fuss-autor\">Ein Projekt von " + name + ("".join(" <span aria-hidden=\"true\">·</span> " + l for l in links)) + "</p>")
     teile.append(
         '<p class="fuss-klein">Dies ist ein Lernprojekt. Kamerabilder, Mikrofonaufnahmen und eingegebene Texte werden nur im '
         "Arbeitsspeicher verarbeitet und nicht dauerhaft gespeichert. Technisch notwendig ist das Sitzungs-Cookie "

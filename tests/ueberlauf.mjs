@@ -6,8 +6,8 @@ import { starte, URL_LABOR } from "./browser.mjs";
 let schlecht = 0;
 const pruefe = (ok, text) => { if (!ok) { console.log("FEHLER " + text); schlecht++; process.exitCode = 1; } };
 const breiten = process.argv.slice(2).map(Number).filter(Boolean);
-const LISTE = breiten.length ? breiten : [[260, 700], [320, 640]].map((x) => x[0]);
-const HOEHE = { 260: 700, 320: 640 };
+const LISTE = breiten.length ? breiten : [[260, 700], [320, 640], [390, 800]].map((x) => x[0]);
+const HOEHE = { 260: 700, 320: 640, 390: 800 };
 
 const messen = () => {
   const b = document.documentElement.clientWidth;

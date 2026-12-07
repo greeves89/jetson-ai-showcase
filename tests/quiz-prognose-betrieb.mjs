@@ -5,7 +5,7 @@ const t = await starte({ kamera: false });
 for (const id of ids) {
   await oeffneSeite(t.page, id);
   const n = await t.page.locator("fieldset.quiz-frage").count();
-  for (let i = 0; i < n; i++) await t.page.locator("fieldset.quiz-frage").nth(i).locator("input[type=radio]").first().check();
+  for (let i = 0; i < n; i++) await t.page.locator("fieldset.quiz-frage").nth(i).locator("label").first().click(), await t.page.locator("fieldset.quiz-frage").nth(i).locator(".quiz-pruefen").click();
   const erg = await t.page.locator(".quiz-ergebnis").innerText();
   console.log(id, "Fragen:", n, "|", erg.trim());
 }

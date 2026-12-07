@@ -68,7 +68,7 @@
 .kl-marke{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;font-weight:600;color:var(--gruen)}
 .kl-marke.leise{color:var(--leise)}
 .kl-marke .ic{width:14px;height:14px}
-.kl-bahn{display:block;height:26px;border-radius:99px;background:var(--fuell);overflow:hidden}
+.kl-bahn{display:block;height:26px;border-radius:99px;background:var(--fuell);box-shadow:inset 0 0 0 1px var(--rand-bedien);overflow:hidden}
 .kl-bahn.gross{height:32px;margin:10px 0}
 .kl-balken{display:block;height:100%;border-radius:99px;background:var(--akzent-fl);transition:width .35s var(--feder)}
 .kl-balken.klein{background:repeating-linear-gradient(45deg,var(--linie) 0 6px,transparent 6px 12px);border:1px dashed var(--leise)}
@@ -149,3 +149,19 @@ body.fokus-klasse-mitmachen .shell,body.fokus-klasse-wand .shell{grid-template-c
 .kl-einstellungen .kl-form{margin:0 0 12px;padding:0;background:none;max-width:none}
 body.fokus-klasse-mitmachen .leiste,body.fokus-klasse-wand .leiste{display:none}
 #kw-code{width:14ch}
+
+/* Runde 3: Frage beim Eintreffen in Sicht, Verlassen-Knopf, QR-Code an der Wand */
+.kl-schueler{overflow-anchor:none}
+.kl-schueler .kl-frage{scroll-margin-top:12px;outline:none}
+.kl-verlassen-knopf{background:var(--flaeche2);color:var(--text);border:1px solid var(--linie)}
+.kl-verlassen-knopf:hover{background:var(--flaeche3)}
+.kl-verlassen-knopf .ic{width:16px;height:16px}
+.kl-wand-beitritt{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:center;margin:8px 0 20px}
+.kl-wand-qr{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:clamp(160px,22vw,300px)}
+.kl-qr{display:block;width:clamp(160px,22vw,300px);height:auto;border-radius:12px}
+.kl-wand-qr .leise{margin:0;font-size:1rem;text-align:center}
+.kl-wand-text{flex:1 1 20rem;min-width:0;text-align:left}
+.kl-wand-beitritt{flex-wrap:nowrap}
+@media (max-width:700px){.kl-wand-beitritt{flex-wrap:wrap}.kl-wand-text{text-align:center}}
+.kl-wand-codezeile{margin:4px 0;white-space:nowrap}
+.kl-wand-beitritt .kl-code{font-size:clamp(2.25rem,5.6vw,5rem)}

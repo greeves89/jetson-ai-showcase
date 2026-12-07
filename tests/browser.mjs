@@ -51,6 +51,12 @@ export async function starte({ dunkel = true, breite = 1440, hoehe = 900, kamera
   return { browser, kontext, page, fehler, schliessen: () => browser.close() };
 }
 
+/** Quiz wie ein Mensch beantworten: Antwortzeile (label) anklicken, das waehlt nur, dann "Antwort pruefen" in der Frage (fieldset-Locator). */
+export async function quizFrageBeantworten(frage, antwort) {
+  await antwort.click();
+  await frage.locator(".quiz-pruefen").click();
+}
+
 export async function oeffneSeite(page, id) {
   await page.goto(`${URL_LABOR}/#/${id}`, { waitUntil: "load" });
   await page.waitForSelector("#inhalt h1", { timeout: 15000 });

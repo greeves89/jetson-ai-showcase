@@ -340,6 +340,7 @@
     ro.observe(wrapper);
     groesse();
     const mqAb = mqHoeren(mqDunkel, () => { lesen(); aktualisieren(); });
+    beispieldaten();      // Start mit den Beispieldaten: das Feld ist nie leer, "Leeren" fuehrt zum leeren Feld (am Handy lag der Knopf sonst weit unter dem Hinweis)
     erklaeren();
     return { destroy() { ro.disconnect(); mqAb(); } };
   };

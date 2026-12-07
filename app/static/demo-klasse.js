@@ -63,6 +63,103 @@
     };
   }
 
+  /* ---------------------------------------------------------------- QR-Code (klein, ohne Bibliothek)
+     Byte-Modus, Fehlerkorrektur L, Version 1 bis 5 (ein Block, bis 106 Zeichen). Reicht für die Beitrittsadresse der Wand.
+     Der Code enthält NUR die Adresse der Seite, nie den Sitzungscode. */
+  const QR_DATEN = [0, 19, 34, 55, 80, 108], QR_EC = [0, 7, 10, 15, 20, 26];
+  function qrMatrix(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 1; while (v <= 5 && bytes.length > QR_DATEN[v] - 2) v++;
+    if (v > 5) return null;
+    const exp = [], log = [];
+    for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+    const mal = (a, b) => (a && b ? exp[(log[a] + log[b]) % 255] : 0);
+    const anzahl = QR_DATEN[v], ecn = QR_EC[v];
+    const bits = [];
+    const roh = (w, n) => { for (let i = n - 1; i >= 0; i--) bits.push((w >>> i) & 1); };
+    roh(4, 4); roh(bytes.length, 8); bytes.forEach((b) => roh(b, 8));
+    roh(0, Math.min(4, anzahl * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+    for (let p = 0; cw.length < anzahl; p++) cw.push(p % 2 ? 0x11 : 0xec);
+    let gen = [1];
+    for (let i = 0; i < ecn; i++) { const nn = new Array(gen.length + 1).fill(0); gen.forEach((c, j) => { nn[j] ^= c; nn[j + 1] ^= mal(c, exp[i]); }); gen = nn; }
+    const rest = new Array(ecn).fill(0);
+    cw.forEach((b) => { const f = b ^ rest.shift(); rest.push(0); gen.slice(1).forEach((c, j) => { rest[j] ^= mal(c, f); }); });
+    const alle = cw.concat(rest);
+    const n = 17 + 4 * v;
+    const m = Array.from({ length: n }, () => new Array(n).fill(false)), fn = Array.from({ length: n }, () => new Array(n).fill(false));
+    const setz = (x, y, d) => { m[y][x] = d; fn[y][x] = true; };
+    const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= n || y >= n) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); setz(x, y, d !== 2 && d !== 4); } };
+    finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+    for (let i = 0; i < n; i++) { if (!fn[6][i]) setz(i, 6, i % 2 === 0); if (!fn[i][6]) setz(6, i, i % 2 === 0); }
+    if (v > 1) { const c = n - 7; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setz(c + dx, c + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    const fa = (i) => (i < 6 ? [8, i] : i < 8 ? [8, i + 1] : i === 8 ? [7, 8] : [14 - i, 8]);
+    const fb = (i) => (i < 8 ? [n - 1 - i, 8] : [8, n - 15 + i]);
+    for (let i = 0; i < 15; i++) { setz(fa(i)[0], fa(i)[1], false); setz(fb(i)[0], fb(i)[1], false); }   // Formatfelder: Inhalt folgt je Maske
+    setz(8, n - 8, true);
+    const daten = [];
+    let k = 0;
+    for (let rechts = n - 1; rechts >= 1; rechts -= 2) {
+      if (rechts === 6) rechts = 5;
+      for (let senkr = 0; senkr < n; senkr++) for (let j = 0; j < 2; j++) {
+        const x = rechts - j, y = ((rechts + 1) & 2) === 0 ? n - 1 - senkr : senkr;
+        if (!fn[y][x]) { daten.push([x, y, k < alle.length * 8 && ((alle[k >>> 3] >>> (7 - (k & 7))) & 1) === 1]); k++; }
+      }
+    }
+    const maske = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+      (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
+      (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0];
+    const format = (mk) => { const d = (1 << 3) | mk; let r = d << 10; for (let i = 14; i >= 10; i--) if ((r >>> i) & 1) r ^= 0x537 << (i - 10); return ((d << 10) | r) ^ 0x5412; };
+    const strafe = (g) => {
+      let p = 0;
+      for (let t = 0; t < 2; t++) for (let a = 0; a < n; a++) {
+        let lauf = 1, muster = 0;
+        for (let b = 0; b < n; b++) {
+          const c = t ? g[b][a] : g[a][b], vor = b ? (t ? g[b - 1][a] : g[a][b - 1]) : null;
+          if (b && c === vor) { lauf++; if (lauf === 5) p += 3; else if (lauf > 5) p++; } else lauf = 1;
+          muster = ((muster << 1) | (c ? 1 : 0)) & 0x7ff;
+          if (b >= 10 && (muster === 0x05d || muster === 0x5d0)) p += 40;
+        }
+      }
+      for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) if (g[y][x] === g[y][x + 1] && g[y][x] === g[y + 1][x] && g[y][x] === g[y + 1][x + 1]) p += 3;
+      const dunkel = g.reduce((s, z) => s + z.filter(Boolean).length, 0);
+      return p + 10 * (Math.ceil(Math.abs(dunkel * 20 - n * n * 10) / (n * n)) - 1);
+    };
+    let beste = null, bestP = Infinity;
+    for (let mk = 0; mk < 8; mk++) {
+      const g = m.map((z) => z.slice());
+      daten.forEach(([x, y, d]) => { g[y][x] = d !== maske[mk](x, y); });
+      const f = format(mk);
+      for (let i = 0; i < 15; i++) { const bit = ((f >>> i) & 1) === 1; g[fa(i)[1]][fa(i)[0]] = bit; g[fb(i)[1]][fb(i)[0]] = bit; }
+      const p = strafe(g);
+      if (p < bestP) { bestP = p; beste = g; }
+    }
+    return beste;
+  }
+
+  /** QR-Code als SVG. Immer dunkel auf weiß mit Ruhezone, auch im dunklen Modus (sonst liest ihn keine Kamera). */
+  function qrBild(text, beschriftung) {
+    const g = qrMatrix(text);
+    if (!g) return null;
+    const n = g.length, r = 4, ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + (n + 2 * r) + " " + (n + 2 * r));
+    svg.setAttribute("class", "kl-qr");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", beschriftung);
+    svg.setAttribute("shape-rendering", "crispEdges");
+    const hg = document.createElementNS(ns, "rect");
+    hg.setAttribute("width", String(n + 2 * r)); hg.setAttribute("height", String(n + 2 * r)); hg.setAttribute("fill", "#fff");
+    const pfad = document.createElementNS(ns, "path");
+    let d = "";
+    g.forEach((z, y) => z.forEach((s, x) => { if (s) d += "M" + (x + r) + " " + (y + r) + "h1v1h-1z"; }));
+    pfad.setAttribute("d", d); pfad.setAttribute("fill", "#000");
+    svg.append(hg, pfad);
+    return svg;
+  }
+  KL.qrMatrix = qrMatrix;
+
   async function zaehlerHolen() {
     try {
       const r = await fetch("/api/klasse/zaehler", { cache: "no-store" });
@@ -378,7 +475,7 @@
     function startAnsicht() {
       const teile = [];
       teile.push(h("p", { class: "kl-lead" }, "Sie starten eine Sitzung ohne Konto, ohne E-Mail und ohne Namen. Die Klasse tritt mit einem Code bei. Auf der Wand sehen Sie nur Summen."));
-      teile.push(hinweis("shield-check", "Alles liegt nur im Arbeitsspeicher des Rechners, höchstens zwei Stunden. Sie können jederzeit löschen und bekommen ein Protokoll."));
+      teile.push(hinweis("shield-check", "Alles liegt nur im Arbeitsspeicher des Rechners, höchstens zwei Stunden, und ohne Aktion nur 20 Minuten. Sie können jederzeit löschen und bekommen ein Protokoll."));
       if (fehlertext) teile.push(h("p", { class: "kl-fehler", role: "alert" }, fehlertext));
       if (zaehler && zaehler.bereit === false) teile.push(hinweis("triangle-alert", "Der Klassenmodus ist auf diesem Dienst noch nicht eingerichtet. Bitte den Betreiber informieren."));
       teile.push(h("details", { class: "kl-einstellungen kl-je-start" }, h("summary", null, icon("settings"), "Einstellungen"),
@@ -399,8 +496,7 @@
           h("button", { type: "button", class: "btn klein", onclick: () => KL.kopieren(gruppiert(d.code)) }, icon("copy"), "Kopieren")),
         h("div", { class: "kl-werte" },
           h("p", null, icon("users"), h("span", null, h("b", null, stand.teilnehmer + " von " + stand.max_teilnehmer), " dabei")),
-          h("p", null, icon("clock"), h("span", null, "Noch ", h("b", { class: "kl-rest" }, mmss(stand.rest_s)))),
-          zaehler ? h("p", { class: "kl-zaehler", role: "status" }, icon("activity"), h("span", null, "Aktive Sitzungen im Labor: ", h("b", null, String(zaehler.aktiv)))) : null)));
+          h("p", { title: "Ohne Aktion von Ihnen oder der Klasse löscht der Dienst die Sitzung nach 20 Minuten, spätestens nach zwei Stunden." }, icon("clock"), h("span", null, "Sitzung endet ohne Aktion in ", h("b", { class: "kl-rest" }, mmss(stand.rest_s)))))));
       if (status === "getrennt") teile.push(hinweis("wifi-off", "Die Verbindung ist weg. Sie wird automatisch wiederhergestellt."));
       if (fehlertext) teile.push(h("p", { class: "kl-fehler", role: "alert" }, fehlertext));
       if (stand.abgewiesen > 0) {
@@ -487,7 +583,7 @@
   KL.widgets["klasse-schueler"] = function (root) {
     const wurzel = h("div", { class: "kl kl-schueler" });
     root.append(wurzel);
-    let verb = null, st = null, name = "", status = "aus", ende = false, fehler = "", gewaehlt = null, meine = {}, skalaWahl = null, codeText = "";
+    let verb = null, st = null, name = "", status = "aus", ende = false, fehler = "", gewaehlt = null, meine = {}, skalaWahl = null, codeText = "", gesehenNr = null, auswahl = {};
     const gemerkt = () => sp.lesen(SCHUELER_SP);
     let zeichneFokus = null;
 
@@ -535,14 +631,16 @@
         const gruppe = h("div", { class: "kl-wahl", role: "radiogroup", "aria-label": "Deine Antwort" });
         info.optionen.forEach((o, i) => {
           const kurz = info.texte ? o : o;
-          const b = h("button", { type: "button", role: "radio", "aria-checked": "false", class: "kl-wahl-knopf", onclick: () => { gewaehlt = i; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j === i ? "true" : "false"); x.classList.toggle("an", j === i); }); sendKnopf.disabled = false; } },
+          const b = h("button", { type: "button", role: "radio", "aria-checked": "false", class: "kl-wahl-knopf", onclick: () => { gewaehlt = i; auswahl[a.nr] = i; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j === i ? "true" : "false"); x.classList.toggle("an", j === i); }); sendKnopf.disabled = false; } },
             h("span", { class: "kl-buchst" }, BUCHSTABEN[i]), h("span", { class: "kl-wahl-text" }, kurz));
           gruppe.append(b);
         });
+        if (auswahl[a.nr] != null) { gewaehlt = auswahl[a.nr]; const b = gruppe.children[gewaehlt]; if (b) { b.setAttribute("aria-checked", "true"); b.classList.add("an"); sendKnopf.disabled = false; } }       // jede neue Meldung zeichnet neu: Auswahl bleibt
         box.append(gruppe);
       } else if (a.art === "skala") {
         const gruppe = h("div", { class: "kl-skala", role: "radiogroup", "aria-label": "Deine Einschätzung von 1 bis 5" });
-        [1, 2, 3, 4, 5].forEach((w) => gruppe.append(h("button", { type: "button", role: "radio", "aria-checked": "false", class: "kl-wahl-knopf kl-skala-knopf", onclick: () => { skalaWahl = w; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j + 1 === w ? "true" : "false"); x.classList.toggle("an", j + 1 === w); }); sendKnopf.disabled = false; } }, String(w))));
+        [1, 2, 3, 4, 5].forEach((w) => gruppe.append(h("button", { type: "button", role: "radio", "aria-checked": "false", class: "kl-wahl-knopf kl-skala-knopf", onclick: () => { skalaWahl = w; auswahl[a.nr] = w; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j + 1 === w ? "true" : "false"); x.classList.toggle("an", j + 1 === w); }); sendKnopf.disabled = false; } }, String(w))));
+        if (auswahl[a.nr] != null) { skalaWahl = auswahl[a.nr]; const b = gruppe.children[skalaWahl - 1]; if (b) { b.setAttribute("aria-checked", "true"); b.classList.add("an"); sendKnopf.disabled = false; } }
         box.append(gruppe, h("p", { class: "leise kl-skala-ende" }, h("span", null, "1 gar nicht"), h("span", null, "5 voll und ganz")));
       } else {
         const feld = h("input", { type: "number", class: "kl-zahl-eingabe", inputmode: "numeric", min: String(a.lo), max: String(a.hi), "aria-label": "Deine Schätzung von " + a.lo + " bis " + a.hi });
@@ -560,6 +658,13 @@
       if (imCodeFeld) codeText = aktiv.value;
       wurzel.replaceChildren(...aufbau().filter(Boolean));       // leere Platzhalter (null) sonst als Text "null" sichtbar
       if (imCodeFeld && fehler) { const f = wurzel.querySelector("#kl-code"); if (f) f.focus(); }
+      // Neue Aufgabe: Frage in Sicht und in den Fokus, damit das nachwachsende Dokument die Seite nicht unter die Frage schiebt
+      const nr = st && st.aktivitaet ? st.aktivitaet.nr : null;
+      if (nr !== gesehenNr) {
+        gesehenNr = nr;
+        const f = nr != null ? wurzel.querySelector(".kl-frage") : null;
+        if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); f.scrollIntoView({ block: "start" }); }
+      }
     }
 
     function aufbau() {
@@ -602,7 +707,7 @@
           t.push(ergebnisBalken(a, info, a.ergebnis, a.art === "wahl" ? meine[a.nr] : a.art === "skala" ? meine[a.nr] : null));
         } else if (!a.offen && !a.zeigen) t.push(hinweis("hourglass", "Die Lehrkraft zeigt das Ergebnis gleich."));
       }
-      t.push(h("p", { class: "kl-verlassen" }, h("button", { type: "button", class: "textlink", onclick: () => { if (verb) verb.beenden(); verb = null; st = null; gestartet = false; sp.loeschen(SCHUELER_SP); zeichnen(); } }, icon("x"), "Sitzung verlassen")));
+      t.push(h("p", { class: "kl-verlassen" }, h("button", { type: "button", class: "btn klein kl-verlassen-knopf", onclick: () => { if (verb) verb.beenden(); verb = null; st = null; gestartet = false; sp.loeschen(SCHUELER_SP); zeichnen(); } }, icon("x"), "Sitzung verlassen")));
       return t;
     }
     zeichnen();
@@ -651,11 +756,16 @@
         h("span", { class: "kl-wand-code" }, icon("users"), h("span", null, st.teilnehmer + " dabei")),
         h("span", { class: "kl-wand-code" }, icon("key-round"), h("span", null, "Code ", h("b", { class: "kl-code klein" }, gruppiert(codeAnzeige)))), voll);
       if (!a) {
-        return [kopf, h("div", { class: "kl-wand-mitte" }, h("h2", null, "Mach mit"), h("p", { class: "kl-wand-gross" }, "Öffne ", h("b", null, location.host + "/klasse-mitmachen")), h("p", { class: "kl-wand-gross" }, "und gib den Code ", h("b", { class: "kl-code" }, gruppiert(codeAnzeige)), " ein."),
+        const beitritt = location.origin + "/klasse-mitmachen";       // nur die Seite, nie der Code
+        const qr = qrBild(beitritt, "QR-Code zur Adresse " + location.host + "/klasse-mitmachen");
+        return [kopf, h("div", { class: "kl-wand-mitte" }, h("h2", null, "Mach mit"),
+          h("div", { class: "kl-wand-beitritt" },
+            h("div", { class: "kl-wand-text" }, h("p", { class: "kl-wand-gross" }, "Öffne ", h("b", null, location.host + "/klasse-mitmachen")), h("p", { class: "kl-wand-gross" }, "und gib diesen Code ein:"), h("p", { class: "kl-wand-codezeile" }, h("b", { class: "kl-code" }, gruppiert(codeAnzeige)))),
+            qr ? h("div", { class: "kl-wand-qr" }, qr, h("p", { class: "leise" }, "Mit der Kamera scannen, der Code kommt dann von Hand dazu.")) : null),
           h("div", { class: "kl-namen gross" }, (st.namen || []).map((n) => h("span", { class: "kl-chip" }, n))))];
       }
       const info = anzeige(a);
-      const t = [kopf, aufgabeKarte(a, info, true)];
+      const t = [kopf, aufgabeKarte(a, info, true, !!(a.zeigen && a.ergebnis))];       // mit Ergebnis stehen die Optionen schon an den Balken
       if (a.zeigen && a.ergebnis) {
         t.push(ergebnisBalken(a, info, a.ergebnis, null));
         if (info.extra) t.push(hinweis("lightbulb", info.extra));
