@@ -1244,6 +1244,6 @@ details.fuer-admins .fuer-admins-in{padding:0 16px 12px;overflow-wrap:anywhere}
 
 /* Fusszeile am Handy: Links stehen in einer umbrechenden Reihe mit Abstand statt mit Trennpunkten, die am Zeilenende allein stehen */
 @media(max-width:960px){
-  .fuss-lizenz,.fuss-speicher{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
-  .fuss-lizenz>span[aria-hidden],.fuss-speicher>span[aria-hidden]{display:none}
+  .fuss-autor,.fuss-lizenz,.fuss-speicher{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+  .fuss-autor>span[aria-hidden],.fuss-lizenz>span[aria-hidden],.fuss-speicher>span[aria-hidden]{display:none}
 }
