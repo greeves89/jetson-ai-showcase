@@ -29,6 +29,8 @@ const TEILE = {
   "Labor-Frage (Tabellen-ML)": ".pg-frage",
   "Labor-Zelle (Empfehlungen)": ".pg-zelle",
   "Protokoll-Eingabe (Klasse)": ".kl-protokoll-eingabe",
+  "Punkte-Feld (Startseite)": ".sf-feld",
+  "Schalter (Widget), Spur": ".w-sw",
 };
 const messen = ({ teile }) => {
   const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
@@ -61,6 +63,45 @@ const messen = ({ teile }) => {
   }
   return aus;
 };
+/* Runde 5: Teile, deren Grenze in einem Pseudo-Element liegt (Knopf des Widget-Schalters, Spur des Reglers) und der Fokusring des Punkte-Felds */
+const pseudo = () => {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
+  const rgba = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const ueber = (v, h) => { const a = v[3]; return [v[0] * a + h[0] * (1 - a), v[1] * a + h[1] * (1 - a), v[2] * a + h[2] * (1 - a), 1]; };
+  const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const grund = (el) => { const kette = []; for (let p = el.parentElement; p; p = p.parentElement) kette.unshift(p); let c = rgba(getComputedStyle(document.documentElement).backgroundColor); if (c[3] < 1) c = ueber(c, [255, 255, 255, 1]);
+    for (const p of kette) { const b = rgba(getComputedStyle(p).backgroundColor); if (b[3] > 0) c = ueber(b, c); } return c; };
+  const ring = (cs, innen) => { const m = (cs.boxShadow || "").match(/(rgba?\([^)]*\))\s+0px 0px 0px 1px(?:\s+inset)?/); return m ? ueber(rgba(m[1]), innen) : null; };
+  const aus = [];
+  for (const sw of document.querySelectorAll(".w-sw")) {
+    if (sw.getBoundingClientRect().width < 8) continue;
+    const g = grund(sw), cs = getComputedStyle(sw), spur = ueber(rgba(cs.backgroundColor), g), r1 = ring(cs, spur);
+    aus.push(["Widget-Schalter: Spur/Grund", Math.max(kontrast(spur, g), r1 ? kontrast(r1, g) : 0)]);
+    const ka = getComputedStyle(sw, "::after"), knopf = rgba(ka.backgroundColor), r2 = ring(ka, spur);
+    aus.push(["Widget-Schalter: Knopf/Spur", Math.max(kontrast(knopf, spur), r2 ? kontrast(r2, spur) : 0)]);
+  }
+  for (const rg of document.querySelectorAll("input[type=range]")) {
+    if (rg.getBoundingClientRect().width < 8) continue;
+    // getComputedStyle liefert für UA-Pseudo-Elemente nichts: die Regel im Stylesheet lesen und die Farbvariable am Regler auflösen
+    const g = grund(rg); let farbe = null;
+    for (const sh of document.styleSheets) { let regeln; try { regeln = sh.cssRules; } catch (e) { continue; } for (const r of regeln) if (r.selectorText && /slider-runnable-track/.test(r.selectorText) && /inset/.test(r.style.boxShadow || "") && /1px/.test(r.style.boxShadow)) { const v = (r.style.boxShadow.match(/var\((--[a-z-]+)\)/) || [])[1]; farbe = v ? getComputedStyle(rg).getPropertyValue(v).trim() : r.style.boxShadow.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/i)[0]; } }
+    aus.push(["Regler: Spur/Grund", farbe ? kontrast(ueber(rgba(farbe), g), g) : 0]);
+  }
+  return aus;
+};
+const fokusFeld = () => {
+  const el = document.querySelector(".sf-feld"); if (!el) return null;
+  const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
+  const rgba = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const ueber = (v, h) => { const a = v[3]; return [v[0] * a + h[0] * (1 - a), v[1] * a + h[1] * (1 - a), v[2] * a + h[2] * (1 - a), 1]; };
+  const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  let c = rgba(getComputedStyle(document.documentElement).backgroundColor); if (c[3] < 1) c = ueber(c, [255, 255, 255, 1]);
+  const kette = []; for (let p = el.parentElement; p; p = p.parentElement) kette.unshift(p);
+  for (const p of kette) { const b = rgba(getComputedStyle(p).backgroundColor); if (b[3] > 0) c = ueber(b, c); }
+  const cs = getComputedStyle(el); return { kontrast: kontrast(ueber(rgba(cs.outlineColor), c), c), sh: "outline " + cs.outlineWidth + " " + cs.outlineColor };
+};
 const fokus = () => {
   const el = document.querySelector(".navsuche input[type=search]"); if (!el) return null;
   const cs = getComputedStyle(el); const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
@@ -88,6 +129,7 @@ for (const dunkel of [false, true]) {
     if (id === "start") { await t.page.evaluate(() => window.KL.willkommen.oeffnen({})); await t.page.waitForSelector("dialog.wk[open]").catch(() => {}); }
     await t.page.waitForTimeout(300);
     const m = await t.page.evaluate(messen, { teile: TEILE });
+    for (const [n, k] of await t.page.evaluate(pseudo)) { const g = ges[n] || (ges[n] = { min: 99, n: 0, wer: "Pseudo-Element", fl: "-", gr: "-" }); g.n++; if (k < g.min) Object.assign(g, { min: k, seite: id }); }
     for (const [n, o] of Object.entries(m)) { const g = ges[n] || (ges[n] = { min: 99, n: 0 }); g.n += o.n; if (o.min < g.min) Object.assign(g, o, { n: g.n, seite: id }); }
   }
   console.log("\n== " + (dunkel ? "dunkel" : "hell") + " ==");
@@ -95,7 +137,10 @@ for (const dunkel of [false, true]) {
   await t.page.goto(URL_LABOR + "/", { waitUntil: "load" }); await t.page.waitForSelector("#inhalt h1");
   await t.page.evaluate(() => document.querySelector(".navsuche input[type=search]").focus()); await t.page.waitForTimeout(500);       // Uebergang des Rings abwarten
   const f = await t.page.evaluate(fokus);
+  await t.page.evaluate(() => document.querySelector(".sf-feld") && document.querySelector(".sf-feld").focus()); await t.page.waitForTimeout(500);
+  const f2 = await t.page.evaluate(fokusFeld);
   if (f) { const ok = f.kontrast >= 3; if (!ok) schlecht++; console.log((ok ? "ok     " : "ZU NIEDRIG ") + "Fokusring Suchfeld".padEnd(34) + f.kontrast.toFixed(2) + ":1  (" + f.sh + ")"); }
+  if (f2) { const ok = f2.kontrast >= 3; if (!ok) schlecht++; console.log((ok ? "ok     " : "ZU NIEDRIG ") + "Fokusring Punkte-Feld".padEnd(34) + f2.kontrast.toFixed(2) + ":1  (" + f2.sh + ")"); }
   await t.schliessen();
 }
 process.exit(schlecht ? 1 : 0);

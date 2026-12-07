@@ -2,7 +2,7 @@
 //   Chat am Handy (390 x 844, Touch): Verlauf ohne eigene Scrollbox, Frage und Antwortanfang im Bild, Fokus auf der Antwort statt im Feld,
 //   feste Hoehen (Erklaerkasten, Stufenanzeige) waehrend Warten und Schreiben, Live-Erklaerung stumm, EINE Statusregion mit Stufenwechseln und "Antwort fertig",
 //   eine Zeitbasis (Wartezeit + Schreibzeit = gesamt), Hilfetexte unter "Tipps", Modellstatus beim Laden, vier Merkmale im Seitenkopf.
-//   Suche am Handy: kein Gruppenetikett, Auszug hoechstens drei Zeilen, Fortschritts-Chip und Legende nicht vor dem ersten Treffer, "Meintest du" ohne "keine Treffer".
+//   Suche am Handy (seit Runde 5: flache Liste, Bereich als einzeilige Marke je Treffer, Auszug hoechstens zwei Zeilen), Fortschritts-Chip und Legende nicht vor dem ersten Treffer, "Meintest du" ohne "keine Treffer".
 import { starte, oeffneSeite, URL_LABOR } from "./browser.mjs";
 let schlecht = 0;
 const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text); if (!ok) { schlecht++; process.exitCode = 1; } };
@@ -159,8 +159,8 @@ const strom = (page, warteMs, wortMs) => page.addInitScript(([w, m]) => {
       ersterTop: treffer.length ? Math.round(treffer[0].getBoundingClientRect().top) : null };
   });
   pruefe(s.n > 3, "Suche liefert Treffer (" + s.n + ")");
-  pruefe(s.bereich === 0, "kein Gruppenetikett neben den Treffern (sichtbar: " + s.bereich + ")");
-  pruefe(s.auszugMax <= 3, "Auszüge höchstens drei Zeilen (größter: " + s.auszugMax + ")");
+  pruefe(s.bereich === s.n, "jeder Treffer trägt seinen Bereich als Marke, ohne Gruppenköpfe darüber (Marken: " + s.bereich + " bei " + s.n + " Treffern)");
+  pruefe(s.auszugMax <= 2, "Auszüge höchstens zwei Zeilen (größter: " + s.auszugMax + ")");
   pruefe(s.chip === 0 && s.legende === 0, "Fortschritts-Chip und Legende stehen nicht vor den Treffern (Chip " + s.chip + ", Legende " + s.legende + "), erster Treffer bei " + s.ersterTop + " px");
   // ohne Suche sind Legende und Chip wieder da (Menue offen, "Alle Bereiche" auf)
   await page.fill("#nav-suche", "");

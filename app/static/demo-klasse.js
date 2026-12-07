@@ -207,7 +207,7 @@
     }
     if (a.art === "skala") return { frage: "Wie sehr stimmst du zu?", optionen: ["1", "2", "3", "4", "5"], skala: true, loesung: null, extra: "1 heißt gar nicht, 5 heißt voll und ganz." };
     if (a.art === "schaetzung") return { frage: "Was schätzt du?", optionen: [], loesung: null, extra: "" };
-    if (ref === "jn" || (a.n === 2 && !ref)) return { frage: "Ja oder Nein?", optionen: ["Ja", "Nein"], loesung: null, extra: "" };
+    if (ref === "jn" || (a.n === 2 && !ref)) return { frage: "Ja oder Nein?", optionen: ["Ja", "Nein"], jn: true, loesung: null, extra: "" };
     return { frage: "Wähle eine Antwort.", optionen: BUCHSTABEN.slice(0, a.n), loesung: null, extra: "Die Frage stellt die Lehrkraft.", generisch: true };
   }
 
@@ -242,7 +242,7 @@
     if (info.bild) k.append(h("div", { class: "eok-bildbox kl-bild" }, h("img", { class: "eok-bild", src: info.bild, alt: "Bild zur Frage: echt oder KI-erzeugt" })));
     if (info.texte) {
       k.append(h("div", { class: "kl-texte" }, info.texte.map((t, i) => h("div", { class: "kl-text" }, h("b", null, info.optionen[i]), h("p", null, t)))));
-    } else if (info.optionen.length && a.art === "wahl" && !ohneListe) {
+    } else if (info.optionen.length && a.art === "wahl" && !ohneListe && !info.jn) {
       k.append(optionenListe(info.optionen, "kl-optionen"));
     }
     if (a.art === "schaetzung") k.append(h("p", { class: "kl-bereich" }, "Schätze eine Zahl von " + a.lo + " bis " + a.hi + "."));
@@ -527,7 +527,7 @@
                      : "Die Sitzung ist voll oder die Geräte kommen nicht an. Die Grenze je Adresse steht schon auf 40."),
           kannMehr ? h("button", { type: "button", class: "btn", onclick: () => { if (verb) verb.senden({ t: "je_adresse", n: naechste }); } }, icon("arrow-up"), "Grenze auf " + naechste + " erhöhen") : null));
       }
-      teile.push(h("p", { class: "kl-beitritt" }, icon("smartphone"), h("span", null, "Die Klasse öffnet ", h("b", null, location.host + "/klasse-mitmachen"), " und gibt den Code ein. Der Code steht in keiner Adresse.")));
+      teile.push(h("p", { class: "kl-beitritt" }, icon("smartphone"), h("span", null, "Die Klasse öffnet ", h("b", { class: "kl-adresse" }, location.host + "/klasse-mitmachen"), " und gibt den Code ein. Der Code steht in keiner Adresse.")));
       teile.push(h("div", { class: "kl-knoepfe" },
         h("button", { type: "button", class: "btn primary", onclick: () => window.open("/klasse-wand", "_blank") }, icon("presentation"), "Wand öffnen (Beamer)"),
         h("button", { type: "button", class: "btn", "aria-expanded": schluesselSichtbar ? "true" : "false", onclick: () => { schluesselSichtbar = !schluesselSichtbar; zeichnen(); } }, icon(schluesselSichtbar ? "eye-off" : "key-round"), schluesselSichtbar ? "Schlüssel verbergen" : "Lehrer-Schlüssel zeigen")));
@@ -603,6 +603,7 @@
     const wurzel = h("div", { class: "kl kl-schueler" });
     root.append(wurzel);
     let verb = null, st = null, name = "", status = "aus", ende = false, fehler = "", gewaehlt = null, meine = {}, skalaWahl = null, codeText = "", gesehenNr = null, auswahl = {};
+    let fokusCode = false, fokusAntwort = false;       // Fokus nach einer Fehlermeldung zurück ins Codefeld, nach dem Abschicken auf die Überschrift "Deine Antwort" (der Knopf verschwindet)
     const gemerkt = () => sp.lesen(SCHUELER_SP);
     let zeichneFokus = null;
 
@@ -621,7 +622,9 @@
       else if (m.t === "ende") { ende = true; st = null; sp.loeschen(SCHUELER_SP); if (verb) verb.stoppeNeuverbinden(); }
       else if (m.t === "fehler") {
         fehler = !st && /Code gibt es nicht/.test(m.text || "") ? "Code nicht gefunden. Prüfe die acht Zeichen." : m.text;
+        fokusAntwort = false;
         if (!st) {            // Beitritt gescheitert (die Eingabe bleibt stehen)
+          fokusCode = true;
           if (verb) { verb.beenden(); verb = null; }
           sp.loeschen(SCHUELER_SP); gestartet = false;
         }
@@ -630,9 +633,10 @@
     }
 
     function senden(a) {
-      if (a.art === "skala") { if (skalaWahl == null) return; meine[a.nr] = skalaWahl - 1; verb.senden({ t: "antwort", nr: a.nr, wert: skalaWahl }); return; }
+      if (a.art === "skala") { if (skalaWahl == null) return; meine[a.nr] = skalaWahl - 1; fokusAntwort = true; verb.senden({ t: "antwort", nr: a.nr, wert: skalaWahl }); return; }
       if (gewaehlt == null) return;
       meine[a.nr] = a.art === "wahl" ? gewaehlt : gewaehlt;
+      fokusAntwort = true;
       verb.senden({ t: "antwort", nr: a.nr, wert: gewaehlt });
     }
 
@@ -645,7 +649,8 @@
         const w = meine[a.nr];
         let mein = "";
         if (w != null) {
-          if (a.art === "wahl") mein = BUCHSTABEN[w] + (optText(info.optionen[w], w) ? " (" + optText(info.optionen[w], w) + ")" : "");
+          if (a.art === "wahl" && info.jn) mein = info.optionen[w];
+          else if (a.art === "wahl") mein = BUCHSTABEN[w] + (optText(info.optionen[w], w) ? " (" + optText(info.optionen[w], w) + ")" : "");
           else if (a.art === "skala") mein = String(w + 1);
           else mein = String(w);
         }
@@ -659,8 +664,8 @@
         const gruppe = h("div", { class: "kl-wahl", role: "radiogroup", "aria-label": "Deine Antwort" });
         info.optionen.forEach((o, i) => {
           const kurz = optText(o, i);
-          const b = h("button", { type: "button", role: "radio", "aria-checked": "false", "aria-label": kurz ? null : "Antwort " + BUCHSTABEN[i], class: "kl-wahl-knopf" + (kurz ? "" : " nur-buchstabe"), onclick: () => { gewaehlt = i; auswahl[a.nr] = i; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j === i ? "true" : "false"); x.classList.toggle("an", j === i); }); sendKnopf.disabled = false; } },
-            h("span", { class: "kl-buchst" }, BUCHSTABEN[i]), kurz ? h("span", { class: "kl-wahl-text" }, kurz) : null);
+          const b = h("button", { type: "button", role: "radio", "aria-checked": "false", "aria-label": kurz ? null : "Antwort " + BUCHSTABEN[i], class: "kl-wahl-knopf" + (kurz ? "" : " nur-buchstabe") + (info.jn ? " ohne-buchstabe" : ""), onclick: () => { gewaehlt = i; auswahl[a.nr] = i; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j === i ? "true" : "false"); x.classList.toggle("an", j === i); }); sendKnopf.disabled = false; } },
+            info.jn ? null : h("span", { class: "kl-buchst" }, BUCHSTABEN[i]), kurz ? h("span", { class: "kl-wahl-text" }, kurz) : null);
           gruppe.append(b);
         });
         if (auswahl[a.nr] != null) { gewaehlt = auswahl[a.nr]; const b = gruppe.children[gewaehlt]; if (b) { b.setAttribute("aria-checked", "true"); b.classList.add("an"); sendKnopf.disabled = false; } }       // jede neue Meldung zeichnet neu: Auswahl bleibt
@@ -685,7 +690,8 @@
       if (aktiv && wurzel.contains(aktiv) && aktiv.tagName === "INPUT" && !imCodeFeld) return;
       if (imCodeFeld) codeText = aktiv.value;
       wurzel.replaceChildren(...aufbau().filter(Boolean));       // leere Platzhalter (null) sonst als Text "null" sichtbar
-      if (imCodeFeld && fehler) { const f = wurzel.querySelector("#kl-code"); if (f) f.focus(); }
+      if ((imCodeFeld || fokusCode) && fehler && !st) { const f = wurzel.querySelector("#kl-code"); if (f) { f.focus(); fokusCode = false; } }
+      if (fokusAntwort) { const ue = wurzel.querySelector(".kl-meine-antwort"); if (ue) { ue.tabIndex = -1; ue.focus(); fokusAntwort = false; } }
       // Neue Aufgabe: Frage in Sicht und in den Fokus, damit das nachwachsende Dokument die Seite nicht unter die Frage schiebt
       const nr = st && st.aktivitaet ? st.aktivitaet.nr : null;
       if (nr !== gesehenNr) {
@@ -709,7 +715,7 @@
         const los = () => {
           codeText = feld.value;
           const c = feld.value.replace(/[\s-]/g, "").toUpperCase();
-          if (c.length !== 8) { fehler = "Code nicht gefunden. Prüfe die acht Zeichen."; zeichnen(); return; }
+          if (c.length !== 8) { fehler = "Code nicht gefunden. Prüfe die acht Zeichen."; fokusCode = true; zeichnen(); return; }
           fehler = ""; codeAktuell = c; verbinden(c); zeichnen();
         };
         feld.addEventListener("keydown", (e) => { if (e.key === "Enter") los(); });
@@ -789,18 +795,22 @@
       const a = st.aktivitaet;
       const kopf = h("div", { class: "kl-wand-kopf" },
         h("span", { class: "kl-wand-code" }, icon("users"), h("span", null, st.teilnehmer + " dabei")),
-        h("span", { class: "kl-wand-code" }, icon("key-round"), h("span", null, "Code ", h("b", { class: "kl-code klein" }, gruppiert(codeAnzeige)))), voll);
+        a ? null : h("span", { class: "kl-wand-code" }, icon("key-round"), h("span", null, "Code ", h("b", { class: "kl-code klein" }, gruppiert(codeAnzeige)))), voll);
       if (!a) {
         const beitritt = location.origin + "/klasse-mitmachen";       // nur die Seite, nie der Code
         const qr = qrBild(beitritt, "QR-Code zur Adresse " + location.host + "/klasse-mitmachen");
         return [kopf, h("div", { class: "kl-wand-mitte" }, h("h2", null, "Mach mit"),
           h("div", { class: "kl-wand-beitritt" },
-            h("div", { class: "kl-wand-text" }, h("p", { class: "kl-wand-gross" }, "Öffne ", h("b", null, location.host + "/klasse-mitmachen")), h("p", { class: "kl-wand-gross" }, "und gib diesen Code ein:"), h("p", { class: "kl-wand-codezeile" }, h("b", { class: "kl-code" }, gruppiert(codeAnzeige)))),
+            h("div", { class: "kl-wand-text" }, h("p", { class: "kl-wand-gross" }, "Öffne ", h("b", { class: "kl-adresse" }, location.host + "/klasse-mitmachen")), h("p", { class: "kl-wand-gross" }, "und gib diesen Code ein:"), h("p", { class: "kl-wand-codezeile" }, h("b", { class: "kl-code" }, gruppiert(codeAnzeige)))),
             qr ? h("div", { class: "kl-wand-qr" }, qr, h("p", { class: "leise" }, "Mit der Kamera scannen, der Code kommt dann von Hand dazu.")) : null),
           h("div", { class: "kl-namen gross" }, (st.namen || []).map((n) => h("span", { class: "kl-chip" }, n))))];
       }
       const info = anzeige(a);
-      const t = [kopf, aufgabeKarte(a, info, true, !!(a.zeigen && a.ergebnis))];       // mit Ergebnis stehen die Optionen schon an den Balken
+      // Läuft eine Aufgabe, brauchen Nachzügler weiter Adresse und Code: eine schmale Leiste mit gut lesbarem Code (nie in der Adresse)
+      const leiste = h("div", { class: "kl-wand-leiste" },
+        h("span", { class: "kl-wand-leiste-text" }, icon("smartphone"), h("span", null, "Noch nicht dabei? Öffne ", h("b", { class: "kl-adresse" }, location.host + "/klasse-mitmachen"), " und gib diesen Code ein:")),
+        h("b", { class: "kl-code kl-code-leiste" }, gruppiert(codeAnzeige)));
+      const t = [kopf, leiste, aufgabeKarte(a, info, true, !!(a.zeigen && a.ergebnis))];       // mit Ergebnis stehen die Optionen schon an den Balken
       if (a.zeigen && a.ergebnis) {
         t.push(ergebnisBalken(a, info, a.ergebnis, null));
         if (info.extra) t.push(hinweis("lightbulb", info.extra));

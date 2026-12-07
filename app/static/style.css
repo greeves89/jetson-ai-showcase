@@ -60,7 +60,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:
 
 /* ---------- Geruest ---------- */
 .shell{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
-.seite{position:sticky;top:8px;align-self:start;height:calc(100vh - 16px);margin:8px 0 8px 8px;padding:16px 8px 8px;border-radius:var(--r);
+.seite{position:sticky;top:8px;align-self:start;height:calc(100vh - 16px);height:calc(100dvh - 16px);margin:8px 0 8px 8px;padding:16px 8px 8px;border-radius:var(--r);
   background:var(--glas);backdrop-filter:blur(32px) saturate(1.5);-webkit-backdrop-filter:blur(32px) saturate(1.5);
   box-shadow:inset 0 0 0 1px var(--glas-kante),var(--glas-schatten);display:flex;flex-direction:column;gap:8px;overflow:hidden;z-index:25}
 .marke{display:flex;align-items:center;gap:12px;padding:0 8px 8px}
@@ -105,7 +105,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:
 .balken.gruen>i{background:var(--gruen)}.balken.warn>i{background:var(--rot)}
 .livebox .modell{margin-top:8px;color:var(--leise);font-size:.875rem;line-height:1.35}
 
-.haupt{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.haupt{min-width:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 main{min-width:0;padding:calc(var(--leiste) + 16px) clamp(24px,5vw,72px) 96px;outline:none;flex:1 0 auto;overflow-anchor:none}
 .seitenbreite{max-width:896px;margin:0 auto}
 .seitenbreite.breit{max-width:1120px}
@@ -212,10 +212,10 @@ button.chip{cursor:pointer;min-height:32px;transition:background .25s var(--fede
 
 /* Schieber: Spur 4 px mit Fuellung, weisser Griff */
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer;--p:50}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--akzent-fl) calc(var(--p) * 1%),var(--flaeche3) calc(var(--p) * 1%))}
-input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--flaeche3)}
-input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--akzent-fl)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.25);transition:transform .25s var(--feder)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--akzent-fl) calc(var(--p) * 1%),var(--flaeche3) calc(var(--p) * 1%));box-shadow:inset 0 0 0 1px var(--rand-bedien)}       /* Runde 5: unbefüllte Spur mit Rand (1,14:1 vorher) */
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--flaeche3);box-shadow:inset 0 0 0 1px var(--rand-bedien)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--akzent-fl)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.25);transition:transform .25s var(--feder)}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.25)}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
 input[type=range]:focus-visible{outline:none}
@@ -649,3 +649,10 @@ table.vergleich td code{overflow-wrap:anywhere;white-space:pre-wrap}
 .karte-w.antwort a,.d-meldung a,.d-bsp-urteil a,.fakten-kasten a,.betrug-kasten a,.in-arbeit a,.last-box a,.kamera-hinweis a,.ki-warn a,.sp-meldung a,.sp-rueck a,
 .tts-hinweis a,.wh-hinweis a,.gb-meldung a,.alltag a,.kapitel-ende a,.schritt-karte.erledigt a,.abschluss-blatt a,.eok-urteil a,.eok-aufl a,.quiz-frage label.richtig a,.chip.live a,.chip.warn a{
   color:var(--link-getoent);text-decoration:underline;text-underline-offset:2px}
+
+/* Fokusseiten des Klassenmodus (Schüler am Handy, Beamer-Wand): keine Seitenleiste, kein Seitenkopf, die Wand auch keine Fußzeile.
+   Hier statt in klasse.css, weil klasse.css erst mit dem Baustein nachgeladen wird: der Server setzt die Klasse schon ins HTML, so gibt es keinen Layoutsprung. */
+body.fokus-klasse-mitmachen .seite,body.fokus-klasse-wand .seite,body.fokus-klasse-wand .fuss{display:none !important}
+body.fokus-klasse-mitmachen .shell,body.fokus-klasse-wand .shell{grid-template-columns:minmax(0,1fr)}
+body.fokus-klasse-mitmachen .leiste,body.fokus-klasse-wand .leiste{display:none}
+body.fokus-klasse-mitmachen:not(.seite-bereit) .fuss{visibility:hidden}

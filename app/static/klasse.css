@@ -49,7 +49,7 @@
 .kl-text p{margin:6px 0 0;line-height:1.5}
 .kl-bereich{font-size:1.0625rem}
 .kl-wahl,.kl-skala{display:grid;gap:10px;margin:12px 0}
-.kl-skala{grid-template-columns:repeat(5,1fr)}
+.kl-skala{grid-template-columns:repeat(5,minmax(0,1fr))}
 .kl-wahl-knopf{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:2px solid var(--linie);border-radius:var(--r2);background:var(--flaeche);color:var(--text);font:600 1.125rem/1.3 inherit;font-family:inherit;text-align:left;cursor:pointer}
 .kl-skala-knopf{justify-content:center;font-size:1.5rem}
 .kl-wahl-knopf:hover{border-color:var(--akzent)}
@@ -123,9 +123,7 @@
 .kl-abgewiesen p{margin:0;flex:1 1 240px}
 .kl-je-start{margin:16px 0}
 
-/* Fokusseiten (Schüler am Handy, Beamer-Wand): kein Seitenkopf, keine Seitenleiste, nur der Baustein */
-body.fokus-klasse-mitmachen .seite,body.fokus-klasse-wand .seite,body.fokus-klasse-wand .fuss{display:none !important}
-body.fokus-klasse-mitmachen .shell,body.fokus-klasse-wand .shell{grid-template-columns:minmax(0,1fr)}
+/* Fokusseiten (Schüler am Handy, Beamer-Wand): die Regeln für Seitenleiste, Kopf und Fußzeile stehen in style.css (sofort geladen, die Fokus-Klasse steht schon im Server-HTML) */
 .fokus-seite{max-width:560px;margin:0 auto;padding:16px 16px 32px}
 .fokus-klasse-wand{max-width:none;padding:12px 16px}
 .kl-fokus-box{min-width:0}
@@ -147,7 +145,6 @@ body.fokus-klasse-mitmachen .shell,body.fokus-klasse-wand .shell{grid-template-c
 .kl-einstellungen summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600}
 .kl-einstellungen summary .ic{width:18px;height:18px;color:var(--akzent)}
 .kl-einstellungen .kl-form{margin:0 0 12px;padding:0;background:none;max-width:none}
-body.fokus-klasse-mitmachen .leiste,body.fokus-klasse-wand .leiste{display:none}
 #kw-code{width:14ch}
 
 /* Runde 3: Frage beim Eintreffen in Sicht, Verlassen-Knopf, QR-Code an der Wand */
@@ -180,3 +177,13 @@ body.fokus-klasse-mitmachen .leiste,body.fokus-klasse-wand .leiste{display:none}
 .kl-code-box .kl-code{font-size:clamp(1.75rem,9vw,2.625rem)}
 .kl input.kl-code-eingabe,input[type=text].kl-code-eingabe{width:16rem;max-width:100%;font:700 clamp(1.5rem,7vw,1.875rem) var(--mono);letter-spacing:.14em;padding:0 8px;text-transform:uppercase;text-align:center;min-height:60px}       /* die allgemeine Regel input[type=text] (1,0625rem, Breite 100 %) hat die Größe bisher überstimmt */
 .kl input#kw-code{width:16rem}
+
+/* Runde 5: Skala als Raster mit fünf gleichen Spalten (320 px), Adresse nie getrennt, Ja/Nein ohne Buchstaben, Leiste mit Adresse und Code an der Wand */
+.kl-skala{gap:8px}
+.kl-skala-knopf{padding:10px 0;min-width:0}
+.kl-wahl-knopf.ohne-buchstabe{justify-content:center;text-align:center}
+.kl-adresse{hyphens:none;-webkit-hyphens:none;overflow-wrap:anywhere;word-break:normal}
+.kl-wand-leiste{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:10px 16px;border-radius:var(--r2);background:var(--flaeche2);font-size:clamp(1rem,1.7vw,1.375rem)}
+.kl-wand-leiste-text{display:inline-flex;gap:10px;align-items:center;flex:1 1 18rem;min-width:0}
+.kl-wand-leiste-text .ic{flex:none;width:24px;height:24px;color:var(--akzent)}
+.kl-wand .kl-code.kl-code-leiste{font-size:clamp(2.5rem,5vw,4rem);line-height:1.1}
