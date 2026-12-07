@@ -1,0 +1,34 @@
+/* Ergebnisansicht der Objekterkennung (demo-erkennung.js): Rahmen als SVG ueber dem Bild, Trefferliste, grosser Dialog */
+.kameras.d-erk-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+.kameras.d-erk-grid .d-erk-bild{position:relative}
+.kameras.d-erk-grid .d-eigen{grid-column:1 / -1}
+@media(max-width:900px){.kameras.d-erk-grid{grid-template-columns:1fr}}
+.d-erk-rahmen{position:relative;width:100%;border-radius:var(--r2);overflow:hidden;background:var(--flaeche2);cursor:zoom-in}
+div.d-erk-rahmen img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0;position:absolute;inset:0}
+.d-erk-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.d-erk-box{fill:rgba(255,159,10,.06);stroke:#ff9f0a;stroke-width:2;pointer-events:all;filter:drop-shadow(0 0 1px rgba(0,0,0,.9))}
+.d-erk-etikett-hg{fill:rgba(20,20,22,.9);pointer-events:all}
+.d-erk-etikett{fill:#fff;font-weight:600;font-family:system-ui,-apple-system,sans-serif;pointer-events:none}
+.d-erk-treffer{transition:opacity .12s}
+.d-erk-svg.hat-aktiv .d-erk-treffer:not(.aktiv){opacity:.3}
+.d-erk-treffer.aktiv .d-erk-box{stroke:#ffd60a;stroke-width:4;fill:rgba(255,214,10,.2)}
+.d-erk-treffer.aktiv .d-erk-etikett-hg{fill:#000}
+.d-erk-gross{position:absolute;top:8px;right:8px;appearance:none;border:0;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;background:rgba(20,20,22,.78);color:#fff;cursor:pointer;z-index:2}
+.d-erk-gross:hover{background:rgba(20,20,22,.92)}
+.d-erk-gross:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.d-erk-gross .ic{width:20px;height:20px}
+.d-erk-kopf{margin:0 0 10px;font-size:.9375rem;color:var(--leise)}
+.d-erk-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:6px 10px}
+.d-erk-eintrag{appearance:none;border:1px solid transparent;background:var(--flaeche2);color:var(--text);font:inherit;width:100%;min-height:44px;border-radius:10px;padding:6px 10px;display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;text-align:left;cursor:default}
+.d-erk-eintrag:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+li.aktiv .d-erk-eintrag{border-color:#ffd60a;background:color-mix(in srgb,#ffd60a 18%,var(--flaeche2))}
+.d-erk-nr{min-width:1.7rem;height:1.7rem;border-radius:999px;background:rgba(20,20,22,.9);color:#fff;display:grid;place-items:center;font-size:.875rem;font-weight:600;padding:0 6px}
+.d-erk-name{overflow-wrap:anywhere}
+.d-erk-proz{font-variant-numeric:tabular-nums;color:var(--leise)}
+.d-erk-balken{grid-column:1 / -1;height:3px;border-radius:2px;background:var(--flaeche3);margin-top:4px;overflow:hidden}
+.d-erk-balken span{display:block;height:100%;background:var(--akzent)}
+dialog.d-erk-dialog{border:0;padding:12px;border-radius:var(--r3);width:min(96vw,1280px);max-height:96dvh;overflow:auto;background:var(--flaeche);color:var(--text)}
+dialog.d-erk-dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog.d-erk-dialog .d-erk-rahmen{cursor:default;max-height:calc(96dvh - 90px);width:min(100%,calc((96dvh - 100px) * var(--ar,1.333)));max-height:none;margin:10px auto 0}
+.d-erk-zu{display:flex;margin-left:auto}
+@media(prefers-reduced-motion:reduce){.d-erk-treffer{transition:none}}

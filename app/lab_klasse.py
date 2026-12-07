@@ -59,7 +59,8 @@ MAX_NACHRICHT = 1024                              # Zeichen je WebSocket-Nachric
 MAX_VERBINDUNGEN = int(umgebung_zahl("KL_KLASSE_MAX_VERBINDUNGEN", 500))
 MAX_VERB_JE_IP = 60                               # eine Klasse hinter einer Schuladresse: 40 plus Lehrkraft und Wand
 MAX_SITZUNGEN_JE_IP = 3
-BEITRITTE_JE_ADRESSE = 3                          # Standard; die Lehrkraft kann fuer ein Schulnetz auf 10 oder 40 erhoehen
+BEITRITTE_JE_ADRESSE = 40                         # Standard (eine Klasse hinter einer Schuladresse); die Lehrkraft kann auf 10 oder 3 senken. Mehr als MAX_TEILNEHMER bringt nichts, die Sitzungsgrenze gilt weiter
+JE_ADRESSE_WERTE = (3, 10, 40)
 PREAUTH_JE_IP = 10                                # noch nicht angemeldete Verbindungen je Adresse (eine Klasse hinter einer Adresse tritt oft gleichzeitig bei)
 PREAUTH_GESAMT = 200                              # und insgesamt. Jede kann bis ws-max-size (2,1 MB) Speicher belegen: 200 * 2,1 MB = 420 MB Worst Case, siehe docs
 PREAUTH_ZEIT_S = 10.0                             # so lange hat eine Verbindung Zeit bis zur ersten gueltigen Nachricht
@@ -167,7 +168,7 @@ class Aktivitaet:
 
 class Sitzung:
     __slots__ = ("sid", "start", "start_wand", "zuletzt", "code", "lehrer", "ip", "teilnehmer", "aktivitaeten", "signal", "naechste",
-                 "log_treffer", "ip_beitritte", "je_ip_max", "__weakref__")
+                 "log_treffer", "ip_beitritte", "je_ip_max", "abgewiesen", "__weakref__")
 
     def __init__(self, sid, code, lehrer, ip):
         t = _jetzt()
@@ -183,6 +184,7 @@ class Sitzung:
         self.log_treffer = 0
         self.ip_beitritte = {}                        # Adress-Kurzhash -> Zahl der Beitritte (nie weniger, auch nach dem Verlassen)
         self.je_ip_max = BEITRITTE_JE_ADRESSE
+        self.abgewiesen = 0                           # wie viele Geraete die Grenze je Adresse seit der letzten Aenderung abgewiesen hat (nur eine Zahl)
 
 
 _sitz = {}              # Register 1: Sitzungskennung (HMAC des Codes) -> Sitzung
@@ -397,7 +399,7 @@ def _stand(sid: str, rolle: str, nr):
                 akt["antworten"] = len(a.beantwortet)
         if a.zeigen:
             akt["ergebnis"] = _ergebnis(a)
-    d = {"t": "stand", "rolle": rolle, "teilnehmer": len(s.teilnehmer), "max_teilnehmer": MAX_TEILNEHMER, "je_adresse": s.je_ip_max,
+    d = {"t": "stand", "rolle": rolle, "teilnehmer": len(s.teilnehmer), "max_teilnehmer": MAX_TEILNEHMER, "je_adresse": s.je_ip_max, "abgewiesen": s.abgewiesen,
          "rest_s": int(max(0, min(MAX_LAUFZEIT_S - (jetzt - s.start), MAX_RUHE_S - (jetzt - s.zuletzt)))),
          "aktivitaeten": len(s.aktivitaeten), "aktivitaet": akt}
     if rolle == "schueler":
@@ -425,6 +427,7 @@ def _ueberschreiben(s: Sitzung) -> bool:
     s.teilnehmer.clear()
     s.aktivitaeten.clear()
     s.ip_beitritte.clear()
+    s.abgewiesen = 0
     return ok
 
 
@@ -1097,10 +1100,11 @@ async def ws_klasse(ws: WebSocket):
                     fehler = _aktivitaet_anlegen(sid, m)
                 elif t == "je_adresse":
                     n = _int(m.get("n"))
-                    if n in (3, 10, 40):
+                    if n in JE_ADRESSE_WERTE:
                         s = _sitz.get(sid)
                         if s is not None:
                             s.je_ip_max = n
+                            s.abgewiesen = 0
                         del s
                     else:
                         fehler = "Ungültiger Wert."
@@ -1171,7 +1175,7 @@ async def _anmelden(ws, ip, vorab):
             return None, None, None, None
         t = m["t"]
         if t == "neu":
-            return await _neu(ws, ip)
+            return await _neu(ws, ip, m)
         if t in ("beitritt", "nachweis") and _rate_voll(ip):
             await asyncio.sleep(UEBERLAST_PAUSE_S)        # Netz mit vielen falschen Eingaben: jede Code-Eingabe wird stark gebremst, nicht abgewiesen
         code = _norm(m.get("code"))
@@ -1233,6 +1237,8 @@ def _beitreten(sid: str, ip: str):
     if len(s.teilnehmer) >= MAX_TEILNEHMER:
         return None, "", "Die Sitzung ist voll (höchstens %d Personen)." % MAX_TEILNEHMER
     if s.ip_beitritte.get(ip, 0) >= s.je_ip_max:
+        s.abgewiesen = min(s.abgewiesen + 1, 999)
+        s.signal.wecken()
         return None, "", ("Von deinem Anschluss sind schon %d Geräte in dieser Sitzung. Sag es deiner Lehrkraft: Sie kann das für ein Schulnetz erhöhen." % s.je_ip_max)
     s.ip_beitritte[ip] = s.ip_beitritte.get(ip, 0) + 1
     nr = max(s.teilnehmer, default=0) + 1
@@ -1255,7 +1261,7 @@ def _wiedererkennen(sid: str, token):
     return None
 
 
-async def _neu(ws, ip):
+async def _neu(ws, ip, m=None):
     """Lehrkraft legt eine Sitzung an. Antwort: Code und Lehrer-Schluessel (nur dieses eine Mal)."""
     if _roh_oeffentlich() and begrenzt(ws, "klasse-neu", int(umgebung_zahl("KL_KLASSE_NEU_JE_10MIN", 6)), 600):
         await _fehler(ws, "Du hast gerade mehrere Sitzungen angelegt. Warte ein paar Minuten.", True, 1013)
@@ -1275,9 +1281,14 @@ async def _neu(ws, ip):
         await _fehler(ws, "Es konnte kein Code erzeugt werden.", True, 1013)
         return None, None, None, None
     schluessel = secrets.token_hex(16)
-    _sitz[sid] = Sitzung(sid, code, _digest(schluessel), ip)
+    neu = Sitzung(sid, code, _digest(schluessel), ip)
+    je = _int((m or {}).get("je_adresse"))
+    if je in JE_ADRESSE_WERTE:                                     # Wahl im Formular vor dem Start; sonst der Standard
+        neu.je_ip_max = je
+    _sitz[sid] = neu
     _ip_sitzungen.setdefault(ip, set()).add(sid)
     _waechter_einhaengen()
     await ws.send_text(json.dumps({"t": "erstellt", "code": code, "schluessel": schluessel, "max_teilnehmer": MAX_TEILNEHMER,
-                                   "max_laufzeit_s": int(MAX_LAUFZEIT_S), "max_ruhe_s": int(MAX_RUHE_S)}))
+                                   "max_laufzeit_s": int(MAX_LAUFZEIT_S), "max_ruhe_s": int(MAX_RUHE_S),
+                                   "je_adresse": neu.je_ip_max}))
     return sid, "lehrer", None, None

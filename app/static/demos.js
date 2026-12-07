@@ -480,8 +480,9 @@
     const platzR = h("div", { class: "d-platz" }, ic("arrow"), h("span", null, "Hier erscheint das Bild, das der Jetson zurückschickt."));
     let img = null;
     let vorlage = null;      // Beispielbild-Element, nur im Beispielmodus
-    const eigen = hg ? eigenschaften() : konf && konf.eigenschaften ? konf.eigenschaften() : null;
-    const kameras = h("div", { class: "kameras" + (hg ? " d-hg" : "") + (konf && konf.klasse ? " " + konf.klasse : "") },
+    const erk = objekt && KL.erkennung ? KL.erkennung.bauen() : null;       // Objekterkennung: Rahmen als SVG ueber dem Bild, Trefferliste (demo-erkennung.js)
+    const eigen = erk ? { el: erk.liste, zeige() {} } : hg ? eigenschaften() : konf && konf.eigenschaften ? konf.eigenschaften() : null;
+    const kameras = h("div", { class: "kameras" + (hg ? " d-hg" : "") + (erk ? " d-erk-grid" : "") + (konf && konf.klasse ? " " + konf.klasse : "") },
       h("figure", null, h("figcaption", null, (konf && konf.beschriftung && konf.beschriftung[0]) || "Deine Kamera"), video, platzV),
       h("figure", null, h("figcaption", null, (konf && konf.beschriftung && konf.beschriftung[1]) || "Vom Jetson zurück"), platzR),
       eigen ? eigen.el : null);
@@ -552,7 +553,7 @@
     let tStart = 0, tBrowser = 0, versuche = 0, wachhund = null, neuTimer = null;
     let bildQuelle = null, gesendetFuer = null;      // Beispielbild statt Kamera: ein stehendes Bild, wird einmal je Auswahl gesendet
     const aufn = (konf && konf.aufnahme) || null;      // {breite, hoehe, qualitaet, kamera}: groessere Bilder fuer Schrift (Labor Text lesen)
-    const canvas = aufn ? neuesCanvas(aufn.breite, aufn.hoehe) : neuesCanvas();
+    const canvas = aufn ? neuesCanvas(aufn.breite, aufn.hoehe) : objekt ? neuesCanvas(640, 480) : neuesCanvas();      // Objekterkennung: grosses Bild, die Rahmen liegen darueber
     const reihen = { b: [], n: [], d: [], e: [], k: [], w: [], t: [] };
     const stempel = [];
     let letzte = null;
@@ -588,7 +589,8 @@
         "Dein Browser hat ein Bild (" + letzte.breite + " mal " + letzte.hoehe + ", " + kb(letzte.bytes_ein) + ") geschickt. Der Jetson hat es in " + msText(d) + " entpackt und in " + msText(e) + " " + suche + " durchsucht",
         objekt ? " (Schwelle " + Math.round((letzte.schwelle || 0.5) * 100) + " Prozent). " : ". ",
         fett(wasGefunden),
-        " Das Bild mit den Markierungen (" + kb(letzte.bytes_aus) + ") hat er in " + msText(k) + " zurückgepackt. ",
+        objekt ? " Das Bild (" + kb(letzte.bytes_aus) + ") und die Liste der Fundstellen hat er in " + msText(k) + " zurückgepackt. Die Rahmen zeichnet dein Browser darüber. "
+          : " Das Bild mit den Markierungen (" + kb(letzte.bytes_aus) + ") hat er in " + msText(k) + " zurückgepackt. ",
       ];
       if (hg && letzte.detail_ms) teile.push("Davon gingen " + msText(letzte.detail_ms.gesicht + letzte.detail_ms.ausdruck) + " an die Gesichter und " + msText(letzte.detail_ms.handsuche + letzte.detail_ms.handpunkte) + " an die Hände" + (letzte.detail_ms.neu_gesucht ? ", mit neuer Suche nach Handflächen. " : ", die Hände folgten der letzten Lage. "));
       if (w >= 0.5) teile.push("Vor dem Erkennen musste er " + msText(w) + " warten, weil er noch ein anderes Bild bearbeitete. ");
@@ -644,7 +646,10 @@
         schiebe(reihen.t, gesamt);
         stempel.push(jetzt); if (stempel.length > 8) stempel.shift();
         letzte = d;
-        if (d.bild) {
+        if (erk) {
+          if (d.bild && !img) { img = erk.bild; platzR.replaceWith(img); }
+          erk.zeige(d);
+        } else if (d.bild) {
           if (!img) { img = h("img", { alt: "Kamerabild mit den Markierungen des Jetson" }); platzR.replaceWith(img); }
           img.src = d.bild;
         }
