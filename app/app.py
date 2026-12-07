@@ -1422,8 +1422,10 @@ def _oberflaeche(request, seiten_id, status=200):
         "SEITE": '<div class="marke"><div class="logo"></div><div><b>KI-Labor</b><span>kostenlos, live ausprobieren</span></div></div>' + daten["nav"],
         "INHALT": inhalt + '\n<noscript><p class="noscript-hinweis">Die interaktiven Teile des KI-Labors brauchen JavaScript.</p></noscript>',
         "FUSS": _fuss_html(seite),
+        # Fokusseiten (Schueler am Handy, Beamer-Wand): die schlanke Ansicht gilt schon im ersten Bild, sonst rutscht die Seitenleiste erst nach dem Laden weg (Layoutsprung)
+        "BODYKLASSE": f' class="fokus-{seiten_id}"' if gefunden and seiten_id in ("klasse-mitmachen", "klasse-wand") else "",
     }
-    html = re.sub(r"__(V|TITEL|KOPF|SEITE|INHALT|FUSS)__", lambda m: werte[m.group(1)],
+    html = re.sub(r"__(V|TITEL|KOPF|SEITE|INHALT|FUSS|BODYKLASSE)__", lambda m: werte[m.group(1)],
                   (HIER / "index.html").read_text(encoding="utf-8"))
     antwort = HTMLResponse(html, status_code=status, headers={"Cache-Control": "no-cache", "X-Robots-Tag": robots})
     if not request.cookies.get("kl_s"):

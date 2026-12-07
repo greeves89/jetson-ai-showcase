@@ -52,6 +52,7 @@
    CHECKLISTEN-HAKEN: KL.haken.lesen(seitenId) / schreiben(seitenId, [Nummern]): mit Einwilligung (kl-merken) in localStorage kl-haken-<id>, sonst nur in der Sitzung
      (sessionStorage); "Fortschritt merken" aus leert die dauerhaften Haken. Das Dokument meldet Wechsel mit dem Ereignis kl-merken-geaendert.
    DRUCK: Jede Lernseite beginnt mit einem Druckkopf (.druck-kopf: Titel, Adresse, nur im Druck sichtbar); laien.css blendet im Druck Bedienelemente aus.
+   SUCHE (Handy: flache Liste ohne Gruppenkoepfe, Bereich als Marke je Treffer, Trefferzahl in #such-status; Escape gibt den Fokus an den Menueknopf zurueck)
    SUCHE (Ueberlagerung, Tippfehler): Am Desktop zieht die Trefferliste waehrend der Suche in #such-panel (breite Flaeche ueber dem Inhalt: Titel, eine Zeile Auszug, Bereich); Esc oder Klick daneben schliesst.
      Ohne exakten Treffer wird mit dem naechstliegenden bekannten Wort gesucht (Damerau-Levenshtein plus Trigramme ueber dem Wortschatz der Seiten, ohne Abhaengigkeit) und "Meintest du / Meinten Sie ..." gezeigt.
    STATUSPUNKT: rechnerArt(d, fehl) -> "laedt" (grau), "bereit" (gruen), "last" (gelb), "aus" (rot nur nach zwei fehlgeschlagenen Abfragen in Folge); KL.stats.zustandOn(fn) meldet nach jeder Abfrage.
@@ -1549,6 +1550,14 @@
     if (ix.navTitel === phrase) return 40;
     return ix.navTitel.includes(phrase) ? 20 : 0;
   }
+  /** Trefferzahl fuer Screenreader: eine eigene Statusregion (aria-live polite, ausserhalb der Trefferkarten), kurz verzoegert, damit nicht jeder Tastendruck angesagt wird. */
+  let suchStatusZeit = 0;
+  function suchStatusSagen(sucht, n) {
+    const el = $("#such-status"); if (!el) return;
+    clearTimeout(suchStatusZeit);
+    if (!sucht) { el.textContent = ""; return; }
+    suchStatusZeit = setTimeout(() => { el.textContent = n === 0 ? "Keine Treffer" : n === 1 ? "1 Treffer" : n + " Treffer"; }, 400);
+  }
   function navSuche(text, korr) {
     if (!suchIndex && text.trim()) suchIndex = suchIndexBauen();
     const q = suchWoerter(text);
@@ -1645,6 +1654,7 @@
       ? pfadeListe().map((p) => [p, suchPunkte(q, [[suchText(klar(p.name)), 10], [suchText(p.id.replace(/-/g, " ")), 10], [suchText(klar(p.kurz || "")), 3]])]).filter(([, pt]) => pt >= 10).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([p]) => p)
       : [];
     suchErgebnisBlock(text, begriffe, treffer, pfade, korr);
+    suchStatusSagen(q.length > 0, treffer + pfade.length + (treffer ? 0 : begriffe.length));
     // Gibt es Seiten, deren Name zur Eingabe passt, stehen sie vor Lernpfaden und Glossar (die Karten rutschen unter die Seitenliste)
     const kasten = $("#such-ergebnis");
     if (kasten && nav && fuerDich && alle) { if (titelTreffer && q.length && !korr) alle.sec.after(kasten); else nav.insertBefore(kasten, fuerDich.sec); }
@@ -1687,13 +1697,14 @@
     if (ziel) { e.preventDefault(); ziel.focus(); }
   }
   // Handy und schmale Fenster: Die Navigation klappt als Menue unter der Kopfleiste auf (CSS ab 960 px).
-  function menueSchalten(auf) {
+  function menueSchalten(auf, fokusZurueck) {
     const offen = typeof auf === "boolean" ? auf : !document.body.classList.contains("menue-offen");
     document.body.classList.toggle("menue-offen", offen);
     const haupt = $(".haupt");       // offenes Menü: der Inhalt dahinter ist abgedunkelt (CSS) und nicht bedienbar (inert), auch nicht per Tab
     if (haupt) { if (offen && matchMedia("(max-width:960px)").matches) haupt.setAttribute("inert", ""); else haupt.removeAttribute("inert"); }
     const k = $(".menueknopf");
     if (k) { k.setAttribute("aria-expanded", String(offen)); k.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen"); k.replaceChildren(icon(offen ? "x" : "menu")); }
+    if (!offen && fokusZurueck && k) k.focus();       // Escape: der Fokus kehrt zum Menüknopf zurück, statt auf dem Dokument zu landen (das Menü samt Fokus ist weg)
   }
   try { matchMedia("(max-width:960px)").addEventListener("change", (e) => { if (!e.matches && document.body.classList.contains("menue-offen")) menueSchalten(false); }); } catch (e) { /* ohne Medienabfrage-Ereignis */ }       // Fenster wird breit: das Menü ist dann die feste Seitenleiste
   function menueKnopf() {
@@ -1713,7 +1724,7 @@
     const m = $("#inhalt") || $("#vorab");
     if (m) { m.focus(); m.scrollIntoView({ block: "start" }); }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menue-offen")) menueSchalten(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menue-offen")) menueSchalten(false, true); });
   /* Suche per Tastatur: "/" oder Strg/Cmd+K fokussiert das Suchfeld (am Handy klappt dazu das Menue auf). Nicht in Eingabefeldern, nicht bei offenem Dialog. */
   document.addEventListener("keydown", (e) => {
     const k = (e.key || "").toLowerCase();
@@ -1850,7 +1861,8 @@
     const eingabe = e.target;
     if (e.key === "Escape") {
       eingabe.value = ""; suchAktiv = -1; suchMarkieren(null); navSuche("");
-      eingabe.setAttribute("aria-expanded", "false"); menueSchalten(false);
+      eingabe.setAttribute("aria-expanded", "false");
+      menueSchalten(false, document.body.classList.contains("menue-offen"));
       return;
     }
     if (!eingabe.value.trim()) {
@@ -1897,7 +1909,7 @@
       if (offen) alleOeffnen(true);                                  // auf der Startseite klappt navMarkieren "Alle Bereiche" zu: der Schalter darf das Panel nicht schliessen
       if (fokus && fokus.isConnected && fokus !== document.activeElement && fokus.closest("#seite")) fokus.focus();       // Fokus bleibt auf dem Schalter
     });
-    nav.append(fortschrittLeiste("nav-fortschritt"), h("div", { id: "such-ergebnis", class: "such-ergebnis", "aria-live": "polite", hidden: true }));
+    nav.append(fortschrittLeiste("nav-fortschritt"), h("p", { id: "such-status", class: "sr-nur", role: "status", "aria-live": "polite" }), h("div", { id: "such-ergebnis", class: "such-ergebnis", "aria-live": "polite", hidden: true }));
     navGruppen = []; navOber = [];
     const gespeichert = navOffenLesen();
     const M = INHALT.menue || {};
@@ -3623,6 +3635,7 @@
     document.body.classList.toggle("pfad-modus", !!(gueltig && pfadFuer(gueltig)));          // im Pfad fuehrt EIN Zaehler (der Pfadbalken), die Gesamtzaehler im Menue treten zurueck
     if (gueltig) {
       main.replaceChildren(seiteBauen(gueltig));
+      document.body.classList.add("seite-bereit");       // ab jetzt zeigt eine Fokusseite ihre Fußzeile (vorher unsichtbar, sonst springt sie, wenn der vorab gerenderte Text dem Baustein weicht)
       widgetBegriffe(main); setTimeout(() => { if (main.isConnected) widgetBegriffe(main); }, 900);          // Bausteine bauen ihre Regler teils spaeter auf
       document.title = INHALT.seiten[gueltig].titel + " · KI-Labor";
       seiteBetreten(gueltig);

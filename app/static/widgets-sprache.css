@@ -10,7 +10,7 @@
 .sp-sektion{margin-top:26px;padding-top:22px;border-top:.5px solid var(--linie2)}
 .sp-text{margin:0 0 10px;font-size:.9688rem;line-height:1.55;max-width:68ch}
 .sp-wid h4{margin:0 0 6px;font-size:.875rem;font-weight:600;letter-spacing:0;color:var(--leise)}
-.sp-feld{display:block;width:100%;min-width:0;line-height:1.5;font-size:.9688rem}
+.sp-feld{display:block;width:100%;min-width:0;line-height:1.5;font-size:1rem}       /* mindestens 16 px: iOS zoomt sonst beim Antippen in die Seite */
 .sp-feldfuss{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
 .sp-zaehler{font-size:.875rem;color:var(--leise)}
 .sp-bsp{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}

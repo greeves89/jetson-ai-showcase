@@ -127,6 +127,7 @@
         kiHinweis());
       live.textContent = (richtig ? "Richtig. " : "Leider falsch. ") + "Das Bild ist " + (k.ki ? "von einer KI erzeugt." : "ein echtes Foto.") + " " + k.hinweis;
       weiter.focus({ preventScroll: true });
+      weiter.scrollIntoView({ block: "nearest" });       // "Weiter" liegt nach der Auflösung sonst unter dem Bildrand (794 bei 768 px Höhe)
     }
 
     function voran() {

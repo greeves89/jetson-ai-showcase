@@ -50,3 +50,6 @@
 @media (max-width:480px){.eok-wahl{min-width:0;font-size:1.1875rem}.eok-frage{font-size:1.0625rem}.eok-gross{font-size:2.375rem}}
 @media (prefers-reduced-motion:reduce){.eok-balken span{transition:none}}
 .eok-freunde{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-size:.9062rem;color:var(--leise)}.eok-freunde .ic{flex:none;width:18px;height:18px}
+
+/* Runde 5: Weiter bleibt beim Scrollen mit etwas Luft zum unteren Rand */
+.eok-weiter{scroll-margin-bottom:20px}

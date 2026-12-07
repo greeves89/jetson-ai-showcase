@@ -483,7 +483,7 @@ html[data-mathe=aus] .mathe{display:none}
 
 /* Handy und Touch: Fachwoerter sind echte 44-px-Ziele, aber die Trefferflaeche liegt unsichtbar im Pseudo-Element ::before ueber dem Wort.
    Das Wort selbst behaelt die normale Zeilenhoehe, damit eine Unterzeile nicht aufgeblaeht wird (vorher 44 px hohes inline-block: 34 statt 23,8 px je Zeile). */
-@media (pointer:coarse),(max-width:700px){
+@media (pointer:coarse),(any-pointer:coarse),(hover:none),(max-width:700px){
   html body .gl{position:relative;padding:0 3px;min-height:0;background:var(--gl-t,color-mix(in srgb,var(--akzent) 11%,transparent))}
   html body .gl:hover,html body .gl:focus-visible{--gl-t:color-mix(in srgb,var(--akzent) 20%,transparent)}
   html body .gl::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
@@ -530,8 +530,18 @@ html[data-mathe=aus] .mathe{display:none}
 /* Suche am Handy: Treffer in zwei Spalten (Symbol, Titel mit Auszug). Das Gruppenetikett wiederholte die Gruppenueberschrift, der Auszug ist auf drei Zeilen begrenzt.
    Waehrend der Suche stehen Fortschritts-Chip und Symbol-Legende nicht vor dem ersten Treffer (Klasse .sucht an #nav-liste, gesetzt in navSuche). */
 @media(max-width:600px){
-  .nav .such-bereich,.such-panel .nav .such-bereich{display:none}
-  .nav-text .such-auszug{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+  .nav-text .such-auszug{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+}
+/* Runde 5: auch am Handy (Menue als Blatt) eine flache Trefferliste wie in der Desktop-Ueberlagerung. Die Gruppenkoepfe mit Pfeil und Gruppengroesse (10, 5, 21) fallen weg,
+   der Bereich steht als kleines Etikett in einer eigenen Zeile unter dem Treffer; die Trefferzahl sagt die Statusregion #such-status an. */
+@media(max-width:960px){
+  .navscroll.sucht .navgruppe>:is(h2,h4):not(.nav-titel),.navscroll.sucht .nav-alle-block>h2{display:none}
+  .navscroll.sucht .navgruppe{margin-top:0}
+  .navscroll.sucht .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;row-gap:2px;align-items:start}
+  .navscroll.sucht .nav[hidden]{display:none}
+  .navscroll.sucht .nav>.ic:first-child{margin-top:2px}
+  .navscroll.sucht .nav .such-bereich{display:block;grid-column:2/-1;grid-row:2;justify-self:start;max-width:100%;margin:0;padding:1px 8px;border-radius:99px;background:var(--fuell);color:var(--leise);font-size:.875rem;line-height:1.35;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .navscroll.sucht .nav.nav-aktiv .such-bereich{background:rgba(255,255,255,.22);color:#fff}
 }
 .navscroll.sucht .fs,.navscroll.sucht .nav-legende{display:none}
 
@@ -1098,8 +1108,8 @@ details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;ov
 .schaufenster h2 svg.ic{flex:none;color:var(--akzent);width:22px;height:22px}
 .sf-lead{margin:0 0 12px;font-size:1rem;line-height:1.5;color:var(--leise);max-width:56ch}
 .sf-lab{display:flex;flex-direction:column}
-.sf-feld{display:block;width:100%;max-height:300px;aspect-ratio:32/17;background:var(--flaeche2);border-radius:var(--r2);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
-.sf-feld:focus-visible{outline:3px solid color-mix(in srgb,var(--akzent) 60%,transparent);outline-offset:3px}
+.sf-feld{display:block;width:100%;max-height:300px;aspect-ratio:32/17;background:var(--flaeche2);border:1px solid var(--rand-bedien);border-radius:var(--r2);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.sf-feld:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}       /* deckender Ring statt 60 % (2,7:1) */
 .sf-feld:active{cursor:grabbing}
 .sf-p0{fill:var(--k1)}
 .sf-p1{fill:var(--k2)}
@@ -1313,3 +1323,16 @@ h1,.hero h1,.hero.gross h1,.rollen-chip,.weg-chip,.weg-chip b,.chip{hyphens:manu
 .mein-pfad-block .pfad-seiten li>a::before{content:counter(schritt) ".";flex:none;min-width:1.5em;font-variant-numeric:tabular-nums;color:var(--leise);font-weight:600}
 /* Fenster "Rolle ändern": alle Karten gleich hoch */
 .wk-wege{grid-auto-rows:1fr}
+
+/* Runde 5: Tabellen mit Querlauf zeigen an ihren Rändern einen Schatten, solange dort noch Inhalt liegt (Scroll-Hinweis, Technik: Abdeckung mit background-attachment:local) */
+.tabelle-wrap{background:
+  linear-gradient(to right,var(--flaeche) 30%,transparent) left center/32px 100% no-repeat local,
+  linear-gradient(to left,var(--flaeche) 30%,transparent) right center/32px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,color-mix(in srgb,var(--text) 32%,transparent),transparent) left center/12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%,color-mix(in srgb,var(--text) 32%,transparent),transparent) right center/12px 100% no-repeat scroll,
+  var(--flaeche)}
+
+/* Runde 5: Fußzeile fluchtet mit der Inhaltsspalte (gleicher seitlicher Rand wie main, breite Seiten mit 1120 px) */
+@media(max-width:600px){.fuss{padding-left:16px;padding-right:16px}}
+@media(max-width:360px){.fuss{padding-left:12px;padding-right:12px}}
+.haupt:has(.seitenbreite.breit) .fuss>*{max-width:1120px}
