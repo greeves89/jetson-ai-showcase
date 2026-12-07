@@ -56,7 +56,7 @@
        "@id": "__BASIS__/#kurs"
       },
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "abstract": "Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch, ohne Anmeldung. Es läuft lokal auf einem NVIDIA Jetson Orin Nano und nutzt keine externen KI-Dienste. Zu den Themen gibt es Erklärungen, Versuche zum Ausprobieren, Erklärvideos und kurze Selbsttests.",
       "author": {
        "@id": "https://daniel-alisch.site/#person"
@@ -1412,6 +1412,16 @@
         "termCode": "stimmklon",
         "name": "Stimmklon",
         "description": "Eine künstliche Stimme, die eine bestimmte Person nachahmt. Nützlich mit Einwilligung, riskant bei Missbrauch.",
+        "inDefinedTermSet": {
+         "@id": "__BASIS__/#glossar"
+        }
+       },
+       {
+        "@type": "DefinedTerm",
+        "@id": "__BASIS__/#begriff-entscheidungsflaeche",
+        "termCode": "entscheidungsflaeche",
+        "name": "Entscheidungsfläche",
+        "description": "Die Karte aller Punkte, für die das Verfahren eine Klasse vorhersagt. Die Farbe zeigt, welche Klasse an dieser Stelle gewinnen würde.",
         "inDefinedTermSet": {
          "@id": "__BASIS__/#glossar"
         }
@@ -3575,7 +3585,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3770,7 +3780,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3985,7 +3995,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -4207,7 +4217,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -4400,7 +4410,7 @@
        "__BASIS__/static/og/grundlagen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -6960,7 +6970,7 @@
        "__BASIS__/static/og/sehen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8223,7 +8233,7 @@
        "__BASIS__/static/og/sehen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8406,7 +8416,7 @@
        "__BASIS__/static/og/sehen.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8591,7 +8601,7 @@
        "__BASIS__/static/og/sprache.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -8793,7 +8803,7 @@
        "__BASIS__/static/og/sprache.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -11913,7 +11923,7 @@
        "__BASIS__/static/og/wissen-und-rag.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -12532,7 +12542,7 @@
        "__BASIS__/static/og/agenten.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -14878,7 +14888,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -15049,7 +15059,7 @@
        "__BASIS__/static/og/ki-im-betrieb.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18039,7 +18049,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18237,7 +18247,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -18408,7 +18418,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26542,7 +26552,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26646,7 +26656,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-21",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -26858,7 +26868,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"

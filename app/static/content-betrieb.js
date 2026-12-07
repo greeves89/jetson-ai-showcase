@@ -11,14 +11,26 @@ S["betrieb-entscheidung"] = {
   widget: "checkliste", widgetTitel: "Sechs Fragen zum Abhaken", widgetSymbol: "list-checks",
   downloads: [{text: "Entscheidungshilfe für den Betrieb", sub: "1 Seite A4 mit Kästchen, Notizfeld und QR-Code, zum Ausdrucken", href: "/static/materialien/entscheidungshilfe-betrieb.pdf"}],
   checkliste: {
-    lead: "Gehen Sie die Fragen durch. Jedes Nein ist eine Aufgabe, die Sie vor dem Start erledigen.",
+    lead: "Gehen Sie die Fragen durch. Jedes Nein ist eine Aufgabe, die Sie vor dem Start erledigen. Darunter steht Ihre Empfehlung, sie läuft mit Ihren Haken mit.",
+    ergebnis: {
+      start: "Sobald Sie eine Frage abhaken, steht hier Ihre Empfehlung mit den offenen Aufgaben.",
+      regel: "Regel: Alle 6 Fragen geklärt: Starten mit einem Pilot. 4 oder 5 geklärt: Nachbessern, die offenen Fragen sind Ihre Aufgaben. Weniger als 4: Lassen oder später. Das ist eine Orientierung, keine Entscheidung für Sie.",
+      stufen: [
+        {min: 6, id: "starten", farbe: "gruen", symbol: "rocket", kurz: "Starten", bedingung: "alle 6 geklärt", titel: "Starten, mit einem kleinen Pilot",
+         satz: "Alles Wichtige ist geklärt. Beginnen Sie klein: ein Einsatzfall, Ausgangswert, Ziel und eine Abbruchregel."},
+        {min: 4, id: "nachbessern", farbe: "orange", symbol: "wrench", kurz: "Nachbessern", bedingung: "4 oder 5 geklärt", titel: "Nachbessern, dann starten",
+         satz: "Die Grundlage steht, aber einzelne Fragen sind offen. Erledigen Sie zuerst diese Aufgaben."},
+        {min: 0, id: "lassen", farbe: "rot", symbol: "circle-x", kurz: "Lassen oder später", bedingung: "weniger als 4 geklärt", titel: "Lassen oder später",
+         satz: "Es ist noch zu viel offen. Ohne klaren Nutzen und geklärte Daten starten Sie besser nicht. Klären Sie die Aufgaben und prüfen Sie dann erneut."},
+      ],
+    },
     punkte: [
-      {frage: "Ist das Problem in einem Satz beschrieben?", hilfe: "Zum Beispiel: Wir verlieren jede Woche zwei Stunden mit dem Schreiben von Angeboten."},
-      {frage: "Gibt es einen Ausgangswert und ein Ziel?", hilfe: "Wie lange dauert es heute, und was wäre ein Erfolg?"},
-      {frage: "Sind Daten und Rechtsgrundlage geklärt?", hilfe: "Welche Daten gehen in das System, und darf das so geschehen? Echte Kundendaten gehören nicht in dieses Labor. Mit Schweigepflicht (Steuerberatung, Anwaltschaft, Ärzte) gelten zusätzliche Regeln, siehe den Abschnitt „Berufsgeheimnis und Mandantendaten“ weiter unten. Gesundheitsdaten sind besondere Kategorien nach Art. 9 DSGVO und besonders geschützt."},
-      {frage: "Ist ein Verantwortlicher benannt, und prüft jemand die Ergebnisse?", hilfe: "Die KI irrt. Eine Person prüft, bevor etwas hinausgeht."},
-      {frage: "Sind Betroffene, Datenschutz und Betriebsrat informiert?", hilfe: "Früh einbinden spart späteres Umbauen."},
-      {frage: "Gibt es einen Rückfall, und wissen Sie, wann Sie stoppen?", hilfe: "Was passiert, wenn das System ausfällt oder nicht hält, was es verspricht?"},
+      {frage: "Ist das Problem in einem Satz beschrieben?", aufgabe: "Schreiben Sie das Problem in einem Satz auf: Was kostet heute Zeit oder Geld, und bei wem?", hilfe: "Zum Beispiel: Wir verlieren jede Woche zwei Stunden mit dem Schreiben von Angeboten."},
+      {frage: "Gibt es einen Ausgangswert und ein Ziel?", aufgabe: "Messen Sie den Ausgangswert (zum Beispiel Minuten pro Angebot) und legen Sie fest, was ein Erfolg wäre.", hilfe: "Wie lange dauert es heute, und was wäre ein Erfolg?"},
+      {frage: "Sind Daten und Rechtsgrundlage geklärt?", aufgabe: "Listen Sie auf, welche Daten in das System gehen, und klären Sie die Rechtsgrundlage mit Datenschutz oder Beratung.", hilfe: "Welche Daten gehen in das System, und darf das so geschehen? Echte Kundendaten gehören nicht in dieses Labor. Mit Schweigepflicht (Steuerberatung, Anwaltschaft, Ärzte) gelten zusätzliche Regeln, siehe den Abschnitt „Berufsgeheimnis und Mandantendaten“ weiter unten. Gesundheitsdaten sind besondere Kategorien nach Art. 9 DSGVO und besonders geschützt."},
+      {frage: "Ist ein Verantwortlicher benannt, und prüft jemand die Ergebnisse?", aufgabe: "Benennen Sie eine verantwortliche Person und legen Sie fest, wer Ergebnisse vor dem Versand prüft.", hilfe: "Die KI irrt. Eine Person prüft, bevor etwas hinausgeht."},
+      {frage: "Sind Betroffene, Datenschutz und Betriebsrat informiert?", aufgabe: "Informieren Sie Betroffene, Datenschutzbeauftragte und Betriebsrat, bevor der Pilot beginnt.", hilfe: "Früh einbinden spart späteres Umbauen."},
+      {frage: "Gibt es einen Rückfall, und wissen Sie, wann Sie stoppen?", aufgabe: "Legen Sie fest, wie die Arbeit ohne das System weiterläuft und bei welchem Wert Sie den Pilot beenden.", hilfe: "Was passiert, wenn das System ausfällt oder nicht hält, was es verspricht?"},
     ],
   },
   lernziele: [
@@ -33,10 +45,10 @@ S["betrieb-entscheidung"] = {
      kurz: "Starten, nachbessern oder lassen: Alle drei sind gute Ergebnisse, wenn Sie sie begründen können.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "rocket", text: "Starten", sub: "alle sechs Fragen mit Ja", farbe: "gruen"},
-      {icon: "wrench", text: "Nachbessern", sub: "einzelne Fragen offen", farbe: "orange"},
-      {icon: "circle-x", text: "Lassen", sub: "Nutzen nicht belegbar", farbe: "rot"}]},
+      {icon: "wrench", text: "Nachbessern", sub: "vier oder fünf mit Ja", farbe: "orange"},
+      {icon: "circle-x", text: "Lassen oder später", sub: "weniger als vier mit Ja", farbe: "rot"}]},
      p: [
-      "Bei lauter Ja starten Sie mit einem kleinen Pilot, mit Ausgangswert, Ziel und Abbruchregel. Bei einzelnen Nein erledigen Sie zuerst diese Aufgaben. Und wenn Sie den Nutzen nicht in einem Satz begründen können, ist Lassen die richtige Entscheidung. Eine Entscheidung gegen KI ist keine Niederlage.",
+      "Bei sechs Ja starten Sie mit einem kleinen Pilot, mit Ausgangswert, Ziel und Abbruchregel. Bei vier oder fünf Ja erledigen Sie zuerst die offenen Aufgaben. Bei weniger als vier Ja, oder wenn Sie den Nutzen nicht in einem Satz begründen können, ist Lassen oder Später die richtige Entscheidung. Eine Entscheidung gegen KI ist keine Niederlage. Die Empfehlung unter den Fragen folgt genau dieser Regel und läuft mit Ihren Haken mit.",
       "Zur Einordnung der Kosten hilft die Seite {{kosten-energie|Kosten und Energie}} mit einer gekennzeichneten Beispielrechnung. Die Regeln stehen auf {{recht|Recht und Regeln}}, die Fragen zu den Daten auf {{sicherheit-einfach|Ist das sicher?}}.",
      ]},
     {h: "Berufsgeheimnis und Mandantendaten",

@@ -538,8 +538,8 @@ INHALT.lernpfade = [
      {name: "Daten, Netze, Training", seiten: ["daten", "neuronale-netze", "training", "bewertung"]},
      {name: "Bilder und Fairness", seiten: ["bild-als-zahlen", "cnn-intuition", "verzerrung-ethik"]},
    ]},
-  {id: "beruf", rolle: "beruf", name: "Für den Betrieb in 15 Minuten", kurz: "Vier Seiten für alle, die entscheiden müssen: Was ist KI, ein Praxisbeispiel aus dem Handwerk, Kosten und der Einstieg. Danach folgen Datenschutz und die Praxis.",
-   seiten: ["alltag-ki-kurz", "uc-handwerk", "kosten-energie", "ki-einfuehrung"]},
+  {id: "beruf", rolle: "beruf", name: "Für den Betrieb in 15 Minuten", kurz: "Fünf Seiten für alle, die entscheiden müssen: Was ist KI, ein Praxisbeispiel aus dem Handwerk, Kosten, der Einstieg und am Ende Ihre Entscheidung. Danach folgen Datenschutz und die Praxis.",
+   seiten: ["alltag-ki-kurz", "uc-handwerk", "kosten-energie", "ki-einfuehrung", "betrieb-entscheidung"]},
   {id: "beruf-praxis", rolle: "beruf", name: "KI im Betrieb: Praxis und Entscheidung", kurz: "Beispiele aus Handwerk, Fertigung und Büro, gut fragen, Kosten, Recht und Datenschutz. Am Ende steht deine Entscheidung mit sechs Fragen zum Abhaken.",
    kapitel: [
      {name: "Beispiele aus der Praxis", seiten: ["uc-handwerk", "uc-fertigung-sichtpruefung", "uc-buero-dokumente", "praxis-gesundheit"]},
@@ -556,6 +556,8 @@ INHALT.lernpfade = [
    ]},
 ];
 INHALT.lernpfade.push(
+  {id: "neu-hier", name: "Neu hier: in drei Schritten", kurz: "Was KI ist, selbst fragen und sehen, was es im Alltag bringt. Drei kurze Seiten, ohne Vorwissen und ohne Kamera.",
+   seiten: ["karte", "chat", "business"]},
   {id: "alltag-15", rolle: "erwachsene", name: "KI im Alltag in 15 Minuten", get kurz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause, ohne Video und Labor: was KI ist, einen Chat nutzen und prüfen, Betrug erkennen, besser fragen, ist das sicher? Für Berufstätige und alle ohne Vorwissen."; },
    seiten: ["alltag-ki-kurz", "alltag-chat", "alltag-betrug", "prompts-alltag", "alltag-sicher"],
    vorn: ["erwachsene"]},
@@ -584,10 +586,14 @@ INHALT.lernpfade.push(
 /* kapitel (Entscheidung 03.12.2026, Abschnitt A): Pfade mit mehr als 5 Schritten stehen in Kapiteln [{name, seiten}] mit höchstens 5 Schritten. Die flache Liste
    "seiten" wird daraus abgeleitet (Suche, SEO und die Seiten, die später Schritte einfügen, lesen weiter "seiten"); Pfade ohne "kapitel" sind ein Kapitel. */
 for (const p of INHALT.lernpfade) if (p.kapitel) p.seiten = p.kapitel.flatMap((k) => k.seiten);
+/* Startseite ohne Rolle: die höchstens vier Einstiegspfade im Block "Pfade" (Reihenfolge wie hier). Alle anderen Pfade stehen zugeklappt darunter, mit Rolle zeigt der Block nur die Pfade der Rolle. */
+INHALT.startPfade = ["neu-hier", "alltag-15", "beruf", "schule-einstieg"];
 /* Abschluss eines Pfades (Seite /pfad-geschafft?pfad=<id>, gebaut von app.js abschlussSeite): je Pfad eine Frage zum Nachdenken (transfer: [du, Sie]),
    der Folgepfad (folge: Pfad-ID; ist er schon geschafft, gilt dessen folge) und optional ein Ziel (ziel: Seiten-ID mit Beschriftung), das als Hauptknopf vor dem
    Folgepfad steht. Pfade ohne Eintrag zeigen den Abschluss ohne Frage und mit den Einstiegen der Rolle. */
 INHALT.pfadAbschluss = {
+  "neu-hier": {folge: "verstehen", transfer: ["Wobei hilft dir KI in deinem Alltag schon, ohne dass du es bemerkst, und wobei würdest du ihr nicht trauen?",
+    "Wobei hilft Ihnen KI in Ihrem Alltag schon, ohne dass Sie es bemerken, und wobei würden Sie ihr nicht trauen?"]},
   verstehen: {folge: "anwenden", transfer: ["Nenne eine App, die lernt, zum Beispiel einen Spamfilter. Woher könnten ihre Beispiele stammen, und was passiert, wenn sie einseitig sind?",
     "Nennen Sie eine App, die lernt, zum Beispiel einen Spamfilter. Woher könnten ihre Beispiele stammen, und was passiert, wenn sie einseitig sind?"]},
   anwenden: {folge: "erstellen", transfer: ["Welche Aufgabe aus deinem Alltag würdest du der KI geben, und woran prüfst du, ob die Antwort stimmt?",
@@ -606,7 +612,7 @@ INHALT.pfadAbschluss = {
     "Wie erklären Sie jemandem, warum ein Modell bei Bildern, die es nie gesehen hat, öfter danebenliegt?"]},
   oberstufe: {folge: "bewerten", transfer: ["Wo in deinem Referat brauchst du eine Formel, und wo reicht ein Beispiel?",
     "Wo in einem Referat braucht es eine Formel, und wo reicht ein Beispiel?"]},
-  beruf: {folge: "beruf-praxis", ziel: {id: "betrieb-entscheidung", titel: "Ihre Entscheidung: sechs Fragen", satz: "Die sechs Fragen zum Abhaken und Drucken, bevor Sie starten."},
+  beruf: {folge: "beruf-praxis",
     transfer: ["Welche Schreibarbeit in deinem Betrieb kostet jede Woche am meisten Zeit, und wer prüft das Ergebnis vor dem Versand?",
       "Welche Schreibarbeit in Ihrem Betrieb kostet jede Woche am meisten Zeit, und wer prüft das Ergebnis vor dem Versand?"]},
   "beruf-praxis": {folge: "bewerten", transfer: ["Welcher Einsatzfall passt in deinem Betrieb zuerst, und welche Daten dürfen dafür nie das Haus verlassen?",
@@ -632,7 +638,7 @@ INHALT.kameraSeiten = ["gesicht", "hand-gesicht", "bild-schuetzen", "text-lesen"
    menue.reihenfolge  je Rolle die Gruppen im zugeklappten Block "Alle Bereiche", die genannten zuerst; "Sicherheit" ist eine Sammelgruppe (menue.sammel).
    menue.einstiege    je Rolle genau drei Einstiege {id, titel, satz}: "Direkt zu" auf der Startseite und die drei Einträge in der Seitenleiste (Entscheidung 03.12.2026, Tabelle D).
                       titel steht als Beschriftung, satz als kurze Zeile darunter; Seiten-IDs, die es nicht gibt, fallen weg.
-   startRollen        je Rolle Überschrift, ein Satz, die Blöcke der Startseite (experimente, morgen, minuten, empfohlen, repo) und die Karten:
+   startRollen        je Rolle Überschrift, ein Satz, die Blöcke der Startseite (experimente, morgen, empfohlen, repo) und die Karten:
                       empfohlen/morgen [{id, satz, h?}] mit einem kurzen Satz; "ohne" gilt, wenn keine Rolle gewählt ist. */
 INHALT.menue = {
   fuerDich: {
@@ -747,7 +753,7 @@ INHALT.startRollen = {
       {id: "lizenzen", h: "Modelle und Lizenzen", satz: "Welche Modelle hier laufen und unter welcher Lizenz."}],
     repo: {titel: "Quellcode auf GitHub", satz: "Das Repo ist öffentlich, mit Anleitung und Vorab-Check.", href: "https://github.com/greeves89/jetson-ai-showcase", knopf: "Repo öffnen"}},
   beruf: {h1: "Was KI Ihrem Betrieb bringt", satz: "Einsatzfälle aus Handwerk, Fertigung, Büro und Praxis, der kurze Überblick und am Ende Ihre Entscheidung.",
-    bloecke: ["minuten", "empfohlen"],
+    bloecke: ["empfohlen"],
     empfohlen: [
       {id: "praxis-gesundheit", h: "KI in der Arztpraxis", satz: "Für Praxen, Zahnärzte und Therapeuten: was KI bringt, was nicht hineingehört und was Schweigepflicht und DSGVO verlangen."},
       {id: "uc-handwerk", satz: "Angebot, Baustellenfoto und Rechnung: Schreibarbeit im Handwerk."},

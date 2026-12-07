@@ -44,6 +44,8 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   const ersteId = await page.evaluate(() => location.pathname.slice(1));
   pruefe(/pfad=erwachsene/.test(page.url()) && ersteId === "falscher-anruf", "Start öffnet Schritt 1 im Pfad (" + page.url() + ")");
   pruefe(/Kapitel 1 von 4 · Schritt 1 von 3/.test(norm(await page.textContent(".pfad-balken"))), "Balken oben: " + norm(await page.textContent(".pfad-balken")));
+  await page.waitForTimeout(800);
+  pruefe((await gelesen(page)).length === 0 && await page.evaluate(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "0"), "Seitenanfang: Schritt noch offen, Abschlusskarte nicht abgehakt");
   // Merken-Streifen: oben, vor der Ueberschrift, Weiter bleibt erreichbar
   const streifen = page.locator(".merken-streifen");
   pruefe(await streifen.isVisible() && /Fortschritt auf diesem Gerät merken\?/.test(await streifen.textContent()), "Merken-Streifen beim ersten Pfadstart");
@@ -53,12 +55,15 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.click(".merken-streifen button[data-merken=ja]");
   pruefe(await streifen.isHidden() && (await ls(page, "kl-merken")) === "1", "Ja: Streifen weg, Merken ist an");
-  // Scrollen und Warten hakt nicht ab
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(5600);
-  pruefe((await gelesen(page)).length === 0, "Scrollen und Lesezeit haken im Pfad nicht ab");
+  // Ohne das Seitenende zu sehen bleibt der Schritt offen; ist das Seitenende (die Abschlusskarte) im Bild, gilt er als erledigt, der Zähler zieht sofort mit
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "1", null, { timeout: 5000 });
+  const karteText = norm(await page.textContent(".schritt-karte"));
+  pruefe(/^Schritt 1 erledigt1 von \d+ Schritten im Pfad erledigtAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(karteText) && (await gelesen(page)).join() === "falscher-anruf", "Seitenende sichtbar: Abschlusskarte 'Schritt 1 erledigt' mit nächstem Schritt und Zeit, gemerkt: " + karteText);
+  pruefe(await page.evaluate(() => [...document.querySelectorAll("#seite .gr-zahl")].some((e) => !e.hidden && /^1 von \d+$/.test(e.textContent.trim()))), "Zähler im Menü ('1 von n') aktualisiert sich sofort");
   // Zwei Schritte per Weiter
   await weiterZur(page, "falscher-anruf");
-  pruefe((await gelesen(page)).join() === "falscher-anruf", "Weiter hakt den Schritt ab: " + (await gelesen(page)).join());
+  pruefe((await gelesen(page)).join() === "falscher-anruf", "Weiter behält den abgehakten Schritt: " + (await gelesen(page)).join());
   pruefe(!(await page.locator(".merken-streifen:visible").count()), "Streifen kommt nach Ja nicht wieder");
   const zweite = await page.evaluate(() => location.pathname.slice(1));
   await weiterZur(page, zweite);
@@ -249,15 +254,14 @@ async function pfadBisAbschluss(page, weg) {
   const quiz = await pfadBisAbschluss(page, "beruf");
   pruefe(/\/pfad-geschafft\?pfad=beruf$/.test(page.url()), "Betriebspfad endet auf /pfad-geschafft?pfad=beruf");
   const gross = page.locator("a[data-ziel=weiter]");
-  pruefe(/\/betrieb-entscheidung$/.test(await gross.getAttribute("href")) && /Ihre Entscheidung: sechs Fragen/.test(await gross.textContent()), "Hauptaktion führt auf betrieb-entscheidung");
+  pruefe(/pfad=beruf-praxis$/.test(await gross.getAttribute("href")) && /Nächster Pfad: KI im Betrieb: Praxis und Entscheidung/.test(await gross.textContent()), "Hauptaktion führt auf den Folgepfad (die Entscheidung war schon Schritt 5 des Pfades)");
+  pruefe(await page.evaluate(() => window.KL.INHALT.lernpfade.find((p) => p.id === "beruf").seiten.at(-1) === "betrieb-entscheidung") && !(await page.evaluate(() => JSON.stringify(window.KL.INHALT.pfadAbschluss.beruf)).then((j) => /ziel/.test(j))), "Betriebspfad: Ihre Entscheidung ist Schritt 5, kein doppelter Verweis als Ziel");
   pruefe(/Sie haben den Pfad/.test(await page.textContent(".abschluss-seite")) && /Das nehmen Sie mit/.test(await page.textContent(".abschluss-blatt")), "Betrieb spricht Sie");
   pruefe(await page.evaluate((id) => !Object.keys(localStorage).some((k) => k.startsWith("kl-quiz-")) && !!sessionStorage.getItem("kl-quiz-" + id), quiz.id), "ohne Ja nur in der Sitzung (sessionStorage), nichts im lokalen Speicher");
   pruefe(/weg, wenn Sie den Tab schließen/.test(norm(await page.textContent(".abschluss-quiz-hinweis"))), "Hinweis nennt, dass der Stand mit dem Tab endet");
-  const folge = norm(await page.textContent(".abschluss-weiter .direkt-raster"));
-  pruefe(/Nächster Pfad: KI im Betrieb: Praxis und Entscheidung/.test(folge), "Folgepfad: KI im Betrieb, Praxis und Entscheidung");
   await gross.click();
   await page.waitForSelector("#inhalt h1");
-  pruefe(/\/betrieb-entscheidung$/.test(page.url()), "Klick öffnet die Entscheidungshilfe");
+  pruefe(/pfad=beruf-praxis$/.test(page.url()), "Klick öffnet den Folgepfad");
   await page.goto(URL_LABOR + "/pfad-geschafft?pfad=gibt-es-nicht", { waitUntil: "load" });
   await page.waitForSelector("#inhalt h1");
   pruefe(/Welcher Pfad\?/.test(await page.textContent("#inhalt h1")), "unbekannter Pfad: freundlicher Hinweis statt leerer Seite");

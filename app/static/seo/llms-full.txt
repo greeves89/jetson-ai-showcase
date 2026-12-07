@@ -187,7 +187,7 @@ Erklärvideo: Experimente, leicht erklärt (1.3 Minuten), __BASIS__/static/video
 # Was ist KI?
 
 Adresse: __BASIS__/karte
-Bereich: Grundlagen. Stand: 2026-12-06.
+Bereich: Grundlagen. Stand: 2026-12-07.
 
 Kurz gesagt: KI ist ein Sammelbegriff, kein einzelnes Verfahren. Die meiste KI ist auf eine Aufgabe spezialisiert. Sprachmodelle sind breiter, aber keine allgemeine Intelligenz.
 
@@ -224,7 +224,7 @@ Erklärvideo: Was ist KI? (1.4 Minuten), __BASIS__/static/videos/was-ist-ki.mp4,
 # Maschinelles Lernen
 
 Adresse: __BASIS__/ml
-Bereich: Grundlagen. Stand: 2026-12-06.
+Bereich: Grundlagen. Stand: 2026-12-07.
 
 Kurz gesagt: Ein Modell besteht aus Zahlen, die im Training aus Beispielen entstehen. Training passiert einmal und ist teuer, Inferenz passiert ständig und ist günstig. Die Qualität der Beispiele bestimmt die Qualität des Modells.
 
@@ -269,7 +269,7 @@ Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschin
 # Generative KI
 
 Adresse: __BASIS__/genki
-Bereich: Grundlagen. Stand: 2026-12-06.
+Bereich: Grundlagen. Stand: 2026-12-07.
 
 Kurz gesagt: Ein Sprachmodell sagt immer nur das nächste Token voraus. Die Temperatur steuert, wie mutig es wählt. Was nicht im Kontext steht, weiß das Modell nicht.
 
@@ -306,7 +306,7 @@ Erklärvideo: Generative KI (1.4 Minuten), __BASIS__/static/videos/generative-ki
 # Robotik
 
 Adresse: __BASIS__/robotik
-Bereich: Grundlagen. Stand: 2026-12-06.
+Bereich: Grundlagen. Stand: 2026-12-07.
 
 Kurz gesagt: Roboter arbeiten im Kreis aus Wahrnehmen, Entscheiden und Handeln. KI liefert meist die Entscheidung aus Sensordaten. Schnelle Reaktion verlangt Rechenleistung direkt am Gerät.
 
@@ -339,7 +339,7 @@ Erklärvideo: Robotik (1.4 Minuten), __BASIS__/static/videos/robotik.mp4, Untert
 # KI im Business
 
 Adresse: __BASIS__/business
-Bereich: Grundlagen. Stand: 2026-12-06.
+Bereich: Grundlagen. Stand: 2026-12-07.
 
 Kurz gesagt: Gute Einsatzfelder haben klare Aufgaben, genug Daten und einen Menschen, der prüft. Lokal lohnt sich bei sensiblen Daten und schneller Reaktion. Fangen Sie klein an und messen Sie gegen den heutigen Ablauf.
 
@@ -1022,7 +1022,7 @@ Erklärvideo: Fünf Fragen an ein Bild (1.4 Minuten), __BASIS__/static/videos/vi
 # Gesichtserkennung
 
 Adresse: __BASIS__/gesicht
-Bereich: Sehen. Stand: 2026-12-06.
+Bereich: Sehen. Stand: 2026-12-07.
 
 Kurz gesagt: Das Bild reist zum Jetson, ein kleines Netz findet Gesichter, das markierte Bild kommt zurück. Stufe drei, den Ausdruck zu deuten, probierst du im Labor Hände und Gesichter aus. Dort ist er eine Schätzung.
 
@@ -1426,7 +1426,7 @@ Erklärvideo: Text auf Papier lesen (1.3 Minuten), __BASIS__/static/videos/text-
 # Objekterkennung
 
 Adresse: __BASIS__/objekt
-Bereich: Sehen. Stand: 2026-12-06.
+Bereich: Sehen. Stand: 2026-12-07.
 
 Kurz gesagt: Das Netz betrachtet das ganze Bild einmal und sagt zugleich, wo etwas ist und was es ist. Jedes Objekt bekommt einen Rahmen, eine von 80 Klassen und eine Konfidenz zwischen 0 und 1. Ab welcher Konfidenz ein Rahmen erscheint, bestimmst du.
 
@@ -1461,7 +1461,7 @@ Erklärvideo: Objekterkennung (1.2 Minuten), __BASIS__/static/videos/objekterken
 # Bildmodell anlernen
 
 Adresse: __BASIS__/anlernen
-Bereich: Sehen. Stand: 2026-12-06.
+Bereich: Sehen. Stand: 2026-12-07.
 
 Kurz gesagt: Jedes Beispiel wird zu 1000 Zahlen und mit dem Klassennamen gespeichert. Ein neues Bild wird verglichen, die drei ähnlichsten Beispiele stimmen ab. Das Netz bleibt unverändert.
 
@@ -1484,7 +1484,7 @@ Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschin
 # Sprachmodell im Chat
 
 Adresse: __BASIS__/chat
-Bereich: Sprache. Stand: 2026-12-06.
+Bereich: Sprache. Stand: 2026-12-07.
 
 Kurz gesagt: Die Zufälligkeit bestimmt, ob Antworten immer gleich oder abwechslungsreich ausfallen. Die Wortstücke lassen sich einfärben. Das Programm wird einmal geladen, danach schreibt es Wort für Wort.
 
@@ -1515,7 +1515,7 @@ Erklärvideo: Generative KI (1.4 Minuten), __BASIS__/static/videos/generative-ki
 # Sprache zu Text
 
 Adresse: __BASIS__/whisper
-Bereich: Sprache. Stand: 2026-12-06.
+Bereich: Sprache. Stand: 2026-12-07.
 
 Kurz gesagt: Ton wird in kurze Fenster zerlegt, zu einem Frequenzbild und von einem Netz in Text übersetzt. Ist die Rechenzeit kürzer als die Aufnahme, hält das Modell mit Live-Untertiteln mit.
 
@@ -2338,7 +2338,7 @@ Erklärvideo: Gut ist, was du misst (1.4 Minuten), __BASIS__/static/videos/rag-b
 # RAG-Werkstatt: Fragen an eigene Dokumente
 
 Adresse: __BASIS__/rag
-Bereich: Wissen und RAG. Stand: 2026-12-06.
+Bereich: Wissen und RAG. Stand: 2026-12-07.
 
 Kurz gesagt: Deine Dokumente stecken nicht im Modell. Ohne Nachschlagen würde es raten. Zerlegen, einbetten, suchen, antworten.
 
@@ -2503,7 +2503,7 @@ Erklärvideo: Planen, Schritte und Fehler (1.3 Minuten), __BASIS__/static/videos
 # Agent mit Werkzeugen
 
 Adresse: __BASIS__/agent
-Bereich: Agenten. Stand: 2026-12-06.
+Bereich: Agenten. Stand: 2026-12-07.
 
 Kurz gesagt: Das Modell entscheidet selbst, ob es ein Werkzeug aufruft oder antwortet. Aufruf, Ergebnis, neue Entscheidung. Nach höchstens fünf Runden endet die Schleife.
 
@@ -3142,7 +3142,7 @@ Erklärvideo: KI einführen (1.3 Minuten), __BASIS__/static/videos/ki-einfuehren
 # Ihre Entscheidung: sechs Fragen vor dem Start
 
 Adresse: __BASIS__/betrieb-entscheidung
-Bereich: KI im Betrieb. Stand: 2026-12-06.
+Bereich: KI im Betrieb. Stand: 2026-12-07.
 
 Kurz gesagt: Endseite des Betriebspfads: sechs Fragen vor dem Start eines KI-Einsatzes (Problem, Ziel, Daten, Verantwortung, Betroffene, Rückfall) zum Abhaken, Hinweis zum Drucken per Browser, drei mögliche Entscheidungen und der Weg zur Kontaktseite des Betreibers.
 
@@ -3175,7 +3175,7 @@ Erklärvideo: Sechs Fragen vor dem Start (1.2 Minuten), __BASIS__/static/videos/
 # Kameraprüfung: Grenzen, Haftung, Taktzeit, Datenschutz
 
 Adresse: __BASIS__/kamera-grenzen
-Bereich: KI im Betrieb. Stand: 2026-12-06.
+Bereich: KI im Betrieb. Stand: 2026-12-07.
 
 Kurz gesagt: Überblick für Betriebe, die eine Kameraprüfung erwägen: Grenzen (Licht, Glanz, Varianten, Fehlerquote), Haftung als Frage an Versicherung, Hersteller und Kunden, eine Beispielrechnung zur Taktzeit mit erfundenen Zahlen, Datenschutz und Mitbestimmung bei Bildern von Beschäftigten als Punkte zum Klären. Die Beispielbilder im Labor sind gezeichnet.
 
@@ -4048,7 +4048,7 @@ Erklärvideo: KI im Handwerk (1.3 Minuten), __BASIS__/static/videos/uc-handwerk.
 # Der Jetson und seine Hardware
 
 Adresse: __BASIS__/hardware
-Bereich: Der Rechner dahinter. Stand: 2026-12-06.
+Bereich: Der Rechner dahinter. Stand: 2026-12-07.
 
 Kurz gesagt: Der Jetson rechnet das Sprachmodell größtenteils auf einer GPU, andere Modelle laufen auf dem Prozessor. Der gemeinsame Speicher von 8 GB begrenzt die Modellgröße. Lokal bedeutet: keine Cloud, kurze Wege, Daten bleiben vor Ort.
 
@@ -4085,7 +4085,7 @@ Erklärvideo: Der Jetson (1.4 Minuten), __BASIS__/static/videos/jetson-hardware.
 # Betrieb und Sicherheit des Labors
 
 Adresse: __BASIS__/betrieb-sicherheit
-Bereich: Der Rechner dahinter. Stand: 2026-12-06.
+Bereich: Der Rechner dahinter. Stand: 2026-12-07.
 
 Kurz gesagt: Betriebshandbuch in Kurzform für den Nachbau auf einem Jetson Orin Nano: Port 8443 für die Oberfläche, Ollama soll nur lokal auf 11434 hören (am Referenzgerät aktuell offen), ausgehender Tunnel nur im öffentlichen Betrieb über einen Proxy-Server und Cloudflare. Alle Daten bleiben auf dem Gerät, Sitzungen im Arbeitsspeicher, keine Datenbank. Zugriffsprotokoll mit Adresse, Pfad und Status im Journal, Aufbewahrung vom Betreiber festzulegen. Origin-Prüfung, Host-Erlaubnisliste, Ratenbegrenzung, Sicherheitsköpfe.
 
@@ -4140,7 +4140,7 @@ Erklärvideo: Betrieb und Sicherheit (1.3 Minuten), __BASIS__/static/videos/betr
 # Ist das sicher? Was wird gespeichert?
 
 Adresse: __BASIS__/sicherheit-einfach
-Bereich: Der Rechner dahinter. Stand: 2026-12-06.
+Bereich: Der Rechner dahinter. Stand: 2026-12-07.
 
 Kurz gesagt: Kein Konto, keine Bezahlung, keine Werbung. Kamera und Mikrofon starten nur, wenn Sie ausdrücklich zustimmen, und lassen sich jederzeit stoppen. Bilder und Aufnahmen werden nicht gespeichert.
 
@@ -5504,6 +5504,10 @@ Fünf Schritte, alle ohne Anmeldung.
 
 Merke: Die Klasse schickt nur Auswahlwerte, nie Text. Darum braucht der Klassenmodus keine Moderation.
 
+## Eine ganze Klasse hinter einer Schuladresse
+
+Vor dem Beitritt einmal "Geräte je Netzwerkadresse" auf 40 stellen, sonst nimmt der Dienst nur 3 Geräte auf.
+
 ## Welche Aufgaben es gibt
 
 Sieben Arten. Fragetexte kommen aus den Lektionen dieses Labors, nicht vom Server.
@@ -6572,6 +6576,7 @@ Erklärvideo: Hausaufgaben und KI zu Hause (1.3 Minuten), __BASIS__/static/video
 - Vocoder: Neuronales Netz, das aus einem Spektrogramm die abspielbare Tonwelle erzeugt.
 - Prosodie: Satzmelodie, Betonung, Pausen und Tempo beim Sprechen. Sie macht den Unterschied zwischen Aussage, Frage und Vorwurf.
 - Stimmklon: Eine künstliche Stimme, die eine bestimmte Person nachahmt. Nützlich mit Einwilligung, riskant bei Missbrauch.
+- Entscheidungsfläche: Die Karte aller Punkte, für die das Verfahren eine Klasse vorhersagt. Die Farbe zeigt, welche Klasse an dieser Stelle gewinnen würde.
 - Merkmal: Eine Eigenschaft eines Falls, nach der ein Verfahren fragen darf, etwa eine Spalte in der Tabelle wie Alter, Betrag oder Branche.
 - Strukturierte Daten: Daten in einem festen Raster, etwa Tabellen mit benannten Spalten.
 - Unstrukturierte Daten: Daten ohne festes Raster, etwa Bilder, freier Text und Ton. Die Information steckt im Inhalt.

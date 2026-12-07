@@ -192,3 +192,41 @@ table.pg-tab-kosten thead th:not(:first-child),table.pg-tab-sens thead th:not(:f
 .pg-formel{margin:0;padding-left:22px;display:grid;gap:8px;font-size:.9375rem;line-height:1.5;font-variant-numeric:tabular-nums}
 .pg-formel li{overflow-wrap:anywhere}
 .pg-kamera .pg-ueber{font-size:.9375rem}
+
+/* checkliste mit Ergebnis (Entscheidungshilfe): Empfehlung laeuft mit den Haken mit, offene Fragen als Aufgabenliste */
+.pg-entscheid{--ent:var(--leise);margin-top:16px;padding:20px;border-radius:var(--r3,18px);background:var(--flaeche2);box-shadow:inset 0 0 0 1px var(--linie2);transition:background .3s,box-shadow .3s}
+.pg-entscheid.pg-ent-gruen{--ent:var(--gruen)}
+.pg-entscheid.pg-ent-orange{--ent:var(--orange)}
+.pg-entscheid.pg-ent-rot{--ent:var(--rot)}
+.pg-entscheid.pg-ent-gruen,.pg-entscheid.pg-ent-orange,.pg-entscheid.pg-ent-rot{background:color-mix(in srgb,var(--ent) 9%,var(--flaeche2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ent) 35%,transparent)}
+.pg-ent-kopf{display:flex;gap:16px;align-items:flex-start}
+.pg-ent-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ent);color:#fff}
+.pg-ent-ic svg.ic{width:24px;height:24px}
+.pg-ent-label{margin:0;font-size:.875rem;font-weight:600;color:var(--leise)}
+.pg-ent-titel{margin:2px 0 4px;font-size:1.375rem;line-height:1.25;letter-spacing:-.02em}
+.pg-ent-satz{margin:0;font-size:1rem;line-height:1.5}
+.pg-ent-kopf .pg-notiz{flex:none;margin:2px 0 0 auto;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.pg-ent-kopf>div{min-width:0;flex:1}
+.pg-entscheid+.zeile{margin-top:14px}
+.pg-ent-regel{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pg-ent-regel li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--leise)}
+.pg-ent-regel li b{font-size:.9375rem}
+.pg-ent-regel li small{font-size:.8125rem;line-height:1.3}
+.pg-ent-regel li.aktiv{background:var(--ent);color:#fff;box-shadow:0 0 0 2px var(--ent)}
+.pg-ent-regel li.aktiv small{color:#fff}
+.pg-ent-aufgaben{margin-top:16px}
+.pg-ent-aufgaben h4{margin:0 0 8px;font-size:1.0625rem}
+.pg-ent-aufgaben h4 span{color:var(--leise);font-weight:500}
+.pg-ent-aufgaben ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pg-ent-aufgaben li{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--flaeche);font-size:.9375rem;line-height:1.45}
+.pg-ent-nr{flex:none;min-width:4.5em;font-weight:700;color:var(--ent)}
+@media(max-width:600px){.pg-ent-kopf{flex-wrap:wrap}.pg-ent-kopf .pg-notiz{margin-left:60px}.pg-ent-regel{grid-template-columns:1fr}.pg-ent-kopf{gap:12px}.pg-ent-titel{font-size:1.25rem}.pg-ent-aufgaben li{flex-direction:column;gap:2px}}
+#druck-entscheidung{display:none}
+@media print{
+  /* Seite drucken: Checkliste plus Stand und Empfehlung in einer Zeile, kompakt; das ausfuehrliche Blatt mit Aufgaben und Notizen ist "Merkblatt drucken" */
+  .pg-entscheid{margin:6pt 0 0!important;padding:6pt 0 0!important;background:none!important;box-shadow:none!important;border-top:1pt solid #000;border-radius:0!important}
+  .pg-ent-ic,.pg-ent-label,.pg-ent-satz,.pg-ent-regel,.pg-ent-aufgaben{display:none!important}
+  .pg-ent-kopf{display:flex!important;gap:8pt!important;align-items:baseline!important}
+  .pg-ent-titel{margin:0!important;font-size:11pt!important}
+  .pg-ent-kopf .pg-notiz{margin:0 0 0 auto!important;font-size:10pt!important;color:#000!important}
+}

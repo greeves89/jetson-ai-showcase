@@ -1278,18 +1278,43 @@
   };
   KL.widgets["kosten-kamera"].rechne = kameraRechnung;
 
-  /* ============================================================ 6. checkliste (Seitenfeld checkliste: {lead, punkte: [{frage, hilfe}]}) */
+  /* ============================================================ 6. checkliste (Seitenfeld checkliste: {lead, punkte: [{frage, hilfe, aufgabe?}], ergebnis?}) */
   /* Fragen zum Abhaken. Die Haken bleiben beim Neuladen: mit "Fortschritt merken" (kl-merken) in diesem Browser, sonst nur in dieser Sitzung (sessionStorage),
      beides ueber KL.haken. "Drucken" oeffnet den Druckdialog; im Druck erscheinen die Haken als Kaestchen mit Haekchen (style.css, @media print).
+     Optional ergebnis: {stufen: [{min, titel, satz, symbol, farbe}], regel, nachtrag}: die Karte "Ihre Empfehlung" laeuft mit den Haken mit (erste Stufe, deren min erreicht ist,
+     stufen absteigend nach min), offene Fragen stehen als Aufgabenliste (punkt.aufgabe, sonst die Frage) und "Merkblatt drucken" druckt genau diesen Stand (nur lokal, window.print).
      Texte nur ueber textContent. */
   KL.widgets.checkliste = function (root, seite) {
     const c = (seite && seite.checkliste) || {};
     const punkte = Array.isArray(c.punkte) ? c.punkte : [];
+    const E = c.ergebnis && Array.isArray(c.ergebnis.stufen) && c.ergebnis.stufen.length ? c.ergebnis : null;
     const schluessel = String((seite && seite.id) || "checkliste");
     const stand = h("p", { class: "pg-notiz", role: "status", "aria-live": "polite" }, "");
     const speichertext = h("p", { class: "pg-notiz pg-speicher" }, "");
     const boxen = [];
-    const zaehle = () => { const n = boxen.filter((b) => b.checked).length; stand.textContent = n + " von " + punkte.length + " Fragen geklärt."; };
+    const geklaert = () => boxen.filter((b) => b.checked).length;
+    const stufeFuer = (n) => (E ? E.stufen.slice().sort((a, b) => b.min - a.min).find((x) => n >= x.min) || E.stufen[E.stufen.length - 1] : null);
+    const offene = () => punkte.map((p, i) => ({ nr: i + 1, p })).filter((x, i) => !boxen[i].checked);
+    const karte = E ? h("div", { class: "pg-entscheid", "data-testid": "entscheidung" }) : null;
+    const zeigeErgebnis = () => {
+      if (!karte) return;
+      const n = geklaert(), m = punkte.length, st = n ? stufeFuer(n) : null, off = offene();
+      karte.dataset.stufe = st ? (st.id || "") : "";
+      karte.className = "pg-entscheid" + (st ? " pg-ent-" + (st.farbe || "gruen") : "");
+      const kopf = h("div", { class: "pg-ent-kopf" },
+        h("span", { class: "pg-ent-ic", "aria-hidden": "true" }, icon(st ? (st.symbol || "check") : "clipboard-check")),
+        h("div", null, h("p", { class: "pg-ent-label" }, st ? anr("Deine Empfehlung", "Ihre Empfehlung") : anr("Deine Empfehlung erscheint hier", "Ihre Empfehlung erscheint hier")),
+          h("h3", { class: "pg-ent-titel" }, st ? st.titel : anr("Hake ab, was bei dir geklärt ist", "Haken Sie ab, was bei Ihnen geklärt ist")),
+          h("p", { class: "pg-ent-satz" }, st ? st.satz : (E.start || ""))), stand);
+      const regel = h("ol", { class: "pg-ent-regel", "aria-label": "So entsteht die Empfehlung" },
+        E.stufen.slice().sort((a, b) => b.min - a.min).map((x) => h("li", { class: st && x === st ? "aktiv" : null, "aria-current": st && x === st ? "true" : null },
+          h("b", null, x.kurz || x.titel), h("small", null, x.bedingung || ""))));
+      const aufgaben = n && off.length ? h("div", { class: "pg-ent-aufgaben" },
+        h("h4", null, "Das ist noch zu tun", h("span", null, " (" + off.length + ")")),
+        h("ol", null, off.map((x) => h("li", null, h("span", { class: "pg-ent-nr" }, "Frage " + x.nr), h("span", null, x.p.aufgabe || x.p.frage))))) : null;
+      karte.replaceChildren(...[kopf, regel, aufgaben].filter(Boolean));
+    };
+    const zaehle = () => { const n = geklaert(); stand.textContent = n + " von " + punkte.length + " Fragen geklärt."; zeigeErgebnis(); };
     const speichern = () => { if (KL.haken) KL.haken.schreiben(schluessel, boxen.map((b, i) => (b.checked ? i : -1)).filter((i) => i >= 0)); };
     const hinweisSpeicher = () => {
       speichertext.textContent = KL.merken ? anr("Deine Haken", "Ihre Haken") + " bleiben in diesem Browser, solange „Fortschritt merken“ an ist."
@@ -1303,15 +1328,40 @@
       return h("li", null, input, h("label", { for: id }, h("span", { class: "nr", "aria-hidden": "true" }, String(i + 1)),
         h("span", null, h("b", null, p.frage), p.hilfe ? h("small", { style: "display:block;color:var(--leise)" }, p.hilfe) : null)));
     }));
+    /* Merkblatt: ein eigener Druckblock unter body, nur im Druck sichtbar (laien.css, html.druck-entscheidung); danach wird er wieder entfernt. */
+    const blattDrucken = () => {
+      const n = geklaert(), st = n ? stufeFuer(n) : null, off = offene();
+      const alt = document.getElementById("druck-entscheidung"); if (alt) alt.remove();
+      const datum = new Date().toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const blatt = h("div", { id: "druck-entscheidung" },
+        h("p", { class: "de-kopf" }, "KI-Labor · Merkblatt · " + ((seite && seite.nav) || "Entscheidung") + " · Stand " + datum),
+        h("h1", null, st ? st.titel : "Noch keine Frage beantwortet"),
+        h("p", { class: "de-satz" }, n + " von " + punkte.length + " Fragen geklärt." + (st ? " " + st.satz : "")),
+        h("h2", null, "Die Fragen"),
+        h("ul", { class: "de-fragen" }, punkte.map((p, i) => h("li", null, h("span", { class: "de-box" }, boxen[i].checked ? "✓" : ""), h("span", null, p.frage)))),
+        off.length ? [h("h2", null, "Das ist noch zu tun"), h("ol", { class: "de-aufgaben" }, off.map((x) => h("li", null, h("b", null, "Frage " + x.nr + ": "), x.p.aufgabe || x.p.frage)))] : null,
+        h("h2", null, "Notizen"), h("div", { class: "de-notizen" }),
+        E && E.regel ? h("p", { class: "de-regel" }, E.regel) : null,
+        h("p", { class: "de-regel" }, "Der Stand stammt nur aus diesem Browser, nichts wurde gesendet. Das ist keine Rechtsberatung."));
+      document.body.append(blatt);
+      const wurzel = document.documentElement;
+      const aus = () => { wurzel.classList.remove("druck-entscheidung"); blatt.remove(); window.removeEventListener("afterprint", aus); };
+      wurzel.classList.add("druck-entscheidung");
+      window.addEventListener("afterprint", aus);
+      setTimeout(aus, 120000);
+      try { window.print(); } catch (e) { aus(); }
+    };
     const geaendert = () => { speichern(); hinweisSpeicher(); };
     document.addEventListener("kl-merken-geaendert", geaendert);
-    root.append(c.lead ? h("p", { class: "drei-lead" }, c.lead) : null, liste, stand,
-      h("div", { class: "zeile keine-druck" }, h("button", { type: "button", class: "btn", onclick: () => window.print() }, icon("printer"), "Seite drucken")),
+    root.append(c.lead ? h("p", { class: "drei-lead" }, c.lead) : null, liste, karte || stand,
+      h("div", { class: "zeile keine-druck" },
+        E ? h("button", { type: "button", class: "btn primary", "data-aktion": "merkblatt", onclick: blattDrucken }, icon("printer"), anr("Merkblatt mit meinem Stand drucken", "Merkblatt mit Ihrem Stand drucken"))
+          : h("button", { type: "button", class: "btn", onclick: () => window.print() }, icon("printer"), "Seite drucken")),
       h("p", { class: "pg-notiz keine-druck" }, anr("Zum Drucken oder Speichern als PDF nutzt du den Druckdialog deines Browsers.", "Zum Drucken oder Speichern als PDF nutzen Sie den Druckdialog Ihres Browsers.") + " Auf Papier erscheinen die Haken als Kästchen."), speichertext);
     if (KL.haken) for (const i of KL.haken.lesen(schluessel)) if (boxen[i]) boxen[i].checked = true;
     hinweisSpeicher();
     zaehle();
-    return { destroy() { document.removeEventListener("kl-merken-geaendert", geaendert); } };
+    return { destroy() { document.removeEventListener("kl-merken-geaendert", geaendert); const b = document.getElementById("druck-entscheidung"); if (b) b.remove(); document.documentElement.classList.remove("druck-entscheidung"); } };
   };
 
 })();

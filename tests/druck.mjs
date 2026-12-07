@@ -35,7 +35,7 @@ pruefe(haken.filter((h) => !h.an).every((h) => h.inhalt === "none" || h.inhalt =
 await page.pdf({ path: "tests/ausgabe/druck-entscheidung.pdf", format: "A4", printBackground: false, preferCSSPageSize: true });
 const pdfText = text("tests/ausgabe/druck-entscheidung.pdf");
 const seite1 = (() => { try { return execFileSync("pdftotext", ["-f", "1", "-l", "1", "-layout", "tests/ausgabe/druck-entscheidung.pdf", "-"], { encoding: "utf8" }); } catch (e) { return ""; } })();
-pruefe(/Sechs Fragen zum Abhaken/.test(seite1) && /3 von 6 Fragen geklärt/.test(seite1) && /Rückfall, und weißt du, wann du stoppst/.test(seite1), "die ganze Checkliste (alle sechs Fragen, Zähler) steht auf der ersten A4-Seite, nichts abgeschnitten");
+pruefe(/Sechs Fragen zum Abhaken/.test(seite1) && /3 von 6 Fragen geklärt/.test(seite1) && /Rückfall, und wissen Sie, wann Sie stoppen/.test(seite1), "die ganze Checkliste (alle sechs Fragen, Zähler) steht auf der ersten A4-Seite, nichts abgeschnitten");
 pruefe(seiten("tests/ausgabe/druck-entscheidung.pdf") === 1, "die Checkliste bleibt auf einer A4-Seite (" + seiten("tests/ausgabe/druck-entscheidung.pdf") + ")");
 pruefe(/KI-Labor: /.test(pdfText) && /ki-labor\.daniel-alisch\.site\/betrieb-entscheidung/.test(pdfText) && !/192\.168|localhost/.test(pdfText), "PDF-Kopf: Titel und öffentliche Adresse (keine Testadresse)");
 pruefe(!/Zum Inhalt springen|Kurz lesen|Genau lesen|Seiten suchen|Zur Startseite|Menü/.test(pdfText), "PDF ohne Bedienelemente (Skip-Link, Lesemodus, Suche, Zurück, Menü)");
