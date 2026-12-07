@@ -5,7 +5,7 @@
 //   das uebereinander gelegte Hintergrundbild aller Vorfahren (Alpha wird verrechnet). Dazu der Fokusring des Suchfelds.
 //   Ausgabe: je Bauteil der schwaechste gemessene Wert; Exit-Code 1, wenn ein Bauteil unter 3:1 liegt.
 import { starte, URL_LABOR } from "./browser.mjs";
-const SEITEN = process.argv.slice(2).length ? process.argv.slice(2) : ["start", "ml", "daten", "falscher-anruf", "rag-bewertung", "ki-schule-ueberblick", "gesicht", "chat"];
+const SEITEN = process.argv.slice(2).length ? process.argv.slice(2) : ["start", "ml", "daten", "falscher-anruf", "rag-bewertung", "ki-schule-ueberblick", "gesicht", "chat", "agenten-planung", "tabellen-ml", "empfehlungen", "klassenmodus"];
 // Bauteile: Name -> Selektor. Nur Teile, die ohne Beschriftung als Flaeche erkannt werden muessen (reine Textknoepfe ohne Flaeche zaehlen nicht).
 const TEILE = {
   "Rollenknopf (Startseite)": ".rollen-chip",
@@ -25,6 +25,10 @@ const TEILE = {
   "Quiz-Antwort": ".quiz-frage label",
   "Eingabefeld": "textarea, input[type=text], input[type=number], select",
   "Pfad-Knopf": ".pfad-nav button, .lesemodus",
+  "Labor-Werkzeug (Agenten)": ".sa-werkzeug",
+  "Labor-Frage (Tabellen-ML)": ".pg-frage",
+  "Labor-Zelle (Empfehlungen)": ".pg-zelle",
+  "Protokoll-Eingabe (Klasse)": ".kl-protokoll-eingabe",
 };
 const messen = ({ teile }) => {
   const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });

@@ -33,7 +33,7 @@
 .kl-art span{font-size:.875rem;color:var(--leise);line-height:1.35}
 .kl-art:focus-visible,.kl-wahl-knopf:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
 .kl-form{display:grid;gap:8px;max-width:520px;margin:10px 0;padding:14px;border-radius:var(--r2);background:var(--flaeche2)}
-.kl-form select,.kl-form input,.kl-code-eingabe,.kl-key-eingabe,.kl-zahl-eingabe,.kl-protokoll-eingabe,.kl-loesung-zeile input{min-height:44px;padding:0 14px;border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);color:var(--text);font:inherit}
+.kl-form select,.kl-form input,.kl-code-eingabe,.kl-key-eingabe,.kl-zahl-eingabe,.kl-protokoll-eingabe,.kl-loesung-zeile input{min-height:44px;padding:0 14px;border:1px solid var(--rand-bedien);border-radius:12px;background:var(--flaeche);color:var(--text);font:inherit}
 .kl-protokoll-eingabe{width:100%;box-sizing:border-box;padding:12px 14px;font:.875rem/1.45 var(--mono)}
 .kl-vorschau{padding:10px 12px;border-radius:12px;background:var(--flaeche)}
 .kl-vorschau ol{margin:6px 0 0;padding-left:1.4em}
@@ -165,3 +165,18 @@ body.fokus-klasse-mitmachen .leiste,body.fokus-klasse-wand .leiste{display:none}
 @media (max-width:700px){.kl-wand-beitritt{flex-wrap:wrap}.kl-wand-text{text-align:center}}
 .kl-wand-codezeile{margin:4px 0;white-space:nowrap}
 .kl-wand-beitritt .kl-code{font-size:clamp(2.25rem,5.6vw,5rem)}
+
+/* Runde 4: Möglichkeiten ohne doppelten Buchstaben, Antwort-Überschrift, Verlassen mit Abstand und Rückfrage, Code nie umbrochen */
+.kl-optionen-kurz{margin:6px 0;font-size:1.0625rem;font-weight:600}
+.kl-aufgabe.gross .kl-optionen-kurz{font-size:clamp(1.25rem,2.4vw,2rem)}
+.kl-wahl-knopf.nur-buchstabe{justify-content:center;min-height:60px}
+.kl-wahl-knopf.nur-buchstabe .kl-buchst{width:40px;height:40px;font-size:1.25rem}
+.kl-meine-antwort{margin:14px 0 6px;font-size:1.25rem}
+.kl-verlassen{display:block;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--linie)}
+.kl-verlassen-knopf{min-height:44px}
+.kl-verlassen-knopf.sicher,.kl-beenden.sicher{background:#b00016;color:#fff;border-color:#b00016}       /* weiß auf #b00016: 7,5:1 in beiden Themen */
+.kl-verlassen-knopf.sicher .ic{color:#fff}
+.kl-code,.kl-wand-code b,.kl-wand-codezeile{white-space:nowrap}
+.kl-code-box .kl-code{font-size:clamp(1.75rem,9vw,2.625rem)}
+.kl input.kl-code-eingabe,input[type=text].kl-code-eingabe{width:16rem;max-width:100%;font:700 clamp(1.5rem,7vw,1.875rem) var(--mono);letter-spacing:.14em;padding:0 8px;text-transform:uppercase;text-align:center;min-height:60px}       /* die allgemeine Regel input[type=text] (1,0625rem, Breite 100 %) hat die Größe bisher überstimmt */
+.kl input#kw-code{width:16rem}

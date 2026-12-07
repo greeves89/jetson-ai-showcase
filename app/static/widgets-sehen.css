@@ -90,7 +90,7 @@ input.sa-kz:focus{border-color:var(--akzent);outline:none;box-shadow:0 0 0 4px c
 .sa-aufgabe{padding:16px 18px;border-radius:var(--r2);background:var(--flaeche2);margin-bottom:6px}
 .sa-aufgabe .w-ueber{margin:0 0 6px;display:block}
 .sa-kasten{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:8px;margin-top:8px}
-.sa-werkzeug{appearance:none;text-align:left;border:1.5px solid transparent;background:var(--flaeche2);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--text)}
+.sa-werkzeug{appearance:none;text-align:left;border:1.5px solid var(--rand-bedien);background:var(--flaeche2);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--text)}
 .sa-werkzeug:hover:not(:disabled){background:var(--flaeche3)}
 .sa-werkzeug[aria-pressed=true]{border-color:var(--akzent);background:color-mix(in srgb,var(--akzent) 10%,var(--flaeche2))}
 .sa-werkzeug:disabled{opacity:.55;cursor:not-allowed}

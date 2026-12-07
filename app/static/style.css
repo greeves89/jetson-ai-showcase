@@ -31,7 +31,7 @@
 @media (prefers-color-scheme:dark){:root{
   --bg:#000;--flaeche:#1c1c1e;--flaeche2:#2c2c2e;--flaeche3:#3a3a3c;
   --text:#f5f5f7;--leise:#aeaeb2;--linie:rgba(255,255,255,.18);--linie2:rgba(255,255,255,.1);
-  --akzent:#2997ff;--akzent-h:#4aa8ff;--akzent-fl:#0071e3;
+  --akzent:#2997ff;--akzent-h:#0060c8;--akzent-fl:#0071e3;       /* --akzent-h ist nur der Hover-Grund unter weißer Schrift: 6,0:1 (vorher #4aa8ff, 2,5:1) */
   --rand-bedien:#8e8e93;       /* mind. 3:1 gegen #000 bis #3a3a3c */
   --gruen:#40d968;--orange:#ff9f0a;--rot:#ff453a;--schalter:#30d158;
   --rot-text:#ff7066;
@@ -176,7 +176,7 @@ h2.abs{font-size:1.75rem;line-height:1.14;letter-spacing:-.028em;font-weight:700
 .gl{appearance:none;border:0;background:none;padding:0;cursor:help;color:inherit;font:inherit;letter-spacing:inherit;border-bottom:1.5px dotted var(--akzent)}
 .gl:hover{background:color-mix(in srgb,var(--akzent) 12%,transparent)}
 /* Erklaerung zu einem Begriff: haengt direkt unter body, deckender Hintergrund (nie durchscheinend), nie von der Seitenleiste beschnitten */
-.tip{position:fixed;left:0;top:0;z-index:200;width:max-content;max-width:min(20rem,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;padding:14px 16px;border-radius:16px;background:var(--flaeche);color:var(--text);font-size:.9375rem;line-height:1.4;letter-spacing:-.016em;
+.tip{position:fixed;left:0;top:0;z-index:200;width:max-content;max-width:min(20rem,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:14px 16px;border-radius:16px;background:var(--flaeche);color:var(--text);font-size:.9375rem;line-height:1.4;letter-spacing:-.016em;
   box-shadow:inset 0 0 0 1px var(--linie),var(--schatten);pointer-events:none;visibility:hidden;opacity:0;transform:translateY(4px) scale(.98);transition:opacity .2s var(--feder),transform .3s var(--feder),visibility 0s .3s}
 .tip.auf{visibility:visible;opacity:1;transform:none;transition:opacity .2s var(--feder),transform .3s var(--feder),visibility 0s}
 .tip.fest{pointer-events:auto}
@@ -197,7 +197,8 @@ h2.abs{font-size:1.75rem;line-height:1.14;letter-spacing:-.028em;font-weight:700
 .btn.tint{background:color-mix(in srgb,var(--akzent) 14%,transparent);color:var(--akzent)}
 .btn.plain{background:none;color:var(--akzent);padding:0 8px}.btn.plain:hover{background:var(--fuell)}
 .btn.klein{min-height:36px;padding:0 16px;font-size:.9375rem}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn:disabled{opacity:.7;cursor:not-allowed;transform:none}       /* lesbar (vorher .4, 2,4 bis 3,2:1), aber klar anders als aktiv */
+.btn.primary:disabled,.btn.aktiv:disabled{opacity:1;background:var(--flaeche3);color:var(--leise)}       /* weiße Schrift auf blassem Blau war nie lesbar: graue Fläche, Text 4,7:1 (dunkel 5,6:1) */
 .btn.aktiv{background:var(--akzent-fl);color:var(--auf-akzent)}
 .btn .ic{width:18px;height:18px}
 .textlink{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:1.0625rem;font-weight:500;letter-spacing:-.022em;color:var(--akzent)}
@@ -218,7 +219,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.25)}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
 input[type=range]:focus-visible{outline:none}
-input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--akzent) 45%,transparent),0 2px 8px rgba(0,0,0,.25)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--akzent),0 2px 8px rgba(0,0,0,.25)}       /* deckender Ring (hell #0066cc 5,6:1, dunkel #2997ff) statt 45-%-Halo */
+input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--akzent),0 2px 8px rgba(0,0,0,.25)}
 input[type=range]:disabled{opacity:.4;cursor:not-allowed}
 /* Eingabefelder */
 input[type=text],input[type=search],textarea,select{background:var(--fuell);color:var(--text);border:0;border-radius:12px;padding:12px 16px;min-height:44px;font:inherit;font-size:1.0625rem;letter-spacing:-.022em;outline:none;width:100%;transition:box-shadow .25s var(--feder),background .25s var(--feder)}
@@ -387,7 +389,7 @@ canvas.spiel{width:100%;display:block;border-radius:var(--r2);background:var(--f
 .klasse-btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--text)}
 .kandidaten{display:grid;gap:8px;margin:16px 0}
 .kand{display:grid;grid-template-columns:120px 1fr 56px;gap:8px;align-items:center;font-size:.9375rem}
-.kand .tk{font-family:var(--mono);white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.kand .tk{font-family:var(--mono);white-space:pre;overflow:hidden;text-overflow:ellipsis;padding-block:.2em;margin-block:-.2em}       /* Auf- und Unterlängen (g, ä) werden nicht mehr abgeschnitten */
 .kand .bar{height:16px;border-radius:8px;background:var(--flaeche2);overflow:hidden}
 .kand .bar i{display:block;height:100%;background:var(--akzent-fl);border-radius:8px;transition:width .3s var(--feder)}
 .kand.gewaehlt .bar i{background:var(--gruen)}
@@ -441,7 +443,7 @@ details.bz .in dd{margin:2px 0 0}
 .pfad-nav{display:flex;gap:8px}
 .pfad-nav button{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:var(--text);transition:transform .3s var(--feder);background:var(--glas);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 0 0 1px var(--glas-kante),var(--glas-schatten)}
 .pfad-nav button:active{transform:scale(.94)}
-.pfad-nav button:disabled{opacity:.4;cursor:default}
+.pfad-nav button:disabled{opacity:.7;cursor:default}
 .pfad-nav svg.ic{width:20px;height:20px;stroke-width:2.2}
 .pfadreihe{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(clamp(24px,5vw,72px) * -1);padding:0 clamp(24px,5vw,72px) 8px;scroll-padding:0 clamp(24px,5vw,72px);scrollbar-width:none;list-style:none}
 .pfadreihe::-webkit-scrollbar{display:none}
@@ -484,6 +486,7 @@ details.bz .in dd{margin:2px 0 0}
 }
 /* Tablet (768 bis 960 px): das Menü ist ein schmales Panel rechts unter der Kopfzeile statt einer Vollbild-Liste mit 800 px breiten Zeilen */
 @media(min-width:768px) and (max-width:960px){
+  body.menue-offen .haupt::before{content:"";position:fixed;inset:0;z-index:28;background:rgba(0,0,0,.42);-webkit-tap-highlight-color:transparent}       /* Abdunklung hinter dem Panel; ein Tipp darauf schließt das Menü */
   body.menue-offen .navscroll{left:auto;right:12px;width:min(380px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - var(--kopfhoehe) - 16px);margin-top:4px;padding:8px 12px 16px;border-radius:var(--r);background:var(--flaeche);box-shadow:0 0 0 .5px var(--linie),0 12px 40px rgba(0,0,0,.22)}
 }
 @media(max-width:600px){ main{padding-left:16px;padding-right:16px} .marke .logo{width:32px;height:32px} .marke b{display:none} .pfadreihe{margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px} }

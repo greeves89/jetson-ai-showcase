@@ -209,7 +209,7 @@
   }
   /* "Beispiel starten" soll nicht oben auf der Seite landen: zum Labor scrollen, damit man sieht, was passiert. */
   function zumLabor(root) {
-    const block = (root.closest && root.closest("#ausprobieren")) || root;
+    const block = (root.closest && root.closest("#ausprobieren, #ausprobieren-demo")) || root;
     const ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => block.scrollIntoView({ block: "start", behavior: ruhig ? "auto" : "smooth" }));
   }
