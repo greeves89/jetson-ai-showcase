@@ -51,7 +51,7 @@ S["sicherheit-einfach"] = {
        ["`kl-nav-offen`", "Merkt, welche Menügruppen Sie aufgeklappt haben.", "Bis Sie die Daten Ihres Browsers löschen."],
        ["`kl-lesemodus`", "Merkt, ob Sie „Kurz lesen“ oder „Genau lesen“ gewählt haben. Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Bis Sie die Daten Ihres Browsers löschen oder den Tab schließen."],
        ["`kl-einwilligung`", "Merkt, dass Sie der Kamera oder dem Mikrofon zugestimmt haben, damit die Frage nicht jedes Mal kommt. Die ausdrückliche Zustimmung zu Gesichtserkennung, Hände und Gesichter und Körperhaltung wird unter dem Namen `kl-einwilligung-bio` nur bis zum Schließen des Tabs gemerkt (sessionStorage) und gilt für diese drei Labore gemeinsam.", "Bis Sie die Einwilligung widerrufen oder die Daten Ihres Browsers löschen. `kl-einwilligung-bio`: bis Sie den Tab schließen."],
-       ["`kl-pfad`", "Merkt den Lernpfad, den Sie zuletzt gewählt haben, damit „Nächste Seite“ im Pfad bleibt. Es steht nur der Name des Pfades darin.", "Bis Sie den Tab schließen (sessionStorage)."],
+       ["`kl-pfad`", "Merkt den Lernpfad, den Sie zuletzt gewählt haben, damit „Nächste Seite“ und „Weiter, wo Sie aufgehört haben“ im Pfad bleiben. Es steht nur der Name des Pfades darin. Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Mit Ja: bis Sie „Fortschritt merken“ ausschalten, den Fortschritt löschen oder die Daten Ihres Browsers löschen. Ohne Ja: bis Sie den Tab schließen."],
        ["`kl-chat-vorlage`", "Hält den Beispiel-Prompt, den Sie mit „Im Chat ausprobieren“ angeklickt haben, bis der Chat ihn in sein Feld übernimmt. Er enthält nur den Text des Beispiels, nichts von Ihnen.", "Wenige Sekunden, bis der Chat geöffnet ist (sessionStorage)."],
       ],
      },
@@ -791,7 +791,7 @@ INHALT.alterHinweis = "Kamera, Mikro und Gesicht ab 16 Jahren, Jüngere nur mit 
 INHALT.willkommen = {
   titel: "Rolle ändern",
   satz: "Wähle, was zu dir passt. Die Startseite passt sich an.",
-  hinweis: "Die Rolle bleibt in deinem Browser. Ohne den Schalter vergisst dein Browser die Wahl, wenn du den Tab schließt.",
+  hinweis: "Die Rolle gilt in diesem Tab. Mit dem Schalter bleibt sie in deinem Browser, auch wenn du den Tab schließt.",
   merken: "Rolle und Lernfortschritt in diesem Browser merken",
   kamera: {schule: "Kamera, Mikro und Gesicht ab 16, im Schulpfad nicht nötig."},
 };

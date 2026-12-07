@@ -401,7 +401,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
     await page.evaluate(() => window.KL.willkommen.oeffnen({ aendern: true }));
     await page.waitForSelector("dialog.wk[open]", { timeout: 8000 });
     const text = await page.textContent("dialog.wk");
-    pruefe(/Rolle ändern/.test(text) && /Wähle, was zu dir passt\./.test(text) && /Die Rolle bleibt in deinem Browser\. Ohne den Schalter vergisst dein Browser die Wahl, wenn du den Tab schließt\./.test(text), "Rolle ändern: Titel, Satz und Datenschutzhinweis");
+    pruefe(/Rolle ändern/.test(text) && /Wähle, was zu dir passt\./.test(text) && /Die Rolle gilt in diesem Tab\. Mit dem Schalter bleibt sie in deinem Browser, auch wenn du den Tab schließt\./.test(text), "Rolle ändern: Titel, Satz und Datenschutzhinweis");
     pruefe(await page.locator("dialog.wk .wk-weg").count() === 6, "Willkommen: sechs Rollen-Kacheln");
     pruefe(await page.locator("dialog.wk").getAttribute("aria-labelledby") === "wk-t" && (await page.textContent("#wk-t")) === "Rolle ändern", "Willkommen: aria-labelledby zeigt auf den Titel");
     pruefe(await page.evaluate(() => document.activeElement && document.activeElement.id === "wk-t" && !document.querySelector(".wk-weg:focus-visible")), "Willkommen: Fokus liegt auf der Überschrift, keine Kachel wirkt vorgewählt");

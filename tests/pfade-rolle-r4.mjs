@@ -63,7 +63,7 @@ for (const b of [320, 360, 375, 390]) {
   await page.goto(URL_LABOR + "/", { waitUntil: "load" });
   await page.waitForSelector(".rollen-chip");
   const lead = norm(await page.textContent(".rollen-lead small"));
-  pruefe(lead === "Die Rolle bleibt in deinem Browser." && !/gesendet/.test(lead), "Rollenzeile: ehrlicher Satz statt „nichts wird gesendet“: " + lead);
+  pruefe(lead === "Die Rolle gilt in diesem Tab." && !/gesendet/.test(lead), "Rollenzeile: ehrlicher Satz statt „nichts wird gesendet“: " + lead);
   const chipH = await page.evaluate(() => [...document.querySelectorAll(".rollen-chip")].map((e) => getComputedStyle(e).hyphens));
   pruefe(chipH.every((x) => x === "manual"), "Rollen-Chips ohne automatische Trennung");
   await page.goto(URL_LABOR + "/?weg=beruf", { waitUntil: "load" });
@@ -90,7 +90,7 @@ for (const b of [320, 360, 375, 390]) {
     await page.waitForFunction(() => !document.querySelector("dialog.wk[open]"));
   }
   const hint = await page.evaluate(() => window.KL.INHALT.willkommen.hinweis);
-  pruefe(/^Die Rolle bleibt in deinem Browser\./.test(hint) && !/gesendet/.test(hint), "Dialog: Datenschutzsatz ehrlich");
+  pruefe(/^Die Rolle gilt in diesem Tab\./.test(hint) && !/gesendet/.test(hint), "Dialog: Datenschutzsatz ehrlich");
   await t.schliessen();
 }
 
