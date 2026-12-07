@@ -208,23 +208,42 @@
     if (a.art === "skala") return { frage: "Wie sehr stimmst du zu?", optionen: ["1", "2", "3", "4", "5"], skala: true, loesung: null, extra: "1 heißt gar nicht, 5 heißt voll und ganz." };
     if (a.art === "schaetzung") return { frage: "Was schätzt du?", optionen: [], loesung: null, extra: "" };
     if (ref === "jn" || (a.n === 2 && !ref)) return { frage: "Ja oder Nein?", optionen: ["Ja", "Nein"], loesung: null, extra: "" };
-    return { frage: "Wähle eine Antwort.", optionen: BUCHSTABEN.slice(0, a.n), loesung: null, extra: "Die Frage stellt die Lehrkraft." };
+    return { frage: "Wähle eine Antwort.", optionen: BUCHSTABEN.slice(0, a.n), loesung: null, extra: "Die Frage stellt die Lehrkraft.", generisch: true };
   }
 
   /* ---------------------------------------------------------------- gemeinsame Teile der Oberflaeche */
+  /** Codefelder: Großbuchstaben, keine Leerzeichen und Sonderzeichen außer dem Bindestrich; die Schreibmarke bleibt an ihrer Stelle. */
+  const codeNormal = (t) => String(t || "").toUpperCase().replace(/[^A-Z0-9-]/g, "");
+  function codeFeld(feld) {
+    feld.addEventListener("input", () => {
+      const neu = codeNormal(feld.value);
+      if (neu === feld.value) return;
+      const pos = feld.selectionStart, davor = codeNormal(feld.value.slice(0, pos == null ? feld.value.length : pos)).length;
+      feld.value = neu;
+      try { feld.setSelectionRange(davor, davor); } catch (e) { /* Felder ohne Auswahl */ }
+    });
+    return feld;
+  }
   const gruppiert = (c) => (c && c.length === 8 ? c.slice(0, 4) + "-" + c.slice(4) : c || "");
   const mmss = (s) => { s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60); return m + ":" + String(s % 60).padStart(2, "0"); };
+  /** Text einer Möglichkeit ohne den Buchstaben zu verdoppeln: leer oder gleich dem Buchstaben ergibt "" (dann zeigt nur die Marke den Buchstaben). */
+  const optText = (o, i) => { const t = o == null ? "" : String(o).trim(); return !t || t.toUpperCase() === BUCHSTABEN[i] ? "" : t; };
+  const nurBuchstaben = (optionen) => optionen.length > 0 && optionen.every((o, i) => !optText(o, i));
+  /** Liste der Möglichkeiten (Wand, Vorschau): mit Text als A., B. ...; bestehen sie nur aus Buchstaben, genügt eine Zeile "Möglichkeiten: A, B, C, D". */
+  const optionenListe = (optionen, klasse) => nurBuchstaben(optionen)
+    ? h("p", { class: (klasse ? klasse + " " : "") + "kl-optionen-kurz" }, "Möglichkeiten: " + optionen.map((o, i) => BUCHSTABEN[i]).join(", "))
+    : h("ol", { class: klasse || null, type: "A" }, optionen.map((o, i) => h("li", null, optText(o, i) || BUCHSTABEN[i])));
   const hinweis = (symbol, ...kids) => h("p", { class: "kl-hinweis" }, icon(symbol), h("span", null, ...kids));
 
   /** Aufgabe auf Wand und Lehrkraft: Frage, Bild, Texte. */
-  function aufgabeKarte(a, info, gross, ohneListe) {
+  function aufgabeKarte(a, info, gross, ohneListe, ohneFrage) {
     const k = h("div", { class: "kl-aufgabe" + (gross ? " gross" : "") });
-    k.append(h("p", { class: "kl-frage" }, info.frage));
+    if (!ohneFrage) k.append(h("p", { class: "kl-frage" }, info.frage));
     if (info.bild) k.append(h("div", { class: "eok-bildbox kl-bild" }, h("img", { class: "eok-bild", src: info.bild, alt: "Bild zur Frage: echt oder KI-erzeugt" })));
     if (info.texte) {
       k.append(h("div", { class: "kl-texte" }, info.texte.map((t, i) => h("div", { class: "kl-text" }, h("b", null, info.optionen[i]), h("p", null, t)))));
     } else if (info.optionen.length && a.art === "wahl" && !ohneListe) {
-      k.append(h("ol", { class: "kl-optionen", type: "A" }, info.optionen.map((o) => h("li", null, o))));
+      k.append(optionenListe(info.optionen, "kl-optionen"));
     }
     if (a.art === "schaetzung") k.append(h("p", { class: "kl-bereich" }, "Schätze eine Zahl von " + a.lo + " bis " + a.hi + "."));
     return k;
@@ -365,7 +384,7 @@
         };
         const zeigen = () => {
           const q = ((I().seiten[selS.value] || {}).quiz || [])[Number(selF.value)];
-          vorschau.replaceChildren(q ? h("div", { dataset: { anrede: "aus" } }, h("p", { class: "kl-frage" }, q.frage), h("ol", { type: "A" }, q.optionen.map((o) => h("li", null, o)))) : "");
+          vorschau.replaceChildren(q ? h("div", { dataset: { anrede: "aus" } }, h("p", { class: "kl-frage" }, q.frage), optionenListe(q.optionen)) : "");
         };
         selS.addEventListener("change", fuellen); selF.addEventListener("change", zeigen);
         box.append(h("label", { for: "kl-qs" }, "Seite"), selS, h("label", { for: "kl-qf" }, "Frage"), selF, vorschau,
@@ -595,7 +614,7 @@
         bei: nachricht, status: (s) => { status = s; zeichnen(); }, bleibt: true,
       });
     }
-    let codeAktuell = "";
+    let codeAktuell = "", verlassenFrage = 0;
     function nachricht(m) {
       if (m.t === "willkommen") sp.setzen(SCHUELER_SP, { code: codeAktuell, token: m.token });
       else if (m.t === "stand") { st = m; name = m.name || name; if (m.aktivitaet && !m.aktivitaet.offen) { /* Auswahl bleibt lokal */ } }
@@ -620,9 +639,18 @@
     function aufgabe(a) {
       const info = anzeige(a);
       const box = h("div", { class: "kl-aufgabe schueler" });
-      box.append(aufgabeKarte(a, info, false, true));       // Antworten stehen nur als Knöpfe, nicht doppelt als Liste
-      if (st.aktivitaet.beantwortet) {
-        box.append(hinweis("circle-check", "Deine Antwort ist angekommen. Sie ist endgültig. Warte, bis die Lehrkraft das Ergebnis zeigt."));
+      const fertig = !!st.aktivitaet.beantwortet;
+      box.append(aufgabeKarte(a, info, false, true, fertig && info.generisch));       // Antworten stehen nur als Knöpfe, nicht doppelt als Liste; die allgemeine Aufforderung "Wähle eine Antwort." entfällt nach dem Senden
+      if (fertig) {
+        const w = meine[a.nr];
+        let mein = "";
+        if (w != null) {
+          if (a.art === "wahl") mein = BUCHSTABEN[w] + (optText(info.optionen[w], w) ? " (" + optText(info.optionen[w], w) + ")" : "");
+          else if (a.art === "skala") mein = String(w + 1);
+          else mein = String(w);
+        }
+        box.append(h("h3", { class: "kl-meine-antwort" }, mein ? "Deine Antwort: " + mein : "Deine Antwort"));
+        box.append(hinweis("circle-check", "Sie ist angekommen und endgültig. Warte, bis die Lehrkraft das Ergebnis zeigt."));
         return box;
       }
       if (!a.offen) { box.append(hinweis("lock", "Diese Aufgabe ist geschlossen.")); return box; }
@@ -630,9 +658,9 @@
       if (a.art === "wahl") {
         const gruppe = h("div", { class: "kl-wahl", role: "radiogroup", "aria-label": "Deine Antwort" });
         info.optionen.forEach((o, i) => {
-          const kurz = info.texte ? o : o;
-          const b = h("button", { type: "button", role: "radio", "aria-checked": "false", class: "kl-wahl-knopf", onclick: () => { gewaehlt = i; auswahl[a.nr] = i; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j === i ? "true" : "false"); x.classList.toggle("an", j === i); }); sendKnopf.disabled = false; } },
-            h("span", { class: "kl-buchst" }, BUCHSTABEN[i]), h("span", { class: "kl-wahl-text" }, kurz));
+          const kurz = optText(o, i);
+          const b = h("button", { type: "button", role: "radio", "aria-checked": "false", "aria-label": kurz ? null : "Antwort " + BUCHSTABEN[i], class: "kl-wahl-knopf" + (kurz ? "" : " nur-buchstabe"), onclick: () => { gewaehlt = i; auswahl[a.nr] = i; gruppe.querySelectorAll("button").forEach((x, j) => { x.setAttribute("aria-checked", j === i ? "true" : "false"); x.classList.toggle("an", j === i); }); sendKnopf.disabled = false; } },
+            h("span", { class: "kl-buchst" }, BUCHSTABEN[i]), kurz ? h("span", { class: "kl-wahl-text" }, kurz) : null);
           gruppe.append(b);
         });
         if (auswahl[a.nr] != null) { gewaehlt = auswahl[a.nr]; const b = gruppe.children[gewaehlt]; if (b) { b.setAttribute("aria-checked", "true"); b.classList.add("an"); sendKnopf.disabled = false; } }       // jede neue Meldung zeichnet neu: Auswahl bleibt
@@ -675,7 +703,8 @@
       }
       if (!st) {
         const feld = h("input", { type: "text", id: "kl-code", class: "kl-code-eingabe", maxlength: "12", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Code der Klasse, acht Zeichen", "aria-describedby": "kl-code-hilfe" });
-        feld.value = codeText;
+        codeFeld(feld);
+        feld.value = codeNormal(codeText);
         if (fehler) { feld.setAttribute("aria-invalid", "true"); feld.setAttribute("aria-describedby", "kl-code-fehler kl-code-hilfe"); }
         const los = () => {
           codeText = feld.value;
@@ -707,11 +736,16 @@
           t.push(ergebnisBalken(a, info, a.ergebnis, a.art === "wahl" ? meine[a.nr] : a.art === "skala" ? meine[a.nr] : null));
         } else if (!a.offen && !a.zeigen) t.push(hinweis("hourglass", "Die Lehrkraft zeigt das Ergebnis gleich."));
       }
-      t.push(h("p", { class: "kl-verlassen" }, h("button", { type: "button", class: "btn klein kl-verlassen-knopf", onclick: () => { if (verb) verb.beenden(); verb = null; st = null; gestartet = false; sp.loeschen(SCHUELER_SP); zeichnen(); } }, icon("x"), "Sitzung verlassen")));
+      t.push(h("div", { class: "kl-verlassen" },
+        h("button", { type: "button", class: "btn klein kl-verlassen-knopf" + (verlassenFrage ? " sicher" : ""), onclick: () => {
+          if (!verlassenFrage) { verlassenFrage = setTimeout(() => { verlassenFrage = 0; zeichnen(); }, 5000); zeichnen(); return; }       // erst Rückfrage, dann Zweitklick: die Antwort bleibt sonst nicht erhalten
+          clearTimeout(verlassenFrage); verlassenFrage = 0;
+          if (verb) verb.beenden(); verb = null; st = null; gestartet = false; sp.loeschen(SCHUELER_SP); zeichnen();
+        } }, icon("x"), verlassenFrage ? "Wirklich verlassen? Noch einmal " + KL.geste("klicken", "tippen") : "Sitzung verlassen")));
       return t;
     }
     zeichnen();
-    return { destroy() { if (verb) verb.beenden(); } };
+    return { destroy() { clearTimeout(verlassenFrage); if (verb) verb.beenden(); } };
   };
 
   /* ---------------------------------------------------------------- Wand */
@@ -733,7 +767,7 @@
 
     function zeichnen() {
       if (document.activeElement && wurzel.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
-      wurzel.replaceChildren(...aufbau().filter(Boolean));       // leere Platzhalter (null) sonst als Text "null" sichtbar
+      wurzel.replaceChildren(h("h1", { class: "sr-nur" }, "Klassenwand"), ...aufbau().filter(Boolean));       // leere Platzhalter (null) sonst als Text "null" sichtbar
     }
 
     function aufbau() {
@@ -744,6 +778,7 @@
         if (l && !gestartet && !fehler) { verbinden(l.code, l.key); return [h("p", null, "Verbinde ...")]; }
         if (gestartet && !fehler) return [h("p", null, "Verbinde ...")];
         const code = h("input", { type: "text", id: "kw-code", class: "kl-code-eingabe", maxlength: "12", autocomplete: "off", "aria-label": "Code" });
+        codeFeld(code);
         const key = h("input", { type: "password", id: "kw-key", autocomplete: "off", "aria-label": "Lehrer-Schlüssel", maxlength: "64", class: "kl-key-eingabe" });
         return [h("p", { class: "kl-lead" }, "Die Wand zeigt nur Summen. Sie braucht Code und Lehrer-Schlüssel. Wenn Sie sie über den Knopf auf der Lehrerseite geöffnet haben, kennt sie beides schon."),
           h("div", { class: "kl-zeile-form" }, h("label", { for: "kw-code" }, "Code"), code, h("label", { for: "kw-key" }, "Schlüssel"), key,

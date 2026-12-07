@@ -150,3 +150,7 @@
 .rr-zeilenknopf{position:relative}
 .rr-zeilenknopf::before{content:"";position:absolute;inset:-6px -4px}
 @media(pointer:coarse),(max-width:700px){.rr-zeilenknopf::before{inset:-12px -4px}}
+
+/* Runde 4: Zeilenknopf der Testtabelle: Mindesthöhe 24 px (Maus), 44 px (Touch und schmale Fenster) */
+.rr-zeilenknopf{min-height:24px}
+@media(pointer:coarse),(max-width:700px){.rr-zeilenknopf{min-height:44px}}

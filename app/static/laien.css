@@ -45,7 +45,7 @@
 .in-arbeit{display:flex;gap:10px;align-items:center;margin:0 0 16px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--orange) 12%,var(--flaeche));font-size:1rem}
 .in-arbeit svg.ic{color:var(--orange)}
 .lesemodus button{min-height:44px}
-#ausprobieren{scroll-margin-top:calc(var(--leiste) + 8px)}
+#ausprobieren,#ausprobieren-demo{scroll-margin-top:calc(var(--leiste) + 8px)}
 
 /* ---------- Startseite fuer Einsteiger ---------- */
 .hero-knoepfe{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -490,8 +490,8 @@ html[data-mathe=aus] .mathe{display:none}
 }
 
 /* Sprungziele (Abschnitte, "Live ausprobieren", Quiz-Rueckverweise) landen frei unter der Kopfleiste, nicht dahinter */
-#inhalt section.block,#inhalt section.abschnitt,#ausprobieren{scroll-margin-top:calc(var(--leiste) + 20px)}
-@media(max-width:960px){#inhalt section.block,#inhalt section.abschnitt,#ausprobieren{scroll-margin-top:calc(var(--kopfhoehe) + 20px)}}
+#inhalt section.block,#inhalt section.abschnitt,#ausprobieren,#ausprobieren-demo{scroll-margin-top:calc(var(--leiste) + 20px)}
+@media(max-width:960px){#inhalt section.block,#inhalt section.abschnitt,#ausprobieren,#ausprobieren-demo{scroll-margin-top:calc(var(--kopfhoehe) + 20px)}}
 
 /* ---------- Runde 4: sehr schmale Breiten (Zoom 150 Prozent am Handy = 260 px, kleine Handys 320 px) ----------
    Regel: kein Seitenueberlauf. Die Kopfleiste umbricht, Schalter stehen in voller Breite und brechen um statt abgeschnitten zu werden,
@@ -1277,6 +1277,13 @@ details.fuer-admins .fuer-admins-in{padding:0 16px 12px;overflow-wrap:anywhere}
 @media(max-width:960px){
   .fuss-autor,.fuss-lizenz,.fuss-speicher{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
   .fuss-autor>span[aria-hidden],.fuss-lizenz>span[aria-hidden],.fuss-speicher>span[aria-hidden]{display:none}
+}
+
+/* Runde 4: Trefferflächen. Fein (Maus) mindestens 24 px, grob (Touch) und schmale Fenster 44 px */
+@media(pointer:coarse),(max-width:900px){
+  .seitenbreite.labor-vorn .kennzahlen .lz-kompakt>summary{min-height:44px}
+  .g-steuer>select,.g-steuer>input[type=text],.g-steuer>input[type=number],.d-klasse input[type=text],.pg-eingabe input,.pg-schalter,.gl-wid button.chip,.btn.klein{min-height:44px}
+  .pg-zelle{height:44px}
 }
 
 /* ---------- Runde 4 (Pfade und Rolle) ---------- */

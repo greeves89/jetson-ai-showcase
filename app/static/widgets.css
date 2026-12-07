@@ -63,7 +63,7 @@
 .w-tokens .regler{margin-top:4px}
 .w-tokens .erklaerung{min-height:5.2em}
 .w-tokens .btn:focus-visible,.w-regel .btn:focus-visible{outline-offset:2px}
-@media(max-width:520px){.w-tokens .kand{grid-template-columns:92px minmax(0,1fr) 58px}}
+@media(max-width:520px){.w-tokens .kand{grid-template-columns:104px minmax(0,1fr) 58px}.w-tokens .kand .tk{font-size:.875rem}}       /* "Gegenstände" (11 Zeichen) passt jetzt in die Spalte */
 
 /* ---------- Regelkreis ---------- */
 .w-regel canvas.w-sim{cursor:pointer;aspect-ratio:16/9}
@@ -126,8 +126,9 @@
 @media (prefers-reduced-motion:reduce){.w-sw,.w-sw::after,.w-phase{transition:none}}
 
 /* Handy: Spielfeld oben und angeheftet, Regler darunter, damit man beim Drehen am Regler das Ergebnis sieht */
-@media(max-width:700px) and (min-height:620px){
+@media(max-width:700px) and (min-height:700px){       /* unter 700 px Höhe nicht kleben: das Feld nähme sonst fast ein Drittel des Bildes ein */
   .w-knn{display:flex;flex-direction:column}
   .w-knn .w-feld{order:-2;position:sticky;top:calc(var(--kopfhoehe) + 4px);z-index:4;padding:4px 0 8px;background:var(--flaeche)}
+  .w-knn .w-feld>svg,.w-knn .w-feld>canvas{display:block;max-height:24vh;width:auto;max-width:100%;margin-inline:auto}
   .w-knn .erklaerung{order:-1;margin-top:0}
 }

@@ -334,12 +334,13 @@
   function tipPlatz() {
     if (!tipFuer) return;
     const r = tipFuer.getBoundingClientRect();
-    const vb = window.innerWidth, vh = window.innerHeight, rand = 8;
+    const vb = window.innerWidth, vh = window.innerHeight, rand = 12;       // mindestens 12 px Abstand zum Rand (am Handy vorher 8)
     tip.style.left = "0px"; tip.style.top = "0px";
     const b = tip.getBoundingClientRect();
     const x = Math.min(Math.max(rand, r.left + r.width / 2 - b.width / 2), Math.max(rand, vb - b.width - rand));
-    let y = r.bottom + 8;
-    if (y + b.height > vh - rand) y = r.top - b.height - 8;                 // zu wenig Platz unten: darueber
+    let y = r.bottom + 10;       // bevorzugt unter dem Begriff: so bleibt der Satz davor lesbar
+    const platzUnten = vh - rand - y, platzOben = r.top - 10 - rand;
+    if (b.height > platzUnten && platzOben > platzUnten) y = r.top - b.height - 10;       // nur wenn unten klar weniger Platz ist als oben: darüber
     y = Math.min(Math.max(rand, y), Math.max(rand, vh - b.height - rand));    // nie aus dem Bild
     tip.style.left = Math.round(x) + "px"; tip.style.top = Math.round(y) + "px";
   }
@@ -603,7 +604,7 @@
         video.addEventListener("play", () => { if (nurVorschau) { nurVorschau = false; video.currentTime = 0; } });
         // Tipp oder Klick aufs Bild startet und pausiert (reine Zeigerhilfe, per Tastatur bedient die Leiste darunter). Kein zweiter Abspielknopf im Bild.
         const umschalten = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
-        const tipp = h("button", { type: "button", class: "spieler-tipp", tabindex: "-1", "aria-hidden": "true", onclick: umschalten });
+        const tipp = h("button", { type: "button", class: "spieler-tipp", tabindex: "-1", "aria-label": "Video abspielen oder anhalten", onclick: umschalten });
         // Ende: nicht im schwarzen Schlussbild stehen bleiben, sondern Standbild und "Nochmal ansehen"
         const ende = h("div", { class: "spieler-ende", hidden: true }, h("button", { type: "button", class: "btn primary", onclick: () => { amEnde = false; ende.hidden = true; video.currentTime = 0; video.play().catch(() => {}); } }, icon("refresh-cw"), "Nochmal ansehen"));
         let amEnde = false;
@@ -1689,9 +1690,12 @@
   function menueSchalten(auf) {
     const offen = typeof auf === "boolean" ? auf : !document.body.classList.contains("menue-offen");
     document.body.classList.toggle("menue-offen", offen);
+    const haupt = $(".haupt");       // offenes Menü: der Inhalt dahinter ist abgedunkelt (CSS) und nicht bedienbar (inert), auch nicht per Tab
+    if (haupt) { if (offen && matchMedia("(max-width:960px)").matches) haupt.setAttribute("inert", ""); else haupt.removeAttribute("inert"); }
     const k = $(".menueknopf");
     if (k) { k.setAttribute("aria-expanded", String(offen)); k.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen"); k.replaceChildren(icon(offen ? "x" : "menu")); }
   }
+  try { matchMedia("(max-width:960px)").addEventListener("change", (e) => { if (!e.matches && document.body.classList.contains("menue-offen")) menueSchalten(false); }); } catch (e) { /* ohne Medienabfrage-Ereignis */ }       // Fenster wird breit: das Menü ist dann die feste Seitenleiste
   function menueKnopf() {
     return h("button", { type: "button", class: "menueknopf", "aria-expanded": "false", "aria-controls": "nav-liste", "aria-label": "Menü öffnen", onclick: () => menueSchalten() }, icon("menu"));
   }
@@ -2045,10 +2049,10 @@
     for (const m of montiert) { try { m && m.destroy && m.destroy(); } catch (e) { console.error(e); } }
     montiert = [];
   }
-  function baustein(art, name, seite, titel, symbol) {
+  function baustein(art, name, seite, titel, symbol, blockId) {
     const reg = (window.KL[art] || {})[name];
     const root = h("div", { class: "flaeche pad" });
-    const block = h("section", { class: "block", id: "ausprobieren" }, h("h2", null, icon(symbol || "play"), titel), root);
+    const block = h("section", { class: "block", id: blockId || "ausprobieren" }, h("h2", null, icon(symbol || "play"), titel), root);
     // Bedienung zaehlt als "ausprobiert": Eingabe, Auswahl oder Klick auf ein Bedienelement (nicht auf Links und Aufklapp-Zeilen)
     const bedient = (e) => { const t = e.target; if (e.type === "click" && !(t.closest && t.closest("button,input,select,textarea,canvas,[role=button],[contenteditable]"))) return; ausprobiertMerken(seite.id); };
     for (const art2 of ["input", "change", "click"]) block.addEventListener(art2, bedient, true);
@@ -3434,11 +3438,15 @@
     return h("div", { class: "druck-kopf", "aria-hidden": "true" }, h("b", null, "KI-Labor: " + titel), h("span", { class: "druck-url" }, druckAdresse()));
   }
   /* Druck: zugeklappte "Mehr dazu"-Teile werden fuer den Druck aufgeklappt und danach wieder zugeklappt (zusaetzlich zu ::details-content in laien.css). */
-  window.addEventListener("beforeprint", () => {
+  const druckAuf = () => {
     for (const u of $$(".druck-url")) u.textContent = druckAdresse();
     for (const d of $$("details:not([open])")) { d.setAttribute("data-druck-offen", "1"); d.open = true; }
-  });
-  window.addEventListener("afterprint", () => { for (const d of $$("details[data-druck-offen]")) { d.open = false; d.removeAttribute("data-druck-offen"); } });
+  };
+  const druckZu = () => { for (const d of $$("details[data-druck-offen]")) { d.open = false; d.removeAttribute("data-druck-offen"); } };
+  window.addEventListener("beforeprint", druckAuf);
+  window.addEventListener("afterprint", druckZu);
+  // Druckvorschau und PDF-Ausgabe ohne beforeprint-Ereignis (Medienwechsel auf "print"): derselbe Weg über die Medienabfrage
+  try { const mqDruck = matchMedia("print"); const mqWechsel = (e) => (e.matches ? druckAuf() : druckZu()); if (mqDruck.addEventListener) mqDruck.addEventListener("change", mqWechsel); } catch (e) { /* ältere Browser: beforeprint genügt */ }
   /** Zwei Ansichten einer Unterrichtsseite. Abschnittsfeld ansicht: "lehrkraft" (nur Lehrkraft-Ansicht), "loesung" (Lösungen und Hilfen: nur Lehrkraft-Ansicht, dort
       zugeklappt unter "Nur für Lehrkräfte"), "klasse-text" (Wortlaut für die Klasse in der Du-Form; Feld pKlasse ersetzt in der Klassenansicht die Absätze p). Seitenfeld kurzKlasse
       ersetzt den Lead. Die Klassenansicht (Adresse mit ?ansicht=klasse, nutzt der QR-Code auf dem Arbeitsblatt) zeigt Lernziele, Aufgaben, Nachdenken und Quiz ohne
@@ -3514,7 +3522,7 @@
     if (vids.length && !laborVorn) out.append(videoBlock(vids));
     if (widgetKnoten && !widgetZuerst && !widgetNach) out.append(widgetKnoten);
     if (id === "echt-oder-ki") out.append(h("p", { class: "kl-hinweis klasse-link" }, icon("users"), h("span", null, h("a", { href: adresse("klassenmodus", "eok=1") }, "Mit der Klasse spielen"), ": Lehrkräfte zeigen eine Karte, alle tippen auf dem eigenen Gerät, die Wand zeigt die Summe. Ohne Namen.")));
-    const demoKnoten = seite.demo ? baustein("demos", seite.demo, seite, seite.demoTitel || "Live ausprobieren", seite.demoSymbol || "live") : null;
+    const demoKnoten = seite.demo ? baustein("demos", seite.demo, seite, seite.demoTitel || "Live ausprobieren", seite.demoSymbol || "live", seite.widget ? "ausprobieren-demo" : "ausprobieren") : null;
     if (demoKnoten && !seite.demoEnde) out.append(demoKnoten);          // demoEnde: Der Baustein steht ganz unten, vor den Verweisen (Klassenmodus: Löschprotokoll prüfen)
     if (vids.length && laborVorn) out.append(videoBlock(vids, true));          // kompakte Vorschau unter dem Labor, ein Klick oeffnet den Spieler an Ort und Stelle
     out.append(abschnitte(seite));

@@ -156,6 +156,12 @@
       ctx.anims.push(a); ctx.loopAnims.push(a);
       return a;
     };
+    /** Wie wiederhole, aber nur ein Durchlauf: danach steht das Bild still (WCAG 2.2.2, keine Endlosbewegung). */
+    ctx.einmal = (el, kf, dauer, delay) => {
+      const a = el.animate(kf, { duration: dauer * 1000, iterations: 1, delay: (delay == null ? ctx.einEnde : delay) * 1000, easing: "linear", fill: "backwards" });
+      ctx.anims.push(a);
+      return a;
+    };
     ctx.rafStart = (fn) => {
       let id = 0;
       const tick = (t) => { ctx.raf.delete(id); if (ctx.tot) return; if (fn(t) !== false) { id = requestAnimationFrame(tick); ctx.raf.add(id); } };
@@ -292,11 +298,14 @@
     ctx.schleife(() => {
       const seg = 1.3, D = n * seg, kf = [];
       for (let j = 0; j <= 48; j++) { const [x, y] = pos(winkel(0) + (j * 360) / 48, R); kf.push({ offset: j / 48, left: prozent(x), top: prozent(y) }); }
+      // Einmal herum, dann Stillstand. Beschriftung und Fläche der Knoten bleiben während des Umlaufs unverändert (vorher blendeten Text- und Hintergrundfarbe
+      // ineinander über: 1,3 bis 2,5:1); hervorgehoben wird nur mit Ring und Vergrößerung.
       punkt.hidden = false;
-      ctx.wiederhole(punkt, kf, D);
-      knoten.forEach((k, i) => ctx.wiederhole(k, pulsKeyframes([i * seg], D,
-        { backgroundColor: "var(--flaeche)", color: "var(--text)", transform: "scale(1)" },
-        { backgroundColor: "var(--c)", color: "var(--v-auf)", transform: "scale(1.06)" }, 0.5), D));
+      const lauf = ctx.einmal(punkt, kf, D);
+      lauf.onfinish = () => { punkt.hidden = true; };
+      knoten.forEach((k, i) => ctx.einmal(k, pulsKeyframes([i * seg], D,
+        { boxShadow: "0 0 0 0 transparent", transform: "scale(1)" },
+        { boxShadow: "0 0 0 3px var(--c)", transform: "scale(1.06)" }, 0.5), D));
     });
     return { el };
   };
@@ -477,10 +486,11 @@
       });
       kf.push(Object.assign({ offset: 1, opacity: 0 }, { left: kf[kf.length - 1].left, top: kf[kf.length - 1].top }));
       punkt.hidden = false;
-      ctx.wiederhole(punkt, kf, D);
-      Object.keys(ank).forEach((id) => ctx.wiederhole(boxen[id], pulsKeyframes(ank[id], D,
-        { backgroundColor: "var(--flaeche)", color: "var(--text)", transform: "scale(1)" },
-        { backgroundColor: "var(--c)", color: "var(--v-auf)", transform: "scale(1.06)" }, 0.35), D));
+      const lauf = ctx.einmal(punkt, kf, D);       // ein Durchlauf, dann Stillstand; die Beschriftung der Kästen bleibt unverändert lesbar
+      lauf.onfinish = () => { punkt.hidden = true; };
+      Object.keys(ank).forEach((id) => ctx.einmal(boxen[id], pulsKeyframes(ank[id], D,
+        { boxShadow: "0 0 0 0 transparent", transform: "scale(1)" },
+        { boxShadow: "0 0 0 3px var(--c)", transform: "scale(1.06)" }, 0.35), D));
     });
     return { el };
   };
