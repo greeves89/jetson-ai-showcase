@@ -1,5 +1,5 @@
 // node tests/start-menue.mjs: Startseite, Menue und Willkommens-Fenster.
-//   Hier anfangen oeffnet Schritt 1; Zeitsumme der Reihe "Für den Betrieb in 15 Minuten" wird aus den Seiten gerechnet (ueber 15: "Für den Betrieb in rund N Minuten", alle Zeitangaben als eine Summe);
+//   Hier anfangen oeffnet Schritt 1; Zeitsumme der Reihe "Für den Betrieb" wird aus den Seiten gerechnet (Name ohne Minuten, die Summe steht als Zusatz in Karte und Menue, eine Zahl);
 //   Rollenzeile mit sechs Chips ohne Willkommens-Fenster; Willkommens-Fenster und Menue bleiben bei Adresswechsel nicht offen;
 //   Seitenleiste: gleiche Ueberschrift mit und ohne Rolle, Gruppen stabil, "Ist das sicher?" als letzter Eintrag fuer Eltern, Betrieb, Schule.
 import { starte, URL_LABOR, oeffneSeite } from "./browser.mjs";
@@ -28,15 +28,16 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   };
   await oeffneSeite(page, "start");
   let z = await zeit();
-  pruefe(z.summe <= 15 ? z.titel === "Für den Betrieb in 15 Minuten" : z.titel === "Für den Betrieb in rund " + z.summe + " Minuten", `Titel passt zur Summe der Seiten (${z.summe} Min): "${z.titel}"`);
+  pruefe(z.titel === "Für den Betrieb" && z.summe > 0, `Titel ohne Minuten, Summe der Seiten als Zusatz (${z.summe} Min): "${z.titel}"`);
+  const summe0 = z.summe;
   await page.evaluate(() => { const ids = Object.keys(window.KL.INHALT.seiten).filter((i) => !["start"].includes(i)).slice(0, 12); window.KL.INHALT.lernpfade.find((p) => p.id === "beruf").seiten = ids; });
   await page.evaluate(() => { history.pushState({ y: 0, i: 1 }, "", "/karte"); dispatchEvent(new PopStateEvent("popstate", { state: history.state })); }); await page.waitForTimeout(300);
   await page.click("a.nav[data-id='start']"); await page.waitForSelector("#einstiege");
   await page.waitForTimeout(800);
   z = await zeit();
-  pruefe(z.summe > 15 && z.titel === "Für den Betrieb in rund " + z.summe + " Minuten", `lange Reihe: Titel nennt die gerechnete Summe statt 15 ("${z.titel}", Summe ${z.summe})`);
+  pruefe(z.summe > 15 && z.summe > summe0 && z.titel === "Für den Betrieb", `lange Reihe: Titel bleibt gleich, die gerechnete Summe wächst (${summe0} auf ${z.summe})`);
   await page.evaluate(() => window.KL.wegWaehlen(null));          // Menü neu aufbauen
-  pruefe(/Für den Betrieb in rund \d+ Minuten/.test((await page.textContent("#seite")).replace(/\u00a0/g, " ")), "auch der Eintrag im Menü nennt die Summe");
+  pruefe(new RegExp("Für den Betrieb · rund " + z.summe + " Minuten").test((await page.textContent("#seite")).replace(/\u00a0/g, " ").replace(/\s+/g, " ")), "auch der Eintrag im Menü nennt dieselbe Summe als Zusatz (" + z.summe + ")");
   pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
   await t.schliessen();
 }

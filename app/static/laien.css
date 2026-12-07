@@ -948,8 +948,12 @@ details.kapitel>.pfad-seiten{padding:0 10px 8px}
 .pfad-balken{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
 /* Zurueck, Pfadtext und Fortschrittsbalken stehen in EINER Zeile (am Handy: Zurueck und Lesemodus, darunter die Pfadzeile) */
 .zurueck-zeile.mit-pfad{display:flex;align-items:center;gap:8px 16px;margin:0 0 4px}
-.zurueck-zeile.mit-pfad .pfad-balken{flex:1 1 0;min-width:0;margin:0;gap:4px;order:5}
+.zurueck-zeile.mit-pfad .pfad-balken{flex:1 1 0;min-width:0;margin:0;gap:12px;order:5;flex-direction:row;align-items:center}
+.zurueck-zeile.mit-pfad .pfad-balken .pfad-weiter-info{flex:0 1 auto}
+.zurueck-zeile.mit-pfad .pf-balken{flex:1 1 64px;min-width:48px}
 .merken-streifen{margin:0 0 8px;padding:4px 4px 4px 16px}
+/* Merken-Frage in EINER schmalen Zeile auch am Handy: Text und Ja/Nein nebeneinander */
+@media(max-width:600px){.merken-streifen{flex-wrap:nowrap;border-radius:99px;padding:4px 4px 4px 14px;font-size:.875rem}.merken-streifen-knoepfe{width:auto}.merken-streifen-knoepfe .btn{flex:none;min-height:40px}.merken-streifen p{line-height:1.25}}
 .pfad-balken .pfad-weiter-info{margin:0;font-size:.875rem;font-weight:600;line-height:1.3;color:var(--leise)}
 
 .kapitel-ende{padding:20px;border-radius:var(--r3);background:color-mix(in srgb,var(--gruen) 10%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gruen) 30%,transparent)}
@@ -992,12 +996,20 @@ details.kapitel>.pfad-seiten{padding:0 10px 8px}
 .abschluss-links .textlink svg.ic,.pfad-fertig-links .textlink svg.ic{width:16px;height:16px}
 .merk-kopf{display:none}
 
-/* Handy, im Pfad: der Weiter-Knopf steht fest unten (sticky im Fluss, nach "Mehr Seiten" als letztes Element: am Seitenende liegt er wieder an seinem Platz und deckt weder Inhalt noch Fusszeile) */
+/* Handy, im Pfad: der Weiter-Knopf steht erst fest unten (Klasse "fest", gesetzt von leisteSpaetFest), wenn das Labor der Seite angesehen wurde; vorher liegt er am Seitenende und verdeckt nichts.
+   Hoechstens 56 px hoch (48 px Knopf plus 4 px oben und unten); scroll-padding haelt fokussierte Felder und Anker frei von der Leiste, padding-bottom gibt dem Seitenende Luft. */
 @media(max-width:600px){
-  .seitenbreite.im-pfad .pfad-leiste{position:sticky;bottom:0;z-index:15;margin:12px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--linie2)}
-  .seitenbreite.im-pfad .pfad-leiste .pfad-start{min-height:64px}
+  .seitenbreite.im-pfad .pfad-leiste{margin:12px 0 0}
+  .seitenbreite.im-pfad .pfad-leiste.fest{position:sticky;bottom:0;z-index:15;margin:12px -16px 0;padding:4px 16px calc(4px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--linie2)}
+  .seitenbreite.im-pfad .pfad-leiste.fest .pfad-start{min-height:48px;padding:4px 14px;gap:12px}
+  .seitenbreite.im-pfad .pfad-leiste.fest .pfad-start-text{gap:0}
+  .seitenbreite.im-pfad .pfad-leiste.fest .pfad-start-text b{font-size:1rem;line-height:1.25}
+  .seitenbreite.im-pfad .pfad-leiste.fest .pfad-start-text small{line-height:1.25}
+  .seitenbreite.im-pfad .pfad-leiste.fest .pfad-start>svg.ic{width:20px;height:20px}
+  .seitenbreite.im-pfad{padding-bottom:16px}
+  html:has(.seitenbreite.im-pfad){scroll-padding-bottom:72px}
 }
-@media(max-width:360px){.seitenbreite.im-pfad .pfad-leiste{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
+@media(max-width:360px){.seitenbreite.im-pfad .pfad-leiste.fest{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
 
 @media print{
   /* Entscheidungshilfe: "Merkblatt drucken" baut #druck-entscheidung unter body, nur dieser Block wird gedruckt */
@@ -1121,7 +1133,9 @@ details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;ov
 @media(max-width:960px){
   .zurueck-zeile{flex-wrap:wrap;row-gap:4px}
   .zurueck-zeile .lesemodus{max-width:100%}
-  .zurueck-zeile.mit-pfad .pfad-balken{flex:1 1 100%;order:5}
+  .zurueck-zeile.mit-pfad .pfad-balken{flex:1 1 100%;order:5;flex-direction:row;align-items:center;gap:12px}
+  .zurueck-zeile.mit-pfad .pfad-balken .pfad-weiter-info{flex:0 1 auto;white-space:nowrap}
+  .zurueck-zeile.mit-pfad .pf-balken{flex:1 1 48px;min-width:48px}
 }
 @media(max-width:600px){
   .zurueck-zeile.mit-pfad .pfad-name,.zurueck-zeile.mit-pfad .pfad-zur{display:none}

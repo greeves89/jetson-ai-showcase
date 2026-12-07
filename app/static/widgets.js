@@ -147,7 +147,7 @@
       "aria-label": "Spielfeld. Mit der Maus klicken oder mit den Pfeiltasten bewegen und die Eingabetaste drücken, um einen Punkt in der gewählten Farbe zu setzen. Tasten 1 bis 3 wählen die Farbe, die Rücktaste nimmt den letzten Punkt weg.",
     });
     const wrapper = h("div", { class: "w-feld" }, canvas);
-    const satz = h("p", { class: "erklaerung", "aria-live": "off" });
+    const satz = h("p", { class: "erklaerung", "aria-live": "polite" });
     const extra = h("p", { class: "w-hinweis", hidden: true });
     root.append(reihe, wrapper, satz, extra);
     const ctx = canvas.getContext("2d");

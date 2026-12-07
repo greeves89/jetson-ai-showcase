@@ -1193,8 +1193,8 @@
     // Kontextlaenge (Zahl wie auf der Seite Hardware: im Labor eingestellt sind 4096 Token)
     const kontextHinweis = h("p", { class: "d-hinweis d-kontext", title: "Token sind Wortstücke. 4096 Token sind ungefähr ein bis zwei Seiten Text. Längere Texte vergisst das Modell." },
       "Das Modell hält etwa 4096 Token im Kopf (ein bis zwei Seiten Text). ", h("a", { href: "/hardware" }, "Mehr dazu"));
-    // "Kurz antworten": Standard an fuer Schule, Eltern und Erwachsene, aus fuer Technik; der Server begrenzt dann Saetze und Laenge
-    let kurzAn = ["schule", "eltern", "erwachsene"].includes(KL.weg);
+    // "Kurz antworten": Standard an (auch ohne Rolle: kuerzer heisst schneller beim kalten Modell), aus nur fuer Technik; der Server begrenzt dann Saetze und Laenge
+    let kurzAn = KL.weg !== "technik";
     // Anrede der Antworten: von der Seite mit dem Beispiel-Prompt ("Im Chat ausprobieren"), sonst nach Seite und Rolle
     let anredeVorlage = null;
     try { const a = sessionStorage.getItem("kl-chat-anrede"); sessionStorage.removeItem("kl-chat-anrede"); if (a === "du" || a === "sie") anredeVorlage = a; } catch (e) { /* ohne Speicher */ }

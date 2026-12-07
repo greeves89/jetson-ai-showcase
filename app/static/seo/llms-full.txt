@@ -250,10 +250,6 @@ Jedes Bild wird zu einer Zahlenliste. Ähnliche Bilder liegen im Zahlenraum nah 
 
 Ein Modell, das Beispiele auswendig lernt, versagt bei neuen Daten. Darum wird mit ungesehenen Daten geprüft.
 
-## Quiz zu diesem Labor
-
-Teste, was du hier gelernt hast: 5 Quizfragen auf der Seite Daten, der Rohstoff.
-
 ## Weiterlesen
 
 Quellen zu dieser Seite, geprüft am 22.11.2026, mit Hinweis zum Zitieren.
@@ -263,6 +259,17 @@ Quellen zu dieser Seite, geprüft am 22.11.2026, mit Hinweis zum Zitieren.
 - Ein Modell besteht aus Zahlen, die im Training aus Beispielen entstehen.
 - Training passiert einmal und ist teuer, Inferenz passiert ständig und ist günstig.
 - Die Qualität der Beispiele bestimmt die Qualität des Modells.
+
+## Fragen und Antworten
+
+Frage: Ein Spamfilter lernt aus E-Mails, die als „Spam“ oder „kein Spam“ markiert sind. Wie heißt diese Art zu lernen?
+Antwort: Überwachtes Lernen. Die Beispiele kommen mit der richtigen Antwort (dem Etikett). Ohne Etiketten wäre es unüberwachtes Lernen, mit Belohnung bestärkendes.
+
+Frage: Was passiert bei der Inferenz?
+Antwort: Das fertige Modell bekommt neue Daten und liefert eine Vorhersage. Inferenz ist das Anwenden: neue Daten rein, Vorhersage raus. Das passiert ständig und ist günstig. Das Einstellen des Modells ist das Training.
+
+Frage: Ein Modell trifft bei seinen Trainingsbeispielen fast alles, bei neuen Fotos aber wenig. Was ist wahrscheinlich passiert?
+Antwort: Es hat die Beispiele auswendig gelernt (Überanpassung). Das nennt man Überanpassung. Darum prüft man immer mit Daten, die das Modell vorher nie gesehen hat.
 
 Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschinelles-lernen.mp4, Untertitel: __BASIS__/static/videos/maschinelles-lernen.vtt
 

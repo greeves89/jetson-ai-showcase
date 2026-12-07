@@ -150,7 +150,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(!/Jetson|GPU|in diesem Netz/.test(kopf), "erster Bildschirm ohne Jetson, GPU, 'in diesem Netz'");
   pruefe(/Kostenlos/.test(kopf) && /Ohne Anmeldung/.test(kopf), "kostenlos und ohne Anmeldung sichtbar");
   const einstieg = await page.textContent("#einstiege");
-  pruefe(/Neu hier/.test(einstieg) && /Für den Betrieb in (15|rund\s\d+)\sMinuten/.test(einstieg) && /Schutz vor Betrug am Telefon/.test(einstieg) && await page.locator("#einstiege .karte").count() === 3, "ohne Rolle: drei große Einstiege (Neu hier, Für den Betrieb in 15 Minuten, Schutz vor Betrug am Telefon)");
+  pruefe(/Neu hier/.test(einstieg) && /Für den Betrieb/.test(einstieg) && !/Für den Betrieb in/.test(einstieg) && /Schutz vor Betrug am Telefon/.test(einstieg) && await page.locator("#einstiege .karte").count() === 3, "ohne Rolle: drei große Einstiege (Neu hier, Für den Betrieb, Schutz vor Betrug am Telefon)");
   pruefe(await page.locator("#weitere").count() === 1 && await page.$eval("#weitere", (d) => !d.open), "Alle Pfade und Bereiche ist zugeklappt");
   pruefe(/Der Rechner (ist bereit|meldet sich)|Gerade viel los/.test(await page.textContent(".statuschip")), "Status in Klartext: " + (await page.textContent(".statuschip")).trim());
   pruefe((await page.$$eval("#anfangen .pfad-seiten li", (l) => l.length)) === 3 && (await page.$$eval("#anfangen .pfad-seiten a", (l) => l.every((a) => /pfad=neu-hier$/.test(a.getAttribute("href"))))), "Neu hier ist ein Pfad mit drei Schritten, jeder Link trägt ?pfad=neu-hier");

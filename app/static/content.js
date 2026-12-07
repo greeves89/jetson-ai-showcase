@@ -186,6 +186,17 @@ ml: {
     "Training passiert einmal und ist teuer, Inferenz passiert ständig und ist günstig.",
     "Die Qualität der Beispiele bestimmt die Qualität des Modells.",
   ],
+  quiz: [
+    {frage: "Ein Spamfilter lernt aus E-Mails, die als „Spam“ oder „kein Spam“ markiert sind. Wie heißt diese Art zu lernen?",
+     optionen: ["Überwachtes Lernen", "Unüberwachtes Lernen", "Bestärkendes Lernen", "Auswendiglernen"],
+     richtig: 0, abschnitt: "Drei Arten zu lernen", erklaerung: "Die Beispiele kommen mit der richtigen Antwort (dem Etikett). Ohne Etiketten wäre es unüberwachtes Lernen, mit Belohnung bestärkendes."},
+    {frage: "Was passiert bei der Inferenz?",
+     optionen: ["Das Modell bekommt viele Beispiele und stellt sich neu ein", "Das fertige Modell bekommt neue Daten und liefert eine Vorhersage", "Die Beispiele werden mit Etiketten versehen", "Das Modell wird gelöscht und neu gebaut"],
+     richtig: 1, abschnitt: "Zwei Phasen: Training und Inferenz", erklaerung: "Inferenz ist das Anwenden: neue Daten rein, Vorhersage raus. Das passiert ständig und ist günstig. Das Einstellen des Modells ist das Training."},
+    {frage: "Ein Modell trifft bei seinen Trainingsbeispielen fast alles, bei neuen Fotos aber wenig. Was ist wahrscheinlich passiert?",
+     optionen: ["Es hat die Beispiele auswendig gelernt (Überanpassung)", "Es hat zu wenig Strom bekommen", "Es hat die Etiketten vergessen", "Das ist bei jedem Modell normal"],
+     richtig: 0, abschnitt: "Wo es schiefgeht", erklaerung: "Das nennt man Überanpassung. Darum prüft man immer mit Daten, die das Modell vorher nie gesehen hat."},
+  ],
   weiter: ["anlernen", "objekt", "genki"],
 },
 
