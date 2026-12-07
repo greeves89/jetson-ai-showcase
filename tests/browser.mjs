@@ -16,7 +16,7 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 // willkommen: Seit Runde 3 oeffnet sich beim Erstbesuch kein Fenster mehr von selbst (die Rollen stehen im Kopf der Startseite). Die Option bleibt fuer Tests, die
 // ohne vorbelegtes localStorage "kl-willkommen" starten sollen (Standard false setzt es weiterhin, harmlos); sie oeffnen das Fenster "Rolle aendern"
 // ueber window.KL.willkommen.oeffnen().
-export async function starte({ dunkel = true, breite = 1440, hoehe = 900, kamera = true, einwilligung = true, willkommen = false } = {}) {
+export async function starte({ dunkel = true, breite = 1440, hoehe = 900, kamera = true, einwilligung = true, willkommen = false, touch = false } = {}) {
   const args = ["--ignore-certificate-errors", "--autoplay-policy=no-user-gesture-required"];
   if (kamera) {
     args.push("--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream");
@@ -27,7 +27,7 @@ export async function starte({ dunkel = true, breite = 1440, hoehe = 900, kamera
   }
   const browser = await chromium.launch({ executablePath: CHROME, headless: true, args });
   const kontext = await browser.newContext({
-    viewport: { width: breite, height: hoehe }, ignoreHTTPSErrors: true,
+    viewport: { width: breite, height: hoehe }, ignoreHTTPSErrors: true, ...(touch ? { hasTouch: true, isMobile: true } : {}),      // touch: Handy mit grobem Zeiger (pointer:coarse)
     colorScheme: dunkel ? "dark" : "light", permissions: kamera ? ["camera", "microphone"] : [],
   });
   if (einwilligung) await kontext.addInitScript(() => { try { localStorage.setItem("kl-einwilligung", JSON.stringify({ kamera: "2026-11-22", mikro: "2026-11-22" })); sessionStorage.setItem("kl-einwilligung-bio", "2026-11-22"); } catch (e) { /* egal */ } });

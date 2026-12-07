@@ -142,8 +142,9 @@
   }
 
   /* Live-Erklaerung: Titel, Streifen, Legende, Satz */
-  function liveBlock(titel) {
-    const satz = h("p", { class: "erklaerung", "aria-live": "polite", "aria-atomic": "true" });
+  function liveBlock(titel, opt) {
+    // opt.still: Der Satz aendert sich laufend (z. B. je Token) und wird NICHT vorgelesen; der Baustein meldet Wendepunkte ueber eine eigene Statusregion
+    const satz = h("p", { class: "erklaerung", "aria-live": opt && opt.still ? "off" : "polite", "aria-atomic": "true" });
     const pipe = h("div", { class: "pipe", role: "img" });
     const leg = h("div", { class: "pipeleg" });
     const el = h("div", { class: "live d-live" }, h("div", { class: "titel" }, ic("live"), titel), pipe, leg, satz);
@@ -1164,6 +1165,7 @@
     const MODELL = "llama3.2:3b";
     let tokensZeigen = false, busy = false, pullBusy = false, ctrl = null;
     let temperatur = 0.7;
+    let pullPct = null;
     let imSpeicher = false, verbindungWeg = false, belegtBis = 0, vorlaedt = false, letzterWarmVersuch = 0, warmErledigt = false;
     const an = (du, sie) => (anredeJetzt() === "sie" ? sie : du);
     const nachrichten = [];
@@ -1173,7 +1175,8 @@
     const ladeBtn = h("button", { type: "button", class: "btn klein", title: "Lädt das Modell vorab auf die SSD des Jetson. Das ist nur einmal nötig." }, ic("download"), "Modell laden");
     const ladeBalken = h("i");
     const ladeLeiste = h("div", { class: "ladebar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": 0, "aria-label": "Fortschritt beim Laden", hidden: true }, ladeBalken);
-    const ladeTxt = h("div", { class: "ladetxt", "aria-live": "polite" });
+    const ladeTxt = h("div", { class: "ladetxt" });            // kein aria-live: der Fortschritt steht im Balken (progressbar), Start und Ende meldet die Statusregion "ansage"
+    let aufSsd = false;                                        // Modell per "Modell laden" auf die SSD gelegt (noch nicht im Speicher)
     const modellZeile = h("div", { class: "d-modell" },
       h("div", { class: "zeile" }, h("b", null, "Modell"), h("code", null, MODELL), modellStatus, ladeBtn), ladeLeiste, ladeTxt);
 
@@ -1189,6 +1192,11 @@
     const feldHinweis = h("p", { class: "d-feldhinweis", id: "chat-feldhinweis", role: "status", "aria-live": "polite" });
     // Warteanzeige direkt am Eingabefeld: Balken, verstrichene Zeit und ein Satz, der das Warten einordnet (nur bis zum ersten Wort sichtbar)
     const wartePanel = h("div", { class: "warte-panel", hidden: true, dataset: { testid: "chat-warten" } });
+    // Ab dem ersten Wort nimmt dieses Feld den Platz der Warteanzeige ein (gleiche Hoehe, nur optisch: aria-hidden), bis die Antwort fertig ist; so springt nichts darunter
+    const schreibPanel = h("div", { class: "warte-panel schreib-panel", hidden: true, "aria-hidden": "true" });
+    // EINE Statusregion fuer Screenreader: nur Stufenwechsel und "Antwort fertig" werden angesagt (Token-Takt, Live-Erklaerung und Verlauf bleiben still)
+    const ansage = h("p", { class: "d-ansage", role: "status", "aria-live": "polite", "aria-atomic": "true", dataset: { testid: "chat-ansage" } });
+    const sage = (t) => { ansage.textContent = ""; requestAnimationFrame(() => { ansage.textContent = t; }); };
     const tastenHinweis = h("p", { class: "d-hinweis d-tasten" }, "Enter sendet, Shift+Enter macht eine neue Zeile.");
     // Kontextlaenge (Zahl wie auf der Seite Hardware: im Labor eingestellt sind 4096 Token)
     const kontextHinweis = h("p", { class: "d-hinweis d-kontext", title: "Token sind Wortstücke. 4096 Token sind ungefähr ein bis zwei Seiten Text. Längere Texte vergisst das Modell." },
@@ -1202,7 +1210,9 @@
     const kurzBox = h("input", { type: "checkbox", id: "d-kurz", role: "switch", checked: kurzAn, dataset: { testid: "chat-kurz" } });
     kurzBox.addEventListener("change", () => { kurzAn = kurzBox.checked; });
     const kurzSchalter = h("label", { class: "d-schalter d-kurz", for: "d-kurz" }, kurzBox, h("span", { class: "d-sw-bahn", "aria-hidden": "true" }, h("i")), "Kurz antworten");
-    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, wartePanel, feldHinweis, kurzSchalter, KL.datenHinweis(), tastenHinweis, kontextHinweis);
+    // Ein kurzer Hinweis steht offen (leer, oben), alles Weitere zum Feld liegt unter "Tipps"; die Datenschutz-Warnung bleibt sichtbar
+    const tipps = h("details", { class: "d-tipps", dataset: { testid: "chat-tipps" } }, h("summary", null, "Tipps"), tastenHinweis, kontextHinweis);
+    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, wartePanel, schreibPanel, feldHinweis, kurzSchalter, KL.datenHinweis(), tipps);
     /* Leeres Senden: kurze, freundliche Rückmeldung, der Cursor springt ins Feld */
     function ausFeldSenden() {
       if (busy) return;
@@ -1236,10 +1246,11 @@
       h("div", { class: "regler" }, h("label", { for: "d-temp" }, "Temperatur"), temp, tempOut),
       h("label", { class: "d-schalter", for: "d-tokens" }, schalter, h("span", { class: "d-sw-bahn", "aria-hidden": "true" }, h("i")), "Tokens zeigen")], { klasse: "d-einst" });
 
-    const live = liveBlock("Live-Erklärung");
+    const live = liveBlock("Live-Erklärung", { still: true });
+    live.el.classList.add("d-chatlive");
     live.text("Eine Frage stellen: Hier ist dann zu sehen, wie der Jetson Token für Token antwortet.");
 
-    root.append(h("div", { class: "d-chatbox" }, verlauf, leer), eingabeBlock, chips, modellZeile, einst, live.el);        // Eingabe zuerst, das Modell darunter (Handy: Feld direkt unter der Überschrift)
+    root.append(h("div", { class: "d-chatbox" }, verlauf, leer), eingabeBlock, chips, modellZeile, einst, live.el, ansage);        // Eingabe zuerst, das Modell darunter (Handy: Feld direkt unter der Überschrift)
 
     /* Modellstatus aus den Live-Werten */
     function modellStatusSetzen(d) {
@@ -1250,11 +1261,14 @@
       let lage = KL.rechner ? KL.rechner.lage(d) : { zustand: "frei" };
       if (belegtBis > Date.now() && lage.zustand !== "voll") lage = Object.assign({}, lage, { zustand: "voll" });      // die Ausfall-Karte meldet "ausgelastet": der Chip sagt dasselbe
       const zusatz = lage.zustand === "voll" ? ", aber gerade viel los" : lage.zustand === "rechnet" ? ", Rechner rechnet gerade" : "";
-      if (geladen) vorlaedt = false;
+      if (geladen) { vorlaedt = false; aufSsd = false; }
       // "wird vorbereitet": dieser Besucher hat das Vorwaermen angestossen (vorlaedt) oder der Server meldet es (lage.vorbereiten, auch von anderen ausgeloest)
-      modellStatus.textContent = (geladen ? (zusatz ? "Modell im Speicher" : "Modell bereit, im Speicher") : vorlaedt || lage.vorbereiten ? "Modell wird vorbereitet" : "Modell noch nicht im Speicher") + zusatz;
-      modellStatus.classList.toggle("live", geladen && lage.zustand === "frei");
-      ladeBtn.hidden = geladen;          // ist es schon im Speicher, gibt es nichts mehr zu laden (kein Widerspruch zum Status)
+      const vorbereiten = vorlaedt || lage.vorbereiten;
+      modellStatus.textContent = pullBusy ? "Modell wird auf die SSD geladen" + (pullPct != null ? ", " + pullPct + " Prozent" : "")
+        : (geladen ? (zusatz ? "Modell im Speicher" : "Modell bereit, im Speicher") : vorbereiten ? "Modell wird vorbereitet" : aufSsd ? "Modell auf der SSD, kommt mit der ersten Frage in den Speicher" : "Modell noch nicht im Speicher") + zusatz;
+      modellStatus.classList.toggle("live", geladen && lage.zustand === "frei" && !pullBusy);
+      // Der Knopf steht nur, solange es etwas zu tun gibt: nicht im Speicher, nicht schon auf der SSD, nicht waehrend Laden oder Vorbereiten (sonst widerspricht er dem Status)
+      ladeBtn.hidden = geladen || pullBusy || aufSsd || vorbereiten;
       if (!geladen && d.frisch !== undefined) vorwaermen(lage);
     }
     L.onEnde(KL.stats.on(modellStatusSetzen));
@@ -1289,7 +1303,8 @@
     }
     async function laden() {
       if (pullBusy) return;
-      pullBusy = true; ladeBtn.disabled = true; ladeLeiste.hidden = false; ladeBalken.style.width = "0%"; ladeTxt.textContent = "Frage beim Jetson an…";
+      pullBusy = true; pullPct = null; ladeBtn.disabled = true; ladeLeiste.hidden = false; ladeBalken.style.width = "0%"; ladeTxt.textContent = "Frage beim Jetson an…";
+      modellStatusSetzen(KL.stats.letzte || {}); sage("Das Modell wird auf die SSD des Jetson geladen.");
       const c = L.abbruch();
       try {
         const r = await postS("/api/pull", { modell: MODELL }, c.signal);
@@ -1299,7 +1314,7 @@
           const zeile = block.split("\n").find((z) => z.startsWith("data:"));
           if (!zeile) return;
           let o; try { o = JSON.parse(zeile.slice(5).trim()); } catch (e) { return; }
-          if (typeof o.pct === "number") { ladeBalken.style.width = o.pct + "%"; ladeLeiste.setAttribute("aria-valuenow", o.pct); }
+          if (typeof o.pct === "number") { ladeBalken.style.width = o.pct + "%"; ladeLeiste.setAttribute("aria-valuenow", o.pct); if (o.pct !== pullPct) { pullPct = o.pct; modellStatus.textContent = "Modell wird auf die SSD geladen, " + o.pct + " Prozent"; } }
           if (o.status && /^Fehler/.test(o.status)) fehlerText = o.status;
           ladeTxt.textContent = pullStatusText(o.status) + (typeof o.pct === "number" ? ", " + o.pct + " Prozent" : "");
           if (o.done) fertig = true;
@@ -1314,10 +1329,11 @@
         if (fehlerText) throw new Error("Das Laden meldet: " + fehlerText);
         ladeBalken.style.width = "100%"; ladeLeiste.setAttribute("aria-valuenow", 100);
         ladeTxt.textContent = fertig ? "Das Modell liegt auf der SSD des Jetson. Beim ersten Token wird es in den Speicher geladen." : "Das Laden wurde beendet.";
+        if (fertig) { aufSsd = true; sage("Das Modell liegt auf der SSD des Jetson."); }
       } catch (e) {
         const t = netzFehler(e);
         if (t) ladeTxt.textContent = t;
-      } finally { pullBusy = false; ladeBtn.disabled = false; }
+      } finally { pullBusy = false; pullPct = null; ladeBtn.disabled = false; modellStatusSetzen(KL.stats.letzte || {}); }
     }
     let verarbeitet = 0;
     ladeBtn.addEventListener("click", () => { verarbeitet = 0; laden(); });
@@ -1330,6 +1346,23 @@
       let tokens = body.split("⁣");
       if (tokens.length && tokens[tokens.length - 1] === "") tokens.pop();
       return { tokens, meta };
+    }
+    /* EINE Zeitbasis fuer Balken, Live-Erklaerung und Zeile unter der Antwort: alles aus den Messwerten dieses Browsers (Senden, erstes Token, Ende).
+       Wartezeit + Schreibzeit = gesamt, auf eine Nachkommastelle gerundet, die Summe wird aus den GERUNDETEN Teilen gebildet (die Anzeige geht auf). */
+    function zeitBasis(wMs, gMs) {
+      const w = Math.round(Math.max(0, wMs) / 100) / 10, g = Math.round(Math.max(0, gMs) / 100) / 10;
+      return { w, g, ges: Math.round((w + g) * 10) / 10, wT: de(w, 1) + " s", gT: de(g, 1) + " s" };
+    }
+    const zeitBalken = (wMs, gMs) => { const z = zeitBasis(wMs, gMs); return [
+      { k: "w", cls: "s6", wert: wMs, text: z.wT, name: "Wartezeit" },
+      { k: "g", cls: "s4", wert: Math.max(1, gMs), text: z.gT, name: "Schreibzeit" }]; };
+    const ZEIT_LABEL = "Wartezeit bis zum ersten Token, Schreibzeit danach, zusammen die Gesamtzeit";
+    function zeitMeta(meta, s) {
+      const m = /(\d+) Tokens in ([\d.]+)s \(([\d.]+) Tok\/s\), Temperatur ([\d.]+)/.exec(meta);
+      if (!m || !s.tErst || !s.tEnde) return metaText(meta);
+      const z = zeitBasis(s.tErst - s.tSend, s.tEnde - s.tErst);
+      const rate = z.g >= 0.5 ? Number(m[1]) / z.g : Number(m[3]);
+      return m[1] + " Tokens in " + z.gT + " Schreibzeit (" + de(rate, 1) + " Tokens pro Sekunde), Wartezeit " + z.wT + ", gesamt " + de(z.ges, 1) + " s, Temperatur " + de(Number(m[4]), 1);
     }
     function metaText(meta) {
       const m = /(\d+) Tokens in ([\d.]+)s \(([\d.]+) Tok\/s\), Temperatur ([\d.]+)/.exec(meta);
@@ -1354,10 +1387,13 @@
       } catch (e) { /* egal */ }
     }
     /* Nach der fertigen Antwort an ihren ANFANG scrollen (nicht ans Ende): erst im Verlauf, dann auf der Seite, falls der Anfang nicht im Blickfeld liegt */
-    function zumAntwortAnfang(el) {
+    function zumAntwortAnfang(el, frage) {
       try {
-        verlauf.scrollTop += el.getBoundingClientRect().top - verlauf.getBoundingClientRect().top;
-        const r = el.getBoundingClientRect(), hoch = window.innerHeight;
+        verlauf.scrollTop += el.getBoundingClientRect().top - verlauf.getBoundingClientRect().top;       // ohne eigene Scrollbox (Handy) bewirkt das nichts
+        const hoch = window.innerHeight;
+        // Ohne eigene Scrollbox laeuft der Verlauf mit der Seite: die eigene Frage bleibt mit im Bild, solange Frage und Antwortanfang zusammen auf einen halben Bildschirm passen
+        if (frage && frage.isConnected && verlauf.scrollHeight <= verlauf.clientHeight + 1 && el.getBoundingClientRect().top - frage.getBoundingClientRect().top < hoch * 0.5) el = frage;
+        const r = el.getBoundingClientRect();
         if (r.top >= 56 && r.top <= hoch - 120) return;
         el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       } catch (e) { /* egal */ }
@@ -1377,7 +1413,7 @@
     }
     function neueNachricht(rolle, text) {
       leer.hidden = true;
-      if (rolle === "du") { verlauf.append(h("div", { class: "msg du" }, text)); nachUnten(); return null; }
+      if (rolle === "du") { const q = h("div", { class: "msg du" }, text); verlauf.append(q); nachUnten(); return q; }
       const m = { ki: true, tokens: [], platz: "…", text: h("span", { class: "d-text" }), meta: h("span", { class: "meta" }) };
       m.el = h("div", { class: "msg ki", dataset: { testid: "chat-antwort" } }, m.text, m.meta);
       fuelle(m); verlauf.append(m.el); nachrichten.push(m); nachUnten();
@@ -1390,11 +1426,8 @@
       live.text(fett("Token " + s.n + ": "), "Das Modell wählt gerade das nächste Wort. ",
         tempo ? "Aktuelles Tempo: " + de(tempo, 1) + " Tokens pro Sekunde. " : "",
         gpu != null ? "GPU: " + gpu + " Prozent. " : "",
-        "Das erste Token kam nach " + sekText(s.tErst - s.tSend) + ".");
-      live.pipe([
-        { k: "w", cls: "s6", wert: s.tErst - s.tSend, text: sekText(s.tErst - s.tSend), name: "Warten auf das erste Token" },
-        { k: "g", cls: "s4", wert: Math.max(1, performance.now() - s.tErst), text: sekText(performance.now() - s.tErst), name: "Tokens erzeugen" },
-      ], "Wartezeit bis zum ersten Token und Zeit zum Erzeugen");
+        "Die Wartezeit bis zum ersten Token war " + sekText(s.tErst - s.tSend) + ".");
+      live.pipe(zeitBalken(s.tErst - s.tSend, performance.now() - s.tErst), ZEIT_LABEL);
     }, 500);
     L.onEnde(() => liveSatz.stop());
 
@@ -1434,7 +1467,7 @@
       busy = true; sendeBtn.hidden = true; stoppBtn.hidden = false; feld.value = ""; feld.style.height = ""; feldHinweis.textContent = ""; feld.classList.remove("d-leer"); feld.removeAttribute("aria-invalid");
       const scrollY = window.scrollY;                  // die Seite springt beim Absenden nicht
       eingabe.classList.add("laeuft");
-      if (!erneut) neueNachricht("du", text);          // beim Wiederholen steht die Frage schon im Verlauf
+      const frageEl = erneut ? Array.from(verlauf.querySelectorAll(".msg.du")).pop() : neueNachricht("du", text);          // beim Wiederholen steht die Frage schon im Verlauf
       const betrugFrage = BETRUG.stichwort.test(text) && BETRUG.frage.test(text);
       if (!erneut && betrugFrage) verlauf.append(betrugKasten());      // sofort, ohne auf das Modell zu warten
       if (!erneut && !betrugFrage) { const fw = KL.faktenWarnung(text, anredeJetzt()); if (fw) verlauf.append(fw); }      // Namen, Zahlen, Gesundheit, Recht, Geld: Warnung steht UEBER der Antwort
@@ -1471,8 +1504,19 @@
         : "Das erste Wort kommt nach " + KL.last.ersteText(false) + ".";
       const warteSatz = h("p", { class: "warte-satz", role: "status" }, zahlSatz);
       phaseZeigen();
+      const phaseAnsagen = () => sage("Schritt " + (phase + 1) + " von 3: " + PHASEN[phase] + ".");
+      phaseAnsagen();
       wartePanel.replaceChildren(phasenListe, fort, warteSatz); wartePanel.hidden = false;
-      const wartenEnde = () => { wartePanel.hidden = true; wartePanel.replaceChildren(); };
+      const schreibSatz = h("p", { class: "warte-satz" }, "Die Antwort wird geschrieben.");
+      const wartenEnde = (zumSchreiben) => {
+        if (zumSchreiben && !wartePanel.hidden) {
+          schreibPanel.style.minHeight = wartePanel.offsetHeight + "px";
+          schreibPanel.replaceChildren(h("ol", { class: "warte-phasen" }, PHASEN.map((t, i) => h("li", { class: i < 2 ? "fertig" : "jetzt" }, t))), schreibSatz);
+          schreibPanel.hidden = false;
+        }
+        wartePanel.hidden = true; wartePanel.replaceChildren();
+      };
+      const schreibenEnde = () => { schreibPanel.hidden = true; schreibPanel.replaceChildren(); schreibPanel.style.minHeight = ""; };
       // Wartezustand in Klartext: Platznummer in der Warteschlange, Zaehler beim automatischen Wiederholen (ersetzt die Zahl, bis es weitergeht)
       const wartehinweis = (t) => { if (s.tErst) return; warteSatz.textContent = t; live.text(t); };
       const stoppePlatz = KL.last.beobachten((i) => wartehinweis(KL.last.platzText(i, anredeJetzt())));
@@ -1483,7 +1527,7 @@
         fortI.style.width = Math.min(100, e / AUSFALL_NACH_S * 100) + "%";
         fort.firstChild.setAttribute("aria-valuenow", String(Math.min(AUSFALL_NACH_S, e)));
         fortZeit.textContent = "Bisher " + e + " s";
-        if (phase === 0 && (KL.stats.letzte && (KL.stats.letzte.modelle_geladen || []).some((x) => x.startsWith("llama3.2")))) { phase = 1; phaseZeigen(); }
+        if (phase === 0 && (KL.stats.letzte && (KL.stats.letzte.modelle_geladen || []).some((x) => x.startsWith("llama3.2")))) { phase = 1; phaseZeigen(); phaseAnsagen(); }
         if (e >= AUSFALL_NACH_S && ctrl) { zeitlimit = true; ctrl.abort(); }          // kein erstes Wort nach 90 Sekunden: Karte statt endlosem Warten
       }, 1000);
       try {
@@ -1494,8 +1538,9 @@
           roh = gesamt;
           const z = zerlege(gesamt);
           m.tokens = z.tokens;
-          if (z.tokens.length && !s.tErst) { s.tErst = performance.now(); KL.last.ersteMerken((s.tErst - s.tSend) / 1000, kalt); wartenEnde(); }
+          if (z.tokens.length && !s.tErst) { s.tErst = performance.now(); KL.last.ersteMerken((s.tErst - s.tSend) / 1000, kalt); wartenEnde(true); sage("Schritt 3 von 3: Antwort schreiben."); }
           s.n = z.tokens.length;
+          if (s.tErst && !z.meta) schreibSatz.textContent = "Die Antwort wird geschrieben, bisher " + s.n + (s.n === 1 ? " Token." : " Tokens.");
           if (s.tErst && !z.meta) liveSatz(s);
           if (!rafOffen) { rafOffen = true; requestAnimationFrame(zeichne); }
         });
@@ -1504,10 +1549,11 @@
           if (belegt) { const art = e.info && e.info.art; zuViele = art === "limit"; fehler = zuViele ? ZUVIELE_TEXT() : BELEGT_TEXT(); } if (fehler === NETZ_AUS) { verbindungWeg = true; modellStatusSetzen(KL.stats.letzte || {}); } }
       }
       streamEnde = true;
+      s.tEnde = performance.now();
       stoppePlatz();
       if (!fehler) verbindungWeg = false;
       clearInterval(wartetimer);
-      wartenEnde();
+      wartenEnde(); schreibenEnde();
       liveSatz.stop();
       const z = zerlege(roh);
       // Der Server meldet ", gekuerzt", wenn die Laengengrenze die Antwort abgeschnitten hat: bis zum letzten ganzen Satz kuerzen und sichtbar markieren
@@ -1547,7 +1593,7 @@
         m.el.replaceChildren(karte.el);
         L.onEnde(() => karte.stop());
       }
-      else if (z.meta) m.meta.textContent = metaText(z.meta);
+      else if (z.meta) m.meta.textContent = zeitMeta(z.meta, s);
       if (gekuerzt && z.tokens.length && !hinweisText) {
         m.el.append(h("p", { class: "antwort-gekuerzt", role: "note", dataset: { testid: "chat-gekuerzt" } }, ic("scissors"),
           h("span", null, h("b", null, "Antwort gekürzt. "), kurzAn ? "Die Antwort war zu lang und wurde beim letzten ganzen Satz beendet. Mit „Kurz antworten“ aus oder einer engeren Frage kommt mehr." : "Die Antwort war zu lang für das Modell und wurde beim letzten ganzen Satz beendet. Eine engere Frage hilft.")));
@@ -1558,7 +1604,7 @@
         for (const w of KL.antwortWarnungen(text, z.tokens.join(""), anredeJetzt())) m.el.append(w);
         m.el.append(pruefKasten());
         nachUnten();
-        zumAntwortAnfang(m.el);
+        zumAntwortAnfang(m.el, frageEl);
         antwortAnfangGesetzt = true;
       }
       else if (fehler && z.tokens.length) m.meta.textContent = fehler;
@@ -1567,17 +1613,22 @@
       if (mm) {
         if (!kalt) KL.last.dauerMerken((performance.now() - s.tSend) / 1000);                    // gemessene Gesamtdauer warmer Antworten (mit Warten) fuer die Wartezeit-Schaetzung, nur im Speicher
         const wartezeit = s.tErst ? s.tErst - s.tSend : 0;
-        live.text(fett("Fertig. "), mm[1] + " Tokens in " + de(Number(mm[2]), 1) + " Sekunden, das sind " + de(Number(mm[3]), 1) + " Tokens pro Sekunde. Das erste Token kam nach " + sekText(wartezeit) + ". " + (wartezeit > 3000 && !warMitSpeicher ? "Diese Zeit ging vor allem für das Laden des Modells drauf." : "Kürzere Antworten und eine kleinere Temperatur machen das Modell berechenbarer."));
-        live.pipe([
-          { k: "w", cls: "s6", wert: wartezeit, text: sekText(wartezeit), name: "Warten auf das erste Token" },
-          { k: "g", cls: "s4", wert: Math.max(1, performance.now() - s.tErst), text: sekText(performance.now() - s.tErst), name: "Tokens erzeugen" },
-        ], "Wartezeit bis zum ersten Token und Zeit zum Erzeugen");
-      } else if (abgebrochen) live.text("Du hast die Antwort gestoppt. Der Jetson hat bis dahin " + z.tokens.length + " Tokens erzeugt.");
-      else if (hinweisText) live.text("Der Jetson ist gerade ausgelastet. Die Karte im Chat bietet einen neuen Versuch an.");
-      else if (fehler) live.text(fehler);
+        const zb = zeitBasis(wartezeit, s.tErst ? s.tEnde - s.tErst : 0);
+        const rate = zb.g >= 0.5 ? Number(mm[1]) / zb.g : Number(mm[3]);
+        const fertigText = mm[1] + " Tokens: Wartezeit " + zb.wT + " plus Schreibzeit " + zb.gT + ", gesamt " + de(zb.ges, 1) + " s. Beim Schreiben waren das " + de(rate, 1) + " Tokens pro Sekunde.";
+        live.text(fett("Fertig. "), fertigText + " " + (wartezeit > 3000 && !warMitSpeicher ? "Die Wartezeit ging vor allem für das Laden des Modells drauf." : "Kürzere Antworten gehen schneller."));
+        live.pipe(zeitBalken(wartezeit, s.tEnde - s.tErst), ZEIT_LABEL);
+        sage("Antwort fertig. " + mm[1] + " Tokens, gesamt " + de(zb.ges, 1) + " Sekunden.");
+      } else if (abgebrochen) { live.text("Du hast die Antwort gestoppt. Der Jetson hat bis dahin " + z.tokens.length + " Tokens erzeugt."); sage("Antwort gestoppt."); }
+      else if (hinweisText) { live.text("Der Jetson ist gerade ausgelastet. Die Karte im Chat bietet einen neuen Versuch an."); sage("Der Rechner ist gerade ausgelastet."); }
+      else if (fehler) { live.text(fehler); sage("Die Antwort ist fehlgeschlagen."); }
       busy = false; ctrl = null; sendeBtn.hidden = false; stoppBtn.hidden = true; eingabe.classList.remove("laeuft");
       if (!antwortAnfangGesetzt) nachUnten();
-      if (!L.weg && !karte) feld.focus({ preventScroll: true });
+      // Am Handy (Touch) bleibt der Fokus auf der Antwort: ein Sprung ins Feld klappt die Tastatur auf und verdeckt sie. Mit Maus und Tastatur geht der Cursor wie bisher ins Feld.
+      if (!L.weg && !karte) {
+        if (z.tokens.length && window.matchMedia("(pointer:coarse)").matches) { m.el.setAttribute("tabindex", "-1"); m.el.classList.add("d-fokus"); m.el.focus({ preventScroll: true }); }
+        else feld.focus({ preventScroll: true });
+      }
       if (!antwortAnfangGesetzt) window.scrollTo(window.scrollX, scrollY);
     }
     L.onEnde(() => { if (ctrl) ctrl.abort(); });

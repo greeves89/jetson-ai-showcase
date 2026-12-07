@@ -527,6 +527,13 @@ html[data-mathe=aus] .mathe{display:none}
 
 /* Suche: Textauszug unter dem Treffer */
 .nav-text .such-auszug{display:block;margin-top:2px;font-size:.875rem;line-height:1.35;font-weight:400;color:var(--leise);overflow-wrap:anywhere}
+/* Suche am Handy: Treffer in zwei Spalten (Symbol, Titel mit Auszug). Das Gruppenetikett wiederholte die Gruppenueberschrift, der Auszug ist auf drei Zeilen begrenzt.
+   Waehrend der Suche stehen Fortschritts-Chip und Symbol-Legende nicht vor dem ersten Treffer (Klasse .sucht an #nav-liste, gesetzt in navSuche). */
+@media(max-width:600px){
+  .nav .such-bereich,.such-panel .nav .such-bereich{display:none}
+  .nav-text .such-auszug{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+}
+.navscroll.sucht .fs,.navscroll.sucht .nav-legende{display:none}
 
 /* Menue (Desktop): am unteren Rand blendet die Liste aus, statt einen halben Eintrag hart abzuschneiden; am Ende des Scrollens bleibt Luft (padding) */
 @media(min-width:961px){
