@@ -68,7 +68,7 @@
 .kl-marke{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;font-weight:600;color:var(--gruen)}
 .kl-marke.leise{color:var(--leise)}
 .kl-marke .ic{width:14px;height:14px}
-.kl-bahn{display:block;height:26px;border-radius:99px;background:var(--fuell);overflow:hidden}
+.kl-bahn{display:block;height:26px;border-radius:99px;background:var(--fuell);box-shadow:inset 0 0 0 1px var(--rand-bedien);overflow:hidden}
 .kl-bahn.gross{height:32px;margin:10px 0}
 .kl-balken{display:block;height:100%;border-radius:99px;background:var(--akzent-fl);transition:width .35s var(--feder)}
 .kl-balken.klein{background:repeating-linear-gradient(45deg,var(--linie) 0 6px,transparent 6px 12px);border:1px dashed var(--leise)}

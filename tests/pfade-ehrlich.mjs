@@ -6,7 +6,7 @@
 //   4. Chat vorwärmen: Schritt 1 eines Pfades mit Chat und die Rollenwahl lösen POST /api/chat/vorwaermen aus, einmal je Sitzung, Fehler bleiben still; "Kurz antworten" ist ohne Rolle an.
 //   5. /ml: "Quiz zu diesem Labor" verweist nicht mehr auf Daten, drei eigene Quizfragen laufen durch, die Statuszeile des Labors ist aria-live=polite.
 //   Mit LABOR_URL=http://localhost:8765 gegen einen Static-Server oder gegen die Labor-Adresse (die Anfragen an /api/chat/vorwaermen werden abgefangen).
-import { starte, URL_LABOR } from "./browser.mjs";
+import { starte, URL_LABOR, quizFrageBeantworten } from "./browser.mjs";
 let schlecht = 0;
 const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text); if (!ok) { schlecht++; process.exitCode = 1; } };
 const norm = (t) => String(t || "").replace(/[\s ]+/g, " ").trim();
@@ -147,7 +147,7 @@ for (const [b, h, grenze] of [[390, 844, 700], [1366, 768, 640]]) {
   const richtig = await page.evaluate(() => window.KL.INHALT.seiten.ml.quiz.map((q) => q.richtig));
   const felder = page.locator("fieldset.quiz-frage");
   pruefe(richtig.length === 3 && (await felder.count()) === 3, "drei Quizfragen direkt auf /ml");
-  for (let i = 0; i < richtig.length; i++) await felder.nth(i).locator(`label:has(input[value="${richtig[i]}"])`).click();
+  for (let i = 0; i < richtig.length; i++) await quizFrageBeantworten(felder.nth(i), felder.nth(i).locator(`label:has(input[value="${richtig[i]}"])`));
   pruefe(norm(await page.locator(".quiz-ergebnis").textContent()) === "3 von 3 richtig.", "Quiz läuft durch: 3 von 3 richtig");
   pruefe(await page.evaluate(() => window.KL.ausprobiert("ml")), "beantwortetes Quiz zählt als ausprobiert");
   const live = await page.evaluate(() => { const e = document.querySelector("#ausprobieren p.erklaerung"); return e && e.getAttribute("aria-live"); });

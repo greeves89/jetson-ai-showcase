@@ -193,7 +193,7 @@ async function pfadBisAbschluss(page, weg) {
   while (!/\/pfad-geschafft/.test(page.url()) && schritte++ < 40) {
     const fs = await page.$$(".quiz fieldset.quiz-frage");
     if (fs.length && !quiz) {
-      for (const f of fs) { const l = await f.$("label"); if (l) await l.click(); }
+      for (const f of fs) { const l = await f.$("label"); if (l) { await l.click(); await (await f.$(".quiz-pruefen")).click(); } }
       await page.waitForSelector(".quiz-ergebnis:not(:empty)");
       const m = norm(await page.textContent(".quiz-ergebnis")).match(/^(\d+) von (\d+) richtig/);
       quiz = { id: await page.evaluate(() => location.pathname.slice(1)), r: Number(m[1]), n: Number(m[2]) };

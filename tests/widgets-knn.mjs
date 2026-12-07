@@ -13,6 +13,10 @@ const farbPixel = () => page.evaluate(() => {
   const cv = document.querySelector("canvas.spiel"); const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
   let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n;
 });
+// Start: das Feld ist mit den Beispieldaten vorbelegt (nicht leer); "Leeren" fuehrt zum leeren Feld
+assert.match(await satz(), /Punkte aus den Beispieldaten/);
+assert.ok(await farbPixel() > 0, "Feld startet nicht leer");
+await page.click('button:has-text("Leeren")');
 assert.match(await satz(), /Feld ist leer/);
 assert.equal(await farbPixel(), 0);
 // Punkte setzen: 4 blaue links, 1 orange nahe

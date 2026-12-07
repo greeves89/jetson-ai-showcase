@@ -576,7 +576,7 @@
     const m = klemme(Number(spec.marker), 0, 1) || 0;
     const fuell = h("i", { class: "v-sfuell" });
     const ticks = Array.from({ length: 11 }, (_, i) => { const t = h("span", { class: "v-tick" }); t.style.left = i * 10 + "%"; return t; });
-    const marke = h("div", { class: "v-marke" + (m < 0.15 ? " vl" : m > 0.85 ? " vr" : "") }, str(spec.label) ? h("span", { class: "v-mlabel" }, str(spec.label)) : null, h("span", { class: "v-mknopf" }));
+    const marke = h("div", { class: "v-marke" + (m < 0.35 ? " vl" : m > 0.65 ? " vr" : "") }, str(spec.label) ? h("span", { class: "v-mlabel" }, str(spec.label)) : null, h("span", { class: "v-mknopf" }));
     const spur = h("div", { class: "v-sspur" }, fuell, ticks, marke);
     spur.style.setProperty("--p", prozent(m * 100));
     const el = h("div", { class: "v-sk" + (str(spec.label) ? " mit" : "") }, spur,

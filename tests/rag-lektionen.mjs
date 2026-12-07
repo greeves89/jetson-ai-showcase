@@ -19,7 +19,7 @@ for (const id of ids) {
     ueberlauf: document.documentElement.scrollWidth > document.documentElement.clientWidth,
   }));
   const fs = await t.page.$$("#inhalt fieldset.quiz-frage");
-  for (const f of fs) await (await f.$("label")).click();
+  for (const f of fs) { await (await f.$("label")).click(); await (await f.$(".quiz-pruefen")).click(); }
   const erg = await t.page.textContent("#inhalt .quiz-ergebnis");
   const rueck = await t.page.$$eval("#inhalt .quiz-rueck", (l) => l.every((x) => x.textContent.length > 10));
   console.log(id, JSON.stringify(info), "| Quiz:", erg, "| Rueckmeldung:", rueck);
