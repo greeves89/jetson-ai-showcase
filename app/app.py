@@ -504,6 +504,50 @@ async def chat(req: Request):
     return StreamingResponse(_mit_platz(req, strom_innen()), media_type="text/plain; charset=utf-8")
 
 
+# ---------- Chat-Modell vorwaermen (beim Oeffnen der Chat-Seite) ----------
+# Kaltstart gemessen: rund 30 s bis zum ersten Wort, warm rund 4 s. Der Browser ruft das hoechstens einmal je Sitzung auf, sobald der Chat
+# offen ist. Der Server laedt nur, wenn das Modell fehlt UND der Rechner frei ist (keine laufende oder wartende Anfrage, kein Ladevorgang).
+# Das Laden belegt einen Platz der Warteschlange, damit eine Frage danach nicht mit dem Laden kollidiert.
+_vorwaermen_aufgabe = None
+
+
+async def _vorwaermen_lauf(kennung):
+    try:
+        async with _llm.platz(kennung):
+            await speicher.modell_bereit(CHAT_MODELL)
+    except Belegt:
+        pass
+    except Exception:                                             # noqa: BLE001 - Vorwaermen darf nie etwas kaputt machen
+        pass
+
+
+def chat_geladen():
+    """True, wenn das Chat-Modell in Ollama gerade im Speicher liegt."""
+    try:
+        r = httpx.get(f"{OLLAMA}/api/ps", timeout=2)
+        return any(m.get("name") == CHAT_MODELL for m in r.json().get("models", []))
+    except Exception:                                             # noqa: BLE001
+        return False
+
+
+@app.post("/api/chat/vorwaermen")
+async def chat_vorwaermen(req: Request):
+    """Antwort: {"zustand": "warm" | "laedt" | "ausgelastet"}. Laedt das Chat-Modell im Hintergrund vor, nur wenn es fehlt und der Rechner frei ist."""
+    global _vorwaermen_aufgabe
+    if not _origin_ok(req.headers):
+        return JSONResponse({"fehler": "ungueltiger Origin"}, status_code=403)
+    if _zu_viele(req, "vorwaermen", 4):
+        return JSONResponse(ZU_VIELE, status_code=429)
+    if _vorwaermen_aufgabe is not None and not _vorwaermen_aufgabe.done():
+        return JSONResponse({"zustand": "laedt"})
+    if await asyncio.to_thread(chat_geladen):
+        return JSONResponse({"zustand": "warm"})
+    if _llm.aktiv or _llm.wartend:
+        return JSONResponse({"zustand": "ausgelastet"})
+    _vorwaermen_aufgabe = asyncio.create_task(_vorwaermen_lauf(sitzungs_kennung(req)))
+    return JSONResponse({"zustand": "laedt"})
+
+
 # ---------- Modell laden mit Fortschritt (Ollama pull) ----------
 @app.post("/api/pull")
 async def pull(request: Request):

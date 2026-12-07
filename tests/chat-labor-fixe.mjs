@@ -36,7 +36,7 @@ await page.fill('[data-testid="chat-eingabe"]', "Wie dämme ich ein Dach?");
 await page.keyboard.press("Enter");
 await page.waitForSelector('[data-testid="chat-warten"]:not([hidden])', { timeout: 4000 });
 const warten = await page.textContent('[data-testid="chat-warten"]');
-pruefe(/Das ist normal, das Modell wird gerade geladen/.test(warten) && await page.locator('[data-testid="chat-warten"] [role=progressbar]').count() === 1 && /Bisher \d+ s/.test(warten), "Warteanzeige am Feld: Balken, Laufzeit und Satz \"Das ist normal\"");
+pruefe(/Modell laden/.test(warten) && /Frage lesen/.test(warten) && /Antwort schreiben/.test(warten) && /Das erste Wort kommt nach etwa \d+ Sekunden/.test(warten) && await page.locator('[data-testid="chat-warten"] [role=progressbar]').count() === 1 && /Bisher \d+ s/.test(warten), "Warteanzeige am Feld: drei Phasen, Balken, Laufzeit und genau eine Zahl");
 const pBox = await page.locator('[data-testid="chat-warten"]').boundingBox(), fBox = await page.locator('[data-testid="chat-eingabe"]').boundingBox();
 pruefe(pBox.y >= fBox.y && pBox.y - (fBox.y + fBox.height) < 40, "Warteanzeige liegt direkt unter dem Eingabefeld");
 const inSicht = await page.evaluate(() => { const r = document.querySelector('[data-testid="chat-warten"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
