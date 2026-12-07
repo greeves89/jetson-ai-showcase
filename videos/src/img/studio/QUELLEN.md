@@ -24,7 +24,7 @@ Bildschirmfotos der Live-Seite https://ki-labor.daniel-alisch.site, Chrome headl
 | Datei | Quelle | Datum |
 |---|---|---|
 | klassenmodus-kopf.png | Live-Seite Klassenmodus, Seitenkopf | 03.12.2026 |
-| klassenmodus-sitzung.png | Live-Seite Klassenmodus, Abschnitt Sitzung für Ihre Klasse (nicht gestartet) | 03.12.2026 |
+| klassenmodus-sitzung.png | Live-Seite Klassenmodus, Abschnitt Sitzung für Ihre Klasse (nicht gestartet, Einstellungen eingeklappt), 1792 x 752 | 07.12.2026 |
 | betrieb-entscheidung-sechs.png | Live-Seite Deine Entscheidung, Sechs Fragen zum Abhaken | 03.12.2026 |
 | betrieb-entscheidung-druck.png | Live-Seite Deine Entscheidung, Karte Zum Ausdrucken | 03.12.2026 |
 | praxis-gesundheit-druck.png | Live-Seite KI in der Arztpraxis, Karte Zum Ausdrucken | 03.12.2026 |

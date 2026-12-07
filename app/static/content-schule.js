@@ -594,7 +594,7 @@ S["schule-stunde-3"] = {
 
 /* ------------------------------------------------------------------ Handreichung */
 S["schule-lehrkraefte"] = {
-  lesemodus: "ausfuehrlich", sprungOffen: true, bilderImMehr: true,        // Handreichung: genau lesen als Standard (eine gemerkte eigene Wahl des Lesemodus gilt weiter vor dem Standard)
+  lesemodus: "kompakt", sprungOffen: true, bilderImMehr: true,        // Handreichung: startet mit Kurz lesen (nicht mit dem Unterrichts-Standard "genau"); eine gemerkte Wahl gilt vor dem Standard; "Alles aufklappen" am Inhaltsverzeichnis öffnet alle Teile
   anrede: "sie", nav: "Handreichung Lehrkräfte", typ: "lektion", gruppe: "Für die Schule", titel: "Handreichung für Lehrkräfte", symbol: "graduation-cap",
   lernziele: [
     "Sie können eine Stunde in zehn Minuten vorbereiten.",

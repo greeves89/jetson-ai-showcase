@@ -18,9 +18,9 @@ const Start = () => {
   return (
     <Buehne titel="Eine Sitzung starten" f={C.blue}
       kamera={[NEUTRAL(0), { t: 0.6, x: 600, y: 480, s: 1.04 }, { t: tk + 1, x: 1300, y: 480, s: 1.04, d: 1.4 }, { t: tc - 0.4, x: 960, y: 700, s: 1.04, d: 1.4 }, NEUTRAL(tc + 4.5, 1.4)]}
-      fokus={[R(0.8, 110, 205, 900, 330, C.blue), R(tk + 0.5, 1060, 205, 750, 330, C.green), R(tc, 110, 580, 1000, 415, C.green), R(tc + 2.2, 1160, 650, 650, 345, C.red)]} dim={0.4}>
-      <Bild x={110} y={205} w={900} h={330} src={bildSitzung} ratio={1800 / 660} ab={0.3} f={C.blue} tag="Das Labor: Klassenmodus" />
-      <Zeiger x1={700} y1={520} x2={270} y2={440} ab={1.2} bis={tk} klick={tk} />
+      fokus={[R(0.8, 110, 205, 860, 361, C.blue), R(tk + 0.5, 1060, 205, 750, 330, C.green), R(tc, 110, 580, 1000, 415, C.green), R(tc + 2.2, 1160, 650, 650, 345, C.red)]} dim={0.4}>
+      <Bild x={110} y={205} w={860} h={361} src={bildSitzung} ratio={1792 / 752} ab={0.3} f={C.blue} tag="Das Labor: Klassenmodus" />
+      <Zeiger x1={700} y1={520} x2={225} y2={481} ab={1.2} bis={tk} klick={tk} />
       <Karte x={1060} y={205} w={750} h={330} f={C.green} ab={0.6} style={{ background: "linear-gradient(160deg, #1f3a2e, #14261e 70%)", border: "6px solid #7a6a4f" }}>
         <div style={{ position: "absolute", left: 0, top: 28, width: 750, textAlign: "center", fontSize: 38, fontWeight: 600, color: "#cfe6d6" }}>Code an der Tafel</div>
         <div style={{ position: "absolute", left: 0, top: 110, width: 750, textAlign: "center", fontSize: 112, fontWeight: 800, fontFamily: "ui-monospace, Menlo, monospace", letterSpacing: 6, color: "#f5f5f7", whiteSpace: "pre" }}>

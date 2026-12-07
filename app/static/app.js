@@ -3245,9 +3245,20 @@
     const wurzel = $("#inhalt");
     if (!wurzel || id === "start" || aktuelleId !== id) return;
     for (const alt of $$(".sprung-block", wurzel)) alt.remove();
+    for (const alt of $$(".alles-auf", wurzel)) alt.remove();
     const abs = $$("section.abschnitt", wurzel).filter((sec) => $("h2", sec));
-    if (abs.length < 2) return;
-    const lang = abs.length > 5 || document.documentElement.scrollHeight > window.innerHeight * 3;
+    const klappbar = () => $$("details.mehr:not(.immer-offen)", wurzel);
+    const lang = abs.length >= 2 && (abs.length > 5 || document.documentElement.scrollHeight > window.innerHeight * 3);
+    // "Alles aufklappen": ab 3 einklappbaren Abschnitten ("Mehr dazu") ein Knopf am Inhaltsverzeichnis bzw. am Seitenanfang; nur im Modus "Kurz lesen" sichtbar
+    if (klappbar().length >= 3 && abs.length) {
+      const knopf = h("button", { type: "button", class: "btn alles-auf", dataset: { testid: "alles-aufklappen" }, "aria-expanded": "false", onclick: () => {
+        const zu = klappbar().some((d) => !d.open);
+        for (const d of klappbar()) d.open = zu;
+        alleAufStand();
+      } }, icon("chevron"), h("span", null, "Alles aufklappen"));
+      abs[0].parentNode.insertBefore(knopf, abs[0]);
+      alleAufStand();
+    }
     if (!lang) return;
     const chips = abs.map((sec, i) => {
       if (!sec.id) sec.id = "abs-" + (i + 1);
@@ -3258,7 +3269,18 @@
       h("nav", { "aria-label": "Auf dieser Seite" }, h("ul", { class: "sprung-liste" }, chips)));
     if ((INHALT.seiten[id] || {}).sprungOffen) block.open = true;          // Seitenfeld sprungOffen: die Inhaltsuebersicht steht schon aufgeklappt oben (lange Handreichungen)
     abs[0].parentNode.insertBefore(block, abs[0]);
+    const k = $(".alles-auf", wurzel); if (k) block.after(k);       // Knopf direkt unter dem Inhaltsverzeichnis
   }
+  /** Beschriftung und aria-expanded des Knopfs "Alles aufklappen/zuklappen" folgen dem Zustand aller "Mehr dazu"-Teile (auch wenn einzelne oder der Lesemodus sie umschalten). */
+  function alleAufStand() {
+    const alle = $$("#inhalt details.mehr:not(.immer-offen)");
+    const offen = alle.length > 0 && alle.every((d) => d.open);
+    for (const b of $$("#inhalt .alles-auf")) {
+      b.setAttribute("aria-expanded", offen ? "true" : "false");
+      const t = $("span", b); if (t) t.textContent = offen ? "Alles zuklappen" : "Alles aufklappen";
+    }
+  }
+  document.addEventListener("toggle", (e) => { if (e.target && e.target.matches && e.target.matches("details.mehr")) alleAufStand(); }, true);
   function seiteBetreten(id) {
     aktuelleId = id;
     setTimeout(() => sprungMarken(id), 700);          // nach dem Laden der Bilder, damit die Hoehe stimmt
