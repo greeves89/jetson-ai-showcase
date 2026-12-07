@@ -19,8 +19,10 @@
 .nav .einst{margin-left:auto;flex:none;display:inline-flex;color:var(--gruen)}
 .nav .einst svg{width:14px;height:14px}
 .nav .einst + .ok,.nav .einst + .bald{margin-left:6px}
+.nav-legende{display:flex;flex-wrap:wrap;gap:2px 12px;margin:8px 0 4px;padding:0 10px;font-size:.875rem;line-height:1.4;color:var(--leise)}
+.nav-legende span{display:inline-flex;align-items:center;gap:4px}
+.nav-legende svg{width:14px;height:14px;flex:none}
 .nav .bald{white-space:nowrap}
-.seite:focus-within .nav[aria-current=page] .einst{color:#fff}
 
 /* ---------- Suche: Begriffe, leerer Treffer mit Vorschlaegen ---------- */
 .such-ergebnis{margin:0 0 8px;padding:12px;border-radius:14px;background:var(--fuell);font-size:.875rem;line-height:1.4}
@@ -78,27 +80,28 @@
 .drei-schritte a{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Einwilligung vor Kamera und Mikrofon (Dialog) ---------- */
-dialog.einw{border:0;padding:0;border-radius:var(--r3);width:calc(100% - 32px);max-width:520px;max-height:calc(100dvh - 32px);overflow:auto;color:var(--text);
+dialog.einw{border:0;padding:0;border-radius:var(--r3);width:calc(100% - 32px);max-width:640px;max-height:calc(100dvh - 32px);overflow:auto;color:var(--text);
   background:var(--glas-dicht);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 0 0 1px var(--glas-kante),var(--schatten)}
 dialog.einw::backdrop{background:rgba(0,0,0,.42)}
-.einw-kopf{display:flex;align-items:center;gap:16px;padding:28px 28px 0}
+.einw-kopf{display:flex;align-items:center;gap:16px;padding:20px 28px 0}
 .einw-kopf h2{margin:0;font-size:1.375rem;line-height:1.2;font-weight:700;letter-spacing:-.024em}
 .einw-icon{flex:none;width:52px;height:52px;border-radius:16px;background:var(--akzent-fl);color:#fff;display:grid;place-items:center}
 .einw-icon svg.ic{width:26px;height:26px}
-.einw-alter{display:flex;gap:12px;align-items:center;margin:16px 28px 0;padding:12px 14px;border-radius:14px;background:var(--akzent-fl);color:#fff;font-size:.9375rem;line-height:1.35}
+.einw-alter{display:flex;gap:12px;align-items:center;margin:12px 28px 0;padding:10px 14px;border-radius:14px;background:var(--akzent-fl);color:#fff;font-size:.9375rem;line-height:1.35}
 .einw-alter b{font-weight:700}
 .einw-alter-ic{flex:none;display:grid;place-items:center}
 .einw-alter-ic svg.ic{width:22px;height:22px}
-.einw-lead{margin:16px 28px 8px;font-size:1rem;color:var(--leise)}
-.einw-liste{list-style:none;margin:0;padding:0 28px;display:grid;gap:14px}
+.einw-lead{margin:12px 28px 6px;font-size:1rem;color:var(--leise)}
+.einw-liste{list-style:none;margin:0;padding:0 28px;display:grid;gap:10px}
 .einw-liste li{display:flex;gap:14px;align-items:flex-start}
 .einw-ic{flex:none;width:36px;height:36px;border-radius:12px;background:var(--fuell);color:var(--akzent);display:grid;place-items:center}
 .einw-liste b{display:block;font-size:.9375rem;font-weight:600}
 .einw-liste li span:not(.einw-ic){display:block;font-size:.9375rem;line-height:1.4;color:var(--leise)}
-.einw-klein{margin:16px 28px 0;font-size:.875rem;line-height:1.4;color:var(--leise)}
+.einw-klein{margin:12px 28px 0;font-size:.875rem;line-height:1.4;color:var(--leise)}
 .einw-klein a{text-decoration:underline;text-underline-offset:3px}
-.einw-klein a{display:inline-flex;align-items:center;min-height:44px}
-.einw-aktion{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:20px 28px 28px}
+.einw-klein a{display:inline-flex;align-items:center;min-height:28px}
+@media(pointer:coarse),(max-width:700px){.einw-klein a{min-height:44px}}
+.einw-aktion{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:14px 28px 20px}
 .einw-beispiele{padding:12px 28px 0}
 .einw-beispiele .einw-klein{margin:0 0 8px}
 .einw-bsp{display:flex;flex-wrap:wrap;gap:8px}
@@ -114,7 +117,7 @@ dialog.einw::backdrop{background:rgba(0,0,0,.42)}
 .einw-fuss{position:sticky;bottom:0;background:var(--flaeche2);box-shadow:0 -1px 0 var(--linie);border-radius:0 0 var(--r3) var(--r3)}
 .einw-fuss .einw-aktion{padding-top:12px}
 @media(max-width:560px){
-  .einw-aktion{flex-direction:column-reverse}
+  .einw-aktion{flex-direction:column}      /* gleiche Reihenfolge wie am Desktop: Ablehnen zuerst, Einwilligen zuletzt (unten, am Daumen) */
   .einw-aktion .btn{width:100%}
 }
 
@@ -205,7 +208,7 @@ button.chip,button.klasse-btn.klasse-btn,.pfad-nav button,.btn.klein,.video .kap
 }
 
 /* ---------- Ausdrueckliche Einwilligung (biometrisch): Kontrollkaestchen, nicht vorbelegt ---------- */
-.einw-box{display:flex;gap:12px;align-items:flex-start;margin:20px 28px 0;padding:14px 16px;border-radius:14px;background:var(--fuell);font-size:.9375rem;line-height:1.4;cursor:pointer}
+.einw-box{display:flex;gap:12px;align-items:flex-start;margin:14px 28px 0;padding:12px 16px;border-radius:14px;background:var(--fuell);font-size:.9375rem;line-height:1.4;cursor:pointer}
 .einw-box input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--akzent-fl)}
 .fuss-widerruf{margin:12px auto 0}
 .fuss-widerruf[hidden]{display:none}
@@ -231,7 +234,6 @@ button.chip,button.klasse-btn.klasse-btn,.pfad-nav button,.btn.klein,.video .kap
 .nav .kam{display:inline-flex;flex:none;margin-left:6px;color:var(--orange)}
 .nav .kam svg{width:13px;height:13px}
 .nav .kam[hidden]{display:none}
-.seite:focus-within .nav[aria-current=page] .kam{color:#fff}
 
 /* Fortschritt: Menue oben, Karte "Weiter" */
 .fs{margin:4px 4px 12px;padding:10px 12px;border-radius:12px;background:var(--fuell)}
@@ -475,12 +477,12 @@ html[data-mathe=aus] .mathe{display:none}
 @media (max-width:900px){.downloads,.downloads[data-n="3"]{--dl-spalten:2}.downloads[data-n="1"]{--dl-spalten:1}}
 @media (max-width:600px){.downloads,.downloads[data-n]{--dl-spalten:1}}
 
-/* Handy und Touch: Fachwoerter sind echte 44-px-Ziele. Senkrechtes Padding des Inline-Elements aendert die Zeilenhoehe nicht,
-   die Tint-Flaeche bleibt als Verlauf nur so hoch wie die Zeile. */
+/* Handy und Touch: Fachwoerter sind echte 44-px-Ziele, aber die Trefferflaeche liegt unsichtbar im Pseudo-Element ::before ueber dem Wort.
+   Das Wort selbst behaelt die normale Zeilenhoehe, damit eine Unterzeile nicht aufgeblaeht wird (vorher 44 px hohes inline-block: 34 statt 23,8 px je Zeile). */
 @media (pointer:coarse),(max-width:700px){
-  html body .gl{padding:9px 3px;--gl-t:color-mix(in srgb,var(--akzent) 11%,transparent);background:linear-gradient(var(--gl-t),var(--gl-t)) center/100% 1.45em no-repeat;min-height:44px}
-  html body .gl:hover,html body .gl:focus-visible{--gl-t:color-mix(in srgb,var(--akzent) 20%,transparent);background:linear-gradient(var(--gl-t),var(--gl-t)) center/100% 1.45em no-repeat}
-  html body .gl::before{content:none}
+  html body .gl{position:relative;padding:0 3px;min-height:0;background:var(--gl-t,color-mix(in srgb,var(--akzent) 11%,transparent))}
+  html body .gl:hover,html body .gl:focus-visible{--gl-t:color-mix(in srgb,var(--akzent) 20%,transparent)}
+  html body .gl::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 }
 
 /* Sprungziele (Abschnitte, "Live ausprobieren", Quiz-Rueckverweise) landen frei unter der Kopfleiste, nicht dahinter */
@@ -521,7 +523,6 @@ html[data-mathe=aus] .mathe{display:none}
 
 /* Suche: Textauszug unter dem Treffer */
 .nav-text .such-auszug{display:block;margin-top:2px;font-size:.875rem;line-height:1.35;font-weight:400;color:var(--leise);overflow-wrap:anywhere}
-.seite:focus-within .nav[aria-current=page] .such-auszug{color:rgba(255,255,255,.85)}
 
 /* Menue (Desktop): am unteren Rand blendet die Liste aus, statt einen halben Eintrag hart abzuschneiden; am Ende des Scrollens bleibt Luft (padding) */
 @media(min-width:961px){
@@ -1109,14 +1110,13 @@ details.nur-lehrkraft .abs{position:absolute;width:1px;height:1px;margin:-1px;ov
 .start-ohne .rollen-zeile{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:16px 0 0;max-width:100%}
 .start-ohne .rollen-lead{margin:0;font-size:1.0625rem;font-weight:700;color:var(--text);display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
 .start-ohne .rollen-lead small{font-size:.875rem;font-weight:500;color:var(--leise)}
-.start-ohne .rollen-chips{flex-wrap:wrap;gap:8px;padding:0;overflow:visible;min-width:0}
-.start-ohne .rollen-chip{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left;line-height:1.25}
+.start-ohne .rollen-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;overflow:visible;min-width:0}      /* sechs Rollen als gleichmaessiges Raster: mobil 2x3, ab 640 px 3x2 (kein einzelner Chip allein in der zweiten Zeile) */
+.start-ohne .rollen-chip{max-width:100%;white-space:normal;text-align:left;line-height:1.25;justify-content:flex-start}
+.start-ohne .rollen-chip .ic{flex:none}
+@media(min-width:640px){.start-ohne .rollen-chips{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}}
 .start .hero .rollen-zeile + .kennzahlen{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.sf-p{transition:none}}
-@media(min-width:861px){
-  .start-ohne .rollen-chip{padding:8px 14px;font-size:.9375rem}
-  .start-ohne .rollen-chip .ic{display:none}
-}
+
 /* Pfadzeile am Handy: Zurueck und Lesemodus in der ersten Zeile, Pfadtext mit Balken darunter */
 @media(max-width:960px){
   .zurueck-zeile{flex-wrap:wrap;row-gap:4px}

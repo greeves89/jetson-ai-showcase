@@ -186,7 +186,7 @@
           ansichten.forEach((a) => a.zeige(d));
           vergroessern.hidden = !d.bild;
           kopf.textContent = t.length === 0 ? "Nichts gefunden. Senke die Schwelle oder wähle ein anderes Bild."
-            : t.length + (t.length === 1 ? " Objekt gefunden." : " Objekte gefunden.") + " Fahre mit der Maus über eine Zeile oder einen Rahmen, dann wird der Rahmen hervorgehoben.";
+            : t.length + (t.length === 1 ? " Objekt gefunden." : " Objekte gefunden.") + " " + (KL.zeigerFein() ? "Fahre mit der Maus über eine Zeile oder einen Rahmen, dann wird der Rahmen hervorgehoben." : "Tippe eine Zeile oder einen Rahmen an, dann wird der Rahmen hervorgehoben.");
           listeZeigen(t);
           if (aktiv != null && aktiv > t.length) hervorAlle(null);
         },
