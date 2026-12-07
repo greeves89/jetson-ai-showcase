@@ -385,21 +385,25 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(Math.abs(r.a - r.b) < 30 && r.w <= 390, "Handy: Zurück und Lesemodus in einer Zeile");
   await t.schliessen();
 }
-/* ---- 6. Willkommens-Fenster (Erstbesuch), Eltern- und Technikweg, Fußzeile */
+/* ---- 6. Fenster "Rolle ändern" (öffnet nie von selbst), Eltern- und Technikweg, Fußzeile */
 {
   const ls = (page, k) => page.evaluate((x) => localStorage.getItem(x), k);
+  const ss = (page, k) => page.evaluate((x) => sessionStorage.getItem(x), k);
   const neu = async (opt) => { const t = await starte(Object.assign({ kamera: false, einwilligung: false, willkommen: true }, opt || {})); return t; };
-  const auf = async (page, pfad = "/?willkommen=1") => { await page.goto(URL_LABOR + pfad, { waitUntil: "load" }); await page.waitForSelector("dialog.wk[open]", { timeout: 8000 }); };
+  const auf = async (page, pfad = "/") => { await page.goto(URL_LABOR + pfad, { waitUntil: "load" }); await page.waitForSelector("#inhalt h1"); await page.evaluate(() => window.KL.willkommen.oeffnen({ aendern: true })); await page.waitForSelector("dialog.wk[open]", { timeout: 8000 }); };
   const keins = async (page) => { await page.waitForTimeout(1800); return (await page.locator("dialog.wk").count()) === 0; };
-  { // Erstbesuch: Inhalt, Fokus, Wahl
+  { // Inhalt, Fokus, Wahl
     const t = await neu(); const { page } = t;
     await page.goto(URL_LABOR + "/?willkommen=1", { waitUntil: "load" });
-    pruefe(await page.locator("h1").count() === 1 && await page.locator("dialog.wk").count() === 0, "Willkommen: Überschrift der Startseite steht im Rohtext, bevor das Fenster kommt");
+    await page.waitForSelector(".rollen-chip", { timeout: 8000 });
+    await page.waitForTimeout(1200);
+    pruefe(await page.locator("h1").count() === 1 && await page.locator("dialog").count() === 0, "Erstbesuch: kein Fenster von selbst, die sechs Rollen stehen im Kopf der Startseite (" + await page.locator(".rollen-chip").count() + ")");
+    await page.evaluate(() => window.KL.willkommen.oeffnen({ aendern: true }));
     await page.waitForSelector("dialog.wk[open]", { timeout: 8000 });
     const text = await page.textContent("dialog.wk");
-    pruefe(/Willkommen im KI-Labor/.test(text) && /Für wen darf es sein\? Dann zeige ich dir den passenden Einstieg\./.test(text) && /Nichts wird gesendet, deine Wahl bleibt nur in deinem Browser\./.test(text), "Willkommen: Titel, Satz und Datenschutzhinweis");
+    pruefe(/Rolle ändern/.test(text) && /Wähle, was zu dir passt\./.test(text) && /Nichts wird gesendet\. Ohne den Schalter vergisst dein Browser die Wahl, wenn du den Tab schließt\./.test(text), "Rolle ändern: Titel, Satz und Datenschutzhinweis");
     pruefe(await page.locator("dialog.wk .wk-weg").count() === 6, "Willkommen: sechs Rollen-Kacheln");
-    pruefe(await page.locator("dialog.wk").getAttribute("aria-labelledby") === "wk-t" && (await page.textContent("#wk-t")) === "Willkommen im KI-Labor", "Willkommen: aria-labelledby zeigt auf den Titel");
+    pruefe(await page.locator("dialog.wk").getAttribute("aria-labelledby") === "wk-t" && (await page.textContent("#wk-t")) === "Rolle ändern", "Willkommen: aria-labelledby zeigt auf den Titel");
     pruefe(await page.evaluate(() => document.activeElement && document.activeElement.id === "wk-t" && !document.querySelector(".wk-weg:focus-visible")), "Willkommen: Fokus liegt auf der Überschrift, keine Kachel wirkt vorgewählt");
     await page.keyboard.press("Tab"); await page.keyboard.press("Tab");
     pruefe(await page.evaluate(() => !!document.querySelector(".wk-weg:focus-visible")), "Willkommen: mit der Tastatur zeigt eine Kachel den Fokusring");
@@ -407,10 +411,12 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
     const beschr = await page.$$eval("dialog.wk .wk-weg", (b) => b.map((x) => x.dataset.weg + "|" + x.querySelector("b").textContent + "|" + x.querySelector(".wk-kurz").textContent));
     pruefe(beschr.join(";") === "schule|Ich bin Schüler:in|Experimente, leicht erklärt;lehrende|Ich unterrichte|Themen und Material für Lehrende;erwachsene|Ich will KI verstehen|Die Grundlagen, Schritt für Schritt;technik|Ich arbeite in der IT|Technik, Modelle, selbst aufbauen;beruf|Ich entscheide im Betrieb|Anwendungsfälle, Kosten, Grenzen;eltern|Ich bin Elternteil|Sicher und verständlich", "Willkommen: sechs Rollen mit Beschriftung und Unterzeile (" + beschr.length + ")");
     pruefe(await page.locator(".wk-merken").getAttribute("aria-checked") === "false", "Willkommen: Fortschritt merken ist nicht vorbelegt");
-    pruefe(await page.evaluate(() => !localStorage.getItem("kl-weg") && !localStorage.getItem("kl-merken") && !localStorage.getItem("kl-willkommen")), "Willkommen: beim Öffnen wird nichts gespeichert");
+    pruefe(await page.evaluate(() => !localStorage.getItem("kl-weg") && !localStorage.getItem("kl-merken") && !localStorage.getItem("kl-willkommen") && !sessionStorage.getItem("kl-weg")), "Willkommen: beim Öffnen wird nichts gespeichert");
     await page.click(".wk-weg[data-weg=schule]");
     await page.waitForFunction(() => !document.querySelector("dialog.wk"));
-    pruefe((await ls(page, "kl-weg")) === "schule" && (await ls(page, "kl-willkommen")) === "1" && !(await ls(page, "kl-merken")), "Wahl: kl-weg = schule, kl-willkommen gemerkt, kein kl-merken");
+    pruefe((await ss(page, "kl-weg")) === "schule" && !(await ls(page, "kl-weg")) && !(await ls(page, "kl-willkommen")) && !(await ls(page, "kl-merken")), "Wahl ohne Merken: kl-weg = schule nur im Tab (sessionStorage), nichts im lokalen Speicher");
+    await page.reload({ waitUntil: "load" }); await page.waitForSelector("#inhalt h1");
+    pruefe(/Ich bin Schüler:in/.test(await page.textContent(".weg-chip-leiste")), "Neuladen im selben Tab: die Rolle bleibt");
     pruefe(/Ich bin Schüler:in/.test(await page.textContent(".weg-chip-leiste")), "Wahl wirkt: Rollenschild zeigt Ich bin Schüler:in");
     await page.click(".weg-chip-leiste");
     await page.waitForSelector("dialog.wk[open]");
@@ -420,7 +426,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
     pruefe(t.fehler.length === 0, "Konsole sauber " + t.fehler.join("; "));
     await t.schliessen();
   }
-  { // Später, X, Esc, Hintergrund: schließen ohne Rolle, merken kl-willkommen
+  { // Später, X, Esc, Hintergrund: schließen ohne Rolle
     for (const art of ["spaeter", "x", "esc", "hintergrund"]) {
       const t = await neu(); const { page } = t;
       await auf(page);
@@ -430,10 +436,10 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
       if (art === "esc") await page.keyboard.press("Escape");
       if (art === "hintergrund") await page.mouse.click(6, 6);
       await page.waitForFunction(() => !document.querySelector("dialog.wk"));
-      pruefe(!(await ls(page, "kl-weg")) && (await ls(page, "kl-willkommen")) === "1" && !(await ls(page, "kl-merken")), art + ": schließt ohne Rolle, merkt nur kl-willkommen");
+      pruefe(!(await ls(page, "kl-weg")) && !(await ss(page, "kl-weg")) && !(await ls(page, "kl-merken")), art + ": schließt ohne Rolle, nichts gespeichert");
       pruefe(await page.evaluate(() => document.activeElement && document.activeElement.tagName !== "DIALOG" && !document.querySelector("dialog[open]")), art + ": Fokus ist zurück auf der Seite");
-      await page.goto(URL_LABOR + "/?willkommen=1", { waitUntil: "load" });
-      pruefe(await keins(page), art + ": kommt nicht noch einmal");
+      await page.goto(URL_LABOR + "/", { waitUntil: "load" });
+      pruefe(await keins(page), art + ": kommt nicht von selbst");
       await t.schliessen();
     }
   }
@@ -447,33 +453,38 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
     pruefe((await ls(page, "kl-merken")) === "1" && !(await ls(page, "kl-weg")), "Schalter an und Später: kl-merken gesetzt, keine Rolle");
     await t.schliessen();
   }
-  { // Wann es NICHT erscheint
+  { // Erscheint nie von selbst
     let t = await neu(); await t.page.goto(URL_LABOR + "/", { waitUntil: "load" });
-    pruefe(await keins(t.page), "Nicht bei navigator.webdriver ohne ?willkommen=1"); await t.schliessen();
-    t = await neu(); await t.page.goto(URL_LABOR + "/?weg=schule&willkommen=1", { waitUntil: "load" });
-    pruefe(await keins(t.page), "Nicht mit ?weg= in der Adresse"); await t.schliessen();
-    t = await neu(); await t.kontext.addInitScript(() => { try { localStorage.setItem("kl-weg", "beruf"); } catch (e) { /* egal */ } });
-    await t.page.goto(URL_LABOR + "/?willkommen=1", { waitUntil: "load" });
-    pruefe(await keins(t.page), "Nicht mit gespeichertem kl-weg"); await t.schliessen();
-    t = await neu(); await t.page.goto(URL_LABOR + "/karte?willkommen=1", { waitUntil: "load" });
+    pruefe(await keins(t.page), "Nicht von selbst auf der Startseite"); await t.schliessen();
+    t = await neu(); await t.page.goto(URL_LABOR + "/?willkommen=1", { waitUntil: "load" });
+    pruefe(await keins(t.page), "Auch nicht mit ?willkommen=1 (die Rollen stehen im Kopf)"); await t.schliessen();
+    t = await neu(); await t.page.goto(URL_LABOR + "/karte", { waitUntil: "load" });
     pruefe(await keins(t.page), "Nicht auf Lektionsseiten"); await t.schliessen();
-    t = await starte({ kamera: false, einwilligung: false });
-    await t.page.goto(URL_LABOR + "/?willkommen=1", { waitUntil: "load" });
-    pruefe(await keins(t.page), "Nicht, wenn kl-willkommen schon gesetzt ist (Harness-Vorbelegung)"); await t.schliessen();
+  }
+  { // Schalter merken: mit Ja liegt auch die Rolle dauerhaft im lokalen Speicher
+    const t = await neu(); const { page } = t;
+    await auf(page);
+    await page.click(".wk-merken");
+    await page.click(".wk-weg[data-weg=eltern]");
+    await page.waitForFunction(() => !document.querySelector("dialog.wk"));
+    pruefe((await ls(page, "kl-merken")) === "1" && (await ls(page, "kl-weg")) === "eltern" && !(await ss(page, "kl-weg")), "Mit Schalter an: kl-merken und kl-weg im lokalen Speicher");
+    await t.schliessen();
   }
   { // Handy 390x844 und Bilder (hell, dunkel, Handy, Desktop)
-    for (const [name, dunkel, breite, hoehe] of [["handy-hell", false, 390, 844], ["handy-dunkel", true, 390, 844], ["desktop-hell", false, 1440, 900], ["desktop-dunkel", true, 1440, 900]]) {
+    for (const [name, dunkel, breite, hoehe] of [["handy-hell", false, 390, 844], ["handy-dunkel", true, 390, 844], ["desktop-hell", false, 1440, 900], ["desktop-dunkel", true, 1440, 900], ["klein-hell", false, 320, 568]]) {
       const t = await neu({ dunkel, breite, hoehe }); const { page } = t;
       await auf(page);
       await page.waitForTimeout(400);
       const m = await page.evaluate(() => {
         const d = document.querySelector("dialog.wk").getBoundingClientRect();
-        return { l: d.left, r: d.right, t: d.top, b: d.bottom, w: d.width, kleinste: Math.min(...[...document.querySelectorAll("dialog.wk .wk-weg, dialog.wk .wk-spaeter, dialog.wk .wk-x, dialog.wk .wk-merken")].map((e) => e.getBoundingClientRect().height)),
+        return { l: d.left, r: d.right, t: d.top, b: d.bottom, w: d.width, aktionUnten: document.querySelector("dialog.wk .wk-spaeter").getBoundingClientRect().bottom, kleinste: Math.min(...[...document.querySelectorAll("dialog.wk .wk-weg, dialog.wk .wk-spaeter, dialog.wk .wk-x, dialog.wk .wk-merken")].map((e) => e.getBoundingClientRect().height)),
           spalten: new Set([...document.querySelectorAll(".wk-weg")].map((e) => Math.round(e.getBoundingClientRect().left))).size, blur: getComputedStyle(document.querySelector("dialog.wk"), "::backdrop").backdropFilter };
       });
       pruefe(m.l >= 0 && m.r <= breite && m.t >= 0 && m.b <= hoehe, name + ": Fenster liegt im Bild");
       pruefe(m.kleinste >= 44, name + ": alle Touch-Ziele mindestens 44 px (" + Math.round(m.kleinste) + ")");
-      pruefe(m.spalten === 2 && (breite > 560 ? m.w <= 560.5 : m.w >= breite - 26), name + ": zwei Spalten, " + (breite > 560 ? "höchstens 560 px breit" : "volle Breite"));
+      pruefe((breite > 560 ? m.spalten === 2 && m.w <= 560.5 : m.spalten === 1 && m.w >= breite - 26), name + ": " + (breite > 560 ? "zwei Spalten, höchstens 560 px breit" : "eine Spalte, volle Breite") + " (" + m.spalten + ")");
+      pruefe(await page.evaluate(() => { const e = document.querySelector("dialog.wk .wk-mitte"); return e.scrollHeight <= e.clientHeight + 1; }), name + ": nichts scrollt im Fenster");
+      pruefe(m.aktionUnten <= hoehe, name + ": der Knopf Schließen ist immer sichtbar (unten bei " + Math.round(m.aktionUnten) + " von " + hoehe + ")");
       pruefe(/blur/.test(m.blur), name + ": Hintergrund ist unscharf (" + m.blur + ")");
       await page.screenshot({ path: "tests/ausgabe/laien-willkommen-" + name + ".png" });
       await t.schliessen();
@@ -494,7 +505,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
       await t.schliessen();
     }
   }
-  { // Fußzeile: Link zu den Browser-Einträgen, Tabelle nennt kl-merken und kl-willkommen
+  { // Fußzeile: Link zu den Browser-Einträgen, Tabelle nennt kl-merken und kl-weg
     const t = await neu(); const { page } = t;
     await oeffneSeite(page, "karte");
     pruefe(await page.locator(".fuss-speicher a[href^='/sicherheit-einfach']").count() === 1, "Fußzeile: Link Was im Browser gespeichert wird");
@@ -502,7 +513,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
     await page.waitForSelector("#browser-eintraege");
     pruefe(/sicherheit-einfach/.test(page.url()), "Link führt zu Ist das sicher?");
     const tab = await page.evaluate(() => { const d = document.querySelector("#technische-details"); return (d ? d.textContent : "") + (document.querySelector("#browser-eintraege") || { textContent: "" }).textContent; });      // Tabelle steht seit Runde 5 im Abschnitt Technische Details
-    pruefe(/kl-merken/.test(tab) && /kl-willkommen/.test(tab), "Tabelle nennt kl-merken und kl-willkommen");
+    pruefe(/kl-merken/.test(tab) && /kl-weg/.test(tab) && !/kl-willkommen/.test(tab), "Tabelle nennt kl-merken und kl-weg");
     await t.schliessen();
   }
 }

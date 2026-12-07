@@ -28,7 +28,12 @@ for (const [b, h, grenze] of [[390, 844, 700], [1366, 768, 640]]) {
   });
   pruefe(m.feld.top < grenze, `${b}x${h}: Eingabefeld beginnt bei y=${m.feld.top} (Ziel unter ${grenze})`);
   pruefe(m.leiste !== "sticky" && m.frei, `${b}x${h}: Weiter-Leiste liegt am Seitenanfang nicht über dem Labor (position ${m.leiste}), Feld erreichbar`);
-  pruefe(m.info && m.balken && Math.abs((m.info.top + m.info.bottom) / 2 - (m.balken.top + m.balken.bottom) / 2) < 14, `${b}x${h}: Pfadtext und Fortschrittsbalken in einer Zeile (${JSON.stringify(m.info)} / ${JSON.stringify(m.balken)})`);
+  if (b > 380 && b <= 600) {          // Handy: Zurück, Pfadzähler mit Balken und Kurz/Genau stehen in EINER Reihe (Pfadtext über dem Balken, beide neben den Knöpfen)
+    const reihe = await page.evaluate(() => { const r = (s) => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return { top: Math.round(q.top), bottom: Math.round(q.bottom) }; };
+      return { zurueck: r(".zurueck-zeile .zurueck"), info: r(".pfad-weiter-info"), balken: r(".pf-balken"), modus: r(".zurueck-zeile .lesemodus") }; });
+    const mitte = (x) => (x.top + x.bottom) / 2;
+    pruefe(reihe.zurueck && reihe.info && reihe.balken && reihe.modus && [reihe.info, reihe.balken, reihe.modus].every((x) => Math.abs(mitte(x) - mitte(reihe.zurueck)) < 30) && reihe.balken.bottom <= reihe.zurueck.bottom + 8, `${b}x${h}: Zurück, Pfadzähler mit Balken und Kurz/Genau in einer Reihe (${JSON.stringify(reihe)})`);
+  } else pruefe(m.info && m.balken && Math.abs((m.info.top + m.info.bottom) / 2 - (m.balken.top + m.balken.bottom) / 2) < 14, `${b}x${h}: Pfadtext und Fortschrittsbalken in einer Zeile (${JSON.stringify(m.info)} / ${JSON.stringify(m.balken)})`);
   pruefe(m.streifen && m.streifen.h <= 72, `${b}x${h}: Merken-Frage schmal (${m.streifen && m.streifen.h} px)`);
   if (b <= 600) {
     await page.evaluate(() => window.scrollTo(0, 1100)); await page.waitForTimeout(400);

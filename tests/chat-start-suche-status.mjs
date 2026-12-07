@@ -12,7 +12,8 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
 const dunkel = process.argv[2] !== "hell";
 const JSONK = (o, status = 200) => ({ status, contentType: "application/json", body: JSON.stringify(o) });
 const antwort = (t) => ({ status: 200, contentType: "text/plain; charset=utf-8", body: t + "⁣\n\n---\n1 Tokens in 0.1s (10.0 Tok/s), Temperatur 0.7" });
-const stats = (w, geladen = true) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: 0, cpu_pct: 2, temp_c: 50, power_w: 5, frisch: true, warteschlange: w, modelle_geladen: geladen ? ["llama3.2:3b"] : [] });
+const stats = (w, geladen = true, erstesWort) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: 0, cpu_pct: 2, temp_c: 50, power_w: 5, frisch: true, warteschlange: w, modelle_geladen: geladen ? ["llama3.2:3b"] : [], erstes_wort: erstesWort || { warm_s: null, warm_n: 0, kalt_s: null, kalt_n: 0 } });
+const GEMESSEN = { warm_s: 7.4, warm_n: 5, kalt_s: 12.6, kalt_n: 3 };
 const FREI = { aktiv: 0, wartend: 0, parallel: 2 };
 
 /* ---- 1. Vorwaermen */
@@ -49,11 +50,32 @@ const FREI = { aktiv: 0, wartend: 0, parallel: 2 };
   }
 }
 
-/* ---- 2. Warteanzeige kalt und warm: eine Zahl */
-for (const [name, geladen, erwartet, phase] of [["kalt", false, /Das erste Wort kommt nach etwa 30 Sekunden/, "Modell laden"], ["warm", true, /Das erste Wort kommt nach etwa 4 Sekunden/, "Frage lesen"]]) {
+/* ---- 1b. Vorwärmen des Servers ist keine fremde Last: "Sprachmodell wird vorbereitet" statt "rechnet gerade an 1 Frage" */
+{
   const t = await starte({ kamera: false, dunkel });
   const { page } = t;
-  await page.route("**/api/stats", (r) => r.fulfill(JSONK(stats(FREI, geladen))));
+  await page.route("**/api/stats", (r) => r.fulfill(JSONK(stats({ aktiv: 0, vorbereiten: true, wartend: 0, parallel: 2 }, false))));
+  await page.route("**/api/chat/vorwaermen", (r) => r.fulfill(JSONK({ zustand: "laedt" })));
+  await oeffneSeite(page, "chat");
+  await page.waitForFunction(() => window.KL.stats.letzte && window.KL.stats.letzte.warteschlange, null, { timeout: 8000 });
+  await page.waitForTimeout(600);
+  const satz = await page.evaluate(() => window.KL.rechner.satz(window.KL.stats.letzte, 0));
+  const lage = await page.evaluate(() => window.KL.rechner.lage(window.KL.stats.letzte).zustand);
+  pruefe(lage === "vorbereiten" && /Sprachmodell wird vorbereitet/.test(satz) && !/rechnet gerade|\d Frage/.test(satz), "Vorwärmen auf dem Server: Zustand vorbereiten, Satz „" + satz + "“");
+  const chip = await page.textContent(".d-modell .chip");
+  pruefe(/Modell wird vorbereitet/.test(chip) && !/rechnet/.test(chip), "Chat-Status nennt „Modell wird vorbereitet“, keine fremde Last (" + chip.trim() + ")");
+  const lage2 = await page.evaluate(() => window.KL.rechner.lage({ frisch: true, warteschlange: { aktiv: 1, vorbereiten: true, wartend: 0, parallel: 2 } }).zustand);
+  pruefe(lage2 === "voll", "Eine echte Frage plus Vorwärmen belegt beide Plätze: voll");
+  await t.schliessen();
+}
+
+/* ---- 2. Warteanzeige kalt und warm: eine Zahl */
+//   Die Zahl stammt aus den letzten Messwerten des Servers (/api/stats, erstes_wort); ohne Messwerte steht eine ehrliche Spanne.
+for (const [name, geladen, erwartet, phase, gemessen] of [["kalt", false, /Das erste Wort kommt nach etwa 13 Sekunden/, "Modell laden", GEMESSEN], ["warm", true, /Das erste Wort kommt nach etwa 7 Sekunden/, "Frage lesen", GEMESSEN],
+  ["warm ohne Messwerte", true, /Das erste Wort kommt nach etwa 4 bis 12 Sekunden/, "Frage lesen", null], ["kalt ohne Messwerte", false, /Das erste Wort kommt nach etwa 10 bis 30 Sekunden/, "Modell laden", null]]) {
+  const t = await starte({ kamera: false, dunkel });
+  const { page } = t;
+  await page.route("**/api/stats", (r) => r.fulfill(JSONK(stats(FREI, geladen, gemessen))));
   await page.route("**/api/chat/vorwaermen", (r) => r.fulfill(JSONK({ zustand: "ausgelastet" })));
   await page.route("**/api/warteschlange", (r) => r.fulfill(JSONK({ aktiv: 0, wartend: 0, parallel: 2, meine_position: 0, frei: true })));
   await page.route("**/api/chat", async (r) => { await new Promise((ok) => setTimeout(ok, 3000)); r.fulfill(antwort("Hallo")); });

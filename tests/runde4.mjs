@@ -148,7 +148,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await oeffneSeite(page, "chat");
   await page.fill("textarea", "Hallo");
   await page.keyboard.press("Enter");
-  pruefe(/Modell laden/.test(await page.textContent('[data-testid="chat-warten"]')) && /Das Modell lag noch nicht im Speicher\. Das erste Wort kommt nach etwa 30 Sekunden/.test(await page.textContent('[data-testid="chat-warten"]')), "Erste Anfrage kalt: Phase Modell laden, eine Zahl aus der Messung");
+  pruefe(/Modell laden/.test(await page.textContent('[data-testid="chat-warten"]')) && /Das Modell lag noch nicht im Speicher\. Das erste Wort kommt nach etwa 10 bis 30 Sekunden/.test(await page.textContent('[data-testid="chat-warten"]')), "Erste Anfrage kalt: Phase Modell laden, eine Zahl aus der Messung");
   await page.waitForFunction(() => /Nr\. 2 in der Warteschlange\. Geschätzte Wartezeit: etwa \d+ Sekunden/.test(document.querySelector('[data-testid="chat-warten"]').textContent), null, { timeout: 8000 });
   pruefe(true, "Warteschlange nennt ohne eigenen Messwert den gemessenen Standard, keine Spanne");
   await t.schliessen();
@@ -186,9 +186,11 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
 /* ---- 12. Willkommens-Fenster: einheitliche Knopfnamen; Seitenkopf ohne haengenden Punkt */
 {
   const t = await starte({ kamera: false, willkommen: true }); const { page } = t;
-  await page.goto(URL_LABOR + "/?willkommen=1", { waitUntil: "load" });
+  await page.goto(URL_LABOR + "/", { waitUntil: "load" });
+  await page.waitForSelector("#inhalt h1");
+  await page.evaluate(() => window.KL.willkommen.oeffnen({ aendern: true }));
   await page.waitForSelector("dialog.wk[open]");
-  pruefe(await page.getAttribute(".wk-x", "aria-label") === "Schließen" && /Später entscheiden/.test(await page.textContent(".wk-spaeter")), "Willkommen: X heißt Schließen, Fußzeile Später entscheiden");
+  pruefe(await page.getAttribute(".wk-x", "aria-label") === "Schließen" && /^Schließen$/.test((await page.textContent(".wk-spaeter")).trim()), "Rolle ändern: X heißt Schließen, Fußzeile Schließen");
   await page.click(".wk-spaeter");
   await oeffneSeite(page, "karte");
   const ueber = await page.textContent(".hero .ueber");

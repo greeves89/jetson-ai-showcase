@@ -159,12 +159,23 @@ class Warteschlange:
     def __init__(self, parallel: int = 2, max_wartend: int = 6, max_warten_s: float = 90.0):
         self.parallel, self.max_wartend, self.max_warten_s = max(1, int(parallel)), max(0, int(max_wartend)), float(max_warten_s)
         self._aktiv = 0
+        self._vorbereiten = 0               # davon: Plaetze, die nur das Modell vorwaermen (keine Frage eines Besuchers)
         self._warteliste = deque()          # (kennung, Future) in Ankunftsreihenfolge
 
     # --- Auskunft
     @property
     def aktiv(self) -> int:
         return self._aktiv
+
+    @property
+    def fragen_aktiv(self) -> int:
+        """Laufende Fragen von Besuchern: das Vorwaermen des Modells zaehlt hier nicht mit (es belegt nur einen Platz)."""
+        return max(0, self._aktiv - self._vorbereiten)
+
+    @property
+    def vorbereiten(self) -> bool:
+        """True, solange ein Platz nur zum Vorwaermen des Modells belegt ist."""
+        return self._vorbereiten > 0
 
     @property
     def wartend(self) -> int:
@@ -183,7 +194,7 @@ class Warteschlange:
 
     def stand(self, kennung: str = "") -> dict:
         pos = self.position(kennung) if kennung else 0
-        return {"aktiv": self._aktiv, "wartend": len(self._warteliste), "parallel": self.parallel,
+        return {"aktiv": self.fragen_aktiv, "vorbereiten": self.vorbereiten, "wartend": len(self._warteliste), "parallel": self.parallel,
                 "max_wartend": self.max_wartend, "meine_position": pos, "frei": self._aktiv < self.parallel and not self._warteliste}
 
     # --- Platz belegen und freigeben
@@ -229,19 +240,25 @@ class Warteschlange:
         self._aktiv = max(0, self._aktiv - 1)
         self._weiter()
 
-    def platz(self, kennung: str):
-        return _Platz(self, kennung)
+    def platz(self, kennung: str, vorbereiten: bool = False):
+        """vorbereiten=True: der Platz dient nur dem Vorwaermen des Modells. Er belegt weiter einen Platz (damit eine Frage nicht mit
+        dem Laden kollidiert), erscheint in `stand` aber als `vorbereiten` und nicht als laufende Frage."""
+        return _Platz(self, kennung, vorbereiten)
 
 
 class _Platz:
-    def __init__(self, schlange: Warteschlange, kennung: str):
-        self._s, self._k = schlange, kennung
+    def __init__(self, schlange: Warteschlange, kennung: str, vorbereiten: bool = False):
+        self._s, self._k, self._v = schlange, kennung, vorbereiten
 
     async def __aenter__(self):
         await self._s.betreten(self._k)
+        if self._v:
+            self._s._vorbereiten += 1
         return self
 
     async def __aexit__(self, *exc):
+        if self._v:
+            self._s._vorbereiten = max(0, self._s._vorbereiten - 1)
         self._s.freigeben()
         return False
 

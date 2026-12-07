@@ -19,7 +19,7 @@ await oeffneSeite(page, "chat");
 const link = page.locator('[data-testid="direkt-ausprobieren"]');
 pruefe(await link.count() === 1 && /Direkt ausprobieren/.test(await link.textContent()), "Sprunglink \"Direkt ausprobieren\" vorhanden");
 const yLink = (await link.boundingBox()).y, yTitel = (await page.locator("#inhalt h1").boundingBox()).y;
-pruefe(yLink < yTitel, "Sprunglink steht über der Seitenüberschrift");
+pruefe(yLink > yTitel && await link.evaluate((e) => !e.classList.contains("btn")), "Sprunglink steht unter der Seitenüberschrift und ist ein dezenter Textlink (kein großer Knopf)");
 await link.click();
 await page.waitForFunction(() => document.activeElement && document.activeElement.id === "chat-eingabe", null, { timeout: 4000 });
 pruefe(true, "Sprunglink setzt den Cursor ins Eingabefeld");
@@ -36,7 +36,7 @@ await page.fill('[data-testid="chat-eingabe"]', "Wie dämme ich ein Dach?");
 await page.keyboard.press("Enter");
 await page.waitForSelector('[data-testid="chat-warten"]:not([hidden])', { timeout: 4000 });
 const warten = await page.textContent('[data-testid="chat-warten"]');
-pruefe(/Modell laden/.test(warten) && /Frage lesen/.test(warten) && /Antwort schreiben/.test(warten) && /Das erste Wort kommt nach etwa \d+ Sekunden/.test(warten) && await page.locator('[data-testid="chat-warten"] [role=progressbar]').count() === 1 && /Bisher \d+ s/.test(warten), "Warteanzeige am Feld: drei Phasen, Balken, Laufzeit und genau eine Zahl");
+pruefe(/Modell laden/.test(warten) && /Frage lesen/.test(warten) && /Antwort schreiben/.test(warten) && /Das erste Wort kommt nach etwa \d+( bis \d+)? Sekunden/.test(warten) && await page.locator('[data-testid="chat-warten"] [role=progressbar]').count() === 1 && /Bisher \d+ s/.test(warten), "Warteanzeige am Feld: drei Phasen, Balken, Laufzeit und genau eine Zahl");
 const pBox = await page.locator('[data-testid="chat-warten"]').boundingBox(), fBox = await page.locator('[data-testid="chat-eingabe"]').boundingBox();
 pruefe(pBox.y >= fBox.y && pBox.y - (fBox.y + fBox.height) < 40, "Warteanzeige liegt direkt unter dem Eingabefeld");
 const inSicht = await page.evaluate(() => { const r = document.querySelector('[data-testid="chat-warten"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
@@ -50,12 +50,20 @@ await page.waitForTimeout(800);
 const sicht = await page.evaluate(() => { const r = document.querySelector('[data-testid="chat-antwort"]').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
 pruefe(sicht, "Antwort liegt nach dem Senden im Blickfeld");
 
+// Antwort an der Längengrenze, die auf einer Listeneinleitung endet ("…Ausdrücken:"): sie wird bis zum letzten ganzen Satz gekürzt, nicht am Doppelpunkt belassen
+antwortText = wort("Ein Dach muss gedämmt werden. Das spart Heizkosten. Bei einem Steildach wird zwischen den Sparren gedämmt, oft auch darüber. Dafür gibt es mehrere Wege, zum Beispiel diese Ausdrücken:") + meta(", gekuerzt");
+await page.fill('[data-testid="chat-eingabe"]', "Wie dämme ich noch ein Dach?");
+await page.keyboard.press("Enter");
+await page.waitForFunction(() => document.querySelectorAll('[data-testid="chat-gekuerzt"]').length === 2, null, { timeout: 12000 });
+const ant2 = (await page.locator('[data-testid="chat-antwort"] .d-text').last().textContent()).trim();
+pruefe(/darüber\.$/.test(ant2) && !/Ausdrücken:?$/.test(ant2), "gekürzte Antwort endet nicht auf einer Listeneinleitung (Doppelpunkt): ..." + ant2.slice(-40));
+
 // Vollstaendige Antwort: keine Markierung
 antwortText = wort("Kurze Antwort.") + meta("");
 await page.fill('[data-testid="chat-eingabe"]', "Hallo");
 await page.keyboard.press("Enter");
-await page.waitForFunction(() => document.querySelectorAll('[data-testid="chat-antwort"]').length === 2 && document.querySelectorAll('[data-testid="chat-pruefen"]').length === 2, null, { timeout: 8000 });
-pruefe(await page.locator('[data-testid="chat-gekuerzt"]').count() === 1, "ohne Längengrenze keine zweite Markierung");
+await page.waitForFunction(() => document.querySelectorAll('[data-testid="chat-antwort"]').length === 3 && document.querySelectorAll('[data-testid="chat-pruefen"]').length === 3, null, { timeout: 8000 });
+pruefe(await page.locator('[data-testid="chat-gekuerzt"]').count() === 2, "ohne Längengrenze keine weitere Markierung");
 
 // Beispiel-Notiz von uc-handwerk im Chat
 await oeffneSeite(page, "uc-handwerk");

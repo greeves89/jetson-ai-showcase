@@ -9,6 +9,7 @@ Keine Fremddienste ausser dem lokalen Ollama (127.0.0.1:11434).
 """
 import ast
 import asyncio
+from collections import deque
 import json
 import operator
 import re
@@ -392,7 +393,8 @@ def _parse_tegrastats(z):
 def stats():
     d = _parse_tegrastats(_letzte_zeile["roh"])
     d["frisch"] = (time.time() - _letzte_zeile["zeit"]) < 4
-    d["warteschlange"] = {"aktiv": _llm.aktiv, "wartend": _llm.wartend, "parallel": _llm.parallel}
+    d["erstes_wort"] = erstes_wort_stand()
+    d["warteschlange"] = {"aktiv": _llm.fragen_aktiv, "vorbereiten": _llm.vorbereiten, "wartend": _llm.wartend, "parallel": _llm.parallel}
     # geladene Modelle aus Ollama
     try:
         r = httpx.get(f"{OLLAMA}/api/ps", timeout=2)
@@ -443,6 +445,25 @@ def systemprompt(anrede, kurz, frage=""):
     return " ".join(teile)
 
 
+# Zeit bis zum ersten Wort der Antwort (Sekunden, ab Platz in der Warteschlange, ohne Wartezeit davor), die letzten fuenf je Zustand des Chat-Modells:
+# "warm" = lag schon im Speicher, "kalt" = musste geladen werden. Die Oberflaeche zeigt daraus die Zahl der Warteanzeige (GET /api/stats, Feld erstes_wort).
+_ERSTES_WORT = {"warm": deque(maxlen=5), "kalt": deque(maxlen=5)}
+
+
+def erstes_wort_merken(sek, kalt):
+    if sek is not None and sek >= 0:
+        _ERSTES_WORT["kalt" if kalt else "warm"].append(round(float(sek), 1))
+
+
+def erstes_wort_stand():
+    """Mittelwert (Median) der letzten Messungen je Zustand; ohne Messung None. Beispiel: {"warm_s": 6.3, "warm_n": 4, "kalt_s": None, "kalt_n": 0}."""
+    def mitte(l):
+        w = sorted(l)
+        return None if not w else round(w[len(w) // 2] if len(w) % 2 else (w[len(w) // 2 - 1] + w[len(w) // 2]) / 2, 1)
+    return {"warm_s": mitte(_ERSTES_WORT["warm"]), "warm_n": len(_ERSTES_WORT["warm"]),
+            "kalt_s": mitte(_ERSTES_WORT["kalt"]), "kalt_n": len(_ERSTES_WORT["kalt"])}
+
+
 @app.post("/api/chat")
 async def chat(req: Request):
     if not _origin_ok(req.headers):
@@ -480,6 +501,9 @@ async def chat(req: Request):
     system = systemprompt(anrede, kurz, nachricht)
 
     async def strom_innen():
+        t_platz = time.time()
+        # nur fuer das Standard-Chat-Modell: war es schon im Speicher (warm) oder musste es geladen werden (kalt)?
+        kalt = (not await asyncio.to_thread(chat_geladen)) if modell == CHAT_MODELL else None
         await _speicher_bereit(modell)
         start = time.time()
         tokens = 0
@@ -501,6 +525,8 @@ async def chat(req: Request):
                             return
                         stueck = obj.get("message", {}).get("content", "")
                         if stueck:
+                            if tokens == 0 and kalt is not None:
+                                erstes_wort_merken(time.time() - t_platz, kalt)
                             tokens += 1
                             yield stueck + TOKEN_TRENNER
                         if obj.get("done"):
@@ -524,7 +550,7 @@ _vorwaermen_aufgabe = None
 
 async def _vorwaermen_lauf(kennung):
     try:
-        async with _llm.platz(kennung):
+        async with _llm.platz(kennung, vorbereiten=True):
             await speicher.modell_bereit(CHAT_MODELL)
     except Belegt:
         pass

@@ -136,7 +136,9 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.reload({ waitUntil: "load" }); await page.waitForSelector(".pfad-weiter a");
   pruefe((await page.locator(".merken-streifen:visible").count()) === 0, "auch nach dem Neuladen keine Frage mehr (diese Sitzung)");
   await page.goto(URL_LABOR + "/?weg=erwachsene", { waitUntil: "load" }); await page.waitForSelector("#mein-pfad");
-  pruefe(/0 von 11/.test(norm(await page.textContent("#mein-pfad h2"))) && /Mit Schritt 1 starten/.test(await page.textContent("#mein-pfad a.pfad-start")), "Neuladen mit Nein: Fortschritt ist weg");
+  pruefe(!/0 von 11/.test(norm(await page.textContent("#mein-pfad h2"))) && (await ls(page, "kl-gelesen")) === null && !!(await page.evaluate(() => sessionStorage.getItem("kl-gelesen"))), "Neuladen mit Nein: Fortschritt bleibt im Tab (sessionStorage), nichts im lokalen Speicher");
+  { const neuerTab = await t.kontext.newPage(); await neuerTab.goto(URL_LABOR + "/?weg=erwachsene", { waitUntil: "load" }); await neuerTab.waitForSelector("#mein-pfad");
+    pruefe(/0 von 11/.test(norm(await neuerTab.textContent("#mein-pfad h2"))) && /Mit Schritt 1 starten/.test(await neuerTab.textContent("#mein-pfad a.pfad-start")), "Neuer Tab ohne Merken: Fortschritt ist weg"); await neuerTab.close(); }
   pruefe(/Fortschritt merken: aus/.test(norm(await page.textContent(".fuss-speicher"))) && !/gemerkte Lernfortschritt/.test(await page.textContent("#fuss")), "Fußzeile behauptet nichts, was aus ist");
   pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
   await t.schliessen();

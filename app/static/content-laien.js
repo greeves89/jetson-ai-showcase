@@ -40,19 +40,18 @@ S["sicherheit-einfach"] = {
       kopf: ["Technischer Name", "Wofür", "Wie lange"],
       zeilen: [
        ["`kl_s` (Cookie)", "Ordnet Ihre Beispiele und eingefügten Texte Ihrer Sitzung zu, damit sie nicht bei anderen Besuchern landen.", "Bis zu 24 Stunden. Die Daten dahinter verfallen schon nach 30 Minuten ohne Aktivität."],
-       ["`kl-merken`", "Merkt, dass Sie erlaubt haben, Ihren Lernfortschritt zu speichern. Ohne dieses Ja werden `kl-gelesen` und `kl-zuletzt` nicht angelegt, der Fortschritt gilt dann nur, bis Sie die Seite neu laden. Sie schalten es im Willkommens-Fenster oder in der Fußzeile („Fortschritt merken“) um.", "Bis Sie es ausschalten oder die Daten Ihres Browsers löschen."],
-       ["`kl-willkommen`", "Merkt, dass Sie das Willkommens-Fenster schon gesehen haben, damit es nicht noch einmal kommt. Es enthält keine Angabe zu Ihnen.", "Bis Sie die Daten Ihres Browsers löschen."],
-       ["`kl-gelesen`", "Nur mit Ihrem Ja (`kl-merken`): Merkt, welche Seiten Sie bis zum Ende gelesen oder deren Quiz Sie abgeschlossen haben (der grüne Haken im Menü, die Prozentanzeige).", "Bis Sie „Fortschritt merken“ ausschalten, auf der Startseite „Fortschritt löschen“ wählen oder die Daten Ihres Browsers löschen."],
+       ["`kl-merken`", "Merkt, dass Sie erlaubt haben, Ihren Lernfortschritt zu speichern. Ohne dieses Ja liegen `kl-gelesen`, `kl-zuletzt` und `kl-weg` nur in diesem Tab (sessionStorage): Neuladen behält sie, Tab schließen löscht sie. Sie schalten es im Fenster „Rolle ändern“ oder in der Fußzeile („Fortschritt merken“) um.", "Bis Sie es ausschalten oder die Daten Ihres Browsers löschen."],
+       ["`kl-gelesen`", "Merkt, welche Seiten Sie bis zum Ende gelesen oder deren Quiz Sie abgeschlossen haben (der grüne Haken im Menü, die Prozentanzeige). Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Mit Ja: bis Sie „Fortschritt merken“ ausschalten, auf der Startseite „Fortschritt löschen“ wählen oder die Daten Ihres Browsers löschen. Ohne Ja: bis Sie den Tab schließen."],
        ["`kl-haken-<Seite>`", "Merkt, welche Punkte Sie in der Checkliste einer Seite abgehakt haben. Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Mit Ja: bis Sie die Daten Ihres Browsers löschen oder den Fortschritt löschen. Ohne Ja: bis Sie den Tab schließen."],
        ["`kl-quiz-<Seite>`", "Merkt, wie viele Fragen Sie im Quiz einer Seite richtig hatten (zwei Zahlen). Die Abschlussseite eines Lernpfads zeigt daraus Ihren Quizstand. Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Mit Ja: bis Sie die Daten Ihres Browsers löschen oder den Fortschritt löschen. Ohne Ja: bis Sie den Tab schließen."],
-       ["`kl-zuletzt`", "Nur mit Ihrem Ja (`kl-merken`): Merkt die Seite und die Stelle, an der Sie zuletzt gelesen haben (für „Weiter, wo Sie aufgehört haben“).", "Bis Sie die Daten Ihres Browsers löschen oder den Fortschritt löschen."],
-       ["`kl-weg`", "Merkt, wenn Sie auf der Startseite einen Weg wählen (Schüler:in, Lehrende, KI verstehen, IT, Betrieb, Eltern): ein einziges Wort, das Sie selbst ausdrücklich wählen, kein Alter, keine Nummer. Ein Link wie `/?weg=schule` wirkt, ohne dass etwas gespeichert wird.", "Bis Sie die Auswahl aufheben oder die Daten Ihres Browsers löschen."],
+       ["`kl-zuletzt`", "Merkt die Seite und die Stelle, an der Sie zuletzt gelesen haben (für „Weiter, wo Sie aufgehört haben“). Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage).", "Mit Ja: bis Sie die Daten Ihres Browsers löschen oder den Fortschritt löschen. Ohne Ja: bis Sie den Tab schließen."],
+       ["`kl-weg`", "Merkt, wenn Sie auf der Startseite einen Weg wählen (Schüler:in, Lehrende, KI verstehen, IT, Betrieb, Eltern): ein einziges Wort, das Sie selbst ausdrücklich wählen, kein Alter, keine Nummer. Mit Ihrem Ja (`kl-merken`) im lokalen Speicher, ohne Ja nur in diesem Tab (sessionStorage). Ein Link wie `/?weg=schule` wirkt, ohne dass etwas gespeichert wird.", "Mit Ja: bis Sie die Auswahl aufheben oder die Daten Ihres Browsers löschen. Ohne Ja: bis Sie den Tab schließen."],
        ["`kl-mathe`", "Merkt, ob Sie den Schalter „Mit Mathe“ eingeschaltet haben.", "Bis Sie die Daten Ihres Browsers löschen."],
        ["`kl-hilfe`", "Nur mit Ihrem Ja (`kl-merken`): Merkt, dass Sie den Lesehinweis auf einer Lektion schon gesehen haben. Ohne Ja gilt das nur für diesen Tab (sessionStorage).", "Bis Sie die Daten Ihres Browsers löschen oder den Tab schließen."],
        ["`kl-nav-offen`", "Merkt, welche Menügruppen Sie aufgeklappt haben.", "Bis Sie die Daten Ihres Browsers löschen."],
        ["`kl-lesemodus`", "Merkt, ob Sie „Kurz lesen“ oder „Genau lesen“ gewählt haben.", "Bis Sie die Daten Ihres Browsers löschen."],
        ["`kl-einwilligung`", "Merkt, dass Sie der Kamera oder dem Mikrofon zugestimmt haben, damit die Frage nicht jedes Mal kommt. Die ausdrückliche Zustimmung zu Gesichtserkennung, Hände und Gesichter und Körperhaltung wird unter dem Namen `kl-einwilligung-bio` nur bis zum Schließen des Tabs gemerkt (sessionStorage) und gilt für diese drei Labore gemeinsam.", "Bis Sie die Einwilligung widerrufen oder die Daten Ihres Browsers löschen. `kl-einwilligung-bio`: bis Sie den Tab schließen."],
-       ["`kl-pfad`", "Nur mit Ihrem Ja (`kl-merken`): Merkt den Lernpfad, den Sie zuletzt gewählt haben, damit „Nächste Seite“ im Pfad bleibt. Es steht nur der Name des Pfades darin.", "Bis Sie den Tab schließen (sessionStorage)."],
+       ["`kl-pfad`", "Merkt den Lernpfad, den Sie zuletzt gewählt haben, damit „Nächste Seite“ im Pfad bleibt. Es steht nur der Name des Pfades darin.", "Bis Sie den Tab schließen (sessionStorage)."],
        ["`kl-chat-vorlage`", "Hält den Beispiel-Prompt, den Sie mit „Im Chat ausprobieren“ angeklickt haben, bis der Chat ihn in sein Feld übernimmt. Er enthält nur den Text des Beispiels, nichts von Ihnen.", "Wenige Sekunden, bis der Chat geöffnet ist (sessionStorage)."],
       ],
      },
@@ -788,14 +787,12 @@ INHALT.startRollen = {
       {id: "sicherheit-einfach", satz: "Was gespeichert wird und was nicht."}]},
 };
 INHALT.alterHinweis = "Kamera, Mikro und Gesicht ab 16 Jahren, Jüngere nur mit Einverständnis der Eltern, kein Alterscheck.";
-/* Willkommens-Fenster (laien.js): einmal beim ersten Besuch der Startseite. Die Knopftexte kommen aus den Wegen in app.js (WEGE.titel). */
+/* Fenster "Rolle ändern" (laien.js, frueher Willkommens-Fenster): oeffnet nur auf Wunsch ueber den Rollen-Knopf in der Kopfzeile, nie von selbst. Knopftexte aus WEGE.titel (app.js). */
 INHALT.willkommen = {
-  titel: "Willkommen im KI-Labor",
-  satz: "Für wen darf es sein? Dann zeige ich dir den passenden Einstieg.",
-  spaeter: "Später",
-  schliessen: "Schließen",
-  hinweis: "Nichts wird gesendet, deine Wahl bleibt nur in deinem Browser.",
-  merken: "Meinen Lernfortschritt in diesem Browser merken",
+  titel: "Rolle ändern",
+  satz: "Wähle, was zu dir passt. Die Startseite passt sich an.",
+  hinweis: "Nichts wird gesendet. Ohne den Schalter vergisst dein Browser die Wahl, wenn du den Tab schließt.",
+  merken: "Rolle und Lernfortschritt in diesem Browser merken",
   kamera: {schule: "Kamera, Mikro und Gesicht ab 16, im Schulpfad nicht nötig."},
 };
 INHALT.lernzieleErgaenzung = {

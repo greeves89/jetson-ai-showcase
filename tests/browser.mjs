@@ -13,8 +13,9 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 
 // einwilligung: true setzt die gemerkte Zustimmung zu Kamera und Mikrofon (localStorage "kl-einwilligung"), damit die
 // Labor-Tests nicht an der Einwilligungsansicht haengen. false testet den Erstbesuch (tests/einwilligung.mjs).
-// willkommen: false (Standard) setzt localStorage "kl-willkommen", damit das Willkommens-Fenster die Tests nicht stoert (navigator.webdriver unterdrueckt es ohnehin
-// ohne ?willkommen=1). true laesst es unberuehrt (Erstbesuch, tests/laien.mjs).
+// willkommen: Seit Runde 3 oeffnet sich beim Erstbesuch kein Fenster mehr von selbst (die Rollen stehen im Kopf der Startseite). Die Option bleibt fuer Tests, die
+// ohne vorbelegtes localStorage "kl-willkommen" starten sollen (Standard false setzt es weiterhin, harmlos); sie oeffnen das Fenster "Rolle aendern"
+// ueber window.KL.willkommen.oeffnen().
 export async function starte({ dunkel = true, breite = 1440, hoehe = 900, kamera = true, einwilligung = true, willkommen = false } = {}) {
   const args = ["--ignore-certificate-errors", "--autoplay-policy=no-user-gesture-required"];
   if (kamera) {
