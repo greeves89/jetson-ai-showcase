@@ -216,7 +216,7 @@ span.d-frage{font-size:.875rem;display:inline-flex;gap:8px;align-items:center;fl
 .kameras.d-hg .d-eigen{grid-column:1 / -1}
 .kameras.d-hg .d-karten{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
 .d-eigen{min-width:0}
-.d-eigen-titel{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.875rem;font-weight:600;color:var(--leise)}
+.d-eigen-titel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;margin:0 0 8px;font-size:.875rem;font-weight:600;color:var(--leise)}
 .d-karten{display:grid;gap:10px;align-content:start}
 .d-karte{padding:12px 14px;border-radius:var(--r2);background:var(--flaeche2);border:.5px solid color-mix(in srgb,var(--leise) 25%,transparent);
   animation:d-karte-ein .28s ease-out;transition:opacity .25s}
