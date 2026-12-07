@@ -1250,7 +1250,9 @@
     live.el.classList.add("d-chatlive");
     live.text("Eine Frage stellen: Hier ist dann zu sehen, wie der Jetson Token für Token antwortet.");
 
-    root.append(h("div", { class: "d-chatbox" }, verlauf, leer), eingabeBlock, chips, modellZeile, einst, live.el, ansage);        // Eingabe zuerst, das Modell darunter (Handy: Feld direkt unter der Überschrift)
+    // Waehrend einer Antwort haelt der Verlauf eine feste Mindesthoehe (Klasse "laeuft", demos.css): Eingabe und Stopp-Knopf darunter bleiben an ihrem Platz, bis die Antwort laenger wird
+    const chatbox = h("div", { class: "d-chatbox" }, verlauf, leer);
+    root.append(chatbox, eingabeBlock, chips, modellZeile, einst, live.el, ansage);        // Eingabe zuerst, das Modell darunter (Handy: Feld direkt unter der Überschrift)
 
     /* Modellstatus aus den Live-Werten */
     function modellStatusSetzen(d) {
@@ -1466,7 +1468,7 @@
       if (!text || busy) return;
       busy = true; sendeBtn.hidden = true; stoppBtn.hidden = false; feld.value = ""; feld.style.height = ""; feldHinweis.textContent = ""; feld.classList.remove("d-leer"); feld.removeAttribute("aria-invalid");
       const scrollY = window.scrollY;                  // die Seite springt beim Absenden nicht
-      eingabe.classList.add("laeuft");
+      eingabe.classList.add("laeuft"); chatbox.classList.add("laeuft");
       const frageEl = erneut ? Array.from(verlauf.querySelectorAll(".msg.du")).pop() : neueNachricht("du", text);          // beim Wiederholen steht die Frage schon im Verlauf
       const betrugFrage = BETRUG.stichwort.test(text) && BETRUG.frage.test(text);
       if (!erneut && betrugFrage) verlauf.append(betrugKasten());      // sofort, ohne auf das Modell zu warten
@@ -1622,7 +1624,9 @@
       } else if (abgebrochen) { live.text("Du hast die Antwort gestoppt. Der Jetson hat bis dahin " + z.tokens.length + " Tokens erzeugt."); sage("Antwort gestoppt."); }
       else if (hinweisText) { live.text("Der Jetson ist gerade ausgelastet. Die Karte im Chat bietet einen neuen Versuch an."); sage("Der Rechner ist gerade ausgelastet."); }
       else if (fehler) { live.text(fehler); sage("Die Antwort ist fehlgeschlagen."); }
-      busy = false; ctrl = null; sendeBtn.hidden = false; stoppBtn.hidden = true; eingabe.classList.remove("laeuft");
+      busy = false; ctrl = null; sendeBtn.hidden = false; stoppBtn.hidden = true; eingabe.classList.remove("laeuft"); chatbox.classList.remove("laeuft");
+      // Status-Chip nach der Antwort sofort neu lesen (sonst steht "Rechner rechnet gerade" bis zum naechsten Takt weiter da); der Server gibt den Platz kurz nach dem Stream frei, darum ein zweites Mal
+      if (KL.stats && KL.stats.jetzt) { KL.stats.jetzt(); setTimeout(() => { if (!busy && KL.stats.jetzt) KL.stats.jetzt(); }, 1500); }
       if (!antwortAnfangGesetzt) nachUnten();
       // Am Handy (Touch) bleibt der Fokus auf der Antwort: ein Sprung ins Feld klappt die Tastatur auf und verdeckt sie. Mit Maus und Tastatur geht der Cursor wie bisher ins Feld.
       if (!L.weg && !karte) {
