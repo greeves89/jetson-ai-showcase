@@ -752,13 +752,21 @@
       const leiste = h("div", { class: "d-bsp-bilder", role: "group", "aria-label": "Beispielbilder" }, knoepfe);
       const zeile = h("div", { class: "d-bsp-quelle" }, leiste, h("div", { class: "zeile d-zeile" }, erkBtn), info);
       kameras.before(zeile);
+      /** "Urheber, Lizenz, Fundort: https://..." als lesbare Zeile "Bild: Urheber, Lizenz, Fundort" mit dem Fundort als Link (nur https, keine rohe Adresse im Text). */
+      function bildQuelleTeile(q) {
+        q = String(q); const i = q.lastIndexOf(": https://");
+        const url = i > 0 ? q.slice(i + 2).trim() : "";
+        if (!/^https:\/\/[^\s]+$/.test(url)) return ["Bild: " + q];
+        const angaben = q.slice(0, i).split(",").map((x) => x.trim()), fundort = angaben.length > 2 ? angaben.pop() : "Quelle";
+        return ["Bild: " + angaben.join(", ") + ", ", h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, fundort)];
+      }
       function infoZeigen(b) {
         // Native replaceChildren schreibt null als Text "null" in die Seite: leere Teile gar nicht erst uebergeben
         info.replaceChildren(...[
           h("p", null, fett("Erwartet: "), b.erwartet || "keine Angabe"),
           b.fehlmeldung ? h("p", { class: "d-leise" }, b.fehlmeldung) : null,
           b.bemerkung ? h("p", { class: "d-leise" }, b.bemerkung) : null,
-          b.quelle ? h("p", { class: "d-leise d-bsp-quelltext" }, "Quelle: " + b.quelle) : null].filter(Boolean));
+          b.quelle ? h("p", { class: "d-leise d-bsp-quelltext" }, ...bildQuelleTeile(b.quelle)) : null].filter(Boolean));
       }
       async function waehlen(i, auswerten) {
         if (i === aktuell && !auswerten) return;

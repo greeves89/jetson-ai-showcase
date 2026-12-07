@@ -521,7 +521,7 @@
   function videoBlock(ids, kompakt) {
     ids = [].concat(ids).filter(Boolean);
     const reihe = ids.length > 1;
-    const wrap = h("section", { class: "block video-block", hidden: true }, h("h2", null, icon("play"), reihe ? "Videoreihe" : "Erklärvideo"));
+    const wrap = h("section", { class: "block video-block", id: "erklaervideo", hidden: true }, h("h2", null, icon("play"), reihe ? "Videoreihe" : "Erklärvideo"));
     const flaeche = h("div", { class: "flaeche reihe" }, h("div", { class: "video leer" }, h("div", { class: "platz" }, icon("play"), h("div", null, h("b", null, "Das Video wird geladen")))));
     wrap.append(flaeche);
     // Katalog nicht erreichbar (Zeitueberschreitung oder Serverfehler): freundliche Meldung statt "wird geladen", mit Knopf zum erneuten Laden
@@ -1639,6 +1639,20 @@
     if (m) { m.focus(); m.scrollIntoView({ block: "start" }); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menue-offen")) menueSchalten(false); });
+  /* Suche per Tastatur: "/" oder Strg/Cmd+K fokussiert das Suchfeld (am Handy klappt dazu das Menue auf). Nicht in Eingabefeldern, nicht bei offenem Dialog. */
+  document.addEventListener("keydown", (e) => {
+    const k = (e.key || "").toLowerCase();
+    const strgK = k === "k" && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey;
+    const schraeg = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (!strgK && !schraeg) return;
+    const t = e.target;
+    if (t && t.closest && (t.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']") || t.isContentEditable)) return;
+    if (document.querySelector("dialog[open], [aria-modal='true']:not([hidden])")) return;
+    const feld = $("#nav-suche"); if (!feld) return;
+    e.preventDefault();
+    if (matchMedia("(max-width:960px)").matches && !document.body.classList.contains("menue-offen")) menueSchalten(true);
+    feld.focus(); feld.select();
+  });
 
   /* Menue: Suche, "Fuer dich" (je Rolle hoechstens sechs Seiten, offen) und der zugeklappte Block "Alle Bereiche" (Akkordeon der Gruppen).
      Ohne Rolle steht statt "Fuer dich" der "Einstieg": Start, Neu hier, Für den Betrieb. */
@@ -1842,7 +1856,10 @@
     fuerDich = { titel: h("h2", { class: "nav-titel" }, "Für dich"), liste: h("div", { class: "navliste" }) };
     fuerDich.sec = h("div", { class: "navgruppe nav-fuerdich" }, fuerDich.titel, fuerDich.liste);
     const kopf = h("button", { type: "button", class: "navkopf nav-alle", "aria-expanded": "false", "aria-controls": "nav-alle-inhalt" }, h("span", null, "Alle Bereiche"), icon("chevron"));
-    const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true }, ohneKameraSchalter("nav-filter"));
+    // Legende der kleinen Merkmal-Symbole hinter den Menuepunkten (sonst nur als Tooltip lesbar)
+    const legende = h("p", { class: "nav-legende" },
+      h("span", null, icon("camera"), "Kamera nötig"), h("span", null, icon("flask-conical"), "Zum Ausprobieren"), h("span", null, icon("smile"), "Für Einsteiger"));
+    const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true }, ohneKameraSchalter("nav-filter"), legende);
     alle = { kopf, inhalt, offen: false, sec: h("div", { class: "navgruppe nav-alle-block" }, h("h2", null, kopf), inhalt) };
     kopf.addEventListener("click", () => alleOeffnen(kopf.getAttribute("aria-expanded") !== "true"));
     rolleBlock = h("div", { class: "navgruppe nav-rolle", hidden: true }, h("a", { class: "nav nav-rolle-link", href: "/", onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); wegAendern(); } }, icon("user-round"), h("span", { class: "nav-text" }, "Rolle ändern")));
@@ -2268,17 +2285,23 @@
       o.kennzahlen && o.kennzahlen.length ? h("div", { class: "kennzahlen" }, o.kennzahlen) : null,
       o.unten || null);
   }
-  const kennzahl = (symbol, text) => h("span", { class: "kennzahl" }, icon(symbol), text);
+  /** Merkmal als schlichte Textzeile mit kleinem Symbol (keine Pille: Pillen sind Bedienbarem vorbehalten). */
+  const kennzahl = (symbol, text) => h("span", { class: "kennzahl kennzahl-text" }, icon(symbol), text);
   /** Kennzahl als Sprungmarke zu einem Abschnitt der Seite (z. B. zum Spiel oder Labor). */
   const sprungKennzahl = (symbol, text, anker) => h("a", { class: "kennzahl kennzahl-sprung", href: "#" + anker, onclick: (e) => { e.preventDefault(); zuAbschnitt(anker); } }, icon(symbol), text);
+  /** Sprungmarke auf das erste Element, das passt: der Block "Auf dieser Seite" klappt dabei auf, ein Video-Block springt per zuAbschnitt (Fokus auf die Ueberschrift). */
+  const sprungZuAbschnitten = () => {
+    const block = $(".sprung-block"); if (block) { block.open = true; block.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
+    const a = $(".abschnitt"); if (a) { a.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  };
   function kennzahlenFuer(seite) {
     const z = [];
     const vids = seite.videos || (seite.video ? [seite.video] : []);
-    if (vids.length) z.push(kennzahl("play", vids.length > 1 ? vids.length + " Videos" : "Video"));
+    if (vids.length) z.push(h("a", { class: "kennzahl kennzahl-text kennzahl-link", href: "#erklaervideo", onclick: (e) => { e.preventDefault(); zuAbschnitt("erklaervideo"); } }, icon("play"), vids.length > 1 ? vids.length + " Videos" : "Video"));
     if (seite.widget) z.push(sprungKennzahl("sliders-horizontal", "Zum Ausprobieren", "ausprobieren"));
     if (seite.demo) z.push(kennzahl("live", "Live-Demo"));
     const n = (seite.abschnitte || []).length;
-    if (n) z.push(kennzahl("book-open", n + (n === 1 ? " Abschnitt" : " Abschnitte")));
+    if (n) z.push(h("a", { class: "kennzahl kennzahl-text kennzahl-link", href: "#abschnitte", onclick: (e) => { e.preventDefault(); sprungZuAbschnitten(); } }, icon("book-open"), n + (n === 1 ? " Abschnitt" : " Abschnitte")));
     if (seite.quiz && seite.quiz.length) z.push(kennzahl("check", seite.quiz.length + (seite.quiz.length === 1 ? " Quizfrage" : " Quizfragen")));
     if (seite.business) z.push(kennzahl("business", "Mit Praxisbezug"));
     if (seite.anfaenger) z.unshift(kennzahl("smile", "Für Einsteiger"));
@@ -3276,10 +3299,22 @@
       kurz: sd.kurzKlasse || sd.kurz, weiter: null, videos: [], video: null,      // die Videos der Stunden sind Unterrichtsplanung für Lehrkräfte
     });
   }
+  /** Fokusseiten des Klassenmodus: kein Seitenkopf, keine Seitenleiste (Klasse fokus-<id> am body, siehe klasse.css), nur der Baustein.
+      klasse-mitmachen: Schüler am Handy, darunter zugeklappt die Hilfe. klasse-wand: Beamer, randlos. */
+  const FOKUS_SEITEN = new Set(["klasse-mitmachen", "klasse-wand"]);
+  function fokusSeite(id, seite) {
+    const root = h("div", { class: "kl-fokus-box" });
+    const reg = (window.KL.widgets || {})[seite.widget];
+    const out = h("div", { class: "seitenbreite fokus-seite fokus-" + id }, root);
+    try { montiert.push(reg(root, seite)); } catch (e) { console.error(e); root.append(h("p", { class: "erklaerung" }, "Der Baustein konnte nicht starten: " + e.message)); }
+    if (id === "klasse-mitmachen") out.append(h("details", { class: "kl-hilfe" }, h("summary", null, icon("chevron"), "Hilfe und Datenschutz"), abschnitte(seite)));
+    return out;
+  }
   function seiteBauen(id) {
     let seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
     if (seite.typ === "start") return startSeite(seite);
     if (seite.typ === "abschluss") return abschlussSeite(seite);
+    if (FOKUS_SEITEN.has(id)) { anredeSetzen(id, id === "klasse-mitmachen"); return fokusSeite(id, seite); }
     const ansichten = hatAnsichten(seite), klasse = ansichten && aktuelleAbfrage.ansicht === "klasse";
     const form = anredeSetzen(id, klasse);
     if (klasse) seite = klassenSeite(seite);
@@ -3323,7 +3358,8 @@
     if (vids.length && !laborVorn) out.append(videoBlock(vids));
     if (widgetKnoten && !widgetZuerst && !widgetNach) out.append(widgetKnoten);
     if (id === "echt-oder-ki") out.append(h("p", { class: "kl-hinweis klasse-link" }, icon("users"), h("span", null, h("a", { href: adresse("klassenmodus", "eok=1") }, "Mit der Klasse spielen"), ": Lehrkräfte zeigen eine Karte, alle tippen auf dem eigenen Gerät, die Wand zeigt die Summe. Ohne Namen.")));
-    if (seite.demo) out.append(baustein("demos", seite.demo, seite, "Live ausprobieren", "live"));
+    const demoKnoten = seite.demo ? baustein("demos", seite.demo, seite, seite.demoTitel || "Live ausprobieren", seite.demoSymbol || "live") : null;
+    if (demoKnoten && !seite.demoEnde) out.append(demoKnoten);          // demoEnde: Der Baustein steht ganz unten, vor den Verweisen (Klassenmodus: Löschprotokoll prüfen)
     if (vids.length && laborVorn) out.append(videoBlock(vids, true));          // kompakte Vorschau unter dem Labor, ein Klick oeffnet den Spieler an Ort und Stelle
     out.append(abschnitte(seite));
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
@@ -3347,6 +3383,7 @@
     if (seite.rechtslinks) out.append(rechtsBlock());
     const d3 = dreiSchritteBlock(seite.dreiSchritte); if (d3) out.append(d3);
     // Nur im aktiv gewaehlten Pfad: genau EIN grosser Knopf "Weiter", alle anderen Verweise liegen zugeklappt unter "Mehr Seiten"
+    if (demoKnoten && seite.demoEnde) out.append(demoKnoten);
     const pw = klasse ? null : pfadWeiterBlock(id), bw = klasse ? null : bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
     if (pw) {
       // Reihenfolge: Abschlusskarte des Schritts, Kapitelabschluss (nur am Kapitelende), "Mehr Seiten", zuletzt der Weiter-Knopf (am Handy fest unten, am Ende der Seite wieder an seinem Platz)
@@ -3415,6 +3452,7 @@
     if (!lesemodusGemerkt) { const m = seitenStandardModus(gueltig || "start"); if (m !== lesemodus) lesemodusAnwenden(m); }      // Standardmodus je Seite, wenn du nichts gewaehlt hast
     if (document.body.classList.contains("menue-offen")) menueSchalten(false);        // Handy: das offene Menue deckt die neue Seite nicht ab (Link im Menue, Zurueck-Taste, Adresse)
     const main = $("#inhalt");
+    for (const f of FOKUS_SEITEN) document.body.classList.toggle("fokus-" + f, f === gueltig);
     if (gueltig) {
       main.replaceChildren(seiteBauen(gueltig));
       widgetBegriffe(main); setTimeout(() => { if (main.isConnected) widgetBegriffe(main); }, 900);          // Bausteine bauen ihre Regler teils spaeter auf

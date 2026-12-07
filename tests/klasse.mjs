@@ -82,7 +82,7 @@ try {
   const fremd = await neueSeite("fremd");
   await oeffneSeite(fremd, "klasse-mitmachen");
   await fremd.fill("#kl-code", "AAAAAAAA"); await fremd.click(".kl-zeile-form button");
-  pruefe(await warte(fremd, () => /gibt es nicht/.test(document.body.innerText)), "falscher Code: verständliche Meldung");
+  pruefe(await warte(fremd, () => /Code nicht gefunden. Prüfe die acht Zeichen./.test(document.body.innerText) && document.querySelector("#kl-code").value === "AAAAAAAA" && document.querySelector("#kl-code").getAttribute("aria-invalid") === "true"), "falscher Code: Meldung, Eingabe bleibt, aria-invalid");
   await schueler[0].screenshot({ path: join(SHOTS, "02-schueler-warten.png") });
 
   // ------------------------------------------------------------------ Wand

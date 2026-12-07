@@ -33,6 +33,8 @@ const messen = () => {
     let ziel = e;
     if (e.tagName === "INPUT" && /^(checkbox|radio)$/.test(e.type)) { const l = e.closest("label") || (e.id && document.querySelector('label[for="' + e.id + '"]')); if (l) ziel = l; }
     const r = ziel.getBoundingClientRect();
+    // Fachwort (.gl): Die Trefferflaeche liegt unsichtbar im Pseudo-Element ::before (44 px hoch), das Wort selbst behaelt die Zeilenhoehe
+    if (ziel.classList.contains("gl")) { const pb = getComputedStyle(ziel, "::before"); if (pb.position === "absolute" && parseFloat(pb.height) >= 43.5 && r.width >= 43.5) continue; }
     if (r.height < 43.5 || (r.width < 43.5 && !(e.tagName === "A" && r.height >= 43.5))) {
       aus.push((ziel.tagName.toLowerCase() + (ziel.className && typeof ziel.className === "string" ? "." + ziel.className.split(" ")[0] : "") + " " + Math.round(r.width) + "x" + Math.round(r.height) + " \"" + (ziel.textContent || ziel.getAttribute("aria-label") || "").trim().slice(0, 28) + "\""));
     }
