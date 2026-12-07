@@ -18,7 +18,7 @@
 
   const FARBEN = ["s1", "s2", "s3", "s4"];
   const NAMEN = ["Aufnahme", "Übertragung", "Jetson rechnet", "Text"];
-  const FARBWERT = { s1: "#5e5ce6", s2: "#64748b", s3: "#0a84ff", s4: "#30a14e" };  // wie .pipe .s1 bis .s4 in style.css
+  const FARBWERT = { s1: "#5e5ce6", s2: "#64748b", s3: "#0066cc", s4: "#1d7f3c" };  // wie .pipe .s1 bis .s4 in style.css
 
   const dez = (zahl, stellen = 1) => zahl.toFixed(stellen).replace(".", ",");
   const sek = (s) => dez(s, 1) + " Sekunden";

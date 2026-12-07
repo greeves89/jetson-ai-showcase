@@ -11,7 +11,9 @@
   /* Ein Akzent (Systemblau), Text/Linien und Fuellung getrennt, damit weisse Schrift 4,5:1 erreicht */
   --akzent:#0066cc;--akzent-h:#0058b0;--akzent-fl:#0066cc;--auf-akzent:#ffffff;
   /* Semantik (Status) */
-  --gruen:#167a35;--orange:#9a5200;--rot:#c4001a;--schalter:#34c759;
+  --gruen:#10652a;--orange:#9a5200;--rot:#c4001a;--schalter:#34c759;
+  --rot-text:#b00016;          /* Rot als Schrift auf Rot-Tint */
+  --link-getoent:#004f9f;      /* Links in getoenten Kaesten (Hinweis, Urteil, Antwort): 4,5:1 auch auf Gruen-/Orange-Tint */
   --k1:#0066cc;--k2:#c26a00;--k3:#167a35;--k4:#8e5bd6;
   /* Funktionsschicht aus Glas */
   --glas:rgba(255,255,255,.62);--glas-dicht:rgba(250,250,252,.86);--glas-kante:rgba(255,255,255,.75);
@@ -29,7 +31,9 @@
   --bg:#000;--flaeche:#1c1c1e;--flaeche2:#2c2c2e;--flaeche3:#3a3a3c;
   --text:#f5f5f7;--leise:#aeaeb2;--linie:rgba(255,255,255,.18);--linie2:rgba(255,255,255,.1);
   --akzent:#2997ff;--akzent-h:#4aa8ff;--akzent-fl:#0071e3;
-  --gruen:#30d158;--orange:#ff9f0a;--rot:#ff453a;--schalter:#30d158;
+  --gruen:#40d968;--orange:#ff9f0a;--rot:#ff453a;--schalter:#30d158;
+  --rot-text:#ff7066;
+  --link-getoent:#85c7ff;
   --k1:#2997ff;--k2:#ff9f0a;--k3:#30d158;--k4:#bf5af2;
   --glas:rgba(44,44,46,.56);--glas-dicht:rgba(28,28,30,.88);--glas-kante:rgba(255,255,255,.16);
   --glas-schatten:0 8px 32px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.4);
@@ -78,15 +82,12 @@ code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:
 .nav{display:flex;align-items:center;gap:10px;min-height:32px;padding:4px 10px;border-radius:10px;color:var(--text);font-size:.9375rem;line-height:1.25;letter-spacing:-.016em;cursor:pointer;border:0;background:none;width:100%;text-align:left;transition:background .2s var(--feder)}
 .nav:hover{background:var(--fuell);text-decoration:none}
 .nav .ic{color:var(--akzent)}
-.nav[aria-current=page]{background:var(--auswahl);font-weight:600}
-.seite:focus-within .nav[aria-current=page]{background:var(--akzent-fl);color:#fff}
-.seite:focus-within .nav[aria-current=page] .ic{color:#fff}
+.nav[aria-current=page]{background:var(--auswahl);font-weight:600}      /* aktiver Eintrag: immer gleich (Desktop und Handy), unabhaengig davon, ob die Leiste den Fokus hat */
+.nav[aria-current=page] .ic{color:var(--akzent)}
 .nav .bald{margin-left:auto;font-size:.875rem;color:var(--leise);background:var(--fuell);padding:1px 8px;border-radius:99px}
 .nav .ok{margin-left:auto;width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,var(--gruen) 20%,transparent);color:var(--gruen);display:grid;place-items:center}
 .nav .ok svg{width:11px;height:11px;stroke-width:3;color:var(--gruen)}
 .nav .ok[hidden]{display:none}
-.seite:focus-within .nav[aria-current=page] .ok{background:rgba(255,255,255,.25)}
-.seite:focus-within .nav[aria-current=page] .ok svg{color:#fff}
 .nav-leer{margin:16px 8px;font-size:.9375rem;color:var(--leise)}
 .livebox{flex:none;margin:0 4px;padding:12px 16px;border-radius:16px;background:var(--fuell);font-size:.875rem}
 .livebox .kopfz{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.875rem;color:var(--text)}
@@ -146,10 +147,18 @@ h1{font-size:clamp(2.125rem,5vw,3.25rem);line-height:1.08;letter-spacing:-.034em
 .kennzahlen{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:24px}
 .kennzahl{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 16px 0 12px;border-radius:99px;background:var(--flaeche);font-size:.9375rem;font-weight:500;letter-spacing:-.016em;color:var(--text)}
 .kennzahl svg.ic{width:16px;height:16px;color:var(--akzent)}
+/* Merkmale im Seitenkopf sind Text, keine Knoepfe: keine Pille, kleines Symbol, Punkt als Trenner. Bedienbar (Sprungmarken) nur als Link mit Unterstrich beim Zeigen. */
+.kennzahl.kennzahl-text{background:none;padding:0;min-height:24px;border-radius:0;gap:6px;font-size:.9375rem;font-weight:400;color:var(--leise)}
+.kennzahl.kennzahl-text svg.ic{width:14px;height:14px}
+.kennzahl.kennzahl-text + .kennzahl.kennzahl-text::before{content:"·";margin-right:8px;color:var(--leise);font-weight:700}
+.kennzahl.kennzahl-link{color:var(--akzent);text-decoration:none;cursor:pointer;min-height:32px}
+.kennzahl.kennzahl-link:hover{text-decoration:underline;text-underline-offset:3px}
+@media(pointer:coarse){.kennzahl.kennzahl-link{min-height:44px}}
+.kennzahlen:has(.kennzahl-text){align-items:center;gap:4px 8px}
 .kennzahl.warn{background:color-mix(in srgb,var(--orange) 14%,var(--flaeche));color:var(--orange)}
 .kennzahl.warn svg.ic{color:var(--orange)}
 .hero-aktionen{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:16px;margin-top:32px}
-.hero.gross h1{font-size:clamp(2.5rem,6.4vw,4.5rem);line-height:1.04;letter-spacing:-.04em;max-width:16ch}
+.hero.gross h1{font-size:clamp(2.5rem,6.4vw,4.5rem);line-height:1.04;letter-spacing:-.02em;max-width:16ch}
 .hero.gross .lead{max-width:40ch}
 .hero.gross .hero-icon{width:96px;height:96px;border-radius:26px}
 .statuschip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:99px;font-size:.9375rem;line-height:1.3;color:var(--text);text-align:left;max-width:100%}
@@ -295,7 +304,7 @@ select{width:auto;padding:0 16px;appearance:none}
 .live .titel{display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;color:var(--leise);margin-bottom:16px}
 .pipe{display:flex;height:32px;border-radius:10px;overflow:hidden;background:var(--flaeche2);gap:2px}
 .pipe>div{display:flex;align-items:center;justify-content:center;font-size:.875rem;color:#fff;min-width:3px;transition:flex-grow .3s var(--feder);white-space:nowrap;overflow:hidden;font-family:var(--mono)}
-.pipe .s1{background:#5e5ce6}.pipe .s2{background:#64748b}.pipe .s3{background:#0a84ff}.pipe .s4{background:#30a14e}.pipe .s5{background:#e08600}.pipe .s6{background:#8e8e93}
+.pipe .s1{background:#5e5ce6}.pipe .s2{background:#64748b}.pipe .s3{background:#0066cc}.pipe .s4{background:#1d7f3c}.pipe .s5{background:#a85d00}.pipe .s6{background:#6b6b70}      /* weisse Schrift auf jeder Fuellung mind. 4,5:1 */
 .pipeleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:.875rem;color:var(--leise)}
 .pipeleg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .erklaerung{margin:16px 0 0;font-size:1rem;line-height:1.5;min-height:3.4em}
@@ -626,3 +635,8 @@ table.vergleich td,table.vergleich tbody th{overflow-wrap:break-word;min-width:7
 table.vergleich tbody th{white-space:normal}
 table.vergleich td code{overflow-wrap:anywhere;white-space:pre-wrap}
 @media(max-width:700px){.tabelle-wrap table.vergleich{display:table;min-width:36em}}
+
+/* Links in getoenten Kaesten: Standard-Blau reicht auf Gruen-/Orange-Tint nicht (hell 3,6:1, dunkel 3,0:1), darum --link-getoent (mind. 4,5:1) */
+.karte-w.antwort a,.d-meldung a,.d-bsp-urteil a,.fakten-kasten a,.betrug-kasten a,.in-arbeit a,.last-box a,.kamera-hinweis a,.ki-warn a,.sp-meldung a,.sp-rueck a,
+.tts-hinweis a,.wh-hinweis a,.gb-meldung a,.alltag a,.kapitel-ende a,.schritt-karte.erledigt a,.abschluss-blatt a,.eok-urteil a,.eok-aufl a,.quiz-frage label.richtig a,.chip.live a,.chip.warn a{
+  color:var(--link-getoent);text-decoration:underline;text-underline-offset:2px}

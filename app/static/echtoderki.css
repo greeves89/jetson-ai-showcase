@@ -24,7 +24,7 @@
 .eok-urteil{display:flex;gap:10px;align-items:center;margin:0 0 12px;padding:12px 14px;border-radius:var(--r2);font-size:1.0625rem;font-weight:600;line-height:1.35}
 .eok-urteil .ic{flex:none;width:24px;height:24px}
 .eok-urteil.ok{background:color-mix(in srgb,var(--gruen) 16%,transparent);color:var(--gruen)}
-.eok-urteil.nein{background:color-mix(in srgb,var(--rot) 14%,transparent);color:var(--rot)}
+.eok-urteil.nein{background:color-mix(in srgb,var(--rot) 14%,transparent);color:var(--rot-text)}
 .eok-urteil:focus{outline:none}
 .eok-aufl{margin:0 0 14px}
 .eok-aufl h3{margin:12px 0 4px;font-size:.9375rem}
