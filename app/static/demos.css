@@ -144,9 +144,9 @@ span.d-frage{font-size:.875rem;display:inline-flex;gap:8px;align-items:center;fl
 .d-bsp-info p{margin:2px 0}
 .d-bsp-quelltext{overflow-wrap:anywhere;font-size:.875rem}
 .d-bsp-bilder{display:flex;flex-wrap:wrap;gap:8px}
-.d-bsp-bild{appearance:none;border:2px solid transparent;background:var(--flaeche2);border-radius:12px;padding:4px;cursor:pointer;color:var(--text);font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;width:92px}
+.d-bsp-bild{appearance:none;border:2px solid transparent;background:var(--flaeche2);border-radius:12px;padding:4px;cursor:pointer;color:var(--text);font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;width:112px}
 .d-bsp-bild img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
-.d-bsp-bild span{font-size:.875rem;line-height:1.2;text-align:center;color:var(--leise);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.d-bsp-bild span{font-size:.875rem;line-height:1.2;text-align:center;color:var(--leise);overflow-wrap:anywhere;hyphens:auto}
 /* Ohne Kamera: Beispielbilder dauerhaft neben "Kamera starten" und im Zustimmungsfenster */
 .d-ohne{margin:12px 0 16px}
 .d-ohne-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 8px;font-size:.90625rem}

@@ -224,13 +224,13 @@ _yolox_pfad = HIER / "models" / "yolox_tiny.onnx"
 _yolox = cv2.dnn.readNetFromONNX(str(_yolox_pfad)) if _yolox_pfad.exists() else None
 COCO_DE = ["Person", "Fahrrad", "Auto", "Motorrad", "Flugzeug", "Bus", "Zug", "LKW", "Boot", "Ampel",
            "Hydrant", "Stoppschild", "Parkuhr", "Bank", "Vogel", "Katze", "Hund", "Pferd", "Schaf", "Kuh",
-           "Elefant", "Baer", "Zebra", "Giraffe", "Rucksack", "Schirm", "Handtasche", "Krawatte", "Koffer",
-           "Frisbee", "Ski", "Snowboard", "Ball", "Drachen", "Schlaeger", "Handschuh", "Skateboard",
-           "Surfbrett", "Tennisschlaeger", "Flasche", "Weinglas", "Tasse", "Gabel", "Messer", "Loeffel",
+           "Elefant", "Bär", "Zebra", "Giraffe", "Rucksack", "Schirm", "Handtasche", "Krawatte", "Koffer",
+           "Frisbee", "Ski", "Snowboard", "Ball", "Drachen", "Schläger", "Handschuh", "Skateboard",
+           "Surfbrett", "Tennisschläger", "Flasche", "Weinglas", "Tasse", "Gabel", "Messer", "Löffel",
            "Schale", "Banane", "Apfel", "Sandwich", "Orange", "Brokkoli", "Karotte", "Hotdog", "Pizza",
            "Donut", "Kuchen", "Stuhl", "Sofa", "Topfpflanze", "Bett", "Esstisch", "Toilette", "TV", "Laptop",
-           "Maus", "Fernbedienung", "Tastatur", "Handy", "Mikrowelle", "Ofen", "Toaster", "Spuele",
-           "Kuehlschrank", "Buch", "Uhr", "Vase", "Schere", "Teddybaer", "Foehn", "Zahnbuerste"]
+           "Maus", "Fernbedienung", "Tastatur", "Handy", "Mikrowelle", "Ofen", "Toaster", "Spüle",
+           "Kühlschrank", "Buch", "Uhr", "Vase", "Schere", "Teddybär", "Föhn", "Zahnbürste"]
 _YX_GRIDS = None  # einmal berechnete Gitter/Strides fuer das YOLOX-Decoding
 
 
@@ -248,9 +248,14 @@ def _yolox_gitter():
     return _YX_GRIDS
 
 
+MAX_TREFFER = 100                                   # mehr Rahmen zeichnet und listet die Oberflaeche nicht
+
+
 def _erkenne_objekte(img, schwelle=0.5):
+    """Liefert (Anzahl, Treffer). Die Rahmen zeichnet der Browser ueber das Bild (Umlaute, ohne Ueberlappung, antippbar),
+    das Bild geht darum unbeschriftet zurueck. Treffer: Nr, deutscher Name, Sicherheit 0 bis 1, Rahmen in Bildpunkten des gesendeten Bildes."""
     if _yolox is None:
-        return 0
+        return 0, []
     H, W = img.shape[:2]
     r = min(640 / W, 640 / H)
     nw, nh = int(W * r), int(H * r)
@@ -273,14 +278,16 @@ def _erkenne_objekte(img, schwelle=0.5):
         confs.append(float(conf[i]))
         clss.append(int(cls[i]))
     idx = cv2.dnn.NMSBoxes(boxes, confs, schwelle, 0.45) if boxes else []
-    anzahl = 0
+    treffer = []
     for i in np.array(idx).flatten():
         x, y, w, h = boxes[i]
+        x0, y0 = max(0, x), max(0, y)                   # Rahmen auf das Bild begrenzen, der Browser zeichnet sie darueber
+        x1, y1 = min(W, x + w), min(H, y + h)
+        if x1 <= x0 or y1 <= y0 or len(treffer) >= MAX_TREFFER:
+            continue
         name = COCO_DE[clss[i]] if clss[i] < len(COCO_DE) else "?"
-        cv2.rectangle(img, (x, y), (x + w, y + h), (0, 165, 255), 2)
-        kamera_modi.beschriften(img, "%s %.0f%%" % (name, confs[i] * 100), x, y, (0, 165, 255))
-        anzahl += 1
-    return anzahl
+        treffer.append({"nr": len(treffer) + 1, "name": name, "p": round(confs[i], 3), "x": x0, "y": y0, "b": x1 - x0, "h": y1 - y0})
+    return len(treffer), treffer
 
 
 # Die cv2-Modelle (YuNet/YOLOX/Haar) sind geteilte native Objekte und nicht threadsicher.
@@ -317,7 +324,11 @@ def _verarbeite_frame(roh, modus, schwelle=0.5, zustand=None):
             if isinstance(extra, dict) and "_bild" in extra:     # ein Modus darf ein anderes Bild zurueckschicken (z. B. das entzerrte Blatt)
                 img = extra.pop("_bild")
         else:
-            anzahl = _erkenne_objekte(img, schwelle) if modus == "objekt" else _erkenne_gesichter(img)
+            if modus == "objekt":
+                anzahl, treffer = _erkenne_objekte(img, schwelle)
+                extra = {"treffer": treffer}
+            else:
+                anzahl = _erkenne_gesichter(img)
     t3 = time.time()
     ok, jpg = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 70])
     t4 = time.time()

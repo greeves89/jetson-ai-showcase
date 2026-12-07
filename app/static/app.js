@@ -105,7 +105,7 @@
      Chat /api/chat Body: {nachricht, temperatur, kurz, anrede}: anrede ("du" oder "sie", sonst ignoriert) setzt den Systemprompt (Anrede fest, Deutsch, sachlich, Betrug: auflegen/zurueckrufen/110,
      keine erfundenen Preise); kurz true fuegt "hoechstens 5 Saetze oder 6 Stichpunkte" hinzu und begrenzt num_predict (KURZ_MAX_TOKEN, 120, etwa 30 Sekunden).
      Suche: Pfeiltasten (aria-activedescendant), Enter oeffnet den ersten Treffer, Escape schliesst; passende INHALT.lernpfade erscheinen als Karte "Lernpfad" vor den Seiten.
-     SPRUNGMARKEN: Seiten mit mehr als 5 Abschnitten oder mehr als 3 Bildschirmen zeigen den aufklappbaren Block "Auf dieser Seite" (nicht im Druck).
+     SPRUNGMARKEN: Seiten mit mehr als 5 Abschnitten oder mehr als 3 Bildschirmen zeigen den aufklappbaren Block "Auf dieser Seite" (nicht im Druck), mit Seitenfeld sprungOffen: true schon aufgeklappt. Seitenfeld bilderImMehr: true legt die Abschnittsbilder unter "Mehr dazu".
      DRUCK: Mehr-dazu-Teile werden gedruckt, Quiz nur mit seite.typ "arbeitsblatt" oder seite.quizDruck, Downloads als Hinweis "Als PDF: Dateiname", Kopf mit oeffentlicher Adresse.
      MENUE MIT ROLLE (Entscheidung 03.12.2026, docs/entscheidung-navigation-lernpfade.md): hoechstens 8 Eintraege: Start, Mein Pfad (n von m, springt zum naechsten
        offenen Schritt des Rollenpfades, rollenPfad()), die drei Einstiege INHALT.menue.einstiege, "Alle Bereiche" (zugeklappt), "Rolle aendern".
@@ -1550,7 +1550,12 @@
   function menueKnopf() {
     return h("button", { type: "button", class: "menueknopf", "aria-expanded": "false", "aria-controls": "nav-liste", "aria-label": "Menü öffnen", onclick: () => menueSchalten() }, icon("menu"));
   }
-  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a.nav")) menueSchalten(false); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest("a.nav")) menueSchalten(false);
+    // Tablet: das Menü ist ein schmales Panel, ein Klick daneben schließt es (am Handy deckt es den Inhalt ganz ab)
+    else if (document.body.classList.contains("menue-offen") && !e.composedPath().some((n) => n.id === "seite")) menueSchalten(false);        // Pfad statt closest: der Knopf tauscht beim Schalten sein Symbol, e.target hängt dann nicht mehr im Dokument
+  });
   // "Zum Inhalt springen": Fokus in den Hauptbereich (vor dem Start heisst er "vorab", danach "inhalt")
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a.skip");
@@ -2278,15 +2283,16 @@
     for (const a of seite.abschnitte || []) {
       const sec = h("section", { class: "abschnitt", id: a.id || null }, h("h2", { class: "abs" }, a.h));
       if (a.ansicht === "klasse-text" && !seite.ansichtKlasse) sec.append(h("p", { class: "ansicht-label" }, icon("users"), "Wortlaut für die Klasse (Du-Form)"));
+      let bildImMehr = null;                                  // Seitenfeld bilderImMehr: Abschnittsbilder stehen erst unter "Mehr dazu" (kurze Seite im Kurzmodus)
       if (a.visual && window.KL.visual) {
         const bild = window.KL.visual(a.visual);
-        if (bild) sec.append(bild);
+        if (bild) { if (seite.bilderImMehr) bildImMehr = bild; else sec.append(bild); }
       }
       const quelle = (a.p && a.p[0]) || (a.alltag && [].concat(a.alltag)[0]) || a.merke || (a.liste && a.liste[0]) || "";
       if (a.kurz) sec.append(h("p", { class: "kurz", html: md(a.kurz) }));
       else if (quelle) sec.append(h("p", { class: "kurz auto" }, ersterSatz(quelle)));
       if (sec.lastChild && sec.lastChild.classList && sec.lastChild.classList.contains("kurz")) begriffeMarkieren(sec.lastChild, gesehenKurz, 3);          // erste Nennung eines Fachworts im Kernsatz antippbar
-      const mehr = [];
+      const mehr = bildImMehr ? [bildImMehr] : [];
       for (const p of a.p || []) mehr.push(h("p", { html: md(p) }));
       const istPromptSeite = PROMPT_SEITEN.has(seite.id);
       if (a.liste) {
@@ -3090,6 +3096,7 @@
     });
     const block = h("details", { class: "sprung-block", dataset: { testid: "sprungmarken" } }, h("summary", null, icon("chevron"), "Auf dieser Seite", h("small", null, abs.length + " Abschnitte")),
       h("nav", { "aria-label": "Auf dieser Seite" }, h("ul", { class: "sprung-liste" }, chips)));
+    if ((INHALT.seiten[id] || {}).sprungOffen) block.open = true;          // Seitenfeld sprungOffen: die Inhaltsuebersicht steht schon aufgeklappt oben (lange Handreichungen)
     abs[0].parentNode.insertBefore(block, abs[0]);
   }
   function seiteBetreten(id) {
@@ -3153,13 +3160,13 @@
       "Diese Seite ist für Lehrkräfte. Lösungen und Hilfen sind zugeklappt. Lernziele, Aufgaben, Nachdenken und Quiz stehen im Wortlaut für die Klasse, in der Du-Form. ",
       h("a", { href: adresse(id, "weg=schule&ansicht=klasse") }, "Ansicht für die Klasse öffnen"), ".")));
     const lzb = lernzieleBlock(seite); if (lzb) out.append(lzb);
-    // Seitenfeld downloads: [{text, sub?, href}] als Knöpfe direkt unter dem Kopf (nur Dateien unter /static/)
+    // Seitenfeld downloads: [{text, sub?, href}] als Knöpfe direkt unter dem Kopf (nur Dateien unter /static/); ab vier Dateien eine kompakte Liste mit Textlinks statt vieler blauer Vollbreiten-Knöpfe
     const dls = (seite.downloads || []).filter((d) => d && typeof d.href === "string" && d.href.startsWith("/static/") && !d.href.startsWith("//"));
-    const dlBox = !dls.length ? null : h("section", { class: "downloads-box" }, h("p", { class: "druck-pdf" }, "Als PDF: " + dls.map((d) => "ki-labor-" + d.href.split("/").pop()).join(", ") + ". Die Dateien liegen auf der Seite unter „Zum Ausdrucken“."), h("h2", { class: "downloads-titel" }, icon("file-text"), "Zum Ausdrucken"), h("div", { class: "downloads", role: "group", "aria-label": "Zum Ausdrucken", dataset: { n: String(dls.length) } },
+    const dlBox = !dls.length ? null : h("section", { class: "downloads-box" }, h("p", { class: "druck-pdf" }, "Als PDF: " + dls.map((d) => "ki-labor-" + d.href.split("/").pop()).join(", ") + ". Die Dateien liegen auf der Seite unter „Zum Ausdrucken“."), h("h2", { class: "downloads-titel" }, icon("file-text"), "Zum Ausdrucken"), h("div", { class: "downloads" + (dls.length >= 4 ? " dl-kompakt" : ""), role: "group", "aria-label": "Zum Ausdrucken", dataset: { n: String(dls.length) } },
       dls.map((d) => h("a", { class: "dlkarte", href: d.href, download: "ki-labor-" + d.href.split("/").pop(), target: "_blank", rel: "noopener", "aria-label": d.text + " herunterladen" },
         h("span", { class: "dl-icon", "aria-hidden": "true" }, icon("file-text")),
         h("span", { class: "dl-text" }, h("b", null, d.text), d.sub ? h("small", null, d.sub) : null),
-        h("span", { class: "btn primary klein dl-knopf" }, icon("download"), h("span", null, "Herunterladen"))))));
+        h("span", { class: (dls.length >= 4 ? "textlink" : "btn primary klein") + " dl-knopf" }, icon("download"), h("span", null, "Herunterladen"))))));
     if (seite.experimente) out.append(experimenteGruppen());
     if (imSchulweg(id)) out.append(h("p", { class: "kamera-hinweis" }, icon("camera"), h("span", null, h("b", null, "Braucht Kamera oder Mikrofon. "),
       "Im Unterricht ist das nicht nötig. Nutze es nur mit Einverständnis, bei unter 16 Jahren mit dem der Eltern.")));

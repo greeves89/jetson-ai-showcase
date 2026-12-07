@@ -43,6 +43,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.47 var(--s
 a{color:var(--akzent);text-decoration:none}a:hover{text-decoration:underline}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--akzent);outline-offset:2px;border-radius:8px}
+/* Sprungziele (tabindex=-1: Hauptbereich, Überschriften nach Seitenwechsel) nehmen nur programmatisch den Fokus, ein Rahmen um den ganzen Inhalt wäre Lärm */
+[tabindex="-1"]:focus-visible{outline:none}
 svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:2px 6px;border-radius:6px}
 
@@ -464,6 +466,10 @@ details.bz .in dd{margin:2px 0 0}
   .kachel,.kachel.breit,.kachel.schmal{grid-column:span 12;min-height:224px;padding:24px}
   .kachel .gross-icon{width:88px;height:88px}
   .kachel p{max-width:20ch}
+}
+/* Tablet (768 bis 960 px): das Menü ist ein schmales Panel rechts unter der Kopfzeile statt einer Vollbild-Liste mit 800 px breiten Zeilen */
+@media(min-width:768px) and (max-width:960px){
+  body.menue-offen .navscroll{left:auto;right:12px;width:min(380px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - var(--kopfhoehe) - 16px);margin-top:4px;padding:8px 12px 16px;border-radius:var(--r);background:var(--flaeche);box-shadow:0 0 0 .5px var(--linie),0 12px 40px rgba(0,0,0,.22)}
 }
 @media(max-width:600px){ main{padding-left:16px;padding-right:16px} .marke .logo{width:32px;height:32px} .marke b{display:none} .pfadreihe{margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px} }
 

@@ -283,7 +283,7 @@ const linksIn = (pdf) => [...fs.readFileSync(pdf).toString("latin1").matchAll(/\
 // Stundenseiten: Doppelstunde als erster Abschnitt, Fachbezug in der Handreichung, Elternabend nennt das Kartenset mit Dateiname
 for (const e of EINHEITEN) if (INHALT.seiten[e.id].abschnitte[0].h !== "Einzelstunde oder Doppelstunde") meld(e.id + ": Abschnitt Einzelstunde oder Doppelstunde nicht an erster Stelle");
 {
-  const hr = INHALT.seiten["schule-lehrkraefte"], fb = hr.abschnitte.find((a) => a.h === "Fachbezug");
+  const hr = INHALT.seiten["schule-lehrkraefte"], fb = hr.abschnitte.find((a) => /^Lehrplanbezug/.test(a.h));
   if (!fb || !JSON.stringify(fb).includes("{{schule-faecher|Fächer}}")) meld("Handreichung: Abschnitt Fachbezug mit Verweis auf schule-faecher fehlt");
   if (!INHALT.seiten["schule-faecher"]) meld("Seite schule-faecher existiert noch nicht (legt ein anderer Auftrag an)");
   if (!/bildkarten-echt-oder-ki\.pdf/.test(JSON.stringify(INHALT.seiten["elternabend"]))) meld("Elternabend: Kartenset nicht mit Dateiname genannt");

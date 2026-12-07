@@ -594,6 +594,7 @@ S["schule-stunde-3"] = {
 
 /* ------------------------------------------------------------------ Handreichung */
 S["schule-lehrkraefte"] = {
+  lesemodus: "kompakt", sprungOffen: true, bilderImMehr: true,
   anrede: "sie", nav: "Handreichung Lehrkräfte", typ: "lektion", gruppe: "Für die Schule", titel: "Handreichung für Lehrkräfte", symbol: "graduation-cap",
   lernziele: [
     "Sie können eine Stunde in zehn Minuten vorbereiten.",
@@ -629,7 +630,7 @@ S["schule-lehrkraefte"] = {
       ],
      }},
     {h: "Die sieben Medien-Einheiten",
-     kurz: "Sieben weitere Einheiten zur Medienkompetenz, je 45 oder 90 Minuten, mit Arbeitsblatt und Lösungsblatt wie bei den KI-Stunden.",
+     kurz: "Sieben weitere Einheiten, je 45 oder 90 Minuten, mit Arbeits- und Lösungsblatt.",
      visual: {typ: "zahlen", kacheln: [
       {wert: "7", label: "Einheiten", icon: "layers"},
       {wert: "45 / 90", label: "Minuten", icon: "clock"},
@@ -652,7 +653,7 @@ S["schule-lehrkraefte"] = {
       ],
      }},
     {h: "Operatoren in den Aufgaben",
-     kurz: "Jede Aufgabe beginnt mit einem Operator. Das Kürzel zeigt, wie anspruchsvoll sie ist: I nennen und beschreiben, II erklären, zuordnen und vergleichen, III begründen und beurteilen.",
+     kurz: "Der Operator am Anfang jeder Aufgabe zeigt mit I bis III, wie anspruchsvoll sie ist.",
      visual: {typ: "schichten", richtung: "stapel", ebenen: [
       {icon: "scale", text: "Bereich III", sub: "Transfer und Bewertung: begründen, beurteilen, überprüfen, entwickeln"},
       {icon: "network", text: "Bereich II", sub: "Reorganisation: erklären, zuordnen, vergleichen"},
@@ -677,7 +678,7 @@ S["schule-lehrkraefte"] = {
       ],
      }},
     {h: "So sind die Arbeitsblätter aufgebaut",
-     kurz: "Vier Seiten DIN A4, schwarzweiß druckbar: zuerst Ziele und Aufgaben mit Schreibzeilen, danach Quiz, Nachdenken, Zusatz und Legende, dazu QR-Code.",
+     kurz: "Vier Seiten DIN A4, schwarzweiß druckbar, mit Aufgaben, Quiz und QR-Code.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "target", text: "Ziele", sub: "„Heute kannst du“"},
       {icon: "layers", text: "Niveau", sub: "Basis bis Herausforderung"},
@@ -690,7 +691,7 @@ S["schule-lehrkraefte"] = {
       "**Lösungsblatt:** Es ist nur für Lehrkräfte gedacht und enthält beide Zeitpläne, Lösungen, Erwartungshorizont, Hilfekarten und Tafelbild. Geben Sie es nicht an die Klasse weiter.",
      ]},
     {h: "Einzelstunde oder Doppelstunde",
-     kurz: "Dasselbe Material, zwei Pläne: Einzelstunde mit mündlicher Reflexion, Quiz und Nachdenken zu Hause. Doppelstunde mit allem in der Stunde.",
+     kurz: "Dasselbe Material, zwei Pläne: Einzelstunde mit Rest zu Hause, Doppelstunde mit allem in der Stunde.",
      visual: DOPPEL_VISUAL,
      p: [
       "Das Arbeitsblatt hat vier Seiten: zuerst die Aufgaben, danach Quiz, Nachdenken, Zusatz, Merksatz und die Legende der Operatoren. Die Minuten bei den Aufgaben auf dem Blatt gelten für die Einzelstunde. Das Lösungsblatt enthält beide Zeitpläne.",
@@ -772,7 +773,7 @@ S["schule-lehrkraefte"] = {
       ],
      }},
     {h: "Kamera und Mikrofon am Schulgerät sperren",
-     kurz: "Im Unterricht bleiben Kamera und Mikrofon aus. Sperren Sie sie zusätzlich im Browser, dann schaltet sie auch ein versehentlicher Klick nicht ein.",
+     kurz: "Kamera und Mikrofon bleiben im Unterricht aus. Im Browser lassen sie sich zusätzlich sperren.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "camera", text: "Kamera", sub: "bleibt aus"},
       {icon: "mic", text: "Mikrofon", sub: "bleibt aus"},
@@ -786,8 +787,8 @@ S["schule-lehrkraefte"] = {
       "**Für alle Geräte der Schule:** Verwaltet die Schule ihre Geräte zentral, kann die Systembetreuung Kamera und Mikrofon im Browser für alle Geräte sperren. Fragen Sie dort nach.",
       "**Klassenlink:** Er öffnet den Schulweg, dessen Kacheln mit „Ohne Kamera“ gekennzeichnet sind.",
      ]},
-    {h: "Lehrplanbezug und KMK-Strategie",
-     kurz: "Die Einheiten knüpfen an die sechs Kompetenzbereiche der KMK-Strategie „Bildung in der digitalen Welt“ an. Das ist keine amtliche Zuordnung.",
+    {h: "Lehrplanbezug, Fächer und KMK-Strategie",
+     kurz: "Anknüpfung an die sechs KMK-Kompetenzbereiche, Fächer und Landeslehrpläne (keine amtliche Zuordnung).",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "search", text: "Suchen", sub: "Verarbeiten, Aufbewahren"},
       {icon: "shield-check", text: "Schützen", sub: "und sicher Agieren"},
@@ -796,20 +797,16 @@ S["schule-lehrkraefte"] = {
       "Die Kultusministerkonferenz (KMK) beschreibt in der Strategie „Bildung in der digitalen Welt“ vom 8. Dezember 2016 sechs Kompetenzbereiche: Suchen, Verarbeiten und Aufbewahren; Kommunizieren und Kooperieren; Produzieren und Präsentieren; Schützen und sicher Agieren; Problemlösen und Handeln; Analysieren und Reflektieren.",
       "Die Tabelle ist ein Vorschlag des Labors, wo die Einheiten anknüpfen. Sie ist kein Dokument eines Kultusministeriums. Ob und wo eine Einheit in den Lehrplan Ihres Landes und Faches (Informatik, Medienbildung) passt, prüfen Sie selbst. Quelle: KMK, [KMK, Strategie Bildung in der digitalen Welt](https://kmk.org/aktuelles-1/artikelansicht/strategie-bildung-in-der-digitalen-welt.html), abgerufen am 22.11.2026.",
       "Die Bildungsministerkonferenz hat am 16. Oktober 2026 die „Aktualisierung des KMK-Kompetenzrahmens Bildung in der digitalen Welt im Kontext Künstlicher Intelligenz“ beschlossen (kmk.org, Abschnitt „Bildung in der digitalen Welt“, abgerufen am 27.11.2026). Was sich dadurch im Einzelnen ändert, haben wir nicht geprüft. Die Bereichsnamen in der Tabelle stammen aus der Strategie von 2016 und gelten als Vorschlag des Labors. Für das Arbeiten mit KI in der Schule gibt es außerdem die „Handlungsempfehlung für die Bildungsverwaltung zum Umgang mit Künstlicher Intelligenz in schulischen Bildungsprozessen“ der KMK vom 10. Oktober 2024.",
+      "Welche Fächer passen? Siehe {{schule-faecher|Fächer}}.",
+      "Den Lehrplan Ihres Bundeslandes finden Sie über den Bildungsserver Ihres Landes. Eine Übersicht aller Länder mit Verweisen auf die Lehrpläne führt der Deutsche Bildungsserver ([Lehrpläne der Länder](https://bildungsserver.de/lehrplaene-400-de.html)), eine weitere die Kultusministerkonferenz ([Übersicht Lehrpläne](https://kmk.org/downloads-dokumente/rechtsvorschriften-/-lehrplaene/uebersicht-lehrplaene.html)), beide abgerufen am 23.11.2026. Die Zuordnung der Einheiten zu Ihrem Lehrplan nehmen Sie selbst vor.",
      ],
      tabelle: {
       beschriftung: "Vorschlag zur Zuordnung",
       kopf: ["Einheit", "Anknüpfung an Kompetenzbereiche"],
       zeilen: Object.values(LEHRPLAN),
      }},
-    {h: "Fachbezug",
-     kurz: "Welche Fächer passen und wo Sie Ihren Landeslehrplan finden.",
-     p: [
-      "Welche Fächer passen? Siehe {{schule-faecher|Fächer}}.",
-      "Den Lehrplan Ihres Bundeslandes finden Sie über den Bildungsserver Ihres Landes. Eine Übersicht aller Länder mit Verweisen auf die Lehrpläne führt der Deutsche Bildungsserver ([Lehrpläne der Länder](https://bildungsserver.de/lehrplaene-400-de.html)), eine weitere die Kultusministerkonferenz ([Übersicht Lehrpläne](https://kmk.org/downloads-dokumente/rechtsvorschriften-/-lehrplaene/uebersicht-lehrplaene.html)), beide abgerufen am 23.11.2026. Die Zuordnung der Einheiten zu Ihrem Lehrplan nehmen Sie selbst vor.",
-     ]},
     {h: "Für Klasse 7 und 9 anpassen",
-     kurz: "Die Blätter sind für Klasse 8 geschrieben. Für Klasse 7 kürzen Sie, für Klasse 9 erweitern Sie.",
+     kurz: "Für Klasse 7 kürzen, für Klasse 9 erweitern.",
      visual: {typ: "vergleich",
       links: {titel: "Klasse 7: kürzen", icon: "scissors", farbe: "gruen", punkte: ["Basis und Standard", "Hilfekarten von Anfang an", "Quiz gemeinsam lösen"]},
       rechts: {titel: "Klasse 9: erweitern", icon: "flame", farbe: "orange", punkte: ["Zusatz für alle", "Begründungen schriftlich", "Eigene Recherche"]}},
@@ -822,7 +819,7 @@ S["schule-lehrkraefte"] = {
       ],
      }},
     {h: "Weiterlesen",
-     kurz: "Quellen zu Kompetenzrahmen, Datenschutz in der Schule und Sprachmodellen im Unterricht.",
+     kurz: "Quellen zu Kompetenzrahmen, Datenschutz und Sprachmodellen.",
      visual: {typ: "raster", spalten: 3, zellen: [
       {icon: "book-open", text: "Kompetenzen", sub: "KMK"},
       {icon: "shield-check", text: "Datenschutz", sub: "Kultusministerium"},

@@ -178,9 +178,20 @@
           /^https:\/\//.test(datenschutz) ? [" ", h("a", { href: datenschutz, rel: "noopener", target: "_blank" }, "Datenschutzerklärung")] : null),
         h("div", { class: "einw-fuss" }, beispiele,
           h("div", { class: "einw-aktion" }, nein, ja))].filter(Boolean));
+      const ausloeser = document.activeElement;                           // der Knopf, der die Frage ausgeloest hat (z. B. Kamera starten)
+      const fokusZurueck = () => {
+        // Der Ausloeser ist waehrend der Anfrage oft gesperrt (kann keinen Fokus nehmen): kurz warten, bis er wieder frei ist. Nur wenn der Fokus sonst verloren waere.
+        let n = 0;
+        const t = setInterval(() => {
+          const leer = !document.activeElement || document.activeElement === document.body;
+          if (!leer || !ausloeser || !ausloeser.isConnected || ++n > 30) { clearInterval(t); return; }
+          if (!ausloeser.disabled) { try { ausloeser.focus({ preventScroll: true }); } catch (e) { /* egal */ } clearInterval(t); }
+        }, 100);
+      };
       dlg.addEventListener("close", () => {
         if (dlg.parentNode) dlg.remove();
         offen = null;
+        if (ausloeser && ausloeser !== document.body) fokusZurueck();
         if (antwort) { merken(typ); aktualisiereFuss(); fertig(true); }
         else fehl(einwilligungFehlt(MIT_BEISPIELEN.has(lab) || !a.abgelehntOhne ? a.abgelehnt : a.abgelehntOhne));
       }, { once: true });
