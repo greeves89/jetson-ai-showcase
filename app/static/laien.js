@@ -12,9 +12,9 @@
         KL.last.istBelegtText(text)            erkennt die Meldung "ausgelastet" im Antworttext eines Stroms.
         KL.last.box(text, wiederholen)         Hinweisbox mit Knopf "Noch einmal versuchen".
         KL.last.karte({titel,text,wiederholen,auto,hilfe})  Karte "Der Jetson ist gerade ausgelastet" mit Knopf, Hilfe-Links und genau einem automatischen Versuch nach auto Sekunden; gibt {el, stop}.
-        KL.last.dauerMerken(sek) / mittlere() / wartezeitText(n)  Wartezeit-Schaetzung aus den letzten fuenf Antworten dieser Sitzung (nur im Speicher); ohne Messwert "kann bis zu einer Minute dauern".
+        KL.last.dauerMerken(sek) / mittlere() / wartezeitText(n)  Wartezeit-Schaetzung aus den letzten fuenf warmen Antworten dieser Sitzung (nur im Speicher); ohne Messwert gilt STANDARD.gesamtWarm (gemessen).
+        KL.last.ersteMerken(sek, kalt) / ersteText(kalt)  Zeit bis zum ersten Wort, getrennt nach kalt (Modell musste geladen werden) und warm; ersteText liefert die EINE Zahl der Warteanzeige ("etwa 30 Sekunden"), aus den Messwerten dieser Sitzung, sonst aus STANDARD (live gemessen: kalt 30 s, warm 4 s).
         KL.last.karte({titel,text,wiederholen,auto,hilfe})  Karte "Der Jetson ist gerade ausgelastet" mit Knopf, Hilfe-Links und genau einem automatischen Versuch nach auto Sekunden; gibt {el, stop}.
-        KL.last.dauerMerken(sek) / mittlere() / wartezeitText(n)  Wartezeit-Schaetzung aus den letzten fuenf Antworten dieser Sitzung (nur im Speicher); ohne Messwert "kann bis zu einer Minute dauern".
    Alle Texte kommen nur per textContent oder h(...) ins DOM. */
 (function () {
   "use strict";
@@ -305,35 +305,35 @@
       return min <= 1 ? "etwa eine Minute" : "etwa " + min + " Minuten";
     },
     /** Geschaetzte Wartezeit bei Platz n (Mittel der letzten Antworten mal Platz, Platz 1 wartet nur auf den Rest der laufenden Antwort).
-        Ohne Messwert: ehrlich "kann bis zu einer Minute dauern". */
+        Ohne eigenen Messwert: der gemessene Standard (STANDARD.gesamtWarm). */
     wartezeitText(n) {
-      const mit = KL.last.mittlere();
-      if (mit == null) return "kann bis zu einer Minute dauern";
+      const mit = KL.last.mittlere() == null ? KL.last.STANDARD.gesamtWarm : KL.last.mittlere();
       return KL.last.sekundenText(Math.max(10, n === 1 ? mit / 2 : (n - 0.5) * mit));
     },
-    /** Ansage vor dem Start: was ist zu erwarten? */
-    ansage() {
-      const mit = KL.last.mittlere();
-      if (mit == null) return "Die Antwort dauert meist 20 bis 60 Sekunden, das erste Wort kommt oft früher.";
-      const e = KL.last.ersteMittel();
-      const erst = e == null || e <= 5 ? "nach wenigen Sekunden" : "nach etwa " + (e < 60 ? Math.round(e / 5) * 5 + " Sekunden" : "einer Minute");
-      return "Das erste Wort kam zuletzt " + erst + ", die ganze Antwort dauerte " + KL.last.sekundenText(mit) + ".";
-    },
-    /** Zeit bis zum ersten Wort (Sekunden), die letzten fuenf Antworten dieser Sitzung, nur im Speicher. */
-    erste: [],
-    ersteMerken(sek) {
+    /** Gemessene Standardwerte (Live-Seite, Dezember 2026), solange diese Sitzung noch keine eigene Messung hat: Sekunden bis zum ersten Wort (kalt = Modell nicht im Speicher) und bis zur fertigen Antwort. */
+    STANDARD: { ersteKalt: 30, ersteWarm: 4, gesamtWarm: 15 },
+    /** Zeit bis zum ersten Wort (Sekunden), die letzten fuenf Antworten dieser Sitzung, getrennt nach kalt und warm, nur im Speicher. */
+    erste: { kalt: [], warm: [] },
+    ersteMerken(sek, kalt) {
       if (!(sek >= 0) || !isFinite(sek)) return;
-      KL.last.erste.push(sek);
-      if (KL.last.erste.length > 5) KL.last.erste.shift();
+      const l = KL.last.erste[kalt ? "kalt" : "warm"];
+      l.push(sek);
+      if (l.length > 5) l.shift();
     },
-    ersteMittel() { const m = KL.last.erste; return m.length ? m.reduce((a, b) => a + b, 0) / m.length : null; },
+    ersteMittel(kalt) { const m = KL.last.erste[kalt ? "kalt" : "warm"]; return m.length ? m.reduce((x, y) => x + y, 0) / m.length : null; },
+    /** Die eine Zahl der Warteanzeige: Sekunden bis zum ersten Wort fuer den gemessenen Zustand (kalt oder warm). */
+    ersteSekunden(kalt) { const e = KL.last.ersteMittel(kalt); return e == null ? KL.last.STANDARD[kalt ? "ersteKalt" : "ersteWarm"] : e; },
+    ersteText(kalt) {
+      const e = KL.last.ersteSekunden(kalt);
+      return "etwa " + (e < 10 ? Math.max(1, Math.round(e)) : Math.round(e / 5) * 5) + " Sekunden";
+    },
     /** Satz zur Platznummer mit geschaetzter Wartezeit, z. B. "Du bist Nr. 2 in der Warteschlange. Geschätzte Wartezeit: etwa 40 Sekunden." */
     platzText(info, anrede) {
       const n = info && info.position;
       if (!n) return "";
       const w = KL.last.wartezeitText(n);
       const sie = anrede === "sie";
-      return (n === 1 ? (sie ? "Sie sind als Nächster dran." : "Du bist als Nächster dran.") : (sie ? "Sie sind Nr. " : "Du bist Nr. ") + n + " in der Warteschlange.") + (/^kann/.test(w) ? " Das " + w + "." : " Geschätzte Wartezeit: " + w + ".");
+      return (n === 1 ? (sie ? "Sie sind als Nächster dran." : "Du bist als Nächster dran.") : (sie ? "Sie sind Nr. " : "Du bist Nr. ") + n + " in der Warteschlange.") + " Geschätzte Wartezeit: " + w + ".";
     },
     /** Satz zum automatischen Wiederholen, z. B. "Neuer Versuch in 20 s (einmal automatisch)." */
     warteText(info) {

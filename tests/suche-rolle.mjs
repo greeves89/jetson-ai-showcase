@@ -41,7 +41,7 @@ pruefe(r.length > 0 && r[0].art === "voll" && r.some((x) => x.id === "uc-fertigu
 r = await suche("Hausaufgaben Regeln");
 pruefe(r.filter((x) => x.art === "voll").length >= 2 && r.map((x) => x.art).indexOf("teil") > r.map((x) => x.art).lastIndexOf("voll"), "Hausaufgaben Regeln: erst vollständige, dann Teiltreffer");
 r = await suche("Datenschtz");
-pruefe(r.length === 0, "Tippfehler ohne Teiltreffer bleibt leer (Meintest du greift)");
+pruefe(r.length > 0 && /Meintest du „Datenschutz“\?/.test(await page.textContent("#such-ergebnis")), "Tippfehler wird korrigiert: Treffer zu Datenschutz samt Hinweis \"Meintest du\" (" + r.length + ")");
 r = await suche("Zebrafinkenzucht Datenschutz");
 pruefe(r.length === 0 || r.every((x) => x.art === "teil"), "ein unbekanntes Wort macht die Seiten zu Teiltreffern, nicht zu vollen");
 

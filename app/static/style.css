@@ -89,6 +89,8 @@ code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:
 .livebox{flex:none;margin:0 4px;padding:12px 16px;border-radius:16px;background:var(--fuell);font-size:.875rem}
 .livebox .kopfz{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.875rem;color:var(--text)}
 .punkt{width:8px;height:8px;border-radius:50%;background:var(--gruen);box-shadow:0 0 0 3px color-mix(in srgb,var(--gruen) 25%,transparent);flex:none}
+.punkt.laedt{background:var(--leise);box-shadow:0 0 0 3px color-mix(in srgb,var(--leise) 25%,transparent)}
+.punkt.last{background:var(--orange);box-shadow:0 0 0 3px color-mix(in srgb,var(--orange) 25%,transparent)}
 .punkt.aus{background:var(--rot);box-shadow:0 0 0 3px color-mix(in srgb,var(--rot) 25%,transparent)}
 .mini{margin-top:8px}
 .mini .z{display:flex;justify-content:space-between;color:var(--leise);font-size:.875rem}
