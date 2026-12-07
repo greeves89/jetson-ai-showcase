@@ -2,7 +2,7 @@
 .kameras.d-koerper{grid-template-columns:1fr 1fr;align-items:start}
 .kameras.d-koerper video{transform:scaleX(-1)}                 /* Spiegelbild wie im Badezimmer: der Jetson spiegelt das Ergebnis genauso */
 .kameras.d-koerper .d-kh-karte{grid-column:1 / -1}
-.d-kh-karte{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 24px}
+.d-kh-karte{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:0 24px}
 .d-kh-karte .d-eigen-titel,.d-kh-karte>.d-hinweis{grid-column:1 / -1}
 .d-kh-feld{flex-wrap:wrap;align-items:center}
 .d-kh-balken{flex:0 0 100%;height:4px;margin:0 0 2px}
