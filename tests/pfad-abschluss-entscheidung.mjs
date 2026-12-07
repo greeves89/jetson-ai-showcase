@@ -31,7 +31,7 @@ const zumEnde = async (page) => { await page.evaluate(() => window.scrollTo(0, d
   await zumEnde(page);
   await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "1", null, { timeout: 5000 });
   const k = norm(await page.textContent(".schritt-karte"));
-  pruefe(/^Schritt 1 angesehen1 von 3 Schritten angesehen, davon 0 ausprobiert im PfadAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(k), "Abschlusskarte: " + k);
+  pruefe(/^Schritt 1 angesehenIm Pfad: 1 von 3 Schritten angesehenAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(k), "Abschlusskarte: " + k);
   pruefe(await page.evaluate(() => window.KL.gelesen("karte")), "Schritt gilt als gelesen");
   pruefe(await page.evaluate(() => [...document.querySelectorAll("#seite .gr-zahl")].some((e) => !e.hidden && /^1 von \d+$/.test(e.textContent.trim()))), "Zähler im Menü: 1 von n, sofort");
   pruefe(!(await page.locator("#inhalt").textContent()).includes("Danach in Grundlagen") || await page.evaluate(() => !!document.querySelector("details.mehr-seiten:not([open])")), "Der Bereichs-Verweis 'Danach in Grundlagen' liegt zugeklappt unter Mehr Seiten, nicht neben dem Pfad");
@@ -43,7 +43,7 @@ const zumEnde = async (page) => { await page.evaluate(() => window.scrollTo(0, d
   await page.fill("#chat-eingabe", "Was ist ein Token?");
   await zumEnde(page);
   await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.ausprobiert === "1", null, { timeout: 5000 });
-  pruefe(/^Schritt 2 ausprobiert2 von 3 Schritten angesehen, davon 1 ausprobiert/.test(norm(await page.textContent(".schritt-karte"))), "Chat-Schritt nach Bedienen des Labors: 'ausprobiert': " + norm(await page.textContent(".schritt-karte")));
+  pruefe(/^Schritt 2 ausprobiertIm Pfad: 2 von 3 Schritten angesehen, davon 1 ausprobiert/.test(norm(await page.textContent(".schritt-karte"))), "Chat-Schritt nach Bedienen des Labors: 'ausprobiert': " + norm(await page.textContent(".schritt-karte")));
   await page.evaluate(() => document.querySelector(".pfad-leiste a").click());
   await page.waitForFunction(() => location.pathname === "/business");
   pruefe(/Schritt 3 von 3/.test(norm(await page.textContent(".pfad-balken"))) && await page.evaluate(() => window.KL.gelesen("chat")), "Schritt 3 von 3; Schritt 2 wurde mit Weiter ohne Scrollen erledigt");

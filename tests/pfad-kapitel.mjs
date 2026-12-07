@@ -54,12 +54,14 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   pruefe((await ls(page, "kl-merken")) === null, "vor der Antwort ist nichts gemerkt");
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.click(".merken-streifen button[data-merken=ja]");
-  pruefe(await streifen.isHidden() && (await ls(page, "kl-merken")) === "1", "Ja: Streifen weg, Merken ist an");
+  pruefe(/^Gemerkt\./.test(norm(await streifen.textContent())) && await page.locator(".merken-streifen [data-merken]:visible").count() === 0 && (await ls(page, "kl-merken")) === "1" && (await streifen.getAttribute("class")).includes("bestaetigt") && (await streifen.locator("p").getAttribute("aria-live")) === "polite", "Ja: kurze Bestätigung in der Statuszeile (aria-live), Knöpfe weg, Merken ist an");
+  await streifen.waitFor({ state: "hidden", timeout: 8000 });
+  pruefe(true, "Streifen schließt sich nach der Bestätigung von selbst");
   // Ohne das Seitenende zu sehen bleibt der Schritt offen; ist das Seitenende (die Abschlusskarte) im Bild, gilt er als erledigt, der Zähler zieht sofort mit
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "1", null, { timeout: 5000 });
+  await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "1", null, { timeout: 12000 });
   const karteText = norm(await page.textContent(".schritt-karte"));
-  pruefe(/^Schritt 1 angesehen1 von \d+ Schritten angesehen, davon 0 ausprobiert im PfadAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(karteText) && (await gelesen(page)).join() === "falscher-anruf", "Seitenende sichtbar, nichts bedient: Abschlusskarte 'Schritt 1 angesehen' (nicht 'ausprobiert') mit nächstem Schritt und Zeit, gemerkt: " + karteText);
+  pruefe(/^Schritt 1 angesehenIm Pfad: 1 von \d+ Schritten angesehenAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(karteText) && (await gelesen(page)).join() === "falscher-anruf", "Seitenende sichtbar, nichts bedient: Abschlusskarte 'Schritt 1 angesehen' (nicht 'ausprobiert') mit nächstem Schritt und Zeit, gemerkt: " + karteText);
   pruefe(await page.evaluate(() => [...document.querySelectorAll("#seite .gr-zahl")].some((e) => !e.hidden && /^1 von \d+$/.test(e.textContent.trim()))), "Zähler im Menü ('1 von n') aktualisiert sich sofort");
   // Zwei Schritte per Weiter
   await weiterZur(page, "falscher-anruf");
@@ -130,7 +132,8 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.waitForSelector(".merken-streifen");
   const id1 = await page.evaluate(() => location.pathname.slice(1));
   await page.click(".merken-streifen button[data-merken=nein]");
-  pruefe(await page.locator(".merken-streifen").isHidden() && (await ls(page, "kl-merken")) === null, "Nein: Streifen weg, nichts gemerkt");
+  pruefe(/^Nicht gemerkt\./.test(norm(await page.locator(".merken-streifen").textContent())) && (await ls(page, "kl-merken")) === null, "Nein: kurze Bestätigung, nichts gemerkt");
+  await page.locator(".merken-streifen").waitFor({ state: "hidden", timeout: 8000 });
   await weiterZur(page, id1);
   pruefe((await page.locator(".merken-streifen:visible").count()) === 0 && (await ls(page, "kl-gelesen")) === null, "nach Nein kommt der Streifen nicht wieder, nichts liegt im Browser");
   await page.reload({ waitUntil: "load" }); await page.waitForSelector(".pfad-weiter a");

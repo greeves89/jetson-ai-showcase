@@ -110,7 +110,7 @@ const genau = (k) => k.addInitScript(() => { try { localStorage.setItem("kl-lese
   await oeffneSeite(page, "start");
   await page.waitForTimeout(600);
   const f = await page.evaluate(() => [...document.querySelectorAll(".fs-text")].map((e) => e.textContent));
-  pruefe(f.length > 0 && f.every((x) => /Prozent gelesen/.test(x) && !/Noch nichts gelesen/.test(x) && !/^0 Prozent/.test(x)), "Fortschritt bei gelesenen Seiten: " + f.join(" | "));
+  pruefe(f.length > 0 && f.every((x) => /Prozent( aller Seiten)? gelesen/.test(x) && !/Noch nichts gelesen/.test(x) && !/^0 Prozent/.test(x)), "Fortschritt bei gelesenen Seiten: " + f.join(" | "));
   const von = /(\d+) von (\d+) Seiten/.exec(f.find((x) => /Seiten\)/.test(x)) || "");
   pruefe(von && +von[1] === 2 && +von[2] >= 2 && +von[2] <= 98, "Zähler 2 von " + (von && von[2]) + " Seiten (nur in der Rolle sichtbare)");
   // Menue fuer Aeltere

@@ -98,9 +98,9 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   for (const weg of ["schule", "erwachsene", "lehrende", "beruf", "eltern", "technik"]) {
     await page.goto(`${URL_LABOR}/?weg=${weg}`, { waitUntil: "load" }); await page.waitForSelector(".nav-fuerdich a.nav");
     const ids = await page.$$eval(".nav-fuerdich a.nav", (a) => a.map((x) => x.dataset.id || x.className));
-    const sichtbar = ids.length + 1 + (await page.locator(".nav-rolle:not([hidden])").count());
-    pruefe(ids.length === 5 && ids[1].includes("nav-pfad") && sichtbar <= 8, `Rolle ${weg}: Start, Mein Pfad, drei Einstiege (${ids.length}), mit Alle Bereiche und Rolle ändern ${sichtbar} Einträge`);
-    pruefe(await page.$eval(".nav-alle", (b) => b.getAttribute("aria-expanded") === "false") && await page.locator(".nav-rolle:not([hidden])").count() === 1, `Rolle ${weg}: Alle Bereiche zugeklappt, Rolle ändern sichtbar`);
+    const sichtbar = ids.length + 1;
+    pruefe(ids.length === 5 && ids[1].includes("nav-pfad") && sichtbar <= 8, `Rolle ${weg}: Start, Mein Pfad, drei Einstiege (${ids.length}), mit Alle Bereiche ${sichtbar} Einträge`);
+    pruefe(await page.$eval(".nav-alle", (b) => b.getAttribute("aria-expanded") === "false") && await page.locator(".nav-rolle").count() === 0 && await page.locator(".weg-chip-leiste:not([hidden])").count() === 1, `Rolle ${weg}: Alle Bereiche zugeklappt, Rolle ändern nur über das Rollenschild (kein zweiter Einstieg im Menü)`);
   }
   await t.schliessen();
 }
