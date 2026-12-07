@@ -1491,7 +1491,7 @@
     const eingeben = (t) => { const i = $("#nav-suche"); if (i) { i.value = t; navSuche(t); i.focus(); } };
     if (korr) {
       box.append(h("div", { class: "such-meinten", dataset: { testid: "such-meinten" } },
-        h("p", null, "Zu „" + korr.original + "“ gibt es keine Treffer. ", h("b", null, an("Meintest du", "Meinten Sie") + " „" + text + "“?")),
+        h("p", null, h("b", null, an("Meintest du", "Meinten Sie") + " „" + text + "“?")),
         h("div", { class: "such-chips" }, h("button", { type: "button", class: "chip", onclick: () => eingeben(text) }, text))));
     }
     if (pfade && pfade.length) {
@@ -1625,6 +1625,7 @@
     if (nav) {
       if (leerEl) nav.append(leerEl);
       if (q.length) nav.scrollTop = 0;
+      nav.classList.toggle("sucht", q.length > 0);        // waehrend der Suche stehen Fortschritts-Chip und Legende nicht vor den Treffern (CSS .navscroll.sucht)
     }
     // Begriffskarten: nur wenn der Begriff selbst gemeint ist (Treffer im Namen); der Erklaertext allein zaehlt nur, wenn keine Seite passt
     const begriffe = q.length
@@ -2410,11 +2411,10 @@
     const vids = seite.videos || (seite.video ? [seite.video] : []);
     if (vids.length) z.push(h("a", { class: "kennzahl kennzahl-text kennzahl-link", href: "#erklaervideo", onclick: (e) => { e.preventDefault(); zuAbschnitt("erklaervideo"); } }, icon("play"), vids.length > 1 ? vids.length + " Videos" : "Video"));
     if (seite.widget) z.push(sprungKennzahl("sliders-horizontal", "Zum Ausprobieren", "ausprobieren"));
-    if (seite.demo) z.push(kennzahl("live", "Live-Demo"));
     const n = (seite.abschnitte || []).length;
     if (n) z.push(h("a", { class: "kennzahl kennzahl-text kennzahl-link", href: "#abschnitte", onclick: (e) => { e.preventDefault(); sprungZuAbschnitten(); } }, icon("book-open"), n + (n === 1 ? " Abschnitt" : " Abschnitte")));
     if (seite.quiz && seite.quiz.length) z.push(kennzahl("check", seite.quiz.length + (seite.quiz.length === 1 ? " Quizfrage" : " Quizfragen")));
-    if (seite.business) z.push(kennzahl("business", "Mit Praxisbezug"));
+    if (seite.business && !seite.demo) z.push(kennzahl("business", "Mit Praxisbezug"));      // Seiten mit Live-Demo: "Direkt ausprobieren" und "Live ausprobieren" sagen es schon, hoechstens vier Merkmale im Kopf
     if (seite.anfaenger) z.unshift(kennzahl("smile", "Für Einsteiger"));
     return z;
   }
