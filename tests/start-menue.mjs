@@ -42,19 +42,24 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await t.schliessen();
 }
 
-/* ---- 2. Willkommens-Fenster und Menue bei Adresswechsel */
+/* ---- 2. Fenster "Rolle ändern" (öffnet nie von selbst) und Menue bei Adresswechsel */
 {
   const t = await starte({ kamera: false, willkommen: true, breite: 390, hoehe: 844 });
   const { page } = t;
   await page.goto(`${URL_LABOR}/?willkommen=1`, { waitUntil: "load" });
+  await page.waitForSelector(".rollen-chip", { timeout: 8000 });
+  await page.waitForTimeout(1500);
+  pruefe(await page.locator("dialog").count() === 0, "Erstbesuch: kein Fenster öffnet sich von selbst, die Rollen stehen im Kopf der Startseite");
+  const oeffnen = () => page.evaluate(() => window.KL.willkommen.oeffnen({ aendern: true }));
+  await oeffnen();
   await page.waitForSelector("dialog.wk[open]", { timeout: 8000 });
-  pruefe(true, "Willkommens-Fenster ist offen");
+  pruefe(/Rolle ändern/.test(await page.textContent("dialog.wk h2")), "Fenster heißt „Rolle ändern“");
   await page.evaluate(() => { history.pushState({ y: 0, i: 1 }, "", "/karte"); dispatchEvent(new PopStateEvent("popstate", { state: history.state })); });
   await page.waitForFunction(() => !document.querySelector("dialog.wk"), null, { timeout: 5000 });
   pruefe(await page.evaluate(() => !document.querySelector("dialog[open]") && location.pathname === "/karte"), "Adresswechsel (popstate) schließt das Fenster");
-  // Hash-Wechsel (das Fenster gilt nach dem Schließen als gesehen: für den zweiten Durchlauf zurücksetzen)
-  await page.evaluate(() => { localStorage.removeItem("kl-willkommen"); });
-  await page.goto(`${URL_LABOR}/?willkommen=1`, { waitUntil: "load" });
+  // Hash-Wechsel
+  await oeffneSeite(page, "karte");
+  await oeffnen();
   await page.waitForSelector("dialog.wk[open]", { timeout: 8000 });
   await page.evaluate(() => { location.hash = "#/ml"; });
   await page.waitForFunction(() => !document.querySelector("dialog.wk"), null, { timeout: 5000 });

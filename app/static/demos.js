@@ -1251,7 +1251,8 @@
       if (belegtBis > Date.now() && lage.zustand !== "voll") lage = Object.assign({}, lage, { zustand: "voll" });      // die Ausfall-Karte meldet "ausgelastet": der Chip sagt dasselbe
       const zusatz = lage.zustand === "voll" ? ", aber gerade viel los" : lage.zustand === "rechnet" ? ", Rechner rechnet gerade" : "";
       if (geladen) vorlaedt = false;
-      modellStatus.textContent = (geladen ? (zusatz ? "Modell im Speicher" : "Modell bereit, im Speicher") : vorlaedt ? "Modell wird vorbereitet" : "Modell noch nicht im Speicher") + zusatz;
+      // "wird vorbereitet": dieser Besucher hat das Vorwaermen angestossen (vorlaedt) oder der Server meldet es (lage.vorbereiten, auch von anderen ausgeloest)
+      modellStatus.textContent = (geladen ? (zusatz ? "Modell im Speicher" : "Modell bereit, im Speicher") : vorlaedt || lage.vorbereiten ? "Modell wird vorbereitet" : "Modell noch nicht im Speicher") + zusatz;
       modellStatus.classList.toggle("live", geladen && lage.zustand === "frei");
       ladeBtn.hidden = geladen;          // ist es schon im Speicher, gibt es nichts mehr zu laden (kein Widerspruch zum Status)
       if (!geladen && d.frisch !== undefined) vorwaermen(lage);
@@ -1364,11 +1365,13 @@
     /* Antwort an der Laengengrenze: bis zum letzten vollstaendigen Satz kuerzen (nur wenn dabei der groesste Teil bleibt) */
     function bisSatzende(tokens) {
       const ganz = tokens.join("");
-      const ende = /[.!?…:][)"“”»]*\s*$|\n\s*$/;
-      if (ende.test(ganz)) return tokens;
+      // Ein Satzende ist . ! ? oder …, nicht der Doppelpunkt (Einleitung einer Liste) und nicht ein loses Listenzeichen ("1." oder "-" allein in der letzten Zeile)
+      const ende = /[.!?…][)"“”»]*\s*$|\n\s*$/, einleitung = /:[)"“”»]*\s*$/, nurMarke = /(?:^|\n)\s*(?:\d+[.)]|[-*•])\s*$/;
+      const ganzEnde = (t) => ende.test(t) && !nurMarke.test(t) && !einleitung.test(t);
+      if (ganzEnde(ganz)) return tokens;
       for (let i = tokens.length - 1; i > 0; i--) {
         const kopf = tokens.slice(0, i).join("");
-        if (ende.test(kopf)) return kopf.length >= ganz.length * 0.5 ? tokens.slice(0, i) : tokens;
+        if (ganzEnde(kopf)) return kopf.length >= ganz.length * 0.5 ? tokens.slice(0, i) : tokens;
       }
       return tokens;
     }
@@ -1450,7 +1453,8 @@
       let abgebrochen = false, fehler = null, roh = "", belegt = false, zeitlimit = false, zuViele = false;
       let antwortAnfangGesetzt = false;
       let rafOffen = false;
-      const zeichne = () => { rafOffen = false; fuelle(m); nachUnten(); };
+      let streamEnde = false;          // nach dem Antwortende zeichnet ein noch ausstehender Frame nicht mehr und scrollt nicht zurueck ans Ende (der Verlauf steht am Antwortanfang)
+      const zeichne = () => { rafOffen = false; if (streamEnde) return; fuelle(m); nachUnten(); };
       // EINE Warteanzeige: drei Phasen (Modell laden, Frage lesen, Antwort schreiben), verstrichene Zeit und EINE Zahl aus dem gemessenen Zustand
       // (kalt: Modell war nicht im Speicher, warm: lag schon da). Die Phase "Modell laden" endet, sobald der Server das Modell als geladen meldet.
       const kalt = !warMitSpeicher;
@@ -1499,6 +1503,7 @@
         if (e && e.name === "AbortError") abgebrochen = true; else { fehler = netzFehler(e) || "Unbekannter Fehler."; belegt = istBelegt(e);
           if (belegt) { const art = e.info && e.info.art; zuViele = art === "limit"; fehler = zuViele ? ZUVIELE_TEXT() : BELEGT_TEXT(); } if (fehler === NETZ_AUS) { verbindungWeg = true; modellStatusSetzen(KL.stats.letzte || {}); } }
       }
+      streamEnde = true;
       stoppePlatz();
       if (!fehler) verbindungWeg = false;
       clearInterval(wartetimer);

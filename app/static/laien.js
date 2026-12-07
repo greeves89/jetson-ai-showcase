@@ -13,7 +13,7 @@
         KL.last.box(text, wiederholen)         Hinweisbox mit Knopf "Noch einmal versuchen".
         KL.last.karte({titel,text,wiederholen,auto,hilfe})  Karte "Der Jetson ist gerade ausgelastet" mit Knopf, Hilfe-Links und genau einem automatischen Versuch nach auto Sekunden; gibt {el, stop}.
         KL.last.dauerMerken(sek) / mittlere() / wartezeitText(n)  Wartezeit-Schaetzung aus den letzten fuenf warmen Antworten dieser Sitzung (nur im Speicher); ohne Messwert gilt STANDARD.gesamtWarm (gemessen).
-        KL.last.ersteMerken(sek, kalt) / ersteText(kalt)  Zeit bis zum ersten Wort, getrennt nach kalt (Modell musste geladen werden) und warm; ersteText liefert die EINE Zahl der Warteanzeige ("etwa 30 Sekunden"), aus den Messwerten dieser Sitzung, sonst aus STANDARD (live gemessen: kalt 30 s, warm 4 s).
+        KL.last.ersteMerken(sek, kalt) / ersteText(kalt)  Zeit bis zum ersten Wort, getrennt nach kalt (Modell musste geladen werden) und warm; ersteText liefert die EINE Zahl der Warteanzeige ("etwa 8 Sekunden"), aus den Messwerten dieser Sitzung, sonst aus den letzten Messwerten des Servers (/api/stats erstes_wort), sonst eine ehrliche Spanne (STANDARD.ersteSpanneWarm/-Kalt).
         KL.last.karte({titel,text,wiederholen,auto,hilfe})  Karte "Der Jetson ist gerade ausgelastet" mit Knopf, Hilfe-Links und genau einem automatischen Versuch nach auto Sekunden; gibt {el, stop}.
    Alle Texte kommen nur per textContent oder h(...) ins DOM. */
 (function () {
@@ -322,7 +322,7 @@
       return KL.last.sekundenText(Math.max(10, n === 1 ? mit / 2 : (n - 0.5) * mit));
     },
     /** Gemessene Standardwerte (Live-Seite, Dezember 2026), solange diese Sitzung noch keine eigene Messung hat: Sekunden bis zum ersten Wort (kalt = Modell nicht im Speicher) und bis zur fertigen Antwort. */
-    STANDARD: { ersteKalt: 30, ersteWarm: 4, gesamtWarm: 15 },
+    STANDARD: { ersteKalt: 30, ersteWarm: 4, ersteSpanneKalt: [10, 30], ersteSpanneWarm: [4, 12], gesamtWarm: 15 },
     /** Zeit bis zum ersten Wort (Sekunden), die letzten fuenf Antworten dieser Sitzung, getrennt nach kalt und warm, nur im Speicher. */
     erste: { kalt: [], warm: [] },
     ersteMerken(sek, kalt) {
@@ -332,11 +332,19 @@
       if (l.length > 5) l.shift();
     },
     ersteMittel(kalt) { const m = KL.last.erste[kalt ? "kalt" : "warm"]; return m.length ? m.reduce((x, y) => x + y, 0) / m.length : null; },
-    /** Die eine Zahl der Warteanzeige: Sekunden bis zum ersten Wort fuer den gemessenen Zustand (kalt oder warm). */
-    ersteSekunden(kalt) { const e = KL.last.ersteMittel(kalt); return e == null ? KL.last.STANDARD[kalt ? "ersteKalt" : "ersteWarm"] : e; },
+    /** Gemessener Wert des Servers (GET /api/stats, erstes_wort: Median der letzten fuenf Antworten aller Besucher, ohne Wartezeit), oder null. */
+    ersteServer(kalt) {
+      const w = KL.stats && KL.stats.letzte && KL.stats.letzte.erstes_wort;
+      const v = w && w[kalt ? "kalt_s" : "warm_s"];
+      return typeof v === "number" && v > 0 ? v : null;
+    },
+    /** Die eine Zahl der Warteanzeige: Sekunden bis zum ersten Wort fuer den gemessenen Zustand (kalt oder warm). Reihenfolge: eigene Messung dieser Sitzung,
+        dann die letzten Messwerte des Servers, sonst null (dann nennt ersteText eine ehrliche Spanne). */
+    ersteSekunden(kalt) { const e = KL.last.ersteMittel(kalt); return e == null ? KL.last.ersteServer(kalt) : e; },
     ersteText(kalt) {
       const e = KL.last.ersteSekunden(kalt);
-      return "etwa " + (e < 10 ? Math.max(1, Math.round(e)) : Math.round(e / 5) * 5) + " Sekunden";
+      if (e == null) { const [a, b] = KL.last.STANDARD[kalt ? "ersteSpanneKalt" : "ersteSpanneWarm"]; return "etwa " + a + " bis " + b + " Sekunden"; }
+      return "etwa " + (e < 30 ? Math.max(1, Math.round(e)) : Math.round(e / 5) * 5) + " Sekunden";
     },
     /** Satz zur Platznummer mit geschaetzter Wartezeit, z. B. "Du bist Nr. 2 in der Warteschlange. Geschätzte Wartezeit: etwa 40 Sekunden." */
     platzText(info, anrede) {
@@ -415,31 +423,18 @@
     },
   };
 
-  /* ============================================================ Willkommen (Rollenwahl als kleines Fenster)
-     KL.willkommen.beimStart()  nach dem ersten Rendern: zeigt das Fenster nur beim ersten Besuch der Startseite (Pfad /), nie auf Lektionsseiten,
-                                nicht mit gespeichertem Weg (kl-weg), nicht mit ?weg= in der Adresse, nicht nach "Später" (kl-willkommen),
-                                nicht bei navigator.webdriver (Tests, Crawler), ausser die Adresse hat ?willkommen=1.
-     KL.willkommen.oeffnen({aendern})  dasselbe Fenster auf Wunsch ("Rollenname wie im Fenster (z. B. "Ich will KI verstehen)" in der Kopfzeile). Die Wahl laeuft ueber KL.wegWaehlen (app.js),
-                                es wird nichts gesendet. Texte: INHALT.willkommen (content-laien.js). */
-  const WK = "kl-willkommen";
-  const wkGesehen = () => { try { if (localStorage.getItem(WK)) return true; } catch (e) { /* ohne Speicher */ } try { return !!sessionStorage.getItem(WK); } catch (e) { return false; } };
-  const wkMerken = () => { try { localStorage.setItem(WK, "1"); } catch (e) { try { sessionStorage.setItem(WK, "1"); } catch (e2) { /* nur bis zum Neuladen */ } } };
-  function wkErstbesuch() {
-    try {
-      const q = new URLSearchParams(location.search);
-      if (location.pathname.replace(/\/+$/, "") !== "") return false;                  // nur die Startseite
-      if (q.has("weg")) return false;                                                   // Klassenlink oder Verweis mit Weg
-      if (navigator.webdriver && q.get("willkommen") !== "1") return false;             // Tests und Crawler nicht stoeren
-      return !KL.weg && !wkGesehen();
-    } catch (e) { return false; }
-  }
+  /* ============================================================ Rolle ändern (kleines Fenster; frueher Willkommens-Fenster)
+     Seit Runde 3 oeffnet sich beim Erstbesuch NICHTS mehr von selbst: die sechs Rollen stehen schon im Kopf der Startseite (app.js rollenZeile).
+     KL.willkommen.oeffnen()   das Fenster "Rolle ändern" ("Rollenname wie im Fenster (z. B. "Ich will KI verstehen)" in der Kopfzeile). Die Wahl laeuft ueber KL.wegWaehlen (app.js),
+                                es wird nichts gesendet. Texte: INHALT.willkommen (content-laien.js).
+     KL.willkommen.beimStart() bleibt als leere Hilfe, damit app.js nichts anders aufrufen muss. */
   let wkOffen = null;
   function willkommenOeffnen(opt) {
     if (wkOffen) return wkOffen;
     const T = KL.INHALT && KL.INHALT.willkommen;
     const wege = KL.wegListe ? KL.wegListe() : [];
     if (!T || !wege.length || !KL.wegWaehlen) return null;
-    const aendern = !!(opt && opt.aendern);
+    const aendern = true;                                                               // das Fenster gibt es nur noch zum Aendern der Rolle
     const vorher = document.activeElement;
     const aktiv = KL.weg;
     let wahl = null;
@@ -452,23 +447,22 @@
     // Fortschritt merken: kleiner Schalter, nie vorbelegt (ausser es ist schon eingewilligt); wirkt erst beim Schliessen
     let merken = !!KL.merken;
     const schalter = h("button", { type: "button", class: "wk-merken", role: "switch", "aria-checked": String(merken),
-      onclick: () => { merken = !merken; schalter.setAttribute("aria-checked", String(merken)); } },
+      title: T.hinweis, onclick: () => { merken = !merken; schalter.setAttribute("aria-checked", String(merken)); } },
       h("span", { class: "wk-merken-knopf", "aria-hidden": "true" }), h("span", { class: "wk-merken-text" }, T.merken));
     // Ein Name je Aktion: das X heisst "Schliessen" (nur als aria-label, es zeigt kein Wort), der Knopf in der Fusszeile "Später entscheiden" (Erstbesuch) bzw. "Schließen" (Weg ändern)
     const x = h("button", { type: "button", class: "wk-x", "aria-label": "Schließen", title: "Schließen", onclick: () => zu(null) }, KL.icon("x"));
+    // Kopf und Schliessen-Knopf stehen fest, nur die Mitte scrollt (bei 320 x 568 bleibt die Aktion immer sichtbar)
     dlg.append(
       x,
       h("h2", { id: "wk-t", tabindex: "-1" }, T.titel),
       h("p", { class: "wk-satz", id: "wk-s" }, T.satz),
-      h("div", { class: "wk-wege" }, knoepfe),
-      schalter,
-      h("div", { class: "wk-aktion" }, h("button", { type: "button", class: "btn wk-spaeter", onclick: () => zu(null) }, aendern ? "Schließen" : "Später entscheiden")),
-      h("p", { class: "wk-klein" }, h("span", { "aria-hidden": "true" }, KL.icon("lock")), h("span", null, T.hinweis)));
+      h("div", { class: "wk-mitte" }, h("div", { class: "wk-wege" }, knoepfe), schalter,
+        h("p", { class: "wk-klein" }, h("span", { "aria-hidden": "true" }, KL.icon("lock")), h("span", null, T.hinweis))),
+      h("div", { class: "wk-aktion" }, h("button", { type: "button", class: "btn wk-spaeter", onclick: () => zu(null) }, "Schließen")));
     dlg.addEventListener("click", (e) => { if (e.target === dlg) zu(null); });          // Klick neben das Fenster wie "Später"
     dlg.addEventListener("close", () => {
       if (dlg.parentNode) dlg.remove();
       wkOffen = null;
-      wkMerken();                                                                       // gesehen: erscheint nicht wieder von selbst
       if (merken !== !!KL.merken && KL.merkenSetzen) KL.merkenSetzen(merken);            // Einwilligung zum Merken des Fortschritts, nur auf ausdruecklichen Schalter
       if (wahl) KL.wegWaehlen(wahl);
       if (document.activeElement && document.activeElement !== document.body) return;      // die Rollenwahl hat den Fokus schon auf die neue Ueberschrift gesetzt
@@ -486,10 +480,8 @@
     oeffnen: willkommenOeffnen,
     /** Schliesst ein offenes Fenster wie "Spaeter" (Adresswechsel); ohne offenes Fenster geschieht nichts. */
     schliessen() { const d = wkOffen; if (d) { if (d.close) d.close(); else { d.removeAttribute("open"); d.dispatchEvent(new Event("close")); } } },
-    beimStart() {
-      if (!wkErstbesuch()) return;
-      requestAnimationFrame(() => setTimeout(() => { if (wkErstbesuch() && !document.querySelector("dialog[open]")) willkommenOeffnen({}); }, 500));
-    },
+    /** Frueher: Fenster beim Erstbesuch. Jetzt ohne Wirkung (die Rollen stehen im Kopf der Startseite). */
+    beimStart() { /* absichtlich leer */ },
   };
 
   /* ============================================================ Baustein: Zustimmungen ansehen und zuruecknehmen (Seite sicherheit-einfach) */

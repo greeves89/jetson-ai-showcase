@@ -64,6 +64,37 @@ r = c.post(URL, headers=kopf)
 ok(r.json()["zustand"] == "ausgelastet" and not aufrufe, "wartende Anfrage: kein Laden")
 m._llm._warteliste.clear()
 
+# Vorwärmen zählt in /api/stats nicht als Frage: eigenes Feld "vorbereiten", aktiv bleibt 0
+async def vorbereiten_zaehlt_nicht():
+    q = Warteschlange(parallel=2, max_wartend=2)
+    async with q.platz("v", vorbereiten=True):
+        im_lauf = (q.fragen_aktiv, q.vorbereiten, q.aktiv, q.stand("v")["aktiv"], q.stand("v")["vorbereiten"])
+        async with q.platz("f"):
+            mit_frage = (q.fragen_aktiv, q.vorbereiten, q.aktiv)
+    return im_lauf, mit_frage, (q.fragen_aktiv, q.vorbereiten, q.aktiv)
+
+
+im_lauf, mit_frage, danach = asyncio.run(vorbereiten_zaehlt_nicht())
+ok(im_lauf == (0, True, 1, 0, True), "beim Vorwärmen: aktiv 0, vorbereiten true, Platz belegt: %s" % (im_lauf,))
+ok(mit_frage == (1, True, 2), "Vorwärmen und Frage: aktiv 1 (nur die Frage), 2 Plätze belegt: %s" % (mit_frage,))
+ok(danach == (0, False, 0), "danach alles frei: %s" % (danach,))
+m._llm = Warteschlange(parallel=2, max_wartend=2)
+m._llm._aktiv = 1
+m._llm._vorbereiten = 1
+w = c.get("/api/stats").json()["warteschlange"]
+ok(w["aktiv"] == 0 and w["vorbereiten"] is True and w["parallel"] == 2, "/api/stats: aktiv 0, vorbereiten true: %s" % w)
+m._llm._aktiv = 0
+m._llm._vorbereiten = 0
+ok(c.get("/api/stats").json()["warteschlange"]["vorbereiten"] is False, "/api/stats: ohne Vorwärmen vorbereiten false")
+
+# Zeit bis zum ersten Wort: Median der letzten fünf je Zustand, in /api/stats
+for sek in (9, 11, 12, 30, 10, 14):
+    m.erstes_wort_merken(sek, True)
+for sek in (4, 6, 5):
+    m.erstes_wort_merken(sek, False)
+e = c.get("/api/stats").json()["erstes_wort"]
+ok(e["kalt_n"] == 5 and e["kalt_s"] == 12 and e["warm_n"] == 3 and e["warm_s"] == 5, "erstes_wort: Median der letzten fünf je Zustand: %s" % e)
+
 # Zu viele Aufrufe: 429 (nur öffentlich begrenzt)
 if m._OEFFENTLICH:
     m._llm = Warteschlange(parallel=2, max_wartend=2)

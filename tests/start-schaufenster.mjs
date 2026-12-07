@@ -15,7 +15,7 @@ async function lauf(breite, hoehe, dunkel, tag) {
   await oeffneSeite(page, "start");
   await page.waitForSelector("#schaufenster .sf-feld");
   await page.waitForTimeout(1500);
-  pruefe(tag + " Schaufenster vorhanden, Titel und Satz zum Gerät", /Zu wem gehört der Punkt/.test(await page.textContent("#sf-titel")) && /Alles hier rechnet auf diesem Gerät\./.test(await page.textContent("#sf-rechner")));
+  pruefe(tag + " Schaufenster vorhanden, Titel und Satz zum Gerät", /Zu wem gehört der Punkt/.test(await page.textContent("#sf-titel")) && /Die Sprachmodelle rechnen auf einem Jetson im Labor\./.test(await page.textContent("#sf-rechner")));
   pruefe(tag + " 26 Beispielpunkte und ein Ring", (await page.locator("#schaufenster .sf-p").count()) === 26 && (await page.locator("#schaufenster .sf-neu").count()) === 1);
   pruefe(tag + " genau fünf Nachbarn markiert", (await page.locator("#schaufenster .sf-p.nah").count()) === 5 && (await page.locator("#schaufenster .sf-linien line").count()) === 5);
   const pos = () => page.getAttribute("#schaufenster .sf-neu", "transform");

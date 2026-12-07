@@ -21,7 +21,7 @@ try {
     const meine = pfade.filter((p) => p.rolle === rolle || (rolle === "schule" && p.rolle === "oberstufe"));
     // alle Seiten der Pfade der Rolle, dazu die Abschlussseite jedes Pfades (/pfad-geschafft?pfad=<id>)
     const ids = [...new Set(meine.flatMap((p) => p.seiten)), ...meine.map((p) => "pfad-geschafft?pfad=" + p.id)];
-    await page.evaluate((r) => { localStorage.setItem("kl-weg", r); }, rolle);
+    await page.evaluate((r) => { sessionStorage.setItem("kl-weg", r); }, rolle);          // ohne Merken liegt die Rolle nur im Tab (sessionStorage)
     const probleme = [];
     for (const id of ids) {
       await page.goto(`${URL_LABOR}/#/${id}`, { waitUntil: "load" });

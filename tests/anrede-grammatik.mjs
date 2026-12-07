@@ -50,7 +50,7 @@ try {
   await page.evaluate(() => { localStorage.setItem("kl-lesemodus", "ausfuehrlich"); });
   for (const rolle of ROLLEN) {
     if (nurInhalt || nur.length && !nur.includes(rolle)) continue;
-    await page.evaluate((r) => { localStorage.setItem("kl-weg", r); }, rolle);
+    await page.evaluate((r) => { sessionStorage.setItem("kl-weg", r); }, rolle);
     const vorher = gesehen.size;
     for (const id of ids) {
       await page.goto(`${URL_LABOR}/#/${id}`, { waitUntil: "load" });

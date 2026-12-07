@@ -40,15 +40,14 @@
      Abschnittsfeld mathe: {p: [...]}                 erscheint nur, wenn der Schalter "Mit Mathe" an ist (localStorage kl-mathe)
      Fortschritt: Eine Seite zaehlt als gelesen, wenn das Seitenende erreicht ist (mindestens 5 s nach dem Oeffnen) oder das Quiz fertig ist
        (localStorage kl-gelesen, kl-zuletzt). INHALT.lernpfade (content-laien.js) benennt die Pfade; unbekannte Seiten-IDs fallen still weg.
-     Weg: Startseite mit sechs Rollen (siehe WEGE), localStorage kl-weg (ein Wort). /?weg=schule wirkt ohne zu speichern.
-     Fortschritt wird nur nach Einwilligung gespeichert (localStorage kl-merken = "1", nie vorbelegt; Schalter im Willkommens-Fenster, "Fortschritt merken" in der
-       Fusszeile, Aus leert kl-gelesen und kl-zuletzt). Ohne Einwilligung bleibt er im Arbeitsspeicher. KL.merken liest, KL.merkenSetzen(an) setzt.
+     Weg: Startseite mit sechs Rollen (siehe WEGE), kl-weg (ein Wort): mit Einwilligung (kl-merken) in localStorage, sonst nur in sessionStorage (dieser Tab). /?weg=schule wirkt ohne zu speichern.
+     Fortschritt (kl-gelesen, kl-ausprobiert, kl-zuletzt) liegt ohne Einwilligung in sessionStorage (Neuladen behaelt ihn, Tab schliessen loescht ihn) und mit Einwilligung
+       (localStorage kl-merken = "1", nie vorbelegt; Schalter im Fenster "Rolle aendern", "Fortschritt merken" in der Fusszeile) dauerhaft in localStorage. KL.merken liest, KL.merkenSetzen(an) setzt.
      Wege: schule, lehrende, erwachsene (Alias neugierig), technik, beruf, eltern. Jeder /?weg=... wirkt wie /?weg=schule, ohne zu speichern.
      KL.weg liefert den aktiven Weg oder null, KL.gelesen(id) ob eine Seite als gelesen gilt.
-     Willkommens-Fenster (laien.js, Texte INHALT.willkommen): erscheint nur beim ersten Besuch der Startseite, nutzt KL.wegListe() (Schluessel, Titel, Symbol)
-       und KL.wegWaehlen(schluessel); "Rollenname wie im Fenster (z. B. "Ich will KI verstehen)" in der Kopfzeile oeffnet dieselbe Karte (KL.willkommen.oeffnen). Die Karte blockiert nichts (kein Modal).
-       localStorage kl-willkommen merkt, dass sie gesehen wurde.
-   RECHNERSTATUS: KL.rechner.lage(statsObjekt) liefert {zustand: "frei"|"rechnet"|"voll", aktiv, wartend, parallel, gpu} aus der Warteschlange des Servers,
+     Fenster "Rolle aendern" (laien.js, Texte INHALT.willkommen): oeffnet NUR auf Wunsch ("Rollenname wie im Fenster (z. B. "Ich will KI verstehen)" in der Kopfzeile, KL.willkommen.oeffnen),
+       nie von selbst beim Erstbesuch (die Rollen stehen schon im Kopf der Startseite). Nutzt KL.wegListe() und KL.wegWaehlen(schluessel).
+   RECHNERSTATUS: KL.rechner.lage(statsObjekt) liefert {zustand: "frei"|"vorbereiten"|"rechnet"|"voll", aktiv, wartend, parallel, gpu, vorbereiten} aus der Warteschlange des Servers,
      KL.rechner.satz(d) den Klartext. Startseite, Seitenleiste und Chat nutzen NUR diese Funktion ("bereit und frei" nie, solange Anfragen laufen oder warten).
    CHECKLISTEN-HAKEN: KL.haken.lesen(seitenId) / schreiben(seitenId, [Nummern]): mit Einwilligung (kl-merken) in localStorage kl-haken-<id>, sonst nur in der Sitzung
      (sessionStorage); "Fortschritt merken" aus leert die dauerhaften Haken. Das Dokument meldet Wechsel mit dem Ereignis kl-merken-geaendert.
@@ -70,7 +69,7 @@
    FOKUS: Rollenwahl auf der Startseite (wegWaehlen -> wegAngekommen): nach oben, Fokus auf die neue h1, Ansage ueber #kl-ansage. Quiz: nach der Antwort Fokus auf die Rueckmeldung.
      Suche: Menueeintraege bekommen beim Markieren eine id (aria-activedescendant). Dialoge in laien.js haben eine Fokusfalle (fokusFalle).
    STARTSEITE OHNE ROLLE (Entscheidung 06.12.2026): Hero, Schaufenster (#schaufenster: Punkte-Labor verkleinert mit Abstimmung der fuenf Nachbarn, laeuft von selbst, Anhalten-Knopf,
-     Pfeiltasten und Ziehen; daneben Watt, Temperatur, Auslastung aus KL.stats, fehlende Werte weg; "Alles hier rechnet auf diesem Gerät."; ohne Bewegung bei prefers-reduced-motion),
+     Pfeiltasten und Ziehen; daneben Watt, Temperatur, Auslastung aus KL.stats, fehlende Werte weg; "Die Sprachmodelle rechnen auf einem Jetson im Labor."; ohne Bewegung bei prefers-reduced-motion),
      Rollenwahl in einer Zeile, drei Einstiegskarten (Neu hier, Betrieb, Betrug), zugeklappt "Alle Pfade und Bereiche" (#weitere) in zwei Teilen: "Lernpfade" (#lernpfade: hoechstens
      vier Einstiegspfade INHALT.startPfade, Stufenpfade und alle uebrigen Pfade zugeklappt unter "Alle Pfade", #pfade-rollen) und "Bibliothek" (#bibliothek, zugeklappt, "n Bereiche, m Seiten"). Mit Rolle zeigt #lernpfade nur
      die weiteren Pfade der Rolle (der Rollenpfad steht oben als "Mein Pfad"), die Rollenauswahl steht ohne Rolle nur in der Zeile oben (rollenZeile), nie noch einmal im Block.
@@ -124,7 +123,7 @@
      STARTSEITE MIT ROLLE: Knopf "Weiter: Titel, Schritt n von m" (ohne Fortschritt "Mit Schritt 1 starten"), Schrittliste mit Haken, "Direkt zu" (die drei Einstiege),
        alles Uebrige (Rollenbloecke, Lernpfade, Bereiche, Hinweise) in einem zugeklappten Block #alle-pfade.
      KAPITEL (Schritt 2, Entscheidung A, B, E): Pfade stehen in Kapiteln mit hoechstens 5 Schritten (INHALT.lernpfade[].kapitel, pfadBauen() liefert ids + kap). Anzeige
-       "Kapitel 2 von 4 · Schritt 3 von 5" (kapitelText), "Mein Pfad" als Kapitelliste (aktuelles offen, Zeit je Kapitel EINE Summe aus gesamtMinuten). Im Pfad hakt die
+       "Kapitel 2 von 4 · Schritt 3 von 5" (kapitelText), "Mein Pfad" als Kapitelliste (aktuelles offen, Zeit je Kapitel EINE Angabe aus zeitText). Im Pfad hakt die
        Abschlusskarte am Seitenende ab (schrittKarte: "Schritt n erledigt", Stand im Pfad, naechster Schritt mit Titel und Zeit; erledigt, sobald sie im Bild war (IntersectionObserver) ODER Weiter gedrueckt wurde,
        gelesenMerken haelt Menue und Zaehler sofort auf dem Stand; die 5-Sekunden-Regel der Einzelseiten gilt dort nicht), Haken in "Mein Pfad" sind Knoepfe mit aria-pressed (gelesenZurueck). Der
        Merken-Streifen (merkenStreifen) fragt EINMAL je Sitzung (erste Pfadseite, auch unbeantwortet: sessionStorage kl-merken-gezeigt); Ja = merkenSetzen(true), Nein gilt nur fuer die Sitzung.
@@ -405,12 +404,14 @@
       (mindestens eine Anfrage laeuft oder die GPU ist ab 60 Prozent ausgelastet) oder "frei" (nichts laeuft, niemand wartet). */
   function rechnerLage(d) {
     const w = (d && d.warteschlange) || {};
-    const aktiv = Number(w.aktiv) || 0, wartend = Number(w.wartend) || 0, parallel = Number(w.parallel) || 0;
+    // aktiv zaehlt nur Fragen von Besuchern; "vorbereiten" ist das Vorwaermen des Sprachmodells (belegt einen Platz, ist aber keine fremde Last)
+    const aktiv = Number(w.aktiv) || 0, wartend = Number(w.wartend) || 0, parallel = Number(w.parallel) || 0, vorbereiten = !!w.vorbereiten;
     const gpu = d && d.gpu_pct != null ? d.gpu_pct : null;
     let zustand = "frei";
-    if (parallel && (aktiv >= parallel || wartend > 0)) zustand = "voll";
+    if (parallel && (aktiv + (vorbereiten ? 1 : 0) >= parallel || wartend > 0)) zustand = "voll";
+    else if (vorbereiten && aktiv === 0) zustand = "vorbereiten";
     else if (aktiv > 0 || (gpu != null && gpu >= 60)) zustand = "rechnet";
-    return { zustand, aktiv, wartend, parallel, gpu };
+    return { zustand, aktiv, wartend, parallel, gpu, vorbereiten };
   }
   const rechnerZustand = (d) => rechnerLage(d).zustand;
   /** Art des Statuspunkts, vier saubere Zustaende: "laedt" (grau: noch keine Antwort oder keine frischen Messwerte), "bereit" (gruen),
@@ -423,7 +424,7 @@
   function punktSetzen(el, art) { el.classList.remove("laedt", "last", "aus"); if (art !== "bereit") el.classList.add(art); }
   function liveAktualisieren(d) {
     const z = rechnerZustand(d);
-    live.status.textContent = !d.frisch ? "Messwerte werden gelesen" : z === "voll" ? "Rechner live, gerade viel los" : z === "rechnet" ? "Rechner live, rechnet gerade" : "Rechner live und frei";
+    live.status.textContent = !d.frisch ? "Messwerte werden gelesen" : z === "voll" ? "Rechner live, gerade viel los" : z === "vorbereiten" ? "Rechner live, bereitet das Sprachmodell vor" : z === "rechnet" ? "Rechner live, rechnet gerade" : "Rechner live und frei";
     if (d.gpu_pct != null) { live.gpu.textContent = d.gpu_pct + " %"; live.gpuB.firstChild.style.width = d.gpu_pct + "%"; }
     if (d.ram_mb != null) {
       live.ram.textContent = (d.ram_mb / 1024).toFixed(1).replace(".", ",") + " von " + (d.ram_max_mb / 1024).toFixed(1).replace(".", ",") + " GB";
@@ -766,15 +767,21 @@
   /* Fortschritt (kl-gelesen, kl-zuletzt) liegt nur nach ausdruecklicher Einwilligung im Browser (kl-merken = "1", nie vorbelegt).
      Ohne Einwilligung lebt er nur im Arbeitsspeicher der Seite bis zum Neuladen. Die gewaehlte Rolle (kl-weg) ist eine ausdrueckliche Wahl und darf gespeichert werden. */
   let merken = speicherLesen("kl-merken") === "1";
-  if (!merken) { speicherSchreiben("kl-gelesen", null); speicherSchreiben("kl-ausprobiert", null); speicherSchreiben("kl-zuletzt", null); }      // Altbestand ohne Einwilligung bereinigen
-  const fortschrittSchreiben = (k, v) => { if (merken || v == null) speicherSchreiben(k, v); };
+  /* Ohne Einwilligung liegt der Fortschritt (und die Rolle) in sessionStorage: ein Neuladen im selben Tab behaelt ihn, das Schliessen des Tabs loescht ihn.
+     Mit Einwilligung (kl-merken) liegt er dauerhaft in localStorage. Ein Altbestand in localStorage ohne Einwilligung wird einmal in die Sitzung uebernommen und dort entfernt. */
+  const sitzungLesen = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const sitzungSchreiben = (k, v) => { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* nur im Arbeitsspeicher */ } };
+  if (!merken) for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt", "kl-weg"]) { const alt = speicherLesen(k); if (alt != null) { if (sitzungLesen(k) == null) sitzungSchreiben(k, alt); speicherSchreiben(k, null); } }
+  /** Liest einen Eintrag dorthin, wo er gerade liegt (mit Einwilligung lokal, sonst in der Sitzung). */
+  const fortschrittLesen = (k) => (merken ? speicherLesen(k) : sitzungLesen(k));
+  const fortschrittSchreiben = (k, v) => { if (merken) { speicherSchreiben(k, v); sitzungSchreiben(k, null); } else sitzungSchreiben(k, v); };
   let gelesen = new Set();
-  try { const l = JSON.parse(speicherLesen("kl-gelesen") || "[]"); if (Array.isArray(l)) gelesen = new Set(l.filter((x) => typeof x === "string")); } catch (e) { /* leer */ }
+  try { const l = JSON.parse(fortschrittLesen("kl-gelesen") || "[]"); if (Array.isArray(l)) gelesen = new Set(l.filter((x) => typeof x === "string")); } catch (e) { /* leer */ }
   /* Ehrlicher Fortschritt: "gelesen" heisst angesehen (Seitenende im Bild oder "Weiter"), "ausprobiert" heisst, dass ein Labor der Seite bedient oder ein Quiz beantwortet wurde. */
   let ausprobiert = new Set();
-  try { const l = JSON.parse(speicherLesen("kl-ausprobiert") || "[]"); if (Array.isArray(l)) ausprobiert = new Set(l.filter((x) => typeof x === "string")); } catch (e) { /* leer */ }
+  try { const l = JSON.parse(fortschrittLesen("kl-ausprobiert") || "[]"); if (Array.isArray(l)) ausprobiert = new Set(l.filter((x) => typeof x === "string")); } catch (e) { /* leer */ }
   let zuletzt = null;                  // { id, y }: zuletzt geoeffnete Seite und Stelle (Anteil 0 bis 1)
-  try { const z = JSON.parse(speicherLesen("kl-zuletzt") || "null"); if (z && typeof z.id === "string") zuletzt = { id: z.id, y: Math.max(0, Math.min(1, Number(z.y) || 0)) }; } catch (e) { /* leer */ }
+  try { const z = JSON.parse(fortschrittLesen("kl-zuletzt") || "null"); if (z && typeof z.id === "string") zuletzt = { id: z.id, y: Math.max(0, Math.min(1, Number(z.y) || 0)) }; } catch (e) { /* leer */ }
   let aktuelleId = null;
   let scrollZiel = null;               // { id, y }: "Weiter, wo du aufgehört hast" stellt die Stelle wieder her
   const MIN_LESEDAUER = 5000;          // ms: das Seitenende zaehlt erst nach dieser Zeit (reines Durchscrollen zaehlt nicht)
@@ -833,9 +840,10 @@
     merken = !!an;
     speicherSchreiben("kl-merken", merken ? "1" : null);
     if (!merken) speicherSchreiben("kl-hilfe", null); else if (hilfeImSpeicher) speicherSchreiben("kl-hilfe", "1");
-    if (merken) { speicherSchreiben("kl-gelesen", JSON.stringify([...gelesen])); speicherSchreiben("kl-ausprobiert", JSON.stringify([...ausprobiert])); zuletztSpeichern(); }
-    else { speicherSchreiben("kl-gelesen", null); speicherSchreiben("kl-ausprobiert", null); speicherSchreiben("kl-zuletzt", null); }
-    try { if (merken && pfadWahl) sessionStorage.setItem("kl-pfad", pfadWahl); else if (!merken) sessionStorage.removeItem("kl-pfad"); } catch (e) { /* egal */ }
+    // Wechsel zwischen lokal (mit Einwilligung) und Sitzung (ohne): der Stand zieht mit, Aus leert nur den dauerhaften Teil (die laufende Sitzung behaelt ihn bis zum Tab-Schliessen)
+    for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt", "kl-weg"]) { speicherSchreiben(k, null); sitzungSchreiben(k, null); }
+    fortschrittSchreiben("kl-gelesen", JSON.stringify([...gelesen])); fortschrittSchreiben("kl-ausprobiert", JSON.stringify([...ausprobiert])); zuletztSpeichern();
+    wegSpeichern();
     if (!merken) { haken.leeren(); quizStand.leeren(); } else quizStand.uebernehmen();
     document.dispatchEvent(new CustomEvent("kl-merken-geaendert"));          // Checklisten schreiben ihren Stand neu (an: dauerhaft, aus: nur Sitzung)
     for (const b of $$(".merken-schalter")) { b.setAttribute("aria-checked", String(merken)); const t = $(".merken-zustand", b); if (t) t.textContent = merken ? "an" : "aus"; }
@@ -895,7 +903,7 @@
   function fortschrittLoeschen() {
     gelesen = new Set(); ausprobiert = new Set(); zuletzt = null;
     quizStand.leeren();
-    speicherSchreiben("kl-gelesen", null); speicherSchreiben("kl-ausprobiert", null); speicherSchreiben("kl-zuletzt", null);
+    for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt"]) { speicherSchreiben(k, null); sitzungSchreiben(k, null); }
     fortschrittZeigen();
     if (aktuelleId === "start") route(window.scrollY);
   }
@@ -951,8 +959,15 @@
   const videoDauer = new Map();                            // Video-ID -> Sekunden, gefuellt nach dem Laden des Videokatalogs (Seiten kommen nachgeladen, darum erst beim Rechnen zusammengezaehlt)
   const zeitFelder = [];                                   // { el, fn }: Textfelder, die sich bei Lesemodus und Videokatalog neu beschriften
   /** Standard-Lesemodus einer Seite, solange du selbst nichts eingestellt hast: Unterrichtsseiten (Typ lektion in der Gruppe "Für die Schule") lesen sich
-      genau, weil Aufgaben, Loesungen und Planung sonst hinter "Mehr dazu" stehen; sonst gilt der Standard des Weges (Lehrende genau, Schule kompakt). */
+      genau, weil Aufgaben, Loesungen und Planung sonst hinter "Mehr dazu" stehen; sonst gilt der Standard des Weges (Lehrende genau, Schule kompakt).
+      Innerhalb eines gewaehlten Pfades gilt fuer alle Seiten derselbe Standard (der der ersten Seite). */
   function seitenStandardModus(id) {
+    // Im gewaehlten Pfad gilt EIN Modus fuer alle Seiten (der Standard der ersten Seite des Pfades), sonst wechselte er von Seite zu Seite ohne dein Zutun
+    const pf = pfadWahl && pfadeListe().find((x) => x.id === pfadWahl);
+    if (pf && pf.ids.includes(id) && pf.ids[0] !== id) return einzelStandardModus(pf.ids[0]);
+    return einzelStandardModus(id);
+  }
+  function einzelStandardModus(id) {
     const sd = INHALT.seiten[id];
     if (sd && MODI.includes(sd.lesemodus)) return sd.lesemodus;
     if (sd && sd.typ === "lektion" && sd.gruppe === "Für die Schule") return "ausfuehrlich";
@@ -978,31 +993,36 @@
     const vids = sd.videos || (sd.video ? [sd.video] : []);
     return { lesen: (sd.abschnitte || []).length ? lz[lesemodusZeit(id)] : 0, video: Math.round(vids.reduce((n, v) => n + (videoDauer.get(v) || 0), 0)), labor: sd.widget || sd.demo ? LABOR_MIN : 0, quiz: (sd.quiz || []).length * QUIZ_SEK };
   }
-  /** Minuten (aufgerundet) fuer Lesen und Labor in Minuten sowie Video und Quiz in Sekunden; Unterricht zaehlt mit seinen Minuten. Einzige Stelle, an der die Summe entsteht. */
+  /** Minuten (aufgerundet) fuer Lesen und Labor in Minuten sowie Video und Quiz in Sekunden: die LESEZEIT. Unterrichtsminuten zaehlen hier NICHT mit (siehe zeitText:
+      Lese- und Unterrichtszeit werden getrennt genannt). Einzige Stelle, an der die Lesezeit entsteht. */
   const summeMinuten = (z) => {
     const s = (k) => z.reduce((n, x) => n + (x[k] || 0), 0);
-    return Math.ceil((s("lesen") + s("labor")) + (s("video") + s("quiz")) / 60 - 1e-9) + s("unterricht");
+    return Math.ceil((s("lesen") + s("labor")) + (s("video") + s("quiz")) / 60 - 1e-9);
   };
   /** Minuten Lesen fuer eine Liste von Seiten (im gewaehlten Lesemodus). */
   const lesenMinuten = (ids) => [].concat(ids).reduce((n, id) => n + seitenZeit(id).lesen, 0);
-  /** Gesamtminuten einer Liste von Seiten: Lesen plus Video plus Quiz plus Labor, aus denselben Zahlen wie zeitText (Unterricht zaehlt mit seinen Minuten). */
-  const gesamtMinuten = (ids) => summeMinuten([].concat(ids).map(seitenZeit));
   /** Eine Minutenzahl als Klartext: "rund 50 Minuten". Ab 20 Minuten auf 5 aufgerundet, darunter genau; geschuetzte Leerzeichen, damit "Minuten" nie allein in der naechsten Zeile steht. */
   const rundMinuten = (m) => {
     const r = m >= 20 ? Math.ceil(m / 5) * 5 : Math.max(1, m);
     return "rund\u00a0" + r + "\u00a0" + (r === 1 ? "Minute" : "Minuten");
   };
-  /** Zeit eines Pfades als Zusatz ("rund 30 Minuten"): die EINZIGE Rechnung, aus den Seiten der Pfaddefinition (ids) im gewaehlten Lesemodus. Nie im Pfadnamen. */
-  const pfadMinuten = (ids) => rundMinuten(gesamtMinuten(ids));
+  /** Zeit eines Pfades oder Kapitels als Zusatz ("rund 30 Minuten"; bei Unterrichtsseiten getrennt: "rund 20 Minuten Lesezeit, 3 x 45 Minuten Unterricht"): die EINZIGE Rechnung,
+      aus den Seiten der Pfaddefinition (ids) im gewaehlten Lesemodus. Nie im Pfadnamen. */
+  const pfadMinuten = (ids) => zeitText(ids);
   /** Einheitlicher Wortlaut: EINE Summe aus Lesen, Video und Labor, z. B. "rund 50 Minuten" (Entscheidung 06.12.2026: keine Aufteilung in Lesen plus Video plus Labor).
-      Eine einzelne Unterrichtseinheit bleibt "45 Minuten Unterricht"; mischt eine Liste Unterricht mit anderen Seiten, zaehlt alles zusammen. */
+      Unterricht wird NIE in die Lesezeit gerechnet: eine einzelne Einheit heisst "45 Minuten Unterricht", mehrere "3 x 45 Minuten Unterricht" (bei gleicher Laenge, sonst die Summe);
+      mischt eine Liste beides, stehen beide Angaben getrennt: "rund 20 Minuten Lesezeit, 3 x 45 Minuten Unterricht". */
   function zeitText(ids) {
     const z = [].concat(ids).map(seitenZeit);
-    const unt = z.reduce((n, x) => n + (x.unterricht || 0), 0);
-    const rest = z.filter((x) => !x.unterricht);
-    const restMin = summeMinuten(rest);
-    if (unt && !restMin) return unt + "\u00a0Minuten\u00a0Unterricht";
-    return rundMinuten(unt + restMin);
+    const einheiten = z.filter((x) => x.unterricht).map((x) => x.unterricht);
+    const restMin = summeMinuten(z.filter((x) => !x.unterricht));
+    const nbsp = "\u00a0";
+    const unterricht = !einheiten.length ? "" : einheiten.length > 1 && einheiten.every((m) => m === einheiten[0])
+      ? einheiten.length + nbsp + "×" + nbsp + einheiten[0] + nbsp + "Minuten" + nbsp + "Unterricht"
+      : einheiten.reduce((n, m) => n + m, 0) + nbsp + "Minuten" + nbsp + "Unterricht";
+    if (!unterricht) return rundMinuten(restMin);
+    if (!restMin) return unterricht;
+    return rundMinuten(restMin) + nbsp + "Lesezeit, " + unterricht;
   }
   /** Textfeld, das immer zeitText(ids) zeigt (vor und nach sind feste Textteile davor und dahinter). */
   function zeitFeld(ids, vor, nach, klasse) {
@@ -1050,7 +1070,9 @@
   const wegNorm = (w) => (typeof w === "string" && eigen(WEG_ALIAS, w) ? WEG_ALIAS[w] : w);
   const wegGueltig = (w) => typeof w === "string" && (eigen(WEGE, w) || eigen(WEG_ALIAS, w));
   let wegGespeichert = null, wegUrl = null;
-  { const w = speicherLesen("kl-weg"); if (wegGueltig(w)) wegGespeichert = wegNorm(w); }
+  { const w = fortschrittLesen("kl-weg"); if (wegGueltig(w)) wegGespeichert = wegNorm(w); }
+  /** Die gewaehlte Rolle (ein Wort): mit Einwilligung zum Merken dauerhaft, sonst nur fuer diesen Tab. */
+  function wegSpeichern() { fortschrittSchreiben("kl-weg", wegGespeichert); }
   const aktiverWeg = () => wegUrl || wegGespeichert;
   const kameraSeiten = () => new Set(INHALT.kameraSeiten || []);
   const kameraHinweis = "braucht Kamera, im Unterricht nicht nötig";
@@ -1142,13 +1164,13 @@
   /** Alte Namen (Pfadfuehrung und KL.anredeSeite fuer Bausteine) zeigen auf dieselbe Quelle. */
   const anrede = an;
   /* Gewaehlter Pfad: Wer einen Pfad startet (Karte, Weiter, Naechste Seite), bekommt ?pfad=<id> in die Adresse. route() merkt ihn im Arbeitsspeicher
-     (mit Einwilligung zum Merken zusaetzlich je Sitzung in sessionStorage), damit Pfadfuss und "Naechste Seite" im gewaehlten Pfad bleiben,
+     (je Tab in sessionStorage kl-pfad), damit Pfadfuss und "Naechste Seite" im gewaehlten Pfad bleiben,
      auch wenn eine Seite in mehreren Pfaden steht. Ohne Wahl gibt es KEINE Pfadangaben: nie als Rueckfall aus der Rolle, nie "erster Pfad mit dieser Seite". */
   let pfadWahl = null;
-  if (merken) { try { pfadWahl = sessionStorage.getItem("kl-pfad") || null; } catch (e) { /* ohne Speicher */ } }
+  { try { pfadWahl = sessionStorage.getItem("kl-pfad") || null; } catch (e) { /* ohne Speicher */ } }          // immer nur je Tab (sessionStorage), auch mit Einwilligung zum Merken
   function pfadMerken(id) {
     pfadWahl = id || null;
-    try { if (merken && id) sessionStorage.setItem("kl-pfad", id); else sessionStorage.removeItem("kl-pfad"); } catch (e) { /* nur im Arbeitsspeicher */ }
+    try { if (id) sessionStorage.setItem("kl-pfad", id); else sessionStorage.removeItem("kl-pfad"); } catch (e) { /* nur im Arbeitsspeicher */ }
   }
   const pfadQuery = (pfadId) => (pfadId ? "pfad=" + encodeURIComponent(pfadId) : "");
   /** Der aktiv gewaehlte Pfad (?pfad= oder pfadMerken), falls die Seite darin steht; sonst null (dann keine Pfadangaben auf der Seite). */
@@ -2028,7 +2050,7 @@
   /** Sprunglink ganz oben auf der Seite (Seitenfeld direkt: Knopftext) zum Bereich "ausprobieren"; setzt den Cursor ins Eingabefeld. */
   function sprungDirekt(seite) {
     if (!seite.direkt) return null;
-    const sprung = h("a", { class: "btn primary sprung-direkt", href: "#ausprobieren", dataset: { testid: "direkt-ausprobieren" }, onclick: (e) => {
+    const sprung = h("a", { class: "textlink sprung-direkt", href: "#ausprobieren", dataset: { testid: "direkt-ausprobieren" }, onclick: (e) => {
       e.preventDefault();
       const z = document.getElementById("ausprobieren");
       if (!z) return;
@@ -2278,7 +2300,7 @@
     wegUrl = null;
     pfadMerken(null);                      // neue Rolle, neuer Pfad: die frueher gewaehlte Pfadwahl gilt nicht mehr
     wegGespeichert = wegGueltig(w) ? wegNorm(w) : null;
-    speicherSchreiben("kl-weg", wegGespeichert);
+    wegSpeichern();
     if (wegGespeichert) chatVorwaermen();                 // wer eine Rolle waehlt, landet bald im Chat: Modell schon laden
     wegAnwenden(true);
     if (aktuelleId === "start") wegAngekommen(wegGespeichert);
@@ -2577,6 +2599,7 @@
     const l = rechnerLage(d);
     const n = (k, e, m) => k + " " + (k === 1 ? e : m);
     if (l.zustand === "voll") return "Gerade viel los: " + (l.aktiv ? n(l.aktiv, "Frage läuft", "Fragen laufen") : "Fragen laufen") + (l.wartend ? ", " + l.wartend + " warten" : "") + ". Bei Chat und Dokumenten kann es dauern.";
+    if (l.zustand === "vorbereiten") return "Das Sprachmodell wird vorbereitet.";
     if (l.zustand === "rechnet") return "Der Rechner rechnet gerade" + (l.aktiv ? " an " + n(l.aktiv, "Frage", "Fragen") : "") + ". Neue Fragen können einen Moment warten müssen.";
     return "Der Rechner ist bereit und frei.";
   }
@@ -2679,7 +2702,7 @@
     const st = kapitelStand(p, id);
     return (p.kap.length > 1 ? "Kapitel " + (st.ki + 1) + " von " + p.kap.length + " · " : "") + "Schritt " + (st.si + 1) + " von " + st.k.ids.length;
   }
-  /** Kapitel als aufklappbare Liste mit Haken und EINER Zeitsumme je Kapitel (gesamtMinuten); das Kapitel mit dem naechsten Schritt ist offen, die anderen zu. */
+  /** Kapitel als aufklappbare Liste mit Haken und EINER Zeitangabe je Kapitel (zeitText); das Kapitel mit dem naechsten Schritt ist offen, die anderen zu. */
   function kapitelListe(p, aktuell, offen) {
     if (p.kap.length < 2) return pfadSchrittListe(p, aktuell, true);
     const ki = Math.max(0, p.kap.findIndex((k) => k.ids.includes(aktuell)));
@@ -2689,7 +2712,7 @@
       const d = h("details", { class: "kapitel" + (fertig ? " fertig" : ""), dataset: { kapitel: String(i + 1) } },
         h("summary", null, h("span", { class: "pfad-haken" + (fertig ? " an" : ""), "aria-hidden": "true" }, fertig ? icon("check") : null),
           h("span", { class: "kapitel-name" }, h("b", null, "Kapitel " + (i + 1) + ": " + k.name),
-            h("small", null, n + " von " + k.ids.length + " · ", rechenFeld(() => rundMinuten(gesamtMinuten(k.ids)))), fertig ? h("span", { class: "sr-nur" }, " (geschafft)") : null), icon("chevron")),
+            h("small", null, n + " von " + k.ids.length + " · ", rechenFeld(() => zeitText(k.ids))), fertig ? h("span", { class: "sr-nur" }, " (geschafft)") : null), icon("chevron")),
         pfadSchrittListe({ id: p.id, ids: k.ids }, aktuell, true));
       d.open = offen ? !!offen[i] : i === ki;
       return d;
@@ -2912,7 +2935,7 @@
     document.addEventListener("visibilitychange", verdeckt);
     const lab = h("div", { class: "flaeche pad sf-lab" },
       h("h2", { id: "sf-titel" }, icon("chart-scatter"), "Zu wem gehört der Punkt?"),
-      h("p", { class: "sf-lead" }, "Fünf Beispiele stimmen ab, so ordnen einfache KI-Systeme Neues ein. Das rechnet in deinem Browser."),
+      h("p", { class: "sf-lead" }, "Fünf Beispiele stimmen ab, so ordnen einfache KI-Systeme Neues ein. Dieses Beispiel rechnet in deinem Browser."),
       svg, satz,
       h("div", { class: "sf-fuss" }, knopf, h("a", { class: "textlink", href: adresse("ml") }, "Im Punkte-Labor selbst Punkte setzen", icon("chevron"))));
     // Live-Werte: nur was der Rechner meldet (Leistung, Temperatur, Auslastung); fehlende Werte werden weggelassen
@@ -2928,7 +2951,7 @@
     werteZeigen(null);
     montiert.push({ destroy: stats.on(werteZeigen) });
     const rechner = h("div", { class: "sf-rechner" },
-      h("h2", { id: "sf-rechner" }, icon("cpu"), "Alles hier rechnet auf diesem Gerät."),
+      h("h2", { id: "sf-rechner" }, icon("cpu"), "Die Sprachmodelle rechnen auf einem Jetson im Labor."),
       h("p", { class: "sf-lead" }, "Das meldet der Rechner gerade:"),
       werte, chip,
       h("a", { class: "textlink", href: adresse("hardware") }, "Mehr zum Rechner", icon("chevron")));
@@ -3073,6 +3096,12 @@
     return h("details", { class: "lernziele lz-kompakt", "aria-label": "Lernziele" }, h("summary", null, icon("target"), h("span", null, "Lernziele"), h("small", null, z.length === 1 ? "1 Punkt" : z.length + " Punkte"), icon("chevron")),
       h("ul", null, z.map((t) => h("li", null, t))));
   }
+  /** "Kapitel 2 von 4 · Schritt 3 von 5" in zwei Spans (pf-kap, pf-schr), damit das Handy nur "Schritt 3 von 5" zeigen kann (ein Zaehler, eine Zeile). */
+  function zaehlerSpans(text) {
+    const teile = String(text).split(" · ");
+    if (teile.length < 2) return h("span", { class: "pf-zaehler" }, h("span", { class: "pf-schr" }, text));
+    return h("span", { class: "pf-zaehler" }, h("span", { class: "pf-kap" }, teile[0], " · "), h("span", { class: "pf-schr" }, teile.slice(1).join(" · ")));
+  }
   /** Balken oben auf einer Seite im gewaehlten Pfad: "Pfad X, Kapitel 2 von 4 · Schritt 3 von 5" mit Fortschritt im Kapitel. */
   function pfadBalken(id) {
     const pf = pfadFuer(id);
@@ -3081,7 +3110,7 @@
     const anker = pf.rolle && pf.rolle === aktiverWeg() ? "mein-pfad" : "lernpfade";       // Pfad der gewählten Rolle: "Mein Pfad", sonst die Liste der Lernpfade
     const i = h("i"); i.style.width = Math.round((st.si + 1) / st.k.ids.length * 100) + "%";
     return h("div", { class: "pfad-balken keine-druck", dataset: { pfad: pf.id } },
-      h("p", { class: "pfad-weiter-info" }, h("span", { class: "pfad-name" }, "Pfad „" + pf.name + "“, "), kapitelText(pf, id) + ". ",
+      h("p", { class: "pfad-weiter-info" }, h("span", { class: "pfad-name" }, "Pfad „" + pf.name + "“, "), zaehlerSpans(kapitelText(pf, id)), h("span", { class: "pf-punkt" }, ". "),
         h("a", { class: "textlink pfad-uebersicht", href: "/#" + anker, onclick: (e) => {
           if (e.ctrlKey || e.metaKey || e.shiftKey) return;
           e.preventDefault();
@@ -3280,7 +3309,7 @@
     return { karte: sk.karte, ende, leiste: leisteSpaetFest(h("section", { class: "block pfad-weiter pfad-leiste", dataset: { pfad: pf.id } },
       h("a", { class: "pfad-start", href: adresse(nk.ids[0], pfadQuery(pf.id)), onclick: erledigt }, icon("route"),
         h("span", { class: "pfad-start-text" }, h("b", null, "Weiter mit Kapitel " + (st.ki + 2) + ": " + nk.name),
-          h("small", null, "Schritt 1 von " + nk.ids.length + " · ", rechenFeld(() => rundMinuten(gesamtMinuten(nk.ids))))), icon("arrow-right")))) };
+          h("small", null, "Schritt 1 von " + nk.ids.length + " · ", rechenFeld(() => zeitText(nk.ids)))), icon("arrow-right")))) };
   }
   /** Ohne gewaehlten Pfad: vorherige und naechste Seite im Bereich des Menues (gleiche Reihenfolge wie dort). Kamera-Labore bleiben im Weg "Schule" aussen vor. */
   function bereichWeiterBlock(id) {
@@ -3292,7 +3321,7 @@
     const knopf = (ziel, klasse, symbol, beschriftung) => {
       if (!ziel) return null;
       const sd = INHALT.seiten[ziel];
-      return h("a", { class: "bw-knopf " + klasse, href: adresse(ziel) }, h("small", null, beschriftung), h("span", null, icon(symbol), sd.nav || sd.titel));
+      return h("a", { class: "bw-knopf " + klasse, href: adresse(ziel), dataset: { ziel } }, h("small", null, beschriftung), h("span", null, icon(symbol), sd.nav || sd.titel));
     };
     const zurueck = knopf(ids[i - 1], "bw-zurueck", "arrow-left", "Davor in " + gr.name), vor = knopf(ids[i + 1], "bw-vor", "arrow-right", "Danach in " + gr.name);
     if (!zurueck && !vor) return null;
@@ -3437,8 +3466,8 @@
     // und die Lernziele stehen als Chip in der Zeile der Kennzahlen.
     const laborVorn = (!!seite.widget && !(seite.widgetNach || id === "sicherheit-einfach")) || !!seite.demo;
     const lzb = lernzieleBlock(seite);
-    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") + (laborVorn ? " labor-vorn" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
-      hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite).concat(laborVorn && lzb ? [lzb] : []) }));
+    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") + (laborVorn ? " labor-vorn" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null),
+      hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite).concat(laborVorn && lzb ? [lzb] : []) }), sprungDirekt(seite));
     if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
       "Diese Seite ist für Lehrkräfte. Lösungen und Hilfen sind zugeklappt. Lernziele, Aufgaben, Nachdenken und Quiz stehen im Wortlaut für die Klasse, in der Du-Form. ",
       h("a", { href: adresse(id, "weg=schule&ansicht=klasse") }, "Ansicht für die Klasse öffnen"), ".")));
@@ -3490,7 +3519,10 @@
     const d3 = dreiSchritteBlock(seite.dreiSchritte); if (d3) out.append(d3);
     // Nur im aktiv gewaehlten Pfad: genau EIN grosser Knopf "Weiter", alle anderen Verweise liegen zugeklappt unter "Mehr Seiten"
     if (demoKnoten && seite.demoEnde) out.append(demoKnoten);
-    const pw = klasse ? null : pfadWeiterBlock(id), bw = klasse ? null : bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
+    const pw = klasse ? null : pfadWeiterBlock(id), bw = klasse ? null : bereichWeiterBlock(id);
+    // "Weiter geht es" nennt keine Seite, die der Bereichsweg ("Davor in / Danach in ...") schon anbietet: jede Seite nur einmal
+    const bwZiele = bw ? [...bw.querySelectorAll("a.bw-knopf")].map((a) => a.dataset.ziel) : [];
+    const w = weiterBlock((seite.weiter || []).filter((x) => !bwZiele.includes(x)));
     if (pw) {
       // Reihenfolge: Abschlusskarte des Schritts, Kapitelabschluss (nur am Kapitelende), "Mehr Seiten", zuletzt der Weiter-Knopf (am Handy fest unten, am Ende der Seite wieder an seinem Platz)
       out.append(pw.karte);
@@ -3559,6 +3591,7 @@
     if (document.body.classList.contains("menue-offen")) menueSchalten(false);        // Handy: das offene Menue deckt die neue Seite nicht ab (Link im Menue, Zurueck-Taste, Adresse)
     const main = $("#inhalt");
     for (const f of FOKUS_SEITEN) document.body.classList.toggle("fokus-" + f, f === gueltig);
+    document.body.classList.toggle("pfad-modus", !!(gueltig && pfadFuer(gueltig)));          // im Pfad fuehrt EIN Zaehler (der Pfadbalken), die Gesamtzaehler im Menue treten zurueck
     if (gueltig) {
       main.replaceChildren(seiteBauen(gueltig));
       widgetBegriffe(main); setTimeout(() => { if (main.isConnected) widgetBegriffe(main); }, 900);          // Bausteine bauen ihre Regler teils spaeter auf
@@ -3633,11 +3666,11 @@
     /** Haengt ein Objekt mit destroy() an die aktuelle Seite: wird beim Seitenwechsel aufgeraeumt (wie ein Baustein). */
     montiere(m) { montiert.push(m); return m; },
     ersterSatz, klar,
-    /** Die vier Wege als Liste {id, titel, symbol} (Quelle fuer das Willkommens-Fenster). */
+    /** Die sechs Wege als Liste {id, titel, symbol} (Quelle fuer das Fenster "Rolle aendern"). */
     wegListe: () => Object.entries(WEGE).map(([id, w]) => ({ id, titel: w.titel, kurz: w.kurz, symbol: w.symbol })),
     /** Weg waehlen (Schluessel) oder aufheben (null): speichert ein Wort in kl-weg und wendet den Weg an. */
     wegWaehlen,
-    /** Einwilligung zum Merken des Fortschritts setzen (laien.js: Schalter im Willkommens-Fenster); lesen ueber KL.merken. */
+    /** Einwilligung zum Merken von Fortschritt und Rolle setzen (laien.js: Schalter im Fenster "Rolle aendern"); lesen ueber KL.merken. */
     merkenSetzen };
   Object.defineProperty(window.KL, "merken", { enumerable: true, get: () => merken });
   Object.defineProperty(window.KL, "lesemodus", { enumerable: true, get: () => lesemodus, set: lesemodusSetzen });
@@ -3649,7 +3682,7 @@
   window.KL.anredeSeite = anredeSeite;
   /** Kapitel aller Pfade mit ihren Merksaetzen (Pruefung in tests/pfad-kapitel.mjs): [{ id, kap: [{ name, ids, merksaetze }] }]. */
   window.KL.kapitel = () => pfadeListe().map((p) => ({ id: p.id, kap: p.kap.map((k) => ({ name: k.name, ids: k.ids, merksaetze: merkSaetze(k.ids) })) }));
-  /** Gemeinsamer Rechnerstatus (Startseite, Seitenleiste, Chat): KL.rechner.lage(statsObjekt) -> {zustand: "frei"|"rechnet"|"voll", aktiv, wartend, parallel, gpu}, KL.rechner.satz(d) -> Klartext. */
+  /** Gemeinsamer Rechnerstatus (Startseite, Seitenleiste, Chat): KL.rechner.lage(statsObjekt) -> {zustand: "frei"|"vorbereiten"|"rechnet"|"voll", aktiv, wartend, parallel, gpu, vorbereiten}, KL.rechner.satz(d) -> Klartext. */
   window.KL.haken = haken;
   window.KL.rechner = { lage: rechnerLage, satz: statusSatz };
 
