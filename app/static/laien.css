@@ -920,7 +920,6 @@ html[data-lesemodus=ausfuehrlich] .alles-auf{display:none}
 .mein-pfad-block .pfad-kopf-liste h2 small{font-size:.875rem;font-weight:500;color:var(--leise)}
 .mein-pfad-block .pfad-kopf-liste .pfad-seiten a{min-height:40px}
 .pfad-seiten a.pfad-jetzt{font-weight:700;color:var(--akzent)}
-@media(min-width:760px){.mein-pfad-block .pfad-kopf-liste .pfad-seiten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
 @media(max-width:600px){.mein-pfad-block .pfad-kopf-liste .pfad-seiten a{min-height:44px}.pfad-start{padding:14px 16px}.pfad-start-text b{font-size:1.125rem}}
 .direkt h2{margin:0 0 10px;font-size:1.1875rem;font-weight:700;letter-spacing:-.02em}
 .direkt-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -1279,3 +1278,31 @@ details.fuer-admins .fuer-admins-in{padding:0 16px 12px;overflow-wrap:anywhere}
   .fuss-autor,.fuss-lizenz,.fuss-speicher{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
   .fuss-autor>span[aria-hidden],.fuss-lizenz>span[aria-hidden],.fuss-speicher>span[aria-hidden]{display:none}
 }
+
+/* ---------- Runde 4 (Pfade und Rolle) ---------- */
+/* Pfadkopf bis 380 px kompakt: Zurueck und Kurz/Genau in Zeile 1, darunter die Schrittzeile, darunter der Balken in voller Breite (kein Ueberlauf bis 320 px).
+   Der Link "Pfadübersicht" liegt wie ab 381 px unsichtbar ueber der Schrittzeile (ganzes Feld antippbar, Name bleibt fuer Screenreader). */
+@media(max-width:380px){
+  .zurueck-zeile.mit-pfad{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px;align-items:center;margin:0 0 8px}
+  .zurueck-zeile.mit-pfad .zurueck{grid-area:1/1;order:0;font-size:0;gap:0;padding:0;width:44px;justify-content:center}
+  .zurueck-zeile.mit-pfad .lesemodus{grid-area:1/2;order:0;width:100%;max-width:100%;flex:none;min-width:0}
+  .zurueck-zeile.mit-pfad .pfad-balken{grid-area:2/1/3/3;order:0;position:relative;min-width:0;flex-direction:column;align-items:stretch;gap:6px}
+  .zurueck-zeile.mit-pfad .pfad-balken .pfad-weiter-info{white-space:nowrap;font-size:.875rem;line-height:1.25}
+  .zurueck-zeile.mit-pfad .pf-kap,.zurueck-zeile.mit-pfad .pf-punkt{display:none}
+  .zurueck-zeile.mit-pfad .pfad-uebersicht{position:absolute!important;inset:-6px -4px;overflow:hidden;text-indent:-999px;white-space:nowrap;font-size:0}
+  .zurueck-zeile.mit-pfad .pfad-uebersicht:focus-visible{outline:3px solid var(--akzent);outline-offset:0;border-radius:8px}
+  .zurueck-zeile.mit-pfad .pf-balken{flex:none;width:100%;min-width:0}
+  .merken-streifen{padding:4px 4px 4px 12px;font-size:.8125rem;gap:8px}
+  .merken-streifen p{line-height:1.2}
+}
+.merken-streifen-knoepfe[hidden]{display:none}
+.merken-streifen.bestaetigt{justify-content:flex-start;color:var(--leise)}
+/* Keine harten Trennungen in Ueberschriften und Chips ("in-dem", "Erken-nen", "ent-scheide"): nur an gesetzten weichen Trennstellen umbrechen, sonst am Wortende; kleinere H1 unter 400 px */
+h1,.hero h1,.hero.gross h1,.rollen-chip,.weg-chip,.weg-chip b,.chip{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere}
+@media(max-width:400px){.hero h1,.hero.gross h1,h1{font-size:1.625rem}}
+/* Schrittliste in "Mein Pfad": eine Spalte, nummeriert (die Nummer ist die Schritt-Nummer im Kapitel, wie "Schritt 2 von 5" im Pfadkopf) */
+.mein-pfad-block .pfad-seiten{counter-reset:schritt}
+.mein-pfad-block .pfad-seiten li{counter-increment:schritt}
+.mein-pfad-block .pfad-seiten li>a::before{content:counter(schritt) ".";flex:none;min-width:1.5em;font-variant-numeric:tabular-nums;color:var(--leise);font-weight:600}
+/* Fenster "Rolle ändern": alle Karten gleich hoch */
+.wk-wege{grid-auto-rows:1fr}

@@ -52,7 +52,8 @@ for (const [b, h, obergrenze] of [[390, 844, 200], [412, 915, 200]]) {
   await page.goto(URL_LABOR + "/falscher-anruf?pfad=erwachsene", { waitUntil: "load" });
   await page.waitForSelector("#inhalt h1");
   await page.evaluate(() => { const e = document.querySelector('[data-merken="nein"]'); if (e) e.click(); });
-  await page.waitForTimeout(500);
+  await page.locator(".merken-streifen").waitFor({ state: "hidden", timeout: 8000 });          // die Bestätigung steht kurz, dann schließt sich der Streifen
+  await page.waitForTimeout(300);
   const m = await page.evaluate(() => {
     const r = (s) => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return { top: Math.round(q.top), bottom: Math.round(q.bottom), left: Math.round(q.left), right: Math.round(q.right) }; };
     return { h1: r("#inhalt h1"), zurueck: r(".zurueck-zeile .zurueck"), info: r(".pfad-weiter-info"), modus: r(".zurueck-zeile .lesemodus"), balken: r(".pf-balken"), breite: document.documentElement.scrollWidth,

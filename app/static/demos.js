@@ -344,7 +344,7 @@
     const aus = [];
     const f = formVon(form || (KL.chatAnrede ? KL.chatAnrede() : "du"));
     const box = (symbol, kopf, ...rest) => h("div", { class: "ki-warn", role: "note" }, KL.icon(symbol), h("p", null, h("b", null, kopf), " ", ...rest));
-    const LINKNAME = { "tokens-sprachmodelle": "Tokens und Sprachmodelle", "alltag-ki-kurz": "KI in 2 Minuten", "falscher-anruf": "Falscher Anruf, Enkeltrick, Schockanruf", "chat-irrt": "Das kleine Modell irrt" };
+    const LINKNAME = { "tokens-sprachmodelle": "Tokens und Sprachmodelle", "alltag-ki-kurz": "KI kurz erklärt", "falscher-anruf": "Falscher Anruf, Enkeltrick, Schockanruf", "chat-irrt": "Das kleine Modell irrt" };
     const seitenLink = (id) => { const sd = KL.INHALT.seiten[id]; return sd ? h("a", { href: "/" + id }, LINKNAME[id] || sd.nav || sd.titel) : id; };
     const g = KL.geprueft(frage);
     if (g) {
