@@ -147,3 +147,6 @@
 .rr-detailgrund{margin:12px 0 0;font-size:.9375rem}
 
 @media (prefers-reduced-motion:reduce){.rr *{transition:none!important;animation:none!important}}
+.rr-zeilenknopf{position:relative}
+.rr-zeilenknopf::before{content:"";position:absolute;inset:-6px -4px}
+@media(pointer:coarse),(max-width:700px){.rr-zeilenknopf::before{inset:-12px -4px}}

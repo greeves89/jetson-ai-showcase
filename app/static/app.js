@@ -1819,7 +1819,11 @@
       eingabe.setAttribute("aria-expanded", "false"); menueSchalten(false);
       return;
     }
-    if (!eingabe.value.trim()) return;
+    if (!eingabe.value.trim()) {
+      // Leeres Feld: Pfeil runter springt in die Menueliste (erster sichtbarer Eintrag), nicht ins Leere
+      if (e.key === "ArrowDown") { const erster = $$("#nav-liste a.nav").find((a) => !a.closest("[hidden]") && !a.hidden); if (erster) { e.preventDefault(); erster.focus(); } }
+      return;
+    }
     const liste = suchKandidaten();
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       if (!liste.length) return;
@@ -1835,12 +1839,14 @@
     }
   }
   function navBauen() {
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
     const suche = h("div", { class: "navsuche" }, icon("search"),
-      h("input", { type: "search", id: "nav-suche", placeholder: "Seiten suchen", "aria-label": "Seiten suchen", autocomplete: "off",
+      h("input", { type: "search", id: "nav-suche", placeholder: "Seiten suchen", "aria-label": "Seiten suchen", autocomplete: "off", "aria-keyshortcuts": "/ Control+K Meta+K",
         role: "combobox", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": "nav-liste",
         oninput: (e) => { suchAktiv = -1; suchMarkieren(null); navSuche(e.target.value); if (e.target.value) menueSchalten(true); },
         onfocus: (e) => { if (suchPanel && suchPanel.hidden && e.target.value.trim() && !schmal.matches) { suchPanelPlatz(); suchPanel.hidden = false; e.target.setAttribute("aria-expanded", "true"); } },
-        onkeydown: suchTasten }));
+        onkeydown: suchTasten }),
+      h("kbd", { class: "such-kuerzel", "aria-hidden": "true", title: "Suche mit der Taste " + (mac ? "/ oder Befehl+K" : "/ oder Strg+K") + " öffnen" }, mac ? "⌘K" : "/"));
     const nav = h("nav", { class: "navscroll", id: "nav-liste", "aria-label": "Lernpfad" });
     nav.addEventListener("keydown", navTasten);
     // Nach der Auswahl eines Treffers wird das Suchfeld geleert; der Bereich der Seite klappt wieder wie ohne Suche auf
@@ -2101,7 +2107,7 @@
     return a;
   }
   /** Quiz: Antwortreihenfolge wird bei jedem Aufbau gemischt (value jeder Option bleibt der urspruengliche Index, f.richtig gilt weiter).
-      Maus und Touch bestaetigen sofort; mit der Tastatur waehlen die Pfeiltasten nur, Enter (oder "Antwort pruefen") bestaetigt.
+      Maus, Touch und Tastatur gleich: erst waehlen (die Pfeiltasten waehlen nur), dann "Antwort pruefen" (oder Enter) - ein Fehlklick wertet nie endgueltig.
       Richtig und falsch zeigen Symbol und Text, nicht nur Farbe. Optional f.abschnitt: Rueckverweis nach einer falschen Antwort. */
   /* Anrede der Seite, die gerade gebaut wird: Seitenfeld anrede "sie" schaltet die festen Beschriftungen (Quiz, Mitnehmen, Checkliste) auf Sie. */
   const anredeSeite = an;
@@ -2118,9 +2124,7 @@
         const rueck = h("p", { class: "quiz-rueck", tabindex: "-1" });          // bekommt nach der Antwort den Fokus (die Antwortfelder sind dann gesperrt) und wird so vorgelesen
         const pruefen = h("button", { type: "button", class: "btn klein quiz-pruefen", hidden: true }, icon("check"), "Antwort prüfen");
         const fs = h("fieldset", { class: "quiz-frage" }, h("legend", null, f.frage));
-        let zeiger = 0, gewaehlt = null;
-        fs.addEventListener("pointerdown", () => { zeiger = performance.now(); });
-        fs.addEventListener("keydown", () => { zeiger = 0; });
+        let gewaehlt = null;
         const bestaetigen = (j) => {
           if (beantwortet.has(i)) return;
           beantwortet.add(i);
@@ -2155,8 +2159,9 @@
           inp.addEventListener("change", () => {
             if (beantwortet.has(i)) return;
             gewaehlt = j;
-            if (zeiger && performance.now() - zeiger < 1000) bestaetigen(j);          // Maus oder Touch: gleich auswerten
-            else pruefen.hidden = false;                                              // Tastatur: erst auswaehlen, dann bestaetigen
+            const neu = pruefen.hidden;
+            pruefen.hidden = false;                                                   // Maus, Touch und Tastatur: erst auswaehlen, dann bestaetigen
+            if (neu && !zeigerFein()) pruefen.scrollIntoView({ block: "nearest", behavior: "smooth" });      // am Handy liegt der Knopf sonst evtl. unter dem Bildrand
           });
           inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && gewaehlt != null && !beantwortet.has(i)) { e.preventDefault(); bestaetigen(gewaehlt); } });
           fs.append(h("label", { for: id }, inp, h("span", { class: "quiz-text" }, f.optionen[j])));
@@ -2372,7 +2377,7 @@
   /** Merkmal als schlichte Textzeile mit kleinem Symbol (keine Pille: Pillen sind Bedienbarem vorbehalten). */
   const kennzahl = (symbol, text) => h("span", { class: "kennzahl kennzahl-text" }, icon(symbol), text);
   /** Kennzahl als Sprungmarke zu einem Abschnitt der Seite (z. B. zum Spiel oder Labor). */
-  const sprungKennzahl = (symbol, text, anker) => h("a", { class: "kennzahl kennzahl-sprung", href: "#" + anker, onclick: (e) => { e.preventDefault(); zuAbschnitt(anker); } }, icon(symbol), text);
+  const sprungKennzahl = (symbol, text, anker) => h("a", { class: "kennzahl kennzahl-text kennzahl-link kennzahl-sprung", href: "#" + anker, onclick: (e) => { e.preventDefault(); zuAbschnitt(anker); } }, icon(symbol), text);
   /** Sprungmarke auf das erste Element, das passt: der Block "Auf dieser Seite" klappt dabei auf, ein Video-Block springt per zuAbschnitt (Fokus auf die Ueberschrift). */
   const sprungZuAbschnitten = () => {
     const block = $(".sprung-block"); if (block) { block.open = true; block.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
@@ -2486,7 +2491,7 @@
     const { t, re } = begriffeListe();
     const gesehen = new Set($$(".gl-info", wurzel).map((b) => b.dataset.gl));
     for (const l of $$(".flaeche label", wurzel)) {
-      if (l.querySelector(".gl-info")) continue;
+      if (l.querySelector(".gl-info") || l.closest(".quiz-frage")) continue;          // nie in eine Quiz-Antwort: ein Knopf in der Beschriftung waere verschachtelt und bei Fehlklick ein zweites Ziel
       re.lastIndex = 0;
       const m = re.exec(l.textContent || "");
       const k = m && t.get(m[1]);

@@ -57,6 +57,8 @@ const genau = (k) => k.addInitScript(() => { try { localStorage.setItem("kl-lese
   const zeile = await q.locator("label").first().evaluate((l) => { const i = l.querySelector("input").getBoundingClientRect(), tx = l.querySelector(".quiz-text").getBoundingClientRect(); return Math.abs(i.top - tx.top) < 16 && tx.left > i.right - 1; });
   pruefe(zeile, "Radiofeld steht links neben dem Text, nicht allein über ihm");
   await q.locator("label").first().click();
+  pruefe(await q.locator("input:disabled").count() === 0 && await q.locator(".quiz-rueck").innerText() === "", "Quiz: ein Klick wählt nur, wertet nicht endgültig");
+  await q.locator(".quiz-pruefen").click();
   await page.waitForTimeout(300);
   const nachher = await q.locator("label").evaluateAll((ls) => ls.map((l) => l.textContent.trim().slice(0, 30)));
   pruefe(JSON.stringify(vorher.map((v) => v.split("|")[0])) === JSON.stringify(nachher.map((v) => v.replace(/(Richtig|Deine Wahl, falsch)$/, "").trim().slice(0, 30)).map((v, i) => v)) || nachher.length === vorher.length, "Optionen bleiben in gleicher Reihenfolge");

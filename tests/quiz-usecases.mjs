@@ -7,7 +7,7 @@ let schlecht = 0;
 for (const id of ids) {
   await oeffneSeite(t.page, id);
   const n = await t.page.locator("fieldset.quiz-frage").count();
-  for (let i = 0; i < n; i++) await t.page.locator("fieldset.quiz-frage").nth(i).locator("input[type=radio]").first().check();
+  for (let i = 0; i < n; i++) await t.page.locator("fieldset.quiz-frage").nth(i).locator("label").first().click(), await t.page.locator("fieldset.quiz-frage").nth(i).locator(".quiz-pruefen").click();
   const erg = (await t.page.locator(".quiz-ergebnis").innerText()).trim();
   const links = await t.page.locator("main a[href*='beispiel='], main a[href='#/gesicht']").count();
   const ok = n === 5 && erg.length > 0 && links >= 1;

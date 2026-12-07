@@ -31,6 +31,7 @@ for (const [tag, b, h] of [["Handy", 390, 844], ["Tablet", 820, 1180], ["Desktop
   await oeffneSeite(page, "quellen-pruefen");
   await page.waitForSelector(".quiz-frage");
   await page.locator(".quiz-frage").first().locator("label").first().click();
+  await page.locator(".quiz-frage").first().locator(".quiz-pruefen").click();
   await page.waitForTimeout(200);
   const aufRueck = await page.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && !!a.closest(".quiz-frage"); });
   pruefe("Quiz: nach einer Antwort per Maus steht der Fokus auf der Rückmeldung", aufRueck);
