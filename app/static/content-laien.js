@@ -635,7 +635,10 @@ S["pfad-geschafft"] = {
 INHALT.kameraSeiten = ["gesicht", "hand-gesicht", "bild-schuetzen", "text-lesen", "objekt", "anlernen", "whisper", "faceswap", "uc-sicherheit-zutritt"];
 /* Menü und Startseite je Rolle (gelesen von app.js, nur Darstellung im Browser).
    menue.fuerDich     je Rolle höchstens zwölf Seiten (meist sechs): der Block "Für dich" im Menü, aufgeklappt.
-   menue.reihenfolge  je Rolle die Gruppen im zugeklappten Block "Alle Bereiche", die genannten zuerst; "Sicherheit" ist eine Sammelgruppe (menue.sammel).
+   menue.reihenfolge  je Rolle die Gruppen, die in der Suche vor den übrigen stehen (rollenGewicht in app.js); die Reihenfolge im Menü ist für alle gleich (menue.bereiche).
+   menue.bereiche     die fünf Oberbereiche des zugeklappten Blocks "Alle Bereiche": {name, symbol, satz, gruppen: [Gruppennamen aus INHALT.gruppen oder menue.zusatz]}. Jede Gruppe steht in genau einem Oberbereich.
+   menue.zusatz       Gruppen, die es nur im Menü gibt (Name: [Seiten-IDs]). Ihre Seiten haben HIER ihren Hauptort und stehen in ihrer Gruppe aus INHALT.gruppen nicht noch einmal im Menü.
+   menue.auchIn       Querverweise: {Gruppenname: [Seiten-ID oder "pfad:<Lernpfad-ID>"]}. Ein gekennzeichneter Eintrag ("auch in …") ohne zweiten Seitenlink; die Seite zählt nur an ihrem Hauptort.
    menue.einstiege    je Rolle genau drei Einstiege {id, titel, satz}: "Direkt zu" auf der Startseite und die drei Einträge in der Seitenleiste (Entscheidung 03.12.2026, Tabelle D).
                       titel steht als Beschriftung, satz als kurze Zeile darunter; Seiten-IDs, die es nicht gibt, fallen weg.
    startRollen        je Rolle Überschrift, ein Satz, die Blöcke der Startseite (experimente, morgen, empfohlen, repo) und die Karten:
@@ -670,16 +673,27 @@ INHALT.menue = {
       {id: "hardware", titel: "Hardware", satz: "Der Rechner dahinter"}],
   },
   reihenfolge: {
-    schule: ["Experimente", "Medienkompetenz", "Grundlagen", "Oberstufe und Abitur"],
-    lehrende: ["Für die Schule", "Medienkompetenz", "Grundlagen", "Oberstufe und Abitur"],
-    erwachsene: ["KI im Alltag in 15 Minuten", "Medienkompetenz", "Sicherheit", "Grundlagen", "Sprache", "Oberstufe und Abitur"],
-    technik: ["Der Rechner dahinter", "Wissen und RAG", "Agenten", "Sprache", "Sehen", "Oberstufe und Abitur"],
-    beruf: ["KI im Betrieb", "Business-Use-Cases", "Sicherheit", "Sprache"],
-    eltern: ["Medienkompetenz", "Sicherheit", "Für die Schule", "Grundlagen"],
+    schule: ["Experimente", "Medienkompetenz", "Grundlagen"],
+    lehrende: ["Für die Schule", "Medienkompetenz", "Grundlagen"],
+    erwachsene: ["KI im Alltag in 15 Minuten", "Medienkompetenz", "Grundlagen", "Sprache"],
+    technik: ["Der Rechner dahinter", "Wissen und RAG", "Agenten", "Sprache", "Sehen"],
+    beruf: ["KI im Betrieb", "Business-Use-Cases", "Sprache"],
+    eltern: ["Medienkompetenz", "Für die Schule", "Grundlagen"],
   },
-  sammel: {
-    Sicherheit: ["sicherheit-einfach", "datenschutz-im-alltag", "agenten-sicherheit", "recht"],
-    "Oberstufe und Abitur": ["neuronale-netze", "training", "bewertung", "rag-embedding", "tokens-sprachmodelle", "verzerrung-ethik", "quellen-pruefen"],
+  bereiche: [
+    {name: "Verstehen", symbol: "lightbulb", gruppen: ["KI im Alltag in 15 Minuten", "Grundlagen", "Wissen und RAG", "Agenten", "Daten und Prognosen"]},
+    {name: "Ausprobieren", symbol: "flask-conical", gruppen: ["Experimente", "Sehen", "Sprache"]},
+    {name: "Schule", symbol: "graduation-cap", gruppen: ["Für die Schule", "Medienkompetenz"]},
+    {name: "Betrieb", symbol: "briefcase", gruppen: ["KI im Betrieb", "Business-Use-Cases"]},
+    {name: "Über und Sicherheit", symbol: "shield-check", gruppen: ["Sicherheit", "Der Rechner dahinter"]},
+  ],
+  zusatz: {
+    Sicherheit: ["sicherheit-einfach", "datenschutz-im-alltag", "recht", "agenten-sicherheit"],
+  },
+  auchIn: {
+    Agenten: ["agenten-sicherheit"],
+    Medienkompetenz: ["datenschutz-im-alltag", "pfad:oberstufe"],
+    Grundlagen: ["recht"],
   },
   /* Zwischenüberschriften in einer langen Gruppe der Seitenleiste (app.js navBauen, gr.fuellen); Seiten ohne Eintrag stehen oben ohne Überschrift. */
   untergruppen: {

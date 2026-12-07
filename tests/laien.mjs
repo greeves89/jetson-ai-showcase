@@ -196,8 +196,12 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await page.dispatchEvent("#nav-suche", "input");
   // Pfeiltasten im Menue
   if ((await page.getAttribute(".nav-alle", "aria-expanded")) !== "true") await page.click(".nav-alle");
-  pruefe(await page.locator(".navgruppe .navkopf:visible").count() >= 8, "Alle Bereiche klappt die Gruppen auf (Akkordeon, jeweils zu)");
-  await page.focus(".nav-alle-inhalt .navkopf[aria-expanded=false]:visible >> nth=0");
+  pruefe(await page.locator(".nav-ober-kopf:visible").count() === 5, "Alle Bereiche zeigt fünf Oberbereiche (Akkordeon, jeweils zu)");
+  await page.focus(".nav-alle-inhalt .nav-ober-kopf[aria-expanded=false]:visible >> nth=0");
+  await page.keyboard.press("ArrowRight");
+  pruefe(await page.evaluate(() => document.activeElement.matches(".nav-ober-kopf") && document.activeElement.getAttribute("aria-expanded") === "true"), "Pfeil rechts oeffnet den Oberbereich");
+  await page.keyboard.press("ArrowDown");
+  pruefe(await page.evaluate(() => document.activeElement.matches(".navkopf:not(.nav-ober-kopf)")), "Pfeil runter springt zur ersten Gruppe");
   await page.keyboard.press("ArrowRight");
   pruefe(await page.evaluate(() => document.activeElement.getAttribute("aria-expanded") === "true"), "Pfeil rechts oeffnet die Gruppe");
   await page.keyboard.press("ArrowDown");

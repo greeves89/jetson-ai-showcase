@@ -27,8 +27,9 @@ const sichtbar = await t.page.evaluate(() => [...document.querySelectorAll("#nav
 console.log("Menue offen, sichtbare Eintraege beim Start:", sichtbar);
 if (sichtbar > 8 || sichtbar < 3) ok = false;
 await t.page.click(".nav-alle");
-await t.page.click(".nav-alle-inhalt .navkopf >> nth=1");
-await t.page.click(".nav-alle-inhalt .navgruppe:not([hidden]) a.nav:visible >> nth=0");
+await t.page.click(".nav-ober-kopf >> nth=1");                                          // Oberbereich (Ausprobieren), dann seine erste Gruppe, dann eine Seite
+await t.page.click(".nav-ober-inhalt:visible .navkopf >> nth=0");
+await t.page.click(".nav-ober-inhalt:visible .navgruppe:not([hidden]) a.nav:visible >> nth=0");
 await t.page.waitForTimeout(600);
 const zu = await t.page.evaluate(() => !document.body.classList.contains("menue-offen"));
 console.log("Menue schliesst nach Auswahl:", zu, "URL:", new URL(t.page.url()).pathname);
