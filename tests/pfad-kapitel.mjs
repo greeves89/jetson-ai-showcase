@@ -38,7 +38,7 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   pruefe(kapitel.length === 4 && kapitel[0].offen && kapitel.slice(1).every((k) => !k.offen), "Mein Pfad: 4 Kapitel, nur das aktuelle offen: " + kapitel.map((k) => k.kopf).join(" | "));
   pruefe(kapitel.every((k, i) => new RegExp("^Kapitel " + (i + 1) + ": .+0 von \\d+ · (ca\\.|rund) \\d+ Min").test(k.kopf)), "jedes Kapitel nennt Namen, Stand und EINE Zeitsumme");
   const start = norm(await page.textContent("#mein-pfad a.pfad-start"));
-  pruefe(/Mit Schritt 1 starten/.test(start) && /Kapitel 1 von 4 · Schritt 1 von 3/.test(start), "Startknopf: " + start);
+  pruefe(/Mit Schritt 1 starten/.test(start) && /Schritt 1 von 11 · Kapitel 1 von 4/.test(start), "Startknopf zählt im ganzen Pfad (wie „Mein Pfad 0 von 11“): " + start);
   await page.click("#mein-pfad a.pfad-start");
   await page.waitForSelector(".pfad-weiter a");
   const ersteId = await page.evaluate(() => location.pathname.slice(1));
@@ -55,8 +55,8 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.click(".merken-streifen button[data-merken=ja]");
   pruefe(/^Gemerkt\./.test(norm(await streifen.textContent())) && await page.locator(".merken-streifen [data-merken]:visible").count() === 0 && (await ls(page, "kl-merken")) === "1" && (await streifen.getAttribute("class")).includes("bestaetigt") && (await streifen.locator("p").getAttribute("aria-live")) === "polite", "Ja: kurze Bestätigung in der Statuszeile (aria-live), Knöpfe weg, Merken ist an");
-  await streifen.waitFor({ state: "hidden", timeout: 8000 });
-  pruefe(true, "Streifen schließt sich nach der Bestätigung von selbst");
+  await page.waitForTimeout(4600);
+  pruefe(await streifen.isVisible() && /^Gemerkt\./.test(norm(await streifen.textContent())), "Bestätigung bleibt in gleicher Höhe stehen (Runde 5: kein Selbstschließen, kein zweiter Sprung)");
   // Ohne das Seitenende zu sehen bleibt der Schritt offen; ist das Seitenende (die Abschlusskarte) im Bild, gilt er als erledigt, der Zähler zieht sofort mit
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "1", null, { timeout: 12000 });
@@ -73,6 +73,9 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   pruefe((await gelesen(page)).length === 2 && /Kapitel 1 von 4 · Schritt 3 von 3/.test(norm(await page.textContent(".pfad-balken"))), "zwei Haken, dritter Schritt: " + norm(await page.textContent(".pfad-balken")));
   // Kapitelende
   const ende = page.locator(".kapitel-ende");
+  // Der Titel hängt am echten Stand (Runde 5): erst wenn der Abschluss-Block nach der Verweildauer im Bild war, ist der dritte Schritt angesehen und es steht „Kapitel geschafft“
+  await page.evaluate(() => document.querySelector(".kapitel-ende").scrollIntoView({ block: "center" }));
+  await page.waitForFunction(() => document.querySelector(".kapitel-ende").dataset.fertig === "1", null, { timeout: 12000 });
   const endeText = norm(await ende.textContent());
   pruefe(/Kapitel geschafft/.test(endeText) && /Das nehmen Sie mit/.test(endeText) && !/Das nimmst du mit/.test(endeText), "Kapitelende, Rolle erwachsene spricht Sie: " + endeText.slice(0, 80));
   const saetze = await ende.locator(".merk-saetze li").allTextContents();
@@ -106,7 +109,7 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.waitForSelector("#mein-pfad");
   let kap = await page.$$eval("#mein-pfad details.kapitel", (d) => d.map((x) => ({ offen: x.open, fertig: x.classList.contains("fertig") })));
   pruefe(kap[0].fertig && !kap[0].offen && kap[1].offen && !kap[1].fertig, "Mein Pfad: Kapitel 1 mit Haken und zu, Kapitel 2 offen " + JSON.stringify(kap));
-  pruefe(/Kapitel 2 von 4 · Schritt 1 von 3/.test(norm(await page.textContent("#mein-pfad a.pfad-start"))), "Weiter-Knopf zeigt Kapitel 2, Schritt 1");
+  pruefe(/Schritt 4 von 11 · Kapitel 2 von 4/.test(norm(await page.textContent("#mein-pfad a.pfad-start"))), "Weiter-Knopf zeigt Schritt 4 von 11, Kapitel 2");
   await page.click("#mein-pfad details.kapitel:nth-child(1) summary");
   const haken = page.locator("#mein-pfad details.kapitel:nth-child(1) .pfad-haken-knopf").first();
   pruefe(await haken.getAttribute("aria-pressed") === "true", "Haken ist ein Knopf mit aria-pressed=true");
@@ -133,7 +136,8 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   const id1 = await page.evaluate(() => location.pathname.slice(1));
   await page.click(".merken-streifen button[data-merken=nein]");
   pruefe(/^Nicht gemerkt\./.test(norm(await page.locator(".merken-streifen").textContent())) && (await ls(page, "kl-merken")) === null, "Nein: kurze Bestätigung, nichts gemerkt");
-  await page.locator(".merken-streifen").waitFor({ state: "hidden", timeout: 8000 });
+  await page.waitForTimeout(4600);
+  pruefe(await page.locator(".merken-streifen").isVisible(), "Nein: Bestätigung bleibt stehen");
   await weiterZur(page, id1);
   pruefe((await page.locator(".merken-streifen:visible").count()) === 0 && (await ls(page, "kl-gelesen")) === null, "nach Nein kommt der Streifen nicht wieder, nichts liegt im Browser");
   await page.reload({ waitUntil: "load" }); await page.waitForSelector(".pfad-weiter a");
@@ -178,6 +182,8 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await weiterZur(page, id1);
   const id2 = await page.evaluate(() => location.pathname.slice(1));
   await weiterZur(page, id2);
+  await page.evaluate(() => document.querySelector(".kapitel-ende").scrollIntoView({ block: "center" }));
+  await page.waitForFunction(() => document.querySelector(".kapitel-ende").dataset.fertig === "1", null, { timeout: 12000 });
   const endeText = norm(await page.textContent(".kapitel-ende"));
   pruefe(/Kapitel geschafft/.test(endeText) && /Das nimmst du mit/.test(endeText) && !/Das nehmen Sie mit/.test(endeText), "Schule: Kapitelende spricht du");
   await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(300);

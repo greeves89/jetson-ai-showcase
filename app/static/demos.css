@@ -260,3 +260,9 @@ span.d-frage{font-size:.875rem;display:inline-flex;gap:8px;align-items:center;fl
 @keyframes d-karte-ein{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.d-karte{animation:none;transition:none}}
 @media(max-width:700px){.kameras.d-hg{grid-template-columns:1fr}}
+
+/* ---------- Chat Runde 5: nichts wandert beim Schreiben ---------- */
+/* Waehrend die Antwort laeuft, behaelt der Verlauf mindestens eine feste Hoehe: Eingabe und Stopp-Knopf darunter bleiben an ihrem Platz (kurze Antworten verschieben nichts). */
+.d-chatbox.laeuft .verlauf{min-height:16rem}
+/* Modellzeile klebt nicht an den Beispielfragen */
+.vorschlaege + .d-modell{margin-top:20px}

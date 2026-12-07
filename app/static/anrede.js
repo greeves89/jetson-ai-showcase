@@ -71,6 +71,7 @@
     if (/eist$/.test(l)) return l.slice(0, -1) + "en";                           // reist -> reisen
     if (/st$/.test(l) && l.length >= 5) return l.slice(0, -2) + "en";
     if (nah && /[ßxz]t$/.test(l) && l.length >= 5) return l.slice(0, -1) + "en";
+    if (/(?:ließ|ieß|üß|eiß|oß)t$/.test(l) && l.length >= 6 && l !== "heißt") return l.slice(0, -1) + "en";      // schließt, genießt, fließt, beißt, grüßt: Stamm auf ß, auch weiter vom "du" entfernt
     return null;
   }
   /** Sie-Verb (3. Person Plural, Infinitiv) -> 2. Person Singular. */

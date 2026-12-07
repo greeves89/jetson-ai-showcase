@@ -452,6 +452,9 @@
     stats._z.forEach((fn) => { try { fn(stats.letzte, stats.fehl); } catch (e) { console.error(e); } });
   }
 
+  /** Sofort neu abfragen (zum Beispiel direkt nach einer Chat-Antwort), damit Status und Punkt nicht bis zum naechsten Takt veraltet bleiben. */
+  stats.jetzt = () => poll();
+
   /* ------------------------------------------------------------ Videos */
   /** Videokatalog laden. Antwortet der Server nicht binnen 12 Sekunden oder mit einem Fehler, kommt { videos: [], fehler: true }: Der Videoblock zeigt dann eine
    *  freundliche Meldung mit "Neu laden" (statt ewig "Das Video wird geladen"). Ein leerer Katalog ohne Fehler laesst den Block weg. */
@@ -826,6 +829,7 @@
     ausprobiert.add(id);
     fortschrittSchreiben("kl-ausprobiert", JSON.stringify([...ausprobiert]));
     document.dispatchEvent(new CustomEvent("kl-merken-geaendert"));
+    document.dispatchEvent(new CustomEvent("kl-fortschritt"));
   }
   /** Zaehlt die Schritte eines Pfades: { m alle, a ausprobiert, b nur angesehen (gelesen, nicht ausprobiert), o noch offen }. Eine Quelle fuer Abschlusskarte und Abschlussseite. */
   function schrittStand(ids) {
@@ -846,13 +850,14 @@
     fortschrittSchreiben("kl-gelesen", JSON.stringify([...gelesen])); fortschrittSchreiben("kl-ausprobiert", JSON.stringify([...ausprobiert])); zuletztSpeichern();
     if (lesemodusGemerkt) fortschrittSchreiben("kl-lesemodus", lesemodus);
     wegSpeichern();
+    speicherSchreiben("kl-pfad", merken && pfadWahl ? pfadWahl : null);
     if (!merken) { haken.leeren(); quizStand.leeren(); } else quizStand.uebernehmen();
     document.dispatchEvent(new CustomEvent("kl-merken-geaendert"));          // Checklisten schreiben ihren Stand neu (an: dauerhaft, aus: nur Sitzung)
     for (const b of $$(".merken-schalter")) { b.setAttribute("aria-checked", String(merken)); const t = $(".merken-zustand", b); if (t) t.textContent = merken ? "an" : "aus"; }
     if (aktuelleId === "start") route(window.scrollY);
   }
   /* Merken-Streifen (Entscheidung 03.12.2026, E): beim ersten Pfadstart eine schmale, nicht blockierende Frage am Seitenanfang, nie ueber "Weiter".
-     Ja = merkenSetzen(true) (die vorhandene Einwilligung). Nein gilt nur fuer diese Sitzung (sessionStorage, sonst Arbeitsspeicher), danach kommt der Streifen nicht wieder. */
+     Ja = merkenSetzen(true) (die vorhandene Einwilligung). Nein gilt nur fuer diese Sitzung (sessionStorage, sonst Arbeitsspeicher), danach kommt der Streifen nicht wieder. Die Bestaetigung bleibt in gleicher Hoehe stehen (kein Layoutsprung). */
   let merkenNein = false, merkenGezeigt = false;
   try { merkenNein = sessionStorage.getItem("kl-merken-nein") === "1"; merkenGezeigt = sessionStorage.getItem("kl-merken-gezeigt") === "1"; } catch (e) { /* nur Arbeitsspeicher */ }
   function merkenStreifen() {
@@ -863,10 +868,10 @@
     const antworten = (text) => {
       for (const x of $$(".merken-streifen")) {
         const p = $("p", x), k = $(".merken-streifen-knoepfe", x);
+        x.style.minHeight = x.offsetHeight + "px";                              // gleiche Hoehe wie die Frage: die Seite darunter springt weder jetzt noch spaeter
         if (k) k.hidden = true;
-        if (p) p.textContent = text;
+        if (p) { p.textContent = text; p.tabIndex = -1; p.focus({ preventScroll: true }); }        // der Fokus bleibt im Streifen (nicht auf body), die Bestaetigung wird vorgelesen
         x.classList.add("bestaetigt");
-        setTimeout(() => { x.hidden = true; }, 4000);
       }
     };
     return h("div", { class: "merken-streifen keine-druck", role: "region", "aria-label": "Fortschritt merken" },
@@ -915,6 +920,7 @@
     gelesen = new Set(); ausprobiert = new Set(); zuletzt = null;
     quizStand.leeren();
     for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt"]) { speicherSchreiben(k, null); sitzungSchreiben(k, null); }
+    pfadMerken(null);                                                         // die Pfadwahl gehoert zum Fortschritt: nach dem Loeschen beginnt nichts mehr "im Pfad"
     fortschrittZeigen();
     if (aktuelleId === "start") route(window.scrollY);
   }
@@ -928,6 +934,7 @@
     for (const b of $$(".fs-balken")) { b.setAttribute("aria-valuenow", String(f.prozent)); const i = $("i", b); if (i) i.style.width = f.prozent + "%"; }
     for (const a of $$(".nav")) { const ok = $(".ok", a); if (ok) ok.hidden = !(gelesen.has(a.dataset.id) && a.dataset.id !== "start"); }
     navPfadAktualisieren();
+    document.dispatchEvent(new CustomEvent("kl-fortschritt"));                        // Pfadbalken, Abschlusskarte und Kapitelende zeichnen sich nach dem Stand neu
     for (const gr of navGruppen) {
       const ids = gr.ids || [];
       const n = ids.filter((id) => gelesen.has(id)).length;
@@ -1144,7 +1151,11 @@
   function anredeBestimmen(id) {
     const sd = id ? INHALT.seiten[id] : null, w = aktiverWeg();
     const nativ = sd && sd.anrede === "sie" ? "sie" : "du";
-    if (!w || !wegAnrede(w)) return nativ;
+    if (!w || !wegAnrede(w)) {
+      // Ohne Rolle gilt im gewaehlten Pfad EINE Anrede: die der ersten Pfadseite (Pfad "Neu hier" bleibt bei Du, auch wenn eine spaetere Seite urspruenglich Sie schreibt)
+      const pf = !w && sd && pfadWahl ? pfadFuer(id) : null, erste = pf && INHALT.seiten[pf.ids[0]];
+      return erste ? (erste.anrede === "sie" ? "sie" : "du") : nativ;
+    }
     if (!sd) return wegAnrede(w);                                   // Start, Hub, Fehlerseite: die Rolle bestimmt
     // Eine Sie-Seite wird nur fuer die Rolle mit Du umgeschrieben, wenn sie zu deren Weg gehoert (Pfad, "Fuer dich"); die Umschreibung Du -> Sie ist die zuverlaessige Richtung
     if (wegAnrede(w) === "du" && nativ === "sie") return seiteGehoertZurRolle(id, w, true) ? "du" : nativ;
@@ -1178,10 +1189,11 @@
      (je Tab in sessionStorage kl-pfad), damit Pfadfuss und "Naechste Seite" im gewaehlten Pfad bleiben,
      auch wenn eine Seite in mehreren Pfaden steht. Ohne Wahl gibt es KEINE Pfadangaben: nie als Rueckfall aus der Rolle, nie "erster Pfad mit dieser Seite". */
   let pfadWahl = null;
-  { try { pfadWahl = sessionStorage.getItem("kl-pfad") || null; } catch (e) { /* ohne Speicher */ } }          // immer nur je Tab (sessionStorage), auch mit Einwilligung zum Merken
+  { try { pfadWahl = sessionStorage.getItem("kl-pfad") || (merken ? localStorage.getItem("kl-pfad") : null) || null; } catch (e) { /* ohne Speicher */ } }          // je Tab (sessionStorage); mit Einwilligung zum Merken zusaetzlich dauerhaft, damit "Weiter, wo du aufgehoert hast" im Pfad bleibt
   function pfadMerken(id) {
     pfadWahl = id || null;
     try { if (id) sessionStorage.setItem("kl-pfad", id); else sessionStorage.removeItem("kl-pfad"); } catch (e) { /* nur im Arbeitsspeicher */ }
+    speicherSchreiben("kl-pfad", merken && id ? id : null);
   }
   const pfadQuery = (pfadId) => (pfadId ? "pfad=" + encodeURIComponent(pfadId) : "");
   /** Der aktiv gewaehlte Pfad (?pfad= oder pfadMerken), falls die Seite darin steht; sonst null (dann keine Pfadangaben auf der Seite). */
@@ -1204,10 +1216,13 @@
   }
   /** Wohin "Weiter" fuehrt: zuletzt geoeffnete, noch nicht gelesene Seite, sonst die naechste im Pfad des Weges, sonst irgendeine offene. */
   function weiterZiel() {
-    if (zuletzt && zaehlbar(zuletzt.id) && !gelesen.has(zuletzt.id)) return { id: zuletzt.id, art: "zuletzt" };
+    if (zuletzt && zaehlbar(zuletzt.id) && !gelesen.has(zuletzt.id)) {
+      const gewaehlt = pfadWahl && pfadeListe().find((x) => x.id === pfadWahl && x.ids.includes(zuletzt.id));      // der gewaehlte Pfad bleibt beim Weiterlesen erhalten (?pfad=)
+      return { id: zuletzt.id, art: "zuletzt", pfad: gewaehlt || null };
+    }
     const w = aktiverWeg();
     const alle = pfadeListe();
-    for (const p of [...alle.filter((x) => w && x.rolle === w), ...alle]) { const n = pfadNaechste(p); if (n) return { id: n, art: "pfad", pfad: p }; }
+    for (const p of [...alle.filter((x) => x.id === pfadWahl), ...alle.filter((x) => w && x.rolle === w), ...alle]) { const n = pfadNaechste(p); if (n) return { id: n, art: "pfad", pfad: p }; }
     const rest = alleSeiten().find((id) => !gelesen.has(id));
     return rest ? { id: rest, art: "rest" } : null;
   }
@@ -1996,6 +2011,13 @@
     const balken = h("div", { class: "fs-balken", role: "progressbar", "aria-label": "Dein Fortschritt", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, h("i"));
     return h("section", { class: "fs " + (klasse || ""), "aria-label": "Fortschritt" }, h("span", { class: "fs-text" }), balken);
   }
+  /** Fortschritt im gewaehlten Pfad (Karte "Weiter" auf der Startseite): "2 von 3 Schritten angesehen" mit Balken, gleiche Zaehlung wie Abschlusskarte und Abschlussseite (schrittStand). */
+  function pfadFortschrittLeiste(pf) {
+    const st = schrittStand(pf.ids), n = st.a + st.b, i = h("i");
+    i.style.width = Math.round(n / (st.m || 1) * 100) + "%";
+    return h("section", { class: "fs pfad-fs", "aria-label": "Fortschritt im Pfad" }, h("span", { class: "fs-pfad-text" }, "Im Pfad „" + pf.name + "“: " + schrittStandText(st)),
+      h("div", { class: "pf-balken", role: "progressbar", "aria-label": "Fortschritt im Pfad " + pf.name, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(Math.round(n / (st.m || 1) * 100)) }, i));
+  }
   /** Feste Oberflaeche (Seitenleiste, Kopfleiste, Fortschritt) in die Anrede der Ansicht bringen; die Seite selbst schreibt seiteBauen, neue Bausteine der Beobachter. */
   function anredeChrome() {
     const ziel = seitenSie ? "sie" : "du";
@@ -2717,6 +2739,11 @@
     const st = kapitelStand(p, id);
     return (p.kap.length > 1 ? "Kapitel " + (st.ki + 1) + " von " + p.kap.length + " · " : "") + "Schritt " + (st.si + 1) + " von " + st.k.ids.length;
   }
+  /** Startseite: "Schritt 4 von 9 · Kapitel 2 von 3", gezaehlt im ganzen Pfad (dieselbe Zahl wie "Mein Pfad 3 von 9 Schritten"), bei nur einem Kapitel ohne den Kapitelteil. */
+  function pfadSchrittText(p, id) {
+    const st = kapitelStand(p, id);
+    return "Schritt " + (p.ids.indexOf(id) + 1) + " von " + p.ids.length + (p.kap.length > 1 ? " · Kapitel " + (st.ki + 1) + " von " + p.kap.length : "");
+  }
   /** Kapitel als aufklappbare Liste mit Haken und EINER Zeitangabe je Kapitel (zeitText); das Kapitel mit dem naechsten Schritt ist offen, die anderen zu. */
   function kapitelListe(p, aktuell, offen) {
     if (p.kap.length < 2) return pfadSchrittListe(p, aktuell, true);
@@ -2748,12 +2775,12 @@
       : h("a", { class: "pfad-start", href: adresse(next, pfadQuery(rp.id)), dataset: { schritt: String(rp.ids.indexOf(next) + 1) } }, icon("route"),
           h("span", { class: "pfad-start-text" },
             h("b", null, gestartet ? "Weiter: " + (sd.nav || sd.titel) : "Mit Schritt 1 starten"),
-            h("small", null, gestartet ? kapitelText(rp, next) + " · " + rp.name : (sd.nav || sd.titel) + " · " + kapitelText(rp, next) + " · " + rp.name)), icon("arrow-right"));
+            h("small", null, gestartet ? pfadSchrittText(rp, next) + " · " + rp.name : (sd.nav || sd.titel) + " · " + pfadSchrittText(rp, next) + " · " + rp.name)), icon("arrow-right"));
     const fertigLinks = next ? null : h("p", { class: "pfad-fertig-links" },
       h("a", { class: "textlink", href: adresse("pfad-geschafft", pfadQuery(rp.id)) }, icon("book-open"), "Rückblick und Merkblatt"),
       h("a", { class: "textlink", href: adresse(rp.ids[0], pfadQuery(rp.id)) }, icon("refresh-cw"), "Pfad noch einmal von vorn"));
     return h("section", { class: "block mein-pfad-block", id: "mein-pfad", "aria-label": "Mein Pfad" }, knopf, fertigLinks,
-      h("div", { class: "pfad-kopf-liste" }, h("h2", null, "Mein Pfad", h("small", null, n + " von " + m)), kapitelListe(rp, next || rp.ids[0], offen)));
+      h("div", { class: "pfad-kopf-liste" }, h("h2", null, "Mein Pfad", h("small", null, n + " von " + m + (m === 1 ? " Schritt" : " Schritten"))), kapitelListe(rp, next || rp.ids[0], offen)));
   }
   /** "Direkt zu": die drei Einstiege der Rolle (INHALT.menue.einstiege) als Kacheln, gleiche Optik wie die Kacheln von "Alle Bereiche". */
   function direktBlock(w) {
@@ -2782,19 +2809,20 @@
     if (!f.n && !(zuletzt && zaehlbar(zuletzt.id))) return null;
     const ziel = weiterZiel();
     const sd = ziel && INHALT.seiten[ziel.id];
+    const pf = ziel && ziel.pfad ? ziel.pfad : null;                                            // Pfad, in dem es weitergeht: der Link behaelt ?pfad=, die Leiste zaehlt dessen Schritte
     const text = !ziel ? "Du hast alle Seiten gelesen. Stöbere in den Pfaden oder wiederhole ein Quiz."
-      : ziel.art === "zuletzt" ? "Du warst zuletzt bei „" + sd.titel + "“."
+      : ziel.art === "zuletzt" ? "Du warst zuletzt bei „" + sd.titel + "“" + (pf ? " im Pfad „" + pf.name + "“." : ".")
       : ziel.art === "pfad" ? "Als Nächstes im Pfad „" + ziel.pfad.name + "“: " + sd.titel + "."
       : "Noch nicht gelesen: " + sd.titel + ".";
-    const loeschen = h("button", { type: "button", class: "textlink fs-loeschen", onclick: (e) => {
+    const loeschen = h("button", { type: "button", class: "btn klein fs-loeschen", onclick: (e) => {
       const b = e.currentTarget;
       if (b.dataset.sicher) { fortschrittLoeschen(); return; }
       b.dataset.sicher = "1"; b.replaceChildren(icon("trash-2"), "Wirklich löschen? Noch einmal " + geste("klicken", "tippen"));
     } }, icon("trash-2"), "Fortschritt löschen");
     return h("section", { class: "block weiter-karte", id: "weiter" },
       h("div", { class: "weiter-in" },
-        h("div", { class: "weiter-text" }, h("h2", null, icon("play"), "Weiter, wo du aufgehört hast"), h("p", null, text), fortschrittLeiste()),
-        ziel ? h("a", { class: "btn primary", href: adresse(ziel.id, ziel.art === "pfad" ? pfadQuery(ziel.pfad.id) : ""), onclick: () => { if (ziel.art === "zuletzt" && zuletzt) scrollZiel = { id: ziel.id, y: zuletzt.y }; } }, "Weiter lesen", icon("chevron")) : null),
+        h("div", { class: "weiter-text" }, h("h2", null, icon("play"), "Weiter, wo du aufgehört hast"), h("p", null, text), pf ? pfadFortschrittLeiste(pf) : fortschrittLeiste()),
+        ziel ? h("a", { class: "btn primary", href: adresse(ziel.id, pf ? pfadQuery(pf.id) : ""), onclick: () => { if (ziel.art === "zuletzt" && zuletzt) scrollZiel = { id: ziel.id, y: zuletzt.y }; } }, "Weiter lesen", icon("chevron")) : null),
       h("p", { class: "weiter-fuss" }, merken ? "Dein Fortschritt liegt nur in deinem Browser. " : "Dein Fortschritt gilt nur, solange diese Seite offen ist. ",
         merken ? null : h("button", { type: "button", class: "textlink", onclick: () => merkenSetzen(true) }, icon("save"), "In diesem Browser merken"), " ", loeschen));
   }
@@ -2827,7 +2855,7 @@
       h("span", { class: "weg-ic", "aria-hidden": "true" }, icon(w.symbol)), h("span", { class: "weg-text" }, h("b", null, w.titel), h("span", null, w.satz))));
     return h("section", { class: "block weg-wahl", id: "weg" },
       h("h2", null, icon("compass"), "Wofür bist du hier?"),
-      h("p", { class: "start-lead" }, an("Freiwillig. Die Rolle ordnet nur diese Seite und bleibt in deinem Browser.", "Freiwillig. Die Rolle ordnet nur diese Seite und bleibt in Ihrem Browser.")),
+      h("p", { class: "start-lead" }, an("Freiwillig. Die Rolle ordnet nur diese Seite und gilt in diesem Tab.", "Freiwillig. Die Rolle ordnet nur diese Seite und gilt in diesem Tab.")),
       h("div", { class: "weg-kacheln karten karten-3" }, kacheln));
   }
   /** Bloecke der Startseite je Rolle (INHALT.startRollen). */
@@ -3034,7 +3062,7 @@
         karte({ symbol: "phone-call", kicker: "Schutz", titel: "Schutz vor Betrug am Telefon", text: "Falscher Anruf: auflegen, selbst zurückrufen, im Zweifel 110.", meta: zeitFeld("falscher-anruf"), href: adresse("falscher-anruf"), knopf: "Ansehen" })));
     // Ohne gewaehlte Rolle stehen die sechs Rollen direkt unter der Ueberschrift (auch wenn das Willkommens-Fenster fehlt oder zu ist)
     const rollenZeile = w ? null : h("section", { class: "block rollen-zeile", id: "rollen-zeile", "aria-label": "Rolle wählen" },
-      h("p", { class: "rollen-lead" }, "Wofür bist du hier?", h("small", null, an("Die Rolle bleibt in deinem Browser.", "Die Rolle bleibt in Ihrem Browser."))),
+      h("p", { class: "rollen-lead" }, "Wofür bist du hier?", h("small", null, "Die Rolle gilt in diesem Tab.")),
       h("div", { class: "rollen-chips", role: "group", "aria-label": "Rolle wählen" }, Object.entries(WEGE).map(([k, wg]) =>
         h("button", { type: "button", class: "chip rollen-chip", dataset: { weg: k }, onclick: () => wegWaehlen(k) }, icon(wg.symbol), wg.titel))));
     const fuss = h("section", { class: "block start-fuss" },
@@ -3051,13 +3079,13 @@
         // Ohne Rolle: die Rollenwahl steht direkt unter dem Einleitungssatz im Kopf (erster Bildschirm), die Abzeichen danach, das Schaufenster darunter
         ...(w ? { lead: ersterSatz(klar(R.satz || seite.kurz)) } : { leadMd: R.satz || seite.kurz, lead: klar(R.satz || seite.kurz) }),
         unten: w ? h("div", { class: "hero-aktionen" }, chip) : [rollenZeile, h("div", { class: "kennzahlen" }, kennzahl("badge-check", "Kostenlos"), kennzahl("user-check", "Ohne Anmeldung"))] }),
+      w ? null : weiterKarte(),                      // Wiederkehrer: "Weiter, wo du aufgehoert hast" steht direkt unter dem Seitenkopf, nicht erst nach dem Schaufenster
       w ? null : schaufenster(chip),
       einstiege,
       rp ? pfadKopfBlock(rp) : null,
       w ? direktBlock(w) : null,
       w ? wegZeile : null,
       alleBlock,
-      w ? null : weiterKarte(),
       weitere,
       w ? null : fuss);
   }
@@ -3122,7 +3150,19 @@
     if (!pf) return null;
     const st = kapitelStand(pf, id);
     const anker = pf.rolle && pf.rolle === aktiverWeg() ? "mein-pfad" : "lernpfade";       // Pfad der gewählten Rolle: "Mein Pfad", sonst die Liste der Lernpfade
-    const i = h("i"); i.style.width = Math.round((st.si + 1) / st.k.ids.length * 100) + "%";
+    /* Der Balken zeichnet die POSITION neutral (ein Segment je Schritt des Kapitels, das aktuelle mit Rahmen) und faerbt nur Angesehenes gruen: so widerspricht er dem Zaehler
+       "n von m angesehen" der Abschlusskarte nie (Entscheidung Runde 5). Er folgt dem Fortschritt ueber das Ereignis kl-fortschritt. */
+    const seg = st.k.ids.map((x, j) => h("span", { class: "seg" + (j === st.si ? " hier" : ""), dataset: { schritt: String(j + 1) } }));
+    const balken = h("div", { class: "pf-balken pf-segmente", role: "progressbar", "aria-label": "Schritte im Kapitel angesehen", "aria-valuemin": "0", "aria-valuemax": String(st.k.ids.length) }, seg);
+    const zeichnen = () => {
+      let n = 0;
+      st.k.ids.forEach((x, j) => { const ok = gelesen.has(x) || ausprobiert.has(x); if (ok) n++; seg[j].classList.toggle("gesehen", ok); });
+      balken.setAttribute("aria-valuenow", String(n));
+      balken.setAttribute("aria-valuetext", "Schritt " + (st.si + 1) + " von " + st.k.ids.length + ", " + n + " angesehen");
+    };
+    zeichnen();
+    document.addEventListener("kl-fortschritt", zeichnen);
+    montiert.push({ destroy() { document.removeEventListener("kl-fortschritt", zeichnen); } });
     return h("div", { class: "pfad-balken keine-druck", dataset: { pfad: pf.id } },
       h("p", { class: "pfad-weiter-info" }, h("span", { class: "pfad-name" }, "Pfad „" + pf.name + "“, "), zaehlerSpans(kapitelText(pf, id)), h("span", { class: "pf-punkt" }, ". "),
         h("a", { class: "textlink pfad-uebersicht", href: "/#" + anker, onclick: (e) => {
@@ -3131,7 +3171,7 @@
           if (aktuelleId !== "start") navigiere({ id: "start", query: "" });
           setTimeout(() => zuAbschnitt(anker), 60);
         } }, h("span", { class: "pfad-zur" }, "Zur "), "Pfadübersicht")),
-      h("div", { class: "pf-balken", role: "progressbar", "aria-label": "Schritt im Kapitel", "aria-valuemin": "1", "aria-valuemax": String(st.k.ids.length), "aria-valuenow": String(st.si + 1) }, i));
+      balken);
   }
   /** Ein Satz je Seite als Merksatz: erster Punkt unter "mitnehmen", sonst ein "merke" der Abschnitte, sonst der erste Satz von "kurz". Kurze Saetze gehen vor. */
   function merkSatzVon(id, nr) {
@@ -3242,15 +3282,34 @@
   /** Abschluss eines Kapitels (am letzten Schritt): "Kapitel geschafft" bzw. am Pfadende "Pfad geschafft", drei Merksaetze und das Merkblatt zum Drucken. */
   function kapitelEndeBlock(pf, id, erledigt) {
     const st = kapitelStand(pf, id);
-    const titel = st.letztesKap && pf.kap.length === 1 ? "Alle Schritte gelesen" : "Kapitel geschafft";
     const wo = pf.kap.length > 1 ? "Kapitel " + (st.ki + 1) + " von " + pf.kap.length + ": " + st.k.name : pf.name;
-    return h("section", { class: "block kapitel-ende", dataset: { pfad: pf.id, kapitel: String(st.ki + 1) }, "aria-label": titel },
+    const ikon = h("span", { class: "kapitel-ende-ikon" });
+    const titel = h("span", { class: "kapitel-ende-titel" });
+    const offen = h("p", { class: "kapitel-ende-offen", role: "status" });
+    const sec = h("section", { class: "block kapitel-ende", dataset: { pfad: pf.id, kapitel: String(st.ki + 1) } },
       h("p", { class: "merk-kopf" }, "KI-Labor · Merkblatt · Pfad „" + pf.name + "“ · " + wo),
-      h("h2", null, icon("check"), titel),
+      h("h2", null, ikon, titel),
       h("p", { class: "kapitel-ende-wo" }, wo),
+      offen,
       h("h3", null, anrede("Das nimmst du mit", "Das nehmen Sie mit")),
       h("ul", { class: "merk-saetze" }, merkSaetze(st.k.ids).map((t) => h("li", null, t))),
       h("div", { class: "kapitel-ende-aktionen keine-druck" }, h("button", { type: "button", class: "btn", onclick: () => { erledigt(); merkblattDrucken(); } }, icon("printer"), "Merkblatt drucken")));
+    /* Der Titel haengt am echten Stand: "Geschafft" nur, wenn alle Schritte angesehen sind (gleiche Zaehlung wie Abschlusskarte, schrittStand); sonst "Ende des Kapitels" mit der Zahl der offenen Schritte. */
+    const zeigen = () => {
+      const ids = st.letztesKap && pf.kap.length === 1 ? pf.ids : st.k.ids;
+      const s2 = schrittStand(ids), fertig = s2.o === 0;
+      const t = fertig ? (st.letztesKap && pf.kap.length === 1 ? "Alle Schritte gelesen" : "Kapitel geschafft") : (st.letztesKap && pf.kap.length === 1 ? "Ende des Pfades" : "Ende des Kapitels");
+      titel.textContent = t;
+      ikon.replaceChildren(icon(fertig ? "check" : "flag"));
+      sec.setAttribute("aria-label", t);
+      sec.dataset.fertig = fertig ? "1" : "0";
+      offen.hidden = fertig;
+      offen.textContent = fertig ? "" : (s2.o === 1 ? "Ein Schritt ist noch offen." : s2.o + " Schritte sind noch offen.") + anrede(" Öffne ihn über „Mein Pfad“ oder die Schrittliste.", " Öffnen Sie ihn über „Mein Pfad“ oder die Schrittliste.");
+    };
+    zeigen();
+    document.addEventListener("kl-fortschritt", zeigen);
+    montiert.push({ destroy() { document.removeEventListener("kl-fortschritt", zeigen); } });
+    return sec;
   }
   /** Abschlusskarte am Ende jeder Lektion im gewaehlten Pfad (Entscheidung 07.12.2026): "Schritt 3 erledigt" mit Haken, Stand im Pfad und der naechste Schritt mit Titel und Zeit.
       Der Schritt gilt als erledigt, sobald die Karte (das Seitenende) im Bild war (IntersectionObserver) ODER "Weiter" gedrueckt wurde; gelesenMerken haelt Menue und Zaehler auf dem Stand.
@@ -3275,24 +3334,31 @@
     };
     const erledigt = () => { gelesenMerken(id); zeigen(); };
     zeigen();
+    /* Reines Durchscrollen zaehlt nicht: der Schritt gilt erst als angesehen, wenn die Karte ODER der Abschluss-Block des Kapitels (beobachten) im Bild ist UND seit dem Oeffnen
+       der Seite MIN_LESEDAUER vergangen ist ("Weiter" zaehlt sofort). Ein Sprung ans Seitenende zaehlt ebenfalls erst nach dieser Zeit. */
+    let beobachten = () => {};
     if ("IntersectionObserver" in window) {
-      // Reines Durchscrollen zaehlt nicht: der Schritt gilt erst als angesehen, wenn die Karte im Bild ist UND seit dem Oeffnen der Seite MIN_LESEDAUER vergangen ist ("Weiter" zaehlt sofort).
       const start = Date.now();
-      let sichtbar = false, timer = null;
+      const sichtbar = new Map();
+      let timer = null, io = null;
       const pruefen = () => {
-        if (!sichtbar) return;
+        if (![...sichtbar.values()].some(Boolean)) return;
         const rest = MIN_LESEDAUER - (Date.now() - start);
         if (rest > 0) { if (!timer) timer = setTimeout(() => { timer = null; pruefen(); }, rest + 30); return; }
         io.disconnect(); erledigt();
       };
-      const io = new IntersectionObserver((es) => { if (es.length) sichtbar = es[es.length - 1].isIntersecting; pruefen(); }, { threshold: 0.6 });
+      // Hohe Bloecke erreichen 60 % nie: fuer sie genuegt ein Fuenftel, fuer die kleine Karte (siehe unten) mehr als die Haelfte
+      const zaehlt = (e) => e.intersectionRatio >= 0.6 || (e.target !== box && e.intersectionRatio >= 0.2);
+      io = new IntersectionObserver((es) => { for (const e of es) sichtbar.set(e.target, zaehlt(e)); pruefen(); }, { threshold: [0.2, 0.6] });
       io.observe(box);
+      beobachten = (el) => { if (el) io.observe(el); };
       montiert.push({ destroy() { io.disconnect(); clearTimeout(timer); } });
     }
     const hoeren = () => zeigen();
     document.addEventListener("kl-merken-geaendert", hoeren);
-    montiert.push({ destroy() { document.removeEventListener("kl-merken-geaendert", hoeren); } });
-    return { karte: box, erledigt };
+    document.addEventListener("kl-fortschritt", hoeren);
+    montiert.push({ destroy() { document.removeEventListener("kl-merken-geaendert", hoeren); document.removeEventListener("kl-fortschritt", hoeren); } });
+    return { karte: box, erledigt, beobachten };
   }
   /** Am Ende einer Lektion im gewaehlten Pfad (siehe pfadFuer): { karte, ende, leiste }. karte ist die Abschlusskarte (schrittKarte), leiste der EINE Weiter-Knopf (am Handy fest unten),
       ende der Abschluss-Block am letzten Schritt eines Kapitels. Ein Schritt gilt als erledigt, wenn das Seitenende sichtbar war oder dieser Knopf (oder ein Knopf des Abschlusses) gedrueckt wird. */
@@ -3325,6 +3391,7 @@
           h("span", { class: "pfad-start-text" }, h("b", null, "Weiter: " + (sd.nav || sd.titel)), h("small", null, kapitelText(pf, next))), icon("arrow-right")))) };
     }
     const ende = kapitelEndeBlock(pf, id, erledigt);
+    sk.beobachten(ende);                                                         // den Abschluss-Block zu erreichen zaehlt wie die Abschlusskarte
     if (st.letztesKap) return { karte: sk.karte, ende, leiste: leisteSpaetFest(h("section", { class: "block pfad-weiter pfad-leiste", dataset: { pfad: pf.id } },
       h("a", { class: "pfad-start pfad-fertig-knopf", href: adresse("pfad-geschafft", pfadQuery(pf.id)), onclick: erledigt }, icon("check"),
         h("span", { class: "pfad-start-text" }, h("b", null, "Weiter zum Abschluss"), h("small", null, pf.name + ", Merkblatt, Quizstand und nächster Pfad")), icon("arrow-right")))) };
@@ -3601,6 +3668,11 @@
       h("section", { class: "block" }, h("h2", null, icon("compass"), "Oder probiere"),
         h("div", { class: "such-chips" }, (INHALT.sucheVorschlaege || ["Chat", "Datenschutz", "Bilder"]).map((n) => h("button", { type: "button", class: "chip", onclick: () => suchen(n) }, n)))));
   }
+  /** Titel in Kopfleiste und Tab: bei der Startseite die Ueberschrift, die die Rolle wirklich zeigt (startRollen[...].h1), nie ein anderer Wortlaut als die H1. */
+  function kopfTitel(id) {
+    const sd = INHALT.seiten[id], h1 = $("#inhalt h1");
+    return sd.typ === "start" && h1 && h1.textContent.trim() ? h1.textContent.trim() : sd.titel;
+  }
   function route(y) {
     if (!bereit) return;
     const alt = ausHash(location.hash);
@@ -3624,7 +3696,7 @@
     if (gueltig) {
       main.replaceChildren(seiteBauen(gueltig));
       widgetBegriffe(main); setTimeout(() => { if (main.isConnected) widgetBegriffe(main); }, 900);          // Bausteine bauen ihre Regler teils spaeter auf
-      document.title = INHALT.seiten[gueltig].titel + " · KI-Labor";
+      document.title = kopfTitel(gueltig) + " · KI-Labor";
       seiteBetreten(gueltig);
     } else {
       aktuelleId = null;
@@ -3635,7 +3707,7 @@
     fortschrittZeigen();
     navMarkieren(gueltig);
     const sd = gueltig ? INHALT.seiten[gueltig] : null;
-    leisteSetzen(sd ? sd.titel : "Seite nicht gefunden", !!sd && sd.typ !== "start");
+    leisteSetzen(sd ? kopfTitel(gueltig) : "Seite nicht gefunden", !!sd && sd.typ !== "start");
     window.scrollTo({ top: y || 0, left: 0, behavior: "instant" });
     leisteStand();
   }
