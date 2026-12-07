@@ -14,6 +14,7 @@ const stats = (w, gpu = 0) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: gpu, c
   const t = await starte({ kamera: false, dunkel });
   const { page } = t;
   let n = 0;
+  await page.route("**/api/stats", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(stats({ aktiv: 0, wartend: 0, parallel: 2 }, 0)) }));
   await page.route("**/api/warteschlange", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ aktiv: 2, wartend: 1, parallel: 2, max_wartend: 6, meine_position: 2, frei: false }) }));
   await page.route("**/api/chat", async (r) => { n++; await new Promise((ok) => setTimeout(ok, 3500)); r.fulfill(antwort("Hallo")); });
   await oeffneSeite(page, "chat");
@@ -24,9 +25,13 @@ const stats = (w, gpu = 0) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: gpu, c
   await page.locator('[data-testid="chat-eingabe"]').pressSequentially("Hallo Welt", { delay: 0 });
   pruefe(await page.inputValue('[data-testid="chat-eingabe"]') === "Hallo Welt", "erstes Zeichen kommt im Feld an");
   await page.keyboard.press("Enter");
-  await page.waitForFunction(() => /Nr\. 2/.test(document.querySelector('[data-testid="chat-antwort"]').textContent), null, { timeout: 8000 });
-  const t1 = await page.textContent('[data-testid="chat-antwort"]');
-  pruefe(/Nr\. 2 in der Warteschlange/.test(t1) && /bis zu einer Minute/.test(t1) && !/etwa 10 Sekunden/.test(t1), "ohne Messwert ehrlich: " + t1.trim().slice(0, 110));
+  await page.waitForFunction(() => /Nr\. 2/.test(document.querySelector('[data-testid="chat-warten"]').textContent), null, { timeout: 8000 });
+  const t1 = await page.textContent('[data-testid="chat-warten"]');
+  pruefe(/Nr\. 2 in der Warteschlange\. Geschätzte Wartezeit: etwa \d+ Sekunden/.test(t1) && !/bis zu einer Minute|20 bis 60|15 bis 25/.test(t1), "ohne Messwert der gemessene Standard statt einer Spanne: " + t1.trim().slice(-80));
+  const phasen = await page.locator('[data-testid="chat-warten"] .warte-phasen li').allTextContents();
+  pruefe(phasen.join("|") === "Modell laden|Frage lesen|Antwort schreiben" && await page.locator('[data-testid="chat-warten"] .warte-phasen li[aria-current=step]').count() === 1, "drei Phasen, eine ist aktuell: " + phasen.join(" > "));
+  pruefe(await page.locator('[data-testid="chat-warten"] .warte-phasen li.jetzt').textContent() === "Frage lesen", "Modell liegt im Speicher: Phase Frage lesen");
+  pruefe((await page.textContent('[data-testid="chat-antwort"] .d-text')).trim() === "…", "Blase bleibt still, die Warteanzeige ist die einzige Quelle");
   pruefe(await page.locator('[data-testid="chat-warten"] [role=progressbar]').count() === 1, "Fortschrittsanzeige mit Balken");
   await page.waitForFunction(() => /Bisher \d+ s/.test(document.querySelector('[data-testid="chat-warten"] .warte-zeit').textContent), null, { timeout: 5000 });
   pruefe(true, "verstrichene Zeit steht dabei: " + await page.textContent('[data-testid="chat-warten"] .warte-zeit'));
@@ -37,15 +42,15 @@ const stats = (w, gpu = 0) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: gpu, c
   pruefe(await pk.count() === 1, "unter der Antwort steht der Prüfhinweis (auch bei einer Alltagsfrage)");
   const ptext = await pk.textContent();
   pruefe(/^\s*Kann falsch sein\. So prüfst du das\s*$/.test(ptext) && await pk.locator("p").count() === 1, "Prüfhinweis eine Zeile: " + ptext.trim().slice(0, 90));
-  pruefe(await page.locator('[data-testid="chat-erwartung"]').count() === 1 && /20 bis 60 Sekunden/.test(await page.textContent('[data-testid="chat-erwartung"]')), "Erwartung vor dem Absenden: meist 20 bis 60 Sekunden");
+  pruefe(await page.locator('[data-testid="chat-erwartung"]').count() === 0 && !/20 bis 60|bis zu einer Minute|15 bis 25/.test(await page.textContent("#inhalt")), "keine zweite Wartezeit-Angabe neben der Warteanzeige");
   pruefe(await pk.locator("a[href='/quellen-pruefen']").count() === 1, "Link auf die Seite quellen-pruefen");
   pruefe(await pk.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) >= 15), "Schrift mindestens 15 px");
   await page.screenshot({ path: "tests/ausgabe/chat-antwort-pruefen.png" });
   // Messwert: zweite Frage, Platz 2, Schaetzung aus der gemessenen Dauer
   await page.fill('[data-testid="chat-eingabe"]', "Noch eine");
   await page.keyboard.press("Enter");
-  await page.waitForFunction(() => /Geschätzte Wartezeit: etwa \d+ (Sekunden|Minute)/.test(document.querySelectorAll('[data-testid="chat-antwort"]')[1].textContent), null, { timeout: 8000 });
-  pruefe(true, "mit Messwert: " + (await page.locator('[data-testid="chat-antwort"]').nth(1).textContent()).trim().slice(0, 110));
+  await page.waitForFunction(() => /Geschätzte Wartezeit: etwa \d+ (Sekunden|Minute)/.test(document.querySelector('[data-testid="chat-warten"]').textContent), null, { timeout: 8000 });
+  pruefe(true, "mit Messwert: " + (await page.textContent('[data-testid="chat-warten"]')).trim().slice(-70));
   pruefe(n === 2, "zwei Anfragen, keine zusätzlichen");
   pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
   await t.schliessen();
@@ -104,7 +109,7 @@ const stats = (w, gpu = 0) => ({ ram_mb: 2700, ram_max_mb: 7620, gpu_pct: gpu, c
   await page.clock.runFor(61000);
   await page.waitForSelector('[data-testid="chat-ausfall"]', { timeout: 8000 });
   const k = (await page.textContent('[data-testid="chat-ausfall"]')).replace(/\s+/g, " ");
-  pruefe(/Der Jetson ist gerade ausgelastet/.test(k) && /Nach 90 Sekunden kam noch kein erstes Wort/.test(k), "nach 90 s: Karte (" + k.slice(0, 90) + ")");
+  pruefe(/Der Rechner ist gerade ausgelastet/.test(k) && /Nach 90 Sekunden kam noch kein erstes Wort/.test(k), "nach 90 s: Karte (" + k.slice(0, 90) + ")");
   pruefe(await page.locator('[data-testid="chat-ausfall"] button:has-text("Noch einmal versuchen")').count() === 1, "Knopf Noch einmal versuchen");
   pruefe(/Bis dahin hilft/.test(k) && await page.locator('[data-testid="chat-ausfall"] a[href="/tokens-sprachmodelle"]').count() === 1, "Hinweis, was inzwischen hilft (Seite lesen)");
   pruefe(/in \d+ Sekunden automatisch noch einmal, genau einmal/.test(k), "Ansage des automatischen Versuchs: " + (k.match(/Ich versuche[^.]*\./) || [""])[0]);

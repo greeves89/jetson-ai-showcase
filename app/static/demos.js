@@ -69,7 +69,10 @@
     if (d && (d.belegt || d.limit)) return String(d.fehler || KL.last.TEXT);
     if (r.status === 403) return "Der Jetson hat die Anfrage abgelehnt. Öffne das Labor über die normale Adresse des Jetson.";
     if (d && d.fehler) return String(d.fehler);
-    return "Der Jetson antwortet mit Fehler " + r.status + ".";
+    if (r.status === 503) return "Der Rechner ist gerade ausgelastet. Bitte in einer Minute noch einmal versuchen.";
+    if (r.status === 429) return "Zu viele Anfragen kurz hintereinander. Bitte etwa eine Minute warten, dann geht es weiter.";
+    if (r.status === 504 || r.status === 502) return "Der Rechner hat nicht rechtzeitig geantwortet. Bitte noch einmal versuchen.";
+    return "Der Rechner meldet gerade einen Fehler (Code " + r.status + "). Bitte noch einmal versuchen.";
   }
   /* Wie postS, aber mit freundlichem Wiederholen, wenn der Rechner ausgelastet ist (siehe laien.js). bei meldet den Zaehler. */
   const postLast = (pfad, obj, signal, bei, opt) => KL.last.post(pfad, obj, signal, bei, opt);
@@ -477,8 +480,9 @@
     const platzR = h("div", { class: "d-platz" }, ic("arrow"), h("span", null, "Hier erscheint das Bild, das der Jetson zurückschickt."));
     let img = null;
     let vorlage = null;      // Beispielbild-Element, nur im Beispielmodus
-    const eigen = hg ? eigenschaften() : konf && konf.eigenschaften ? konf.eigenschaften() : null;
-    const kameras = h("div", { class: "kameras" + (hg ? " d-hg" : "") + (konf && konf.klasse ? " " + konf.klasse : "") },
+    const erk = objekt && KL.erkennung ? KL.erkennung.bauen() : null;       // Objekterkennung: Rahmen als SVG ueber dem Bild, Trefferliste (demo-erkennung.js)
+    const eigen = erk ? { el: erk.liste, zeige() {} } : hg ? eigenschaften() : konf && konf.eigenschaften ? konf.eigenschaften() : null;
+    const kameras = h("div", { class: "kameras" + (hg ? " d-hg" : "") + (erk ? " d-erk-grid" : "") + (konf && konf.klasse ? " " + konf.klasse : "") },
       h("figure", null, h("figcaption", null, (konf && konf.beschriftung && konf.beschriftung[0]) || "Deine Kamera"), video, platzV),
       h("figure", null, h("figcaption", null, (konf && konf.beschriftung && konf.beschriftung[1]) || "Vom Jetson zurück"), platzR),
       eigen ? eigen.el : null);
@@ -549,7 +553,7 @@
     let tStart = 0, tBrowser = 0, versuche = 0, wachhund = null, neuTimer = null;
     let bildQuelle = null, gesendetFuer = null;      // Beispielbild statt Kamera: ein stehendes Bild, wird einmal je Auswahl gesendet
     const aufn = (konf && konf.aufnahme) || null;      // {breite, hoehe, qualitaet, kamera}: groessere Bilder fuer Schrift (Labor Text lesen)
-    const canvas = aufn ? neuesCanvas(aufn.breite, aufn.hoehe) : neuesCanvas();
+    const canvas = aufn ? neuesCanvas(aufn.breite, aufn.hoehe) : objekt ? neuesCanvas(640, 480) : neuesCanvas();      // Objekterkennung: grosses Bild, die Rahmen liegen darueber
     const reihen = { b: [], n: [], d: [], e: [], k: [], w: [], t: [] };
     const stempel = [];
     let letzte = null;
@@ -585,7 +589,8 @@
         "Dein Browser hat ein Bild (" + letzte.breite + " mal " + letzte.hoehe + ", " + kb(letzte.bytes_ein) + ") geschickt. Der Jetson hat es in " + msText(d) + " entpackt und in " + msText(e) + " " + suche + " durchsucht",
         objekt ? " (Schwelle " + Math.round((letzte.schwelle || 0.5) * 100) + " Prozent). " : ". ",
         fett(wasGefunden),
-        " Das Bild mit den Markierungen (" + kb(letzte.bytes_aus) + ") hat er in " + msText(k) + " zurückgepackt. ",
+        objekt ? " Das Bild (" + kb(letzte.bytes_aus) + ") und die Liste der Fundstellen hat er in " + msText(k) + " zurückgepackt. Die Rahmen zeichnet dein Browser darüber. "
+          : " Das Bild mit den Markierungen (" + kb(letzte.bytes_aus) + ") hat er in " + msText(k) + " zurückgepackt. ",
       ];
       if (hg && letzte.detail_ms) teile.push("Davon gingen " + msText(letzte.detail_ms.gesicht + letzte.detail_ms.ausdruck) + " an die Gesichter und " + msText(letzte.detail_ms.handsuche + letzte.detail_ms.handpunkte) + " an die Hände" + (letzte.detail_ms.neu_gesucht ? ", mit neuer Suche nach Handflächen. " : ", die Hände folgten der letzten Lage. "));
       if (w >= 0.5) teile.push("Vor dem Erkennen musste er " + msText(w) + " warten, weil er noch ein anderes Bild bearbeitete. ");
@@ -641,7 +646,10 @@
         schiebe(reihen.t, gesamt);
         stempel.push(jetzt); if (stempel.length > 8) stempel.shift();
         letzte = d;
-        if (d.bild) {
+        if (erk) {
+          if (d.bild && !img) { img = erk.bild; platzR.replaceWith(img); }
+          erk.zeige(d);
+        } else if (d.bild) {
           if (!img) { img = h("img", { alt: "Kamerabild mit den Markierungen des Jetson" }); platzR.replaceWith(img); }
           img.src = d.bild;
         }
@@ -1148,7 +1156,8 @@
     const MODELL = "llama3.2:3b";
     let tokensZeigen = false, busy = false, pullBusy = false, ctrl = null;
     let temperatur = 0.7;
-    let imSpeicher = false, verbindungWeg = false, belegtBis = 0;
+    let imSpeicher = false, verbindungWeg = false, belegtBis = 0, vorlaedt = false, letzterWarmVersuch = 0, warmErledigt = false;
+    const an = (du, sie) => (anredeJetzt() === "sie" ? sie : du);
     const nachrichten = [];
 
     /* Modellzeile */
@@ -1185,9 +1194,7 @@
     const kurzBox = h("input", { type: "checkbox", id: "d-kurz", role: "switch", checked: kurzAn, dataset: { testid: "chat-kurz" } });
     kurzBox.addEventListener("change", () => { kurzAn = kurzBox.checked; });
     const kurzSchalter = h("label", { class: "d-schalter d-kurz", for: "d-kurz" }, kurzBox, h("span", { class: "d-sw-bahn", "aria-hidden": "true" }, h("i")), "Kurz antworten");
-    // Ehrliche Erwartung vor dem Absenden (Anrede-neutral formuliert)
-    const erwartung = h("p", { class: "d-hinweis d-erwartung", dataset: { testid: "chat-erwartung" } }, "Eine Antwort dauert meist 20 bis 60 Sekunden.");
-    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, erwartung, wartePanel, feldHinweis, kurzSchalter, KL.datenHinweis(), tastenHinweis, kontextHinweis);
+    const eingabeBlock = h("div", { class: "d-eingabeblock" }, eingabe, wartePanel, feldHinweis, kurzSchalter, KL.datenHinweis(), tastenHinweis, kontextHinweis);
     /* Leeres Senden: kurze, freundliche Rückmeldung, der Cursor springt ins Feld */
     function ausFeldSenden() {
       if (busy) return;
@@ -1235,11 +1242,31 @@
       let lage = KL.rechner ? KL.rechner.lage(d) : { zustand: "frei" };
       if (belegtBis > Date.now() && lage.zustand !== "voll") lage = Object.assign({}, lage, { zustand: "voll" });      // die Ausfall-Karte meldet "ausgelastet": der Chip sagt dasselbe
       const zusatz = lage.zustand === "voll" ? ", aber gerade viel los" : lage.zustand === "rechnet" ? ", Rechner rechnet gerade" : "";
-      modellStatus.textContent = (geladen ? (zusatz ? "Modell im Speicher" : "Modell bereit, im Speicher") : "Modell wird bei der ersten Frage geladen") + zusatz;
+      if (geladen) vorlaedt = false;
+      modellStatus.textContent = (geladen ? (zusatz ? "Modell im Speicher" : "Modell bereit, im Speicher") : vorlaedt ? "Modell wird vorbereitet" : "Modell noch nicht im Speicher") + zusatz;
       modellStatus.classList.toggle("live", geladen && lage.zustand === "frei");
       ladeBtn.hidden = geladen;          // ist es schon im Speicher, gibt es nichts mehr zu laden (kein Widerspruch zum Status)
+      if (!geladen && d.frisch !== undefined) vorwaermen(lage);
     }
     L.onEnde(KL.stats.on(modellStatusSetzen));
+
+    /* Modell vorwaermen: sobald der Chat offen ist (und beim Klick ins Eingabefeld) hoechstens einmal je Sitzung, nur wenn es nicht im Speicher liegt
+       und der Rechner frei ist. Der Server entscheidet noch einmal (laedt nichts, wenn schon warm oder ausgelastet). */
+    async function vorwaermen(lage) {
+      if (warmErledigt || imSpeicher || vorlaedt || verbindungWeg || L.weg) return;
+      try { if (sessionStorage.getItem("kl-chat-warm")) { warmErledigt = true; return; } } catch (e) { /* ohne Speicher: nur dieser Aufruf */ }
+      const l = lage || (KL.rechner ? KL.rechner.lage(KL.stats.letzte || {}) : { zustand: "frei" });
+      if (l.zustand !== "frei" || Date.now() - letzterWarmVersuch < 30000) return;
+      letzterWarmVersuch = Date.now();
+      try {
+        const r = await postS("/api/chat/vorwaermen", {}, undefined);
+        const d = r.ok ? await r.json() : null;
+        if (!d || d.zustand === "ausgelastet") return;                    // später beim Fokus noch einmal versuchen
+        warmErledigt = true;
+        try { sessionStorage.setItem("kl-chat-warm", "1"); } catch (e) { /* egal */ }
+        if (d.zustand === "laedt") { vorlaedt = true; modellStatusSetzen(KL.stats.letzte || {}); L.timeout(() => { vorlaedt = false; modellStatusSetzen(KL.stats.letzte || {}); }, 90000); }
+      } catch (e) { /* Vorwärmen ist nur eine Hilfe */ }
+    }
 
     /* Modell laden */
     function pullStatusText(s) {
@@ -1361,6 +1388,9 @@
     L.onEnde(() => liveSatz.stop());
 
     const AUSFALL_NACH_S = 90, AUTO_NACH_S = 20;
+    const BELEGT_TEXT = () => "Der Rechner ist gerade ausgelastet. Bitte in einer Minute noch einmal versuchen.";
+    const ZUVIELE_TEXT = () => "Zu viele Anfragen kurz hintereinander. Bitte etwa eine Minute warten, dann geht es weiter.";
+    const ohneErsatz = (t) => String(t).replace(/^[^.]*\.\s*/, "");          // Titel der Karte sagt den ersten Satz schon
     /* Lernmoment unter jeder Antwort: Ein Sprachmodell erfindet Dinge, auch zu Alltagsfragen. Darum immer, nicht nur bei KI-Themen. */
     function pruefKasten() {
       const sie = anredeJetzt() === "sie";
@@ -1408,36 +1438,40 @@
       live.pipe([]);
       live.text(warMitSpeicher
         ? "Das Modell liegt schon im Speicher. Der Jetson liest die Frage und beginnt gleich zu rechnen."
-        : "Der Jetson lädt das Modell aus der SSD in den Speicher. Das dauert beim ersten Mal einige Sekunden.");
-      let abgebrochen = false, fehler = null, roh = "", belegt = false, zeitlimit = false;
+        : "Der Jetson lädt das Modell aus der SSD in den Speicher, liest dann die Frage und schreibt die Antwort.");
+      let abgebrochen = false, fehler = null, roh = "", belegt = false, zeitlimit = false, zuViele = false;
       let antwortAnfangGesetzt = false;
       let rafOffen = false;
       const zeichne = () => { rafOffen = false; fuelle(m); nachUnten(); };
-      // Fortschrittsanzeige mit verstrichener Zeit bis zum ersten Wort (nach AUSFALL_NACH_S Sekunden gilt der Jetson als ausgelastet)
+      // EINE Warteanzeige: drei Phasen (Modell laden, Frage lesen, Antwort schreiben), verstrichene Zeit und EINE Zahl aus dem gemessenen Zustand
+      // (kalt: Modell war nicht im Speicher, warm: lag schon da). Die Phase "Modell laden" endet, sobald der Server das Modell als geladen meldet.
+      const kalt = !warMitSpeicher;
       const fortI = h("i");
       const fortZeit = h("span", { class: "warte-zeit" }, "Bisher 0 s");
       const fort = h("div", { class: "warte-fort" },
         h("div", { class: "ladebar", role: "progressbar", "aria-label": "Wartezeit bis zum ersten Wort", "aria-valuemin": 0, "aria-valuemax": AUSFALL_NACH_S, "aria-valuenow": 0 }, fortI), fortZeit);
-      const warteSatz = h("p", { class: "warte-satz", role: "status" }, warMitSpeicher
-        ? "Der Jetson rechnet. Das erste Wort erscheint gleich."
-        : "Das ist normal, das Modell wird gerade geladen. Beim ersten Mal dauert das oft 15 bis 25 Sekunden, manchmal länger.");
-      wartePanel.replaceChildren(fort, warteSatz); wartePanel.hidden = false;
+      const PHASEN = ["Modell laden", "Frage lesen", "Antwort schreiben"];
+      const phasenListe = h("ol", { class: "warte-phasen", "aria-label": "Schritte" }, PHASEN.map((t) => h("li", null, t)));
+      let phase = kalt ? 0 : 1;
+      const phaseZeigen = () => Array.from(phasenListe.children).forEach((li, i) => { li.className = i < phase ? "fertig" : i === phase ? "jetzt" : ""; if (i === phase) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
+      const zahlSatz = kalt
+        ? "Das Modell lag noch nicht im Speicher. Das erste Wort kommt nach " + KL.last.ersteText(true) + "."
+        : "Das erste Wort kommt nach " + KL.last.ersteText(false) + ".";
+      const warteSatz = h("p", { class: "warte-satz", role: "status" }, zahlSatz);
+      phaseZeigen();
+      wartePanel.replaceChildren(phasenListe, fort, warteSatz); wartePanel.hidden = false;
       const wartenEnde = () => { wartePanel.hidden = true; wartePanel.replaceChildren(); };
-      // Wartezustand in Klartext: Platznummer in der Warteschlange, Zaehler beim automatischen Wiederholen
-      const wartehinweis = (t) => { if (s.tErst) return; m.platz = t; fuelle(m); live.text(t); };
+      // Wartezustand in Klartext: Platznummer in der Warteschlange, Zaehler beim automatischen Wiederholen (ersetzt die Zahl, bis es weitergeht)
+      const wartehinweis = (t) => { if (s.tErst) return; warteSatz.textContent = t; live.text(t); };
       const stoppePlatz = KL.last.beobachten((i) => wartehinweis(KL.last.platzText(i, anredeJetzt())));
-      // Ansage ehrlich: aus den letzten Antworten dieser Sitzung, ohne Messwert "kann bis zu einer Minute dauern"
-      const ANSAGE = KL.last.ansage();
-      const WARTE = warMitSpeicher ? "Der Jetson rechnet" : "Das Modell wird geladen, das dauert beim ersten Mal bis zu einer Minute";
-      const STOPP = " Mit „Stopp“ lässt sich die Antwort abbrechen.";
-      m.platz = WARTE + (warMitSpeicher ? ", einen Moment … " : ". ") + ANSAGE + STOPP; fuelle(m);
+      m.platz = "…"; fuelle(m);
       const wartetimer = setInterval(() => {
         if (s.tErst) { wartenEnde(); return; }
         const e = Math.round((performance.now() - s.tSend) / 1000);
         fortI.style.width = Math.min(100, e / AUSFALL_NACH_S * 100) + "%";
         fort.firstChild.setAttribute("aria-valuenow", String(Math.min(AUSFALL_NACH_S, e)));
         fortZeit.textContent = "Bisher " + e + " s";
-        if (m.platz.startsWith(WARTE)) { m.platz = WARTE + (warMitSpeicher ? " seit " : ". Bisher ") + e + " s … " + ANSAGE + STOPP; fuelle(m); }
+        if (phase === 0 && (KL.stats.letzte && (KL.stats.letzte.modelle_geladen || []).some((x) => x.startsWith("llama3.2")))) { phase = 1; phaseZeigen(); }
         if (e >= AUSFALL_NACH_S && ctrl) { zeitlimit = true; ctrl.abort(); }          // kein erstes Wort nach 90 Sekunden: Karte statt endlosem Warten
       }, 1000);
       try {
@@ -1448,13 +1482,14 @@
           roh = gesamt;
           const z = zerlege(gesamt);
           m.tokens = z.tokens;
-          if (z.tokens.length && !s.tErst) { s.tErst = performance.now(); KL.last.ersteMerken((s.tErst - s.tSend) / 1000); wartenEnde(); }
+          if (z.tokens.length && !s.tErst) { s.tErst = performance.now(); KL.last.ersteMerken((s.tErst - s.tSend) / 1000, kalt); wartenEnde(); }
           s.n = z.tokens.length;
           if (s.tErst && !z.meta) liveSatz(s);
           if (!rafOffen) { rafOffen = true; requestAnimationFrame(zeichne); }
         });
       } catch (e) {
-        if (e && e.name === "AbortError") abgebrochen = true; else { fehler = netzFehler(e) || "Unbekannter Fehler."; belegt = istBelegt(e); if (fehler === NETZ_AUS) { verbindungWeg = true; modellStatusSetzen(KL.stats.letzte || {}); } }
+        if (e && e.name === "AbortError") abgebrochen = true; else { fehler = netzFehler(e) || "Unbekannter Fehler."; belegt = istBelegt(e);
+          if (belegt) { const art = e.info && e.info.art; zuViele = art === "limit"; fehler = zuViele ? ZUVIELE_TEXT() : BELEGT_TEXT(); } if (fehler === NETZ_AUS) { verbindungWeg = true; modellStatusSetzen(KL.stats.letzte || {}); } }
       }
       stoppePlatz();
       if (!fehler) verbindungWeg = false;
@@ -1476,14 +1511,15 @@
       else if (fehler && !z.tokens.length && /^(?:Dem Jetson fehlt|Das Sprachmodell antwortet|Das Modell ist auf dem Jetson)/.test(fehler)) hinweisText = fehler;      // Meldung ohne Anhang: die eckigen Klammern sind oben schon abgestreift
       if (zeitlimit && !z.tokens.length) { abgebrochen = false; hinweisText = "Nach " + AUSFALL_NACH_S + " Sekunden kam noch kein erstes Wort."; fehler = hinweisText; }
       if (fehler && z.tokens.length === 0) m.platz = fehler;
-      if (fehler && !z.tokens.length && KL.last.istBelegtText(fehler)) belegt = true;
+      if (/^Zu viele Anfragen/.test(fehler || "")) { zuViele = true; fehler = ZUVIELE_TEXT(); }
+      if (fehler && !z.tokens.length && !zuViele && KL.last.istBelegtText(fehler)) belegt = true;
       fuelle(m);
       // Neuer Versuch derselben Frage: die Frage bleibt stehen und wird nicht doppelt eingetragen; Auto-Versuch gibt es je Frage nur einmal
       const nochmal = () => { if (busy) return; const i = nachrichten.indexOf(m); if (i >= 0) nachrichten.splice(i, 1); m.el.remove(); senden(text, true, true); };
       let karte = null;
-      if (!hinweisText && !belegt && fehler && !z.tokens.length && !abgebrochen) {
-        // anderer Fehlschlag (keine Verbindung, Serverfehler): Karte mit "Noch einmal versuchen", ohne Schuldzuweisung
-        karte = KL.last.karte({ titel: fehler === NETZ_AUS ? "Keine Verbindung" : "Das hat nicht geklappt", text: fehler, wiederholen: nochmal, auto: 0 });
+      if (!hinweisText && (zuViele || !belegt) && fehler && !z.tokens.length && !abgebrochen) {
+        // zu viele Anfragen oder anderer Fehlschlag (keine Verbindung, Serverfehler): Karte mit "Noch einmal versuchen", ohne Schuldzuweisung
+        karte = KL.last.karte({ titel: zuViele ? "Zu viele Anfragen" : fehler === NETZ_AUS ? "Keine Verbindung" : "Das hat nicht geklappt", text: zuViele ? ohneErsatz(fehler) : fehler, wiederholen: nochmal, auto: 0 });
         m.el.classList.add("msg-hinweis");
         m.el.replaceChildren(karte.el);
         L.onEnde(() => karte.stop());
@@ -1492,7 +1528,7 @@
         belegtBis = Date.now() + 30000; modellStatusSetzen(KL.stats.letzte || {});
         // Ausfall: Karte "Der Jetson ist gerade ausgelastet" mit Knopf, Hilfe und (einmal je Frage) automatischem Versuch nach 20 s
         const auto = hinweisText && !autoSchon;
-        karte = KL.last.karte({ titel: "Der Jetson ist gerade ausgelastet", text: hinweisText ? hinweisText + (/[.!?]$/.test(hinweisText) ? "" : ".") + " Das liegt nicht an dir." : KL.last.TEXT,
+        karte = KL.last.karte({ titel: "Der Rechner ist gerade ausgelastet", text: hinweisText ? hinweisText + (/[.!?]$/.test(hinweisText) ? "" : ".") + an(" Das liegt nicht an dir.", " Das liegt nicht an Ihnen.") : ohneErsatz(BELEGT_TEXT()) + an(" Das liegt nicht an dir.", " Das liegt nicht an Ihnen."),
           wiederholen: nochmal, auto: auto ? AUTO_NACH_S : 0, hilfe: hilfeLinks() });
         m.el.classList.add("msg-hinweis");
         m.el.replaceChildren(karte.el);
@@ -1516,7 +1552,7 @@
       // Abschluss der Live-Erklaerung
       const mm = /(\d+) Tokens in ([\d.]+)s \(([\d.]+) Tok\/s\)/.exec(z.meta || "");
       if (mm) {
-        KL.last.dauerMerken((performance.now() - s.tSend) / 1000);                    // gemessene Gesamtdauer (mit Warten) fuer die Wartezeit-Schaetzung, nur im Speicher
+        if (!kalt) KL.last.dauerMerken((performance.now() - s.tSend) / 1000);                    // gemessene Gesamtdauer warmer Antworten (mit Warten) fuer die Wartezeit-Schaetzung, nur im Speicher
         const wartezeit = s.tErst ? s.tErst - s.tSend : 0;
         live.text(fett("Fertig. "), mm[1] + " Tokens in " + de(Number(mm[2]), 1) + " Sekunden, das sind " + de(Number(mm[3]), 1) + " Tokens pro Sekunde. Das erste Token kam nach " + sekText(wartezeit) + ". " + (wartezeit > 3000 && !warMitSpeicher ? "Diese Zeit ging vor allem für das Laden des Modells drauf." : "Kürzere Antworten und eine kleinere Temperatur machen das Modell berechenbarer."));
         live.pipe([
@@ -1543,6 +1579,7 @@
       }
     } catch (e) { /* ohne Speicher */ }
 
+    feld.addEventListener("focus", () => vorwaermen());
     sendeBtn.addEventListener("click", ausFeldSenden);
     stoppBtn.addEventListener("click", () => { if (ctrl) ctrl.abort(); });
     feld.addEventListener("keydown", (e) => {

@@ -57,7 +57,7 @@ S["alltag-chat"] = {
     {h: "Eine Frage stellen",
      kurz: "Öffnen Sie den {{chat|Chat}}, tippen Sie eine Alltagsfrage, drücken Sie Enter. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten.",
      p: [
-      "Öffnen Sie den {{chat|Chat}}, laden Sie das Modell und tippen Sie eine Frage, zum Beispiel: „Gib mir drei Ideen für ein schnelles Abendessen mit Kartoffeln.“ Beim ersten Mal lädt das Modell, das dauert bis zu einer Minute.",
+      "Öffnen Sie den {{chat|Chat}}, laden Sie das Modell und tippen Sie eine Frage, zum Beispiel: „Gib mir drei Ideen für ein schnelles Abendessen mit Kartoffeln.“ Beim ersten Mal lädt das Modell, das erste Wort kommt dann nach etwa 30 Sekunden.",
       "Der Chat läuft auf einem kleinen Rechner. Ist viel los, warten Sie in einer Schlange, und die Antwort braucht bis zu zwei Minuten. Lesen Sie in der Zeit schon die nächste Seite.",
      ]},
     {h: "Die Antwort prüfen",

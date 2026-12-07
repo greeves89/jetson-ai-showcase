@@ -174,19 +174,25 @@
     let verb = null, daten = null, stand = null, ende = null, status = "zu", zaehlerZeit = 0, timer = 0, zaehlerVorher = null, zaehlerNachher = null;
     let schluesselSichtbar = false, bestaetigen = 0;
     let waehlArt = null;
+    let jeWahl = 40;                                  // Geräte je Netzwerkadresse, im Startformular wählbar (Standard 40: ganze Klasse hinter einer Schuladresse)
+    const JE_OPTIONEN = [[3, "3 (strenger Schutz vor Mehrfachstimmen)"], [10, "10"], [40, "40 (Standard: Klasse im Schulnetz)"]];
     const oeffnen = () => sp.lesen(LEHRER_SP);
 
     function starten() {
       if (verb) return;
       verb = verbindung({
-        erste: () => { const c = oeffnen(); return c ? { t: "lehrer", code: c.code, schluessel: c.key } : { t: "neu" }; },
+        erste: () => { const c = oeffnen(); return c ? { t: "lehrer", code: c.code, schluessel: c.key } : { t: "neu", je_adresse: jeWahl }; },
         bei: nachricht, status: (s) => { status = s; zeichnen(); }, bleibt: true,
       });
     }
 
     function nachricht(m) {
       if (m.t === "erstellt") { daten = { code: m.code, key: m.schluessel }; sp.setzen(LEHRER_SP, daten); }
-      else if (m.t === "stand") { stand = m; if (!daten) daten = oeffnen(); }
+      else if (m.t === "stand") {
+        stand = m; if (!daten) daten = oeffnen();
+        const je = document.getElementById("kl-je");   // Auswahl nachziehen, wenn die Grenze über den Knopf im Hinweis geändert wurde
+        if (je && document.activeElement !== je && je.value !== String(m.je_adresse)) je.value = String(m.je_adresse);
+      }
       else if (m.t === "ende") {
         sp.loeschen(LEHRER_SP);
         ende = { protokoll: m.nachweis || "", zeit: new Date() };
@@ -374,6 +380,10 @@
       teile.push(hinweis("shield-check", "Alles liegt nur im Arbeitsspeicher des Rechners, höchstens zwei Stunden. Sie können jederzeit löschen und bekommen ein Protokoll."));
       if (fehlertext) teile.push(h("p", { class: "kl-fehler", role: "alert" }, fehlertext));
       if (zaehler && zaehler.bereit === false) teile.push(hinweis("triangle-alert", "Der Klassenmodus ist auf diesem Dienst noch nicht eingerichtet. Bitte den Betreiber informieren."));
+      teile.push(h("div", { class: "kl-form kl-je-start" }, h("label", { for: "kl-je-start" }, "Geräte je Netzwerkadresse"),
+        h("select", { id: "kl-je-start", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { jeWahl = Number(e.target.value); } },
+          JE_OPTIONEN.map(([n, text]) => h("option", { value: String(n), selected: n === jeWahl }, text))),
+        h("p", { class: "leise" }, "Schulen teilen sich meist eine Netzwerkadresse, darum steht der Wert auf 40. Wählen Sie 3 oder 10 nur, wenn Sie die Zahl der Geräte je Anschluss bewusst begrenzen wollen. Sie können das später ändern.")));
       teile.push(h("div", { class: "kl-knoepfe" }, h("button", { type: "button", class: "btn primary kl-start-knopf", disabled: zaehler && zaehler.bereit === false, onclick: starten }, icon("play"), status === "verbinde" ? "Verbinde ..." : "Sitzung starten")));
       if (zaehler) teile.push(h("p", { class: "kl-zaehler", role: "status" }, icon("activity"), h("span", null, "Aktive Sitzungen im Labor: ", h("b", null, String(zaehler.aktiv)), " von höchstens " + zaehler.max)));
       return teile;
@@ -391,6 +401,15 @@
           zaehler ? h("p", { class: "kl-zaehler", role: "status" }, icon("activity"), h("span", null, "Aktive Sitzungen im Labor: ", h("b", null, String(zaehler.aktiv)))) : null)));
       if (status === "getrennt") teile.push(hinweis("wifi-off", "Die Verbindung ist weg. Sie wird automatisch wiederhergestellt."));
       if (fehlertext) teile.push(h("p", { class: "kl-fehler", role: "alert" }, fehlertext));
+      if (stand.abgewiesen > 0) {
+        const nz = stand.abgewiesen, naechste = stand.je_adresse < 10 ? 10 : 40;
+        const kannMehr = stand.je_adresse < 40;
+        teile.push(h("div", { class: "kl-abgewiesen", role: "status" }, icon("triangle-alert"),
+          h("p", null, h("b", null, nz === 1 ? "1 Gerät abgewiesen. " : nz + " Geräte abgewiesen. "),
+            kannMehr ? "Mehr als " + stand.je_adresse + " Geräte hinter derselben Netzwerkadresse sind nicht erlaubt. Erhöhen Sie die Grenze, dann können die Geräte erneut beitreten."
+                     : "Die Sitzung ist voll oder die Geräte kommen nicht an. Die Grenze je Adresse steht schon auf 40."),
+          kannMehr ? h("button", { type: "button", class: "btn", onclick: () => { if (verb) verb.senden({ t: "je_adresse", n: naechste }); } }, icon("arrow-up"), "Grenze auf " + naechste + " erhöhen") : null));
+      }
       teile.push(h("p", { class: "kl-beitritt" }, icon("smartphone"), h("span", null, "Die Klasse öffnet ", h("b", null, location.host + "/klasse-mitmachen"), " und gibt den Code ein. Der Code steht in keiner Adresse.")));
       teile.push(h("div", { class: "kl-knoepfe" },
         h("button", { type: "button", class: "btn primary", onclick: () => window.open("/klasse-wand", "_blank") }, icon("presentation"), "Wand öffnen (Beamer)"),
@@ -411,8 +430,8 @@
         hinweis("info", "Teilnehmende schicken nur Auswahlwerte, keinen Text. Die Frage stellen Sie mündlich oder sie kommt aus einer Lektion."),
         h("div", { class: "kl-form" }, h("label", { for: "kl-je" }, "Geräte je Netzwerkadresse"),
           h("select", { id: "kl-je", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { if (verb) verb.senden({ t: "je_adresse", n: Number(e.target.value) }); } },
-            [[3, "3 (Standard, schützt vor Mehrfachstimmen)"], [10, "10"], [40, "40 (Schulnetz: alle Geräte hinter einer Adresse)"]].map(([n, text]) => h("option", { value: String(n), selected: n === ((stand && stand.je_adresse) || 3) }, text))),
-          h("p", { class: "leise" }, "Hinter einem Schulnetz teilen sich viele Geräte eine Adresse. Stellen Sie den Wert vor dem Beitritt der Klasse auf 40, sonst weist der Dienst die weiteren Geräte ab.")),
+            JE_OPTIONEN.map(([n, text]) => h("option", { value: String(n), selected: n === ((stand && stand.je_adresse) || 40) }, text))),
+          h("p", { class: "leise" }, "Mehrere Geräte hinter einer Schuladresse zählen als eine Adresse. Wird die Grenze erreicht, weist der Dienst weitere Geräte ab und Sie sehen oben einen Hinweis.")),
         artWahl(), artFormular() || "",
         h("div", { class: "kl-gefahr" },
           h("p", null, "Mit dem Beenden wird alles gelöscht: Code, Pseudonyme, Antworten. Sie bekommen ein Protokoll mit Prüfergebnissen."),

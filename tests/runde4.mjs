@@ -148,9 +148,9 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await oeffneSeite(page, "chat");
   await page.fill("textarea", "Hallo");
   await page.keyboard.press("Enter");
-  pruefe(/Das Modell wird geladen, das dauert beim ersten Mal bis zu einer Minute/.test(await page.textContent(".msg.ki")), "Erste Anfrage: Hinweis Modell wird geladen");
-  await page.waitForFunction(() => /Nr\. 2 in der Warteschlange\. Das kann bis zu einer Minute dauern/.test(document.querySelector(".msg.ki").textContent), null, { timeout: 8000 });
-  pruefe(true, "Warteschlange nennt ohne Messwert ehrlich eine Spanne (bis zu einer Minute), keine erfundene Zahl");
+  pruefe(/Modell laden/.test(await page.textContent('[data-testid="chat-warten"]')) && /Das Modell lag noch nicht im Speicher\. Das erste Wort kommt nach etwa 30 Sekunden/.test(await page.textContent('[data-testid="chat-warten"]')), "Erste Anfrage kalt: Phase Modell laden, eine Zahl aus der Messung");
+  await page.waitForFunction(() => /Nr\. 2 in der Warteschlange\. Geschätzte Wartezeit: etwa \d+ Sekunden/.test(document.querySelector('[data-testid="chat-warten"]').textContent), null, { timeout: 8000 });
+  pruefe(true, "Warteschlange nennt ohne eigenen Messwert den gemessenen Standard, keine Spanne");
   await t.schliessen();
 }
 

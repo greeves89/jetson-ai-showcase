@@ -30,7 +30,7 @@ async function modus(page, m) { await page.evaluate((x) => localStorage.setItem(
   pruefe("Klassenmodus: Knopf heißt \"Brief kopieren\"", r.knopf === "Brief kopieren", r.knopf);
   pruefe("Klassenmodus: Technikdetails zugeklappt unter \"Für Admins\"", !!r.admin && !r.adminOffen && r.adminTechnik);
   pruefe("Klassenmodus: oben im Abschnitt keine IPv6-, /64- oder Schlüssel-Technik", !r.technikOben);
-  pruefe("Klassenmodus: Geräte-Grenze erklärt (3, 40, vor dem Beitritt, Beitritte statt gleichzeitig)", /3 Geräte/.test(r.geraete) && /40/.test(r.geraete) && /bevor die Klasse beitritt/.test(r.geraete) && /nicht gleichzeitig/.test(r.geraete));
+  pruefe("Klassenmodus: Geräte-Grenze erklärt (Standard 40 ohne Einstellung, 3 oder 10 wählbar, Abweisung mit Hinweis, Beitritte statt gleichzeitig)", /bis zu 40 Geräte/.test(r.geraete) && /ohne Einstellung/.test(r.geraete) && /3 oder 10/.test(r.geraete) && /abgewiesen/.test(r.geraete) && !/bevor die Klasse beitritt/.test(r.geraete) && /nicht gleichzeitig/.test(r.geraete));
   await t.schliessen();
 }
 

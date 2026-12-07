@@ -554,7 +554,7 @@ chat: {
      kurz: "Das Programm behält nur etwa ein bis zwei Seiten Text im Blick. Was darüber hinausgeht, kennt es nicht.",
      p: [
       "Das Modell wurde für sehr viel längere Texte gebaut, das Labor stellt aber nur 4096 Token ein (`OLLAMA_CONTEXT_LENGTH`, Grund und Zahlen auf {{hardware|Hardware}}). Praktisch heißt das: Eine längere E-Mail passt hinein, ein ganzes Handbuch nicht. Frage, bisherige Unterhaltung und Antwort teilen sich diese 4096 Token. Was darüber hinausgeht, sieht das Modell nicht. Wie Text in Token zerfällt, zeigt {{tokens-sprachmodelle|Wie ein Sprachmodell gebaut ist}}.",
-      "Die Antwort braucht Zeit. Das Modell lädt beim ersten Mal bis zu einer Minute, und bei viel Betrieb steht eine Warteschlange davor: Mit bis zu zwei Minuten bis zur fertigen Antwort rechnen.",
+      "Die Antwort braucht Zeit. Lag das Modell noch nicht im Speicher, kommt das erste Wort nach etwa 30 Sekunden, sonst nach wenigen Sekunden. Bei viel Betrieb steht zusätzlich eine Warteschlange davor.",
      ]},
     {h: "Warum es kleiner ist als bekannte Chatbots",
      kurz: "Das kleine Programm antwortet sofort und privat, weiß aber weniger und irrt öfter.",

@@ -53,6 +53,10 @@
    CHECKLISTEN-HAKEN: KL.haken.lesen(seitenId) / schreiben(seitenId, [Nummern]): mit Einwilligung (kl-merken) in localStorage kl-haken-<id>, sonst nur in der Sitzung
      (sessionStorage); "Fortschritt merken" aus leert die dauerhaften Haken. Das Dokument meldet Wechsel mit dem Ereignis kl-merken-geaendert.
    DRUCK: Jede Lernseite beginnt mit einem Druckkopf (.druck-kopf: Titel, Adresse, nur im Druck sichtbar); laien.css blendet im Druck Bedienelemente aus.
+   SUCHE (Ueberlagerung, Tippfehler): Am Desktop zieht die Trefferliste waehrend der Suche in #such-panel (breite Flaeche ueber dem Inhalt: Titel, eine Zeile Auszug, Bereich); Esc oder Klick daneben schliesst.
+     Ohne exakten Treffer wird mit dem naechstliegenden bekannten Wort gesucht (Damerau-Levenshtein plus Trigramme ueber dem Wortschatz der Seiten, ohne Abhaengigkeit) und "Meintest du / Meinten Sie ..." gezeigt.
+   STATUSPUNKT: rechnerArt(d, fehl) -> "laedt" (grau), "bereit" (gruen), "last" (gelb), "aus" (rot nur nach zwei fehlgeschlagenen Abfragen in Folge); KL.stats.zustandOn(fn) meldet nach jeder Abfrage.
+   FUSSZEILE: fussAnredeNeu() setzt die Urfassung des Server-Texts bei jedem Anredewechsel neu ein, der Beobachter schreibt sie in die Anrede der Rolle um.
    SUCHE: Mehrwort-Anfragen zeigen Seiten mit ALLEN Woertern zuerst, Seiten mit einzelnen Woertern in einem eigenen Block danach. Die Rolle gewichtet die Treffer:
      Seitenfeld rollen (Liste von Wegen, z. B. ["eltern"]), sonst "Fuer dich", Pfad oder Gruppe der Rolle; Schulseiten stehen bei anderen Rollen weiter hinten.
    QUIZ (Seitenfeld quiz: [{frage, optionen, richtig, erklaerung, abschnitt?}]): Antworten werden bei jedem Aufbau gemischt (input.value bleibt der urspruengliche
@@ -71,7 +75,13 @@
      vier Einstiegspfade INHALT.startPfade, Stufenpfade und alle uebrigen Pfade zugeklappt unter "Alle Pfade", #pfade-rollen) und "Bibliothek" (#bibliothek, zugeklappt, "n Bereiche, m Seiten"). Mit Rolle zeigt #lernpfade nur
      die weiteren Pfade der Rolle (der Rollenpfad steht oben als "Mein Pfad"), die Rollenauswahl steht ohne Rolle nur in der Zeile oben (rollenZeile), nie noch einmal im Block.
      "Neu hier" ist der Lernpfad "neu-hier" (INHALT.lernpfade, Abschluss in INHALT.pfadAbschluss), "Hier anfangen" und alle Schrittlinks tragen ?pfad=neu-hier.
-   VIDEOSPIELER: "Vollbild" legt den Container (Bild, Untertitelzeile, Knopf "Schließen", Hinweis "Handy quer halten" unten) in den Vollbildmodus; "Breiter" blendet die Seitenleiste aus
+   LABOR ZUERST (Seiten mit widget oder demo, nicht widgetNach): Seitenbreite bekommt die Klasse labor-vorn. Reihenfolge: Kopf (gestrafft, h1 hoechstens 2,5rem, Lernziele als Chip in der Kennzahlenzeile),
+     Labor, dann das Video als kompakte Vorschau (.video-vorschau: Standbild, Laenge, Titel; Klick oeffnet den Spieler an Ort und Stelle, startet ihn und setzt den Fokus auf den Abspielknopf), danach die Abschnitte.
+     Seiten ohne Labor zeigen das Video wie bisher gross vor den Abschnitten (videoBlock(ids, kompakt)).
+   LESEPOSITION: Beim Wechsel Kurz lesen/Genau lesen merkt leseAnker() den obersten sichtbaren Baustein samt Abstand zum Fensterrand, leseAnkerHalten() scrollt danach dorthin zurueck.
+   VIDEOSPIELER: Native Steuerung aus (kein controls); eine eigene Leiste (.spieler-leiste) unter Bild und Untertitelzeile: Abspielen/Pause, Zeit, Zeitleiste (range, aria-valuetext), Ton und Lautstaerke,
+     Untertitel, Breiter, Vollbild; alle Knoepfe 44 px mit Namen. Das Bild (.spieler) ist fest 16:9. Leertaste/K und Pfeil links/rechts (5 s) wirken mit Fokus irgendwo im Spieler (auch im Vollbild); Pos1/Ende auf der Zeitleiste.
+   VIDEOSPIELER: "Vollbild" legt den Container (Bild, Untertitelzeile, Leiste, Knopf "Schließen", Hinweis "Handy quer halten" unten) in den Vollbildmodus; "Breiter" blendet die Seitenleiste aus
      und begrenzt die Breite so, dass die Untertitelzeile im Fenster bleibt. Im Vollbild liegt der Fokus im Container (Leertaste und K = Pause oder Weiter, Pfeil links/rechts = 5 s), Untertitel ab 3,4 % der Hoehe (clamp, Beamer), beim Schliessen kehrt der Fokus auf den Vollbild-Knopf zurueck.
      "Text zum Video" (aufklappbar) laedt die VTT-Datei, Zeitmarken springen. Faellt /api/videos aus oder
      antwortet nicht binnen 12 Sekunden, zeigt der Block eine Meldung mit "Neu laden".
@@ -104,7 +114,7 @@
      Chat /api/chat Body: {nachricht, temperatur, kurz, anrede}: anrede ("du" oder "sie", sonst ignoriert) setzt den Systemprompt (Anrede fest, Deutsch, sachlich, Betrug: auflegen/zurueckrufen/110,
      keine erfundenen Preise); kurz true fuegt "hoechstens 5 Saetze oder 6 Stichpunkte" hinzu und begrenzt num_predict (KURZ_MAX_TOKEN, 120, etwa 30 Sekunden).
      Suche: Pfeiltasten (aria-activedescendant), Enter oeffnet den ersten Treffer, Escape schliesst; passende INHALT.lernpfade erscheinen als Karte "Lernpfad" vor den Seiten.
-     SPRUNGMARKEN: Seiten mit mehr als 5 Abschnitten oder mehr als 3 Bildschirmen zeigen den aufklappbaren Block "Auf dieser Seite" (nicht im Druck).
+     SPRUNGMARKEN: Seiten mit mehr als 5 Abschnitten oder mehr als 3 Bildschirmen zeigen den aufklappbaren Block "Auf dieser Seite" (nicht im Druck), mit Seitenfeld sprungOffen: true schon aufgeklappt. Seitenfeld bilderImMehr: true legt die Abschnittsbilder unter "Mehr dazu".
      DRUCK: Mehr-dazu-Teile werden gedruckt, Quiz nur mit seite.typ "arbeitsblatt" oder seite.quizDruck, Downloads als Hinweis "Als PDF: Dateiname", Kopf mit oeffentlicher Adresse.
      MENUE MIT ROLLE (Entscheidung 03.12.2026, docs/entscheidung-navigation-lernpfade.md): hoechstens 8 Eintraege: Start, Mein Pfad (n von m, springt zum naechsten
        offenen Schritt des Rollenpfades, rollenPfad()), die drei Einstiege INHALT.menue.einstiege, "Alle Bereiche" (zugeklappt), "Rolle aendern".
@@ -170,6 +180,7 @@
     hardware: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>',
     check: '<path d="M5 12l4 4 10-10"/>',
     play: '<path d="M7 4l13 8-13 8z"/>',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
     chevron: '<path d="M9 6l6 6-6 6"/>',
     live: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
@@ -359,13 +370,17 @@
   /* ------------------------------------------------------------ Live-Werte */
   const stats = {
     letzte: null,
+    fehl: 0,                      // Abfragen in Folge ohne Antwort; erst ab 2 gilt der Rechner als nicht erreichbar
     _h: new Set(),
+    _z: new Set(),
     on(fn) { this._h.add(fn); if (this.letzte) fn(this.letzte); return () => this._h.delete(fn); },
+    /** fn(statsObjekt oder null, fehl) nach jeder Abfrage, auch nach einem Fehlschlag: Grundlage des Statuspunkts (rechnerArt). */
+    zustandOn(fn) { this._z.add(fn); fn(this.letzte, this.fehl); return () => this._z.delete(fn); },
   };
   const live = {};
   function liveBauen() {
     const bar = (cls) => h("div", { class: "balken " + (cls || "") }, h("i"));
-    live.punkt = h("span", { class: "punkt aus" });
+    live.punkt = h("span", { class: "punkt laedt" });
     live.status = h("span", null, "verbinde…");
     live.gpu = h("b", null, "–"); live.gpuB = bar();
     live.ram = h("b", null, "–"); live.ramB = bar();
@@ -391,10 +406,17 @@
     return { zustand, aktiv, wartend, parallel, gpu };
   }
   const rechnerZustand = (d) => rechnerLage(d).zustand;
+  /** Art des Statuspunkts, vier saubere Zustaende: "laedt" (grau: noch keine Antwort oder keine frischen Messwerte), "bereit" (gruen),
+      "last" (gelb: alle Plaetze belegt oder jemand wartet), "aus" (rot: NUR nach zwei Abfragen in Folge ohne Antwort, also echtem Fehlschlag). */
+  function rechnerArt(d, fehl) {
+    if (fehl >= 2) return "aus";
+    if (!d || !d.frisch) return "laedt";
+    return rechnerZustand(d) === "voll" ? "last" : "bereit";
+  }
+  function punktSetzen(el, art) { el.classList.remove("laedt", "last", "aus"); if (art !== "bereit") el.classList.add(art); }
   function liveAktualisieren(d) {
-    live.punkt.classList.toggle("aus", !d.frisch);
     const z = rechnerZustand(d);
-    live.status.textContent = !d.frisch ? "keine frischen Werte" : z === "voll" ? "Rechner live, gerade viel los" : z === "rechnet" ? "Rechner live, rechnet gerade" : "Rechner live und frei";
+    live.status.textContent = !d.frisch ? "Messwerte werden gelesen" : z === "voll" ? "Rechner live, gerade viel los" : z === "rechnet" ? "Rechner live, rechnet gerade" : "Rechner live und frei";
     if (d.gpu_pct != null) { live.gpu.textContent = d.gpu_pct + " %"; live.gpuB.firstChild.style.width = d.gpu_pct + "%"; }
     if (d.ram_mb != null) {
       live.ram.textContent = (d.ram_mb / 1024).toFixed(1).replace(".", ",") + " von " + (d.ram_max_mb / 1024).toFixed(1).replace(".", ",") + " GB";
@@ -410,12 +432,15 @@
     try {
       const r = await fetch("/api/stats", { cache: "no-store" });
       const d = await r.json();
-      stats.letzte = d;
+      stats.letzte = d; stats.fehl = 0;
       liveAktualisieren(d);
       stats._h.forEach((fn) => { try { fn(d); } catch (e) { console.error(e); } });
     } catch (e) {
-      live.punkt.classList.add("aus"); live.status.textContent = "nicht erreichbar";
+      stats.fehl++;
+      if (stats.fehl >= 2) live.status.textContent = "Rechner nicht erreichbar";
     }
+    punktSetzen(live.punkt, rechnerArt(stats.letzte, stats.fehl));
+    stats._z.forEach((fn) => { try { fn(stats.letzte, stats.fehl); } catch (e) { console.error(e); } });
   }
 
   /* ------------------------------------------------------------ Videos */
@@ -489,7 +514,7 @@
     });
     return d;
   }
-  function videoBlock(ids) {
+  function videoBlock(ids, kompakt) {
     ids = [].concat(ids).filter(Boolean);
     const reihe = ids.length > 1;
     const wrap = h("section", { class: "block video-block", hidden: true }, h("h2", null, icon("play"), reihe ? "Videoreihe" : "Erklärvideo"));
@@ -519,7 +544,7 @@
         const STILL = 3;
         // Poster: das Standbild der Folge (echtes Bild aus dem Video, <id>.jpg), damit vor dem Start nie ein graues oder schwarzes Bild steht. Die Wiedergabe beginnt immer
         // bei 0:00 (kein #t=3 in der Quelle). Fehlt das Poster, zeigt das Video ersatzweise sein Bild bei Sekunde 3 (nurVorschau), startet aber bei 0.
-        const video = h("video", { controls: true, controlsList: "nofullscreen", preload: "metadata", playsinline: true, poster: basis + ".jpg", "aria-label": v.titel + " (Sprecherstimme KI-erzeugt)" },
+        const video = h("video", { preload: "metadata", playsinline: true, poster: basis + ".jpg", "aria-label": v.titel + " (Sprecherstimme KI-erzeugt)" },
           h("source", { src: basis + ".mp4", type: "video/mp4" }),
           h("track", { kind: "subtitles", srclang: "de", label: "Deutsch", src: basis + ".vtt", default: true }));
         const kap = (v.kapitel || []).map((k) => h("li", null,
@@ -545,13 +570,12 @@
           unterZeigen();
         };
         const utTitel = () => (untertitelAn ? "Untertitel ausschalten" : "Untertitel einschalten");          // Knopf nennt die Handlung, aria-pressed den Zustand
-        const utText = h("span", null, utTitel());
-        const utKnopf = spur ? h("button", { type: "button", class: "btn klein ut-schalter", "aria-pressed": String(untertitelAn), onclick: () => {
+        const utKnopf = spur ? h("button", { type: "button", class: "sp-knopf ut-schalter", "aria-pressed": String(untertitelAn), "aria-label": utTitel(), title: utTitel(), onclick: () => {
           untertitelAn = !untertitelAn;
           utKnopf.setAttribute("aria-pressed", String(untertitelAn));
-          utText.textContent = utTitel();
+          utKnopf.setAttribute("aria-label", utTitel()); utKnopf.title = utTitel();
           unterModus();
-        } }, icon("captions"), utText) : null;
+        } }, icon("captions")) : null;
         if (spur) {
           spur.addEventListener("cuechange", unterZeigen);
           video.addEventListener("loadedmetadata", unterModus);
@@ -569,17 +593,13 @@
         probe.src = basis + ".jpg";
         video.addEventListener("loadedmetadata", () => { if (nurVorschau) video.currentTime = STILL; });
         video.addEventListener("play", () => { if (nurVorschau) { nurVorschau = false; video.currentTime = 0; } });
-        // Tipp oder Klick aufs Bild startet und pausiert; grosser Play-Knopf mittig, solange das Video steht. Die Steuerleiste darunter bleibt frei.
-        const tippText = () => (video.paused ? "Video abspielen" : "Video pausieren");
-        const tipp = h("button", { type: "button", class: "spieler-tipp", "aria-label": tippText(), onclick: () => { if (video.paused) video.play().catch(() => {}); else video.pause(); } },
-          h("span", { class: "spieler-play", "aria-hidden": "true" }, icon("play")));
-        const tippSync = () => { tipp.classList.toggle("steht", video.paused); tipp.setAttribute("aria-label", tippText()); };
-        for (const ev of ["play", "pause", "ended", "loadedmetadata"]) video.addEventListener(ev, tippSync);
-        tippSync();
+        // Tipp oder Klick aufs Bild startet und pausiert (reine Zeigerhilfe, per Tastatur bedient die Leiste darunter). Kein zweiter Abspielknopf im Bild.
+        const umschalten = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
+        const tipp = h("button", { type: "button", class: "spieler-tipp", tabindex: "-1", "aria-hidden": "true", onclick: umschalten });
         // Ende: nicht im schwarzen Schlussbild stehen bleiben, sondern Standbild und "Nochmal ansehen"
         const ende = h("div", { class: "spieler-ende", hidden: true }, h("button", { type: "button", class: "btn primary", onclick: () => { amEnde = false; ende.hidden = true; video.currentTime = 0; video.play().catch(() => {}); } }, icon("refresh-cw"), "Nochmal ansehen"));
         let amEnde = false;
-        video.addEventListener("ended", () => { amEnde = true; video.currentTime = STILL; ende.hidden = false; const b = $("button", ende); if (b && video.isConnected && document.activeElement === video) b.focus(); });
+        video.addEventListener("ended", () => { amEnde = true; video.currentTime = STILL; ende.hidden = false; const b = $("button", ende); if (b && video.isConnected && spalte.contains(document.activeElement)) b.focus(); });
         video.addEventListener("play", () => { amEnde = false; ende.hidden = true; });
         video.addEventListener("seeking", () => { if (!amEnde) ende.hidden = true; });
         video.addEventListener("seeked", () => { amEnde = false; });
@@ -607,16 +627,17 @@
           } else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); if (mobil) querZeigen(); }
           else if (mobil) querZeigen();
         };
-        // Tastatur im eigenen Vollbild: Leertaste (und K) = Pause oder Weiter, Pfeil links/rechts = 5 Sekunden zurueck/vor. Capture-Phase, damit die Steuerleiste des Browsers nicht doppelt schaltet;
-        // auf Knoepfen bleibt die Leertaste deren Klick.
+        // Tastatur im Spieler (Fokus irgendwo in der Spalte, auch im Vollbild): Leertaste und K = Pause oder Weiter, Pfeil links/rechts = 5 Sekunden zurueck/vor, auf der Zeitleiste
+        // zusaetzlich Pos1/Ende. Capture-Phase, damit der Zeitleistenregler nicht doppelt springt; auf Knoepfen bleibt die Leertaste deren Klick; die Lautstaerke behaelt ihre Pfeile.
         spalte.tabIndex = -1;
         spalte.addEventListener("keydown", (e) => {
-          if (document.fullscreenElement !== spalte && document.webkitFullscreenElement !== spalte) return;
           if (e.altKey || e.ctrlKey || e.metaKey) return;
-          const t = e.target && e.target.tagName;
-          if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
-          if ((e.key === " " || e.key === "k") && t !== "BUTTON") { e.preventDefault(); e.stopPropagation(); if (video.paused) video.play().catch(() => {}); else video.pause(); }
-          else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); video.currentTime = Math.max(0, Math.min(video.duration || 1e9, video.currentTime + (e.key === "ArrowRight" ? 5 : -5))); }
+          const ziel = e.target, t = ziel && ziel.tagName;
+          if ((t === "INPUT" && ziel !== zeitleiste) || t === "SELECT" || t === "TEXTAREA") return;
+          const springen = (zu) => { video.currentTime = Math.max(0, Math.min(video.duration || 1e9, zu)); posSync(); };
+          if ((e.key === " " || e.key === "k") && t !== "BUTTON") { e.preventDefault(); e.stopPropagation(); umschalten(); }
+          else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); springen(video.currentTime + (e.key === "ArrowRight" ? 5 : -5)); }
+          else if (ziel === zeitleiste && (e.key === "Home" || e.key === "End")) { e.preventDefault(); e.stopPropagation(); springen(e.key === "Home" ? 0 : (video.duration || 0)); }
         }, true);
         let warVoll = false;
         const entsperren = () => {
@@ -630,13 +651,44 @@
         document.addEventListener("fullscreenchange", entsperren);
         spieler.append(video, tipp, ende);
         const grossAn = document.body.classList.contains("video-gross");
-        const grossKnopf = h("button", { type: "button", class: "btn klein primary gross-schalter", title: "Das Video füllt den ganzen Bildschirm (Schließen-Knopf oder Escape beenden es)", onclick: vollbildAn }, icon("maximize-2"), h("span", null, "Vollbild"));
-        const ansichtKnopf = h("button", { type: "button", class: "btn klein gross-ansicht", "aria-pressed": String(grossAn),
-          title: "Seitenleiste ausblenden und das Bild verbreitern, die Seite bleibt sichtbar (Escape zum Zurückkehren)", onclick: () => grossansichtSetzen(!document.body.classList.contains("video-gross"), video) },
-          icon("arrow-left-right"), h("span", null, grossAn ? "Wieder schmaler" : "Breiter"));
-        const knoepfe = h("div", { class: "spieler-knoepfe" }, grossKnopf, ansichtKnopf, utKnopf);
+        const grossKnopf = h("button", { type: "button", class: "sp-knopf gross-schalter", title: "Vollbild (Schließen-Knopf oder Escape beenden es)", onclick: vollbildAn }, icon("maximize-2"), h("span", { class: "nur-sr" }, "Vollbild"));
+        const ansichtKnopf = h("button", { type: "button", class: "sp-knopf gross-ansicht", "aria-pressed": String(grossAn),
+          title: "Seitenleiste ausblenden und das Bild verbreitern (Escape zum Zurückkehren)", onclick: () => grossansichtSetzen(!document.body.classList.contains("video-gross"), video) },
+          icon("arrow-left-right"), h("span", { class: "nur-sr" }, grossAn ? "Wieder schmaler" : "Breiter"));
+        // Eigene, einzige Bedienleiste (native Steuerung aus): Abspielen/Pause, Zeit, Zeitleiste, Ton, Untertitel, Breiter, Vollbild. Alle Knoepfe 44 px, mit Namen fuer Screenreader.
+        const playKnopf = h("button", { type: "button", class: "sp-knopf sp-play", "aria-label": "Abspielen", title: "Abspielen", onclick: umschalten }, icon("play"));
+        const zeitAkt = h("span", null, "0:00"), zeitGes = h("span", { class: "sp-dauer" }, " / " + mmss(v.dauer_s || 0));
+        const zeitAnzeige = h("span", { class: "sp-zeit", "aria-hidden": "true" }, zeitAkt, zeitGes);
+        const zeitleiste = h("input", { type: "range", class: "sp-regler sp-pos", min: "0", max: String(v.dauer_s || 0), step: "any", value: "0", "aria-label": "Zeitleiste" });
+        let ziehen = false;
+        const dauerGes = () => (isFinite(video.duration) && video.duration > 0 ? video.duration : (v.dauer_s || 0));
+        const posSync = () => {
+          const d = dauerGes(), c = ziehen ? Number(zeitleiste.value) : (video.currentTime || 0);
+          zeitleiste.max = String(d); if (!ziehen) zeitleiste.value = String(c);
+          zeitleiste.style.setProperty("--p", String(d ? Math.min(100, c / d * 100) : 0));
+          zeitleiste.setAttribute("aria-valuetext", mmss(c) + " von " + mmss(d));
+          zeitAkt.textContent = mmss(c); zeitGes.textContent = " / " + mmss(d);
+        };
+        zeitleiste.addEventListener("input", () => { video.currentTime = Number(zeitleiste.value); posSync(); });
+        zeitleiste.addEventListener("pointerdown", () => { ziehen = true; });
+        for (const ev of ["pointerup", "pointercancel", "blur"]) zeitleiste.addEventListener(ev, () => { ziehen = false; posSync(); });
+        const playSync = () => { const steht = video.paused, t = steht ? "Abspielen" : "Pause"; playKnopf.replaceChildren(icon(steht ? "play" : "pause")); playKnopf.setAttribute("aria-label", t); playKnopf.title = t; };
+        const tonKnopf = h("button", { type: "button", class: "sp-knopf sp-ton", "aria-label": "Ton ausschalten", title: "Ton ausschalten", onclick: () => { video.muted = !video.muted; if (!video.muted && video.volume === 0) video.volume = 1; } }, icon("volume-2"));
+        const lautstaerke = h("input", { type: "range", class: "sp-regler sp-laut", min: "0", max: "1", step: "0.05", value: "1", "aria-label": "Lautstärke" });
+        lautstaerke.addEventListener("input", () => { video.volume = Number(lautstaerke.value); video.muted = video.volume === 0; });
+        const tonSync = () => {
+          const aus = video.muted || video.volume === 0, t = aus ? "Ton einschalten" : "Ton ausschalten";
+          tonKnopf.replaceChildren(icon(aus ? "volume-x" : "volume-2")); tonKnopf.setAttribute("aria-label", t); tonKnopf.title = t;
+          const l = aus ? 0 : video.volume; lautstaerke.value = String(l); lautstaerke.style.setProperty("--p", String(l * 100));
+          lautstaerke.setAttribute("aria-valuetext", Math.round(l * 100) + " Prozent");
+        };
+        for (const ev of ["play", "pause", "ended", "loadedmetadata"]) video.addEventListener(ev, playSync);
+        for (const ev of ["timeupdate", "seeked", "durationchange", "loadedmetadata", "ended"]) video.addEventListener(ev, posSync);
+        video.addEventListener("volumechange", tonSync);
+        playSync(); posSync(); tonSync();
+        const leiste = h("div", { class: "spieler-leiste", role: "group", "aria-label": "Bedienung des Videos" }, playKnopf, zeitAnzeige, zeitleiste, tonKnopf, lautstaerke, utKnopf, ansichtKnopf, grossKnopf);
         const zuKnopf = h("button", { type: "button", class: "btn klein vollbild-zu", onclick: vollbildZu }, icon("x"), "Schließen");
-        spalte.append(spieler, unter, knoepfe, zuKnopf, quer);
+        spalte.append(spieler, unter, leiste, zuKnopf, quer);
         const transkript = transkriptBlock(basis + ".vtt", video);
         const kopf = h("div", { class: "video" + (kap.length ? "" : " leer") },
           spalte,
@@ -658,6 +710,7 @@
               h("span", { class: "du" }, mmss(f.dauer_s || 0)))))));
           if (offen > 0) teile.push(h("p", { class: "folgen-info" }, offen === 1 ? "Eine weitere Folge ist in Arbeit." : offen + " weitere Folgen sind in Arbeit."));
         }
+        flaeche.classList.remove("video-kompakt");
         flaeche.replaceChildren(...teile);
         video.addEventListener("timeupdate", () => {
           const knoepfe = $$(".kapitel button", flaeche);
@@ -667,6 +720,23 @@
         });
         if (abspielen) video.play().catch(() => {});
       };
+      if (kompakt) {
+        // Seite mit Labor: erst nur eine schmale Vorschau (Standbild, Laenge, Titel); ein Klick baut den Spieler an derselben Stelle auf und startet ihn.
+        const v0 = fertig[0], dauer = mmss(v0.dauer_s || 0);
+        const vorschau = h("button", { type: "button", class: "video-vorschau", "aria-label": (reihe ? "Videoreihe ansehen: " : "Video ansehen: ") + v0.titel + ", Länge " + dauer + " Minuten", onclick: () => {
+          zeigen(0, true);
+          const pk = $(".sp-play", flaeche);
+          if (pk) pk.focus({ preventScroll: true });
+          flaeche.scrollIntoView({ block: "nearest" });
+        } },
+          h("span", { class: "vv-bild", "aria-hidden": "true" }, h("img", { src: "/static/videos/" + v0.id + ".jpg", alt: "", loading: "lazy", decoding: "async" }),
+            h("span", { class: "vv-play" }, icon("play")), h("span", { class: "vv-dauer" }, dauer)),
+          h("span", { class: "vv-text" }, h("b", null, v0.titel),
+            h("small", null, reihe ? "Videoreihe mit " + ids.length + " Folgen, " + geste("klicken", "tippen") + " zum Ansehen" : "Erklärvideo, " + geste("klicken", "tippen") + " zum Ansehen")));
+        flaeche.replaceChildren(vorschau);
+        flaeche.classList.add("video-kompakt");
+        return;
+      }
       zeigen(0, false);
     };
     const spaet = setTimeout(() => { wrap.hidden = false; }, 1500);          // dauert der Katalog laenger, zeigt der Block "wird geladen" statt Leere
@@ -1036,7 +1106,16 @@
     const form = klasse ? "du" : anredeBestimmen(id);
     seitenSie = form === "sie";
     anredeZiel = form === "sie" ? "sie" : ((form !== nativ || (!klasse && wegAnrede(aktiverWeg()) === "du")) ? "du" : null);
+    fussAnredeNeu();
     return form;
+  }
+  /** Fusszeilen-Text vom Server (Urfassung in Du) in der Anrede der Ansicht: Der Beobachter schreibt nur neue Knoten um, darum wird die Urfassung bei
+      jedem Wechsel (Rollenwahl, Seitenwechsel) neu eingesetzt und der Beobachter schreibt sie in die Anrede der Rolle um. */
+  function fussAnredeNeu() {
+    const k = document.querySelector("#fuss .fuss-klein");
+    if (!k) return;
+    if (k.__orig === undefined) k.__orig = k.innerHTML;
+    k.innerHTML = k.__orig;
   }
   const an = (du, sie) => (seitenSie ? sie : du);
   /** Alte Namen (Pfadfuehrung und KL.anredeSeite fuer Bausteine) zeigen auf dieselbe Quelle. */
@@ -1229,15 +1308,87 @@
     if (sd.gruppe === "Für die Schule" && w !== "schule" && w !== "lehrende") return 0.7;     // Schulseiten stehen bei Eltern, Betrieb und Co. hinter den eigenen Seiten
     return 1;
   }
+  /** Damerau-Levenshtein (optimal string alignment): Einfuegen, Loeschen, Ersetzen und Vertauschen zweier Nachbarbuchstaben kosten je 1. */
   function distanz(a, b) {
     const m = a.length, n = b.length;
-    let vor = Array.from({ length: n + 1 }, (_, j) => j);
+    if (!m) return n;
+    if (!n) return m;
+    let vv = null, v = Array.from({ length: n + 1 }, (_, j) => j);
     for (let i = 1; i <= m; i++) {
       const jetzt = [i];
-      for (let j = 1; j <= n; j++) jetzt[j] = Math.min(vor[j] + 1, jetzt[j - 1] + 1, vor[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      vor = jetzt;
+      for (let j = 1; j <= n; j++) {
+        let d = Math.min(v[j] + 1, jetzt[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, vv[j - 2] + 1);
+        jetzt[j] = d;
+      }
+      vv = v; v = jetzt;
     }
-    return vor[n];
+    return v[n];
+  }
+  /** Dice-Aehnlichkeit ueber Buchstabendreier (Trigramme), 0 bis 1: Zweitkriterium, wenn mehrere Woerter gleich weit entfernt sind. */
+  function trigramme(w) { const t = "  " + w + " ", m = new Set(); for (let i = 0; i + 3 <= t.length; i++) m.add(t.slice(i, i + 3)); return m; }
+  function dice(x, y) { let g = 0; for (const t of x) if (y.has(t)) g++; return x.size + y.size ? 2 * g / (x.size + y.size) : 0; }
+  /* Wortschatz der Suche (nur bei Bedarf gebaut, ohne neue Abhaengigkeit): alle Woerter aus Titeln, Ueberschriften, Kurztexten, Inhalten und dem Glossar mit
+     ihrer Haeufigkeit (Titel zaehlen mehr) und der meistgenutzten Schreibweise mit Umlauten. Daraus kommt "Meinten Sie ...". */
+  let wortschatz = null;
+  function wortschatzBauen() {
+    const zaehl = new Map();
+    const zaehlen = (t, gewicht) => {
+      for (const w of String(klar(t)).match(/[A-Za-zÄÖÜäöüß]{4,24}/g) || []) {
+        const k = norm(w);
+        let e = zaehl.get(k); if (!e) zaehl.set(k, e = { formen: new Map(), n: 0 });
+        e.n += gewicht; e.formen.set(w, (e.formen.get(w) || 0) + gewicht);
+      }
+    };
+    for (const sd of Object.values(INHALT.seiten)) {
+      if (sd.versteckt) continue;
+      zaehlen((sd.nav || "") + " " + sd.titel, 6); zaehlen(sd.kurz || "", 2);
+      const t = []; textSammeln((sd.abschnitte || []).filter((a) => a.ansicht !== "loesung"), t, 0);
+      for (const x of t) zaehlen(x, 1);
+    }
+    for (const g of Object.values(INHALT.glossar)) zaehlen(g[0], 6);
+    wortschatz = new Map();
+    for (const [k, e] of zaehl) wortschatz.set(k, { n: e.n, anzeige: [...e.formen.entries()].sort((x, y) => y[1] - x[1])[0][0], tri: null });
+  }
+  /** Naechstliegendes bekanntes Wort zu einem unbekannten Suchwort (normiert, mindestens 4 Buchstaben), sonst null. Bekannt ist ein Wort, wenn ein Wort des Wortschatzes
+      damit beginnt (halb getippt) oder es ein Synonym ist. Erlaubt sind Abstaende bis laenge/4 (1 bis 3), nach Abstand, dann Trigramm-Aehnlichkeit, dann Haeufigkeit. */
+  function wortKorrektur(w) {
+    if (w.length < 4) return null;
+    if (!wortschatz) wortschatzBauen();
+    if ((INHALT.synonyme || {})[w] || STOPPWOERTER.has(w)) return null;
+    for (const k of wortschatz.keys()) if (k.startsWith(w)) return null;
+    const tol = Math.min(3, Math.max(1, Math.floor(w.length / 4)));
+    const tw = trigramme(w);
+    let beste = null;
+    for (const [k, e] of wortschatz) {
+      if (Math.abs(k.length - w.length) > tol) continue;
+      const d = distanz(w, k);
+      if (d > tol) continue;
+      if (!e.tri) e.tri = trigramme(k);
+      const di = dice(tw, e.tri);
+      if (!beste || d < beste.d || (d === beste.d && (di > beste.di || (di === beste.di && e.n > beste.n)))) beste = { d, di, n: e.n, anzeige: e.anzeige };
+    }
+    return beste ? beste.anzeige : null;
+  }
+  /** Eingabe mit korrigierten Woertern ({text, geaendert}) oder null, wenn nichts zu verbessern ist. */
+  function korrektur(text) {
+    let geaendert = false;
+    const teile = String(text).trim().split(/\s+/).map((t) => {
+      const w = norm(t).replace(/[^a-z]/g, "");
+      const k = w ? wortKorrektur(w) : null;
+      if (!k) return t;
+      geaendert = true;
+      return /^[A-ZÄÖÜ]/.test(t) ? k.charAt(0).toUpperCase() + k.slice(1) : k.charAt(0).toLowerCase() + k.slice(1);
+    });
+    return geaendert ? { text: teile.join(" ") } : null;
+  }
+  /** Gibt es mindestens eine Seite (alle Suchwoerter treffen) oder einen Glossarbegriff zur Anfrage? Vorabpruefung fuer "Meinten Sie". */
+  function exakteTreffer(q) {
+    for (const [id, ix] of Object.entries(suchIndex.seiten)) {
+      const r = suchPunkte(q, id === "start" ? [[ix.titel, 8]] : [[ix.titel, 10], [ix.kopf, 4], [ix.kurz, 3], [ix.text, 1]], id, true);
+      if (r.n === q.length && r.summe > 0) return true;
+    }
+    return suchIndex.begriffe.some((b) => suchPunkte(q, [[b.t, 6], [b.erkl, 1]]) >= 3);
   }
   /** "Meintest du ...": aehnlich geschriebene Seiten- und Begriffsnamen. */
   function aehnliche(text) {
@@ -1252,15 +1403,22 @@
         }
       }
     }
+    const k = korrektur(text);
+    if (k && !gefunden.includes(k.text)) gefunden.unshift(k.text);
     return gefunden.slice(0, 3);
   }
-  function suchErgebnisBlock(text, begriffe, treffer, pfade) {
+  function suchErgebnisBlock(text, begriffe, treffer, pfade, korr) {
     const box = $("#such-ergebnis");
     if (!box) return;
     box.replaceChildren();
     box.hidden = true;                                   // ein leerer Kasten zeigt sich nie (sonst steht ein grauer Balken ueber den Treffern)
     if (!text.trim()) return;
     const eingeben = (t) => { const i = $("#nav-suche"); if (i) { i.value = t; navSuche(t); i.focus(); } };
+    if (korr) {
+      box.append(h("div", { class: "such-meinten", dataset: { testid: "such-meinten" } },
+        h("p", null, "Zu „" + korr.original + "“ gibt es keine Treffer. ", h("b", null, an("Meintest du", "Meinten Sie") + " „" + text + "“?")),
+        h("div", { class: "such-chips" }, h("button", { type: "button", class: "chip", onclick: () => eingeben(text) }, text))));
+    }
     if (pfade && pfade.length) {
       box.append(h("h3", { class: "such-kopf" }, pfade.length > 1 ? "Lernpfade" : "Lernpfad"));
       for (const p of pfade) {
@@ -1280,20 +1438,24 @@
     if (!treffer && !begriffe.length && !(pfade && pfade.length)) {
       const nah = aehnliche(text);
       box.append(h("div", { class: "such-leer" }, h("p", null, h("b", null, "Dazu habe ich nichts gefunden.")),
-        nah.length ? h("p", null, "Meintest du:") : null,
+        nah.length ? h("p", null, an("Meintest du:", "Meinten Sie:")) : null,
         nah.length ? h("div", { class: "such-chips" }, nah.map((n) => h("button", { type: "button", class: "chip", onclick: () => eingeben(n) }, n))) : null,
-        h("p", null, "Probiere zum Beispiel:"),
+        h("p", null, an("Probiere zum Beispiel:", "Probieren Sie zum Beispiel:")),
         h("div", { class: "such-chips" }, (INHALT.sucheVorschlaege || ["Chat", "Datenschutz", "Bilder"]).map((n) => h("button", { type: "button", class: "chip", onclick: () => eingeben(n) }, n)))));
     }
     box.hidden = !box.childNodes.length;
   }
   /** Textauszug unter dem Menuetitel eines Treffers (nur waehrend der Suche); ohne Suche oder ohne Treffer verschwindet er. */
-  function auszugSetzen(eintrag, q, ok) {
-    let au = $(".such-auszug", eintrag.el);
+  function auszugSetzen(eintrag, q, ok, bereich) {
+    let au = $(".such-auszug", eintrag.el), be = $(".such-bereich", eintrag.el);
     const t = ok && q.length && eintrag.id !== "start" ? suchAuszug(eintrag.id, q) : "";
-    if (!t) { if (au) au.remove(); return; }
+    if (!t) { if (au) au.remove(); if (be) be.remove(); return; }
     if (!au) { au = h("small", { class: "such-auszug" }); const ziel = $(".nav-text", eintrag.el); if (ziel) ziel.append(au); }
     au.textContent = t;
+    if (bereich) {         // Bereich (Gruppe im Menue) rechts neben dem Titel, nur in der Treffer-Ueberlagerung sichtbar
+      if (!be) { be = h("span", { class: "such-bereich" }); eintrag.el.append(be); }
+      be.textContent = bereich;
+    } else if (be) be.remove();
   }
   /** Titeltreffer zaehlen stark: der Seitenname ist genau die Eingabe ("Was ist KI?") oder enthaelt sie als Wortgruppe ("Datenschutz im Alltag"). */
   function titelBonus(ix, phrase) {
@@ -1301,9 +1463,14 @@
     if (ix.navTitel === phrase) return 40;
     return ix.navTitel.includes(phrase) ? 20 : 0;
   }
-  function navSuche(text) {
+  function navSuche(text, korr) {
     if (!suchIndex && text.trim()) suchIndex = suchIndexBauen();
     const q = suchWoerter(text);
+    // Tippfehler: ohne exakten Treffer mit dem naechstliegenden bekannten Wort suchen und es als "Meinten Sie ..." ausweisen
+    if (!korr && q.length && !exakteTreffer(q)) {
+      const k = korrektur(text);
+      if (k && exakteTreffer(suchWoerter(k.text))) return navSuche(k.text, { original: text.trim() });
+    }
     const gespeichert = navOffenLesen();
     // Punkte je Seite; nur deutliche Treffer bleiben (ein Titel- oder Zieltreffer verdraengt Zufallsfunde im Fliesstext)
     // Mehrwort-Anfragen: Seiten mit ALLEN Woertern stehen vor Seiten mit einzelnen Woertern (die nur bei deutlichem Treffer in Titel, Ueberschrift oder Kurztext mitkommen)
@@ -1337,7 +1504,7 @@
         a.p = q.length ? p : 0;
         a.el.dataset.treffer = q.length && ok ? (teil ? "teil" : "voll") : "";
         a.el.hidden = !ok;
-        auszugSetzen(a, q, ok);
+        auszugSetzen(a, q, ok, gr.name === "Start" ? "" : gr.name);
         if (ok && !teil) { inGruppe++; gr.beste = Math.max(gr.beste, p); }
         else if (ok) teilAnzahl++;
       }
@@ -1393,10 +1560,11 @@
     const pfade = q.length
       ? pfadeListe().map((p) => [p, suchPunkte(q, [[suchText(klar(p.name)), 10], [suchText(p.id.replace(/-/g, " ")), 10], [suchText(klar(p.kurz || "")), 3]])]).filter(([, pt]) => pt >= 10).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([p]) => p)
       : [];
-    suchErgebnisBlock(text, begriffe, treffer, pfade);
+    suchErgebnisBlock(text, begriffe, treffer, pfade, korr);
     // Gibt es Seiten, deren Name zur Eingabe passt, stehen sie vor Lernpfaden und Glossar (die Karten rutschen unter die Seitenliste)
     const kasten = $("#such-ergebnis");
-    if (kasten && nav && fuerDich && alle) { if (titelTreffer && q.length) alle.sec.after(kasten); else nav.insertBefore(kasten, fuerDich.sec); }
+    if (kasten && nav && fuerDich && alle) { if (titelTreffer && q.length && !korr) alle.sec.after(kasten); else nav.insertBefore(kasten, fuerDich.sec); }
+    suchUeberlagerung(q.length > 0 && !schmal.matches);
     const sucheEl = $("#nav-suche"); if (sucheEl) sucheEl.setAttribute("aria-expanded", q.length && (treffer || pfade.length) ? "true" : "false");
     if (leerEl) leerEl.hidden = true;
   }
@@ -1406,7 +1574,7 @@
     if (!["ArrowDown", "ArrowUp", "Home", "End", "ArrowRight", "ArrowLeft"].includes(k)) return;
     const el = e.target.closest && e.target.closest(".navkopf, a.nav");
     if (!el) return;
-    const sichtbar = $$(".navkopf, a.nav", $("#nav-liste")).filter((x) => !x.closest("[hidden]") && !x.hidden);
+    const sichtbar = $$(".navkopf, a.nav", $("#nav-liste")).filter((x) => !x.closest("[hidden]") && !x.hidden && x.getClientRects().length);
     const i = sichtbar.indexOf(el);
     const gr = navGruppen.find((g) => g.kopf === el);
     let ziel = null;
@@ -1438,7 +1606,12 @@
   function menueKnopf() {
     return h("button", { type: "button", class: "menueknopf", "aria-expanded": "false", "aria-controls": "nav-liste", "aria-label": "Menü öffnen", onclick: () => menueSchalten() }, icon("menu"));
   }
-  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a.nav")) menueSchalten(false); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest("a.nav")) menueSchalten(false);
+    // Tablet: das Menü ist ein schmales Panel, ein Klick daneben schließt es (am Handy deckt es den Inhalt ganz ab)
+    else if (document.body.classList.contains("menue-offen") && !e.composedPath().some((n) => n.id === "seite")) menueSchalten(false);        // Pfad statt closest: der Knopf tauscht beim Schalten sein Symbol, e.target hängt dann nicht mehr im Dokument
+  });
   // "Zum Inhalt springen": Fokus in den Hauptbereich (vor dem Start heisst er "vorab", danach "inhalt")
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a.skip");
@@ -1522,6 +1695,42 @@
     fortschrittZeigen();
     if (aktuelleId) navMarkieren(aktuelleId);
   }
+  /* Treffer-Ueberlagerung (Desktop): Waehrend gesucht wird, zieht die Trefferliste (#nav-liste, samt Karten fuer Lernpfade, Begriffe und "Meinten Sie") in eine breite
+     Flaeche ueber dem Inhalt (body > #such-panel), weil die Seitenleiste schmal ist und Glas-Filter und overflow:hidden sie begrenzen. Die Liste bleibt dasselbe Element
+     (Combobox aria-controls, Pfeiltasten, Enter, Escape wirken unveraendert); ohne Suche oder am Handy sitzt sie wieder in der Seitenleiste bzw. im aufgeklappten Menue. */
+  let suchPanel = null;
+  function suchPanelPlatz() {
+    const f = $("#nav-suche"), sl = $("#seite");
+    if (!suchPanel || !f || !sl) return;
+    const fr = f.getBoundingClientRect(), sr = sl.getBoundingClientRect();
+    const links = Math.round(sr.right + 8), oben = Math.max(8, Math.round(fr.top - 6));
+    suchPanel.style.left = links + "px"; suchPanel.style.top = oben + "px";
+    suchPanel.style.width = Math.max(320, Math.min(680, window.innerWidth - links - 16)) + "px";
+    suchPanel.style.maxHeight = Math.max(240, window.innerHeight - oben - 16) + "px";
+  }
+  function suchUeberlagerung(an) {
+    const nav = $("#nav-liste");
+    if (!nav) return;
+    if (an) {
+      if (!suchPanel) { suchPanel = h("div", { id: "such-panel", class: "such-panel", hidden: true }); document.body.append(suchPanel); }
+      if (nav.parentNode !== suchPanel) suchPanel.append(nav);
+      suchPanelPlatz();
+      suchPanel.hidden = false;
+      document.body.classList.add("such-ueber");
+    } else {
+      if (suchPanel && nav.parentNode === suchPanel) { const sf = $(".navsuche"); if (sf) sf.after(nav); }
+      if (suchPanel) suchPanel.hidden = true;
+      document.body.classList.remove("such-ueber");
+    }
+  }
+  window.addEventListener("resize", () => { if (suchPanel && !suchPanel.hidden) suchPanelPlatz(); });
+  // Klick neben die Treffer blendet sie aus (die Eingabe bleibt stehen; Tippen oder Klick ins Feld zeigt sie wieder)
+  document.addEventListener("pointerdown", (e) => {
+    if (!suchPanel || suchPanel.hidden || !e.target.closest) return;
+    if (e.target.closest("#such-panel, .navsuche")) return;
+    suchPanel.hidden = true;
+    const f = $("#nav-suche"); if (f) f.setAttribute("aria-expanded", "false");
+  });
   /* Tastatur in der Suche: Pfeil runter und hoch waehlen einen Treffer (aria-activedescendant), Enter oeffnet ihn (ohne Auswahl den ersten), Escape leert und schliesst. */
   let suchAktiv = -1, suchZaehler = 0;
   const suchKandidaten = () => $$("#such-ergebnis a.such-pfad-link, #nav-liste a.nav").filter((a) => !a.closest("[hidden]") && !a.hidden);
@@ -1562,6 +1771,7 @@
       h("input", { type: "search", id: "nav-suche", placeholder: "Seiten suchen", "aria-label": "Seiten suchen", autocomplete: "off",
         role: "combobox", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": "nav-liste",
         oninput: (e) => { suchAktiv = -1; suchMarkieren(null); navSuche(e.target.value); if (e.target.value) menueSchalten(true); },
+        onfocus: (e) => { if (suchPanel && suchPanel.hidden && e.target.value.trim() && !schmal.matches) { suchPanelPlatz(); suchPanel.hidden = false; e.target.setAttribute("aria-expanded", "true"); } },
         onkeydown: suchTasten }));
     const nav = h("nav", { class: "navscroll", id: "nav-liste", "aria-label": "Lernpfad" });
     nav.addEventListener("keydown", navTasten);
@@ -1572,6 +1782,7 @@
       if (!a || !feld || !feld.value || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       setTimeout(() => { feld.value = ""; suchAktiv = -1; suchMarkieren(null); navSuche(""); if (aktuelleId) navMarkieren(aktuelleId); }, 0);
     });
+    if (schmal.addEventListener) schmal.addEventListener("change", () => { const f = $("#nav-suche"); if (f && f.value.trim()) navSuche(f.value); });
     document.addEventListener("kl-ohne-kamera", () => {
       const f = $("#nav-suche"), offen = !!(alle && alle.offen), fokus = document.activeElement;
       navSuche(f ? f.value : ""); if (aktuelleId) navMarkieren(aktuelleId);
@@ -1841,11 +2052,35 @@
   let lesemodusGemerkt = false;          // true, sobald du selbst umgeschaltet hast: dann gilt deine Wahl vor dem Standard des Weges
   { const m = speicherLesen("kl-lesemodus"); if (MODI.includes(m)) { lesemodus = m; lesemodusGemerkt = true; } }
   document.documentElement.dataset.lesemodus = lesemodus;
+  /** Leseposition beim Wechsel Kurz/Genau: der oberste sichtbare Textbaustein (Ueberschrift, Absatz, Listenpunkt, Aufklapper) merkt sich seinen Abstand zum Fensterrand,
+   *  nach dem Umbau wird so gescrollt, dass er wieder an derselben Stelle steht. Verschwindet er (Aufklapper schliesst sich), gilt der naechste sichtbare Vorfahr. */
+  function leseAnker() {
+    const grenze = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--leiste")) || 56) + 8;
+    const kandidaten = $$("#inhalt :is(h1,h2,h3,p,li,.flaeche,details.mehr,figure,.codeblock)");
+    let ersatz = null;
+    for (const el of kandidaten) {
+      if (el.closest("summary") || !el.getClientRects().length) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top >= grenze - 4 && r.top < innerHeight) return { el, top: r.top };          // erster Baustein, dessen Anfang voll im Bild steht
+      if (!ersatz && r.bottom > grenze + 4) ersatz = { el, top: r.top };          // sonst der, der oben hereinragt
+    }
+    return ersatz;
+  }
+  function leseAnkerHalten(a) {
+    if (!a) return;
+    let el = a.el;
+    while (el && el !== document.body && !el.getClientRects().length) el = el.parentElement;
+    if (!el || el === document.body || !el.isConnected) return;
+    const dy = el.getBoundingClientRect().top - a.top;
+    if (Math.abs(dy) > 1) window.scrollTo({ top: window.scrollY + dy, behavior: "instant" });
+  }
   function lesemodusSetzen(m) {
     if (!MODI.includes(m)) return;
     lesemodusGemerkt = true;
     speicherSchreiben("kl-lesemodus", m);
+    const anker = m !== lesemodus ? leseAnker() : null;
     lesemodusAnwenden(m);
+    leseAnkerHalten(anker);
   }
   /** Standard-Lesemodus der aktuellen Seite und des Weges (siehe seitenStandardModus), solange du selbst nichts eingestellt hast. Wird nicht gespeichert. */
   function wegLesemodus() {
@@ -2127,15 +2362,16 @@
     for (const a of seite.abschnitte || []) {
       const sec = h("section", { class: "abschnitt", id: a.id || null }, h("h2", { class: "abs" }, a.h));
       if (a.ansicht === "klasse-text" && !seite.ansichtKlasse) sec.append(h("p", { class: "ansicht-label" }, icon("users"), "Wortlaut für die Klasse (Du-Form)"));
+      let bildImMehr = null;                                  // Seitenfeld bilderImMehr: Abschnittsbilder stehen erst unter "Mehr dazu" (kurze Seite im Kurzmodus)
       if (a.visual && window.KL.visual) {
         const bild = window.KL.visual(a.visual);
-        if (bild) sec.append(bild);
+        if (bild) { if (seite.bilderImMehr) bildImMehr = bild; else sec.append(bild); }
       }
       const quelle = (a.p && a.p[0]) || (a.alltag && [].concat(a.alltag)[0]) || a.merke || (a.liste && a.liste[0]) || "";
       if (a.kurz) sec.append(h("p", { class: "kurz", html: md(a.kurz) }));
       else if (quelle) sec.append(h("p", { class: "kurz auto" }, ersterSatz(quelle)));
       if (sec.lastChild && sec.lastChild.classList && sec.lastChild.classList.contains("kurz")) begriffeMarkieren(sec.lastChild, gesehenKurz, 3);          // erste Nennung eines Fachworts im Kernsatz antippbar
-      const mehr = [];
+      const mehr = bildImMehr ? [bildImMehr] : [];
       for (const p of a.p || []) mehr.push(h("p", { html: md(p) }));
       const istPromptSeite = PROMPT_SEITEN.has(seite.id);
       if (a.liste) {
@@ -2191,8 +2427,10 @@
       h("div", { class: "weiter" }, ids.map((id) => { const s = INHALT.seiten[id]; return s ? h("a", { href: "#/" + id }, icon(s.symbol), s.titel) : null; })));
   }
   /** Statuschip in Klartext: bereit, viel los oder noch keine Verbindung (ohne Fachwoerter). */
-  function statusSatz(d) {
-    if (!d || !d.frisch) return "Der Rechner meldet sich gleich.";
+  function statusSatz(d, fehl) {
+    if (fehl >= 2) return "Der Rechner ist gerade nicht erreichbar. Die Seite versucht es weiter.";
+    if (!d) return "Verbindung zum Rechner wird geprüft.";
+    if (!d.frisch) return "Der Rechner liefert gerade keine frischen Messwerte.";
     const l = rechnerLage(d);
     const n = (k, e, m) => k + " " + (k === 1 ? e : m);
     if (l.zustand === "voll") return "Gerade viel los: " + (l.aktiv ? n(l.aktiv, "Frage läuft", "Fragen laufen") : "Fragen laufen") + (l.wartend ? ", " + l.wartend + " warten" : "") + ". Bei Chat und Dokumenten kann es dauern.";
@@ -2559,10 +2797,10 @@
   function startSeite(seite) {
     const w = aktiverWeg();
     const R = (INHALT.startRollen || {})[w || "ohne"] || {};
-    const punkt = h("span", { class: "punkt aus" });
-    const stand = h("span", { class: "statuschip-text" }, statusSatz(null));
+    const punkt = h("span", { class: "punkt laedt" });
+    const stand = h("span", { class: "statuschip-text" }, statusSatz(null, 0));
     const chip = h("div", { class: "statuschip glas", role: "status" }, punkt, stand);
-    montiert.push({ destroy: stats.on((d) => { punkt.classList.toggle("aus", !d.frisch); stand.textContent = statusSatz(d); }) });
+    montiert.push({ destroy: stats.zustandOn((d, fehl) => { punktSetzen(punkt, rechnerArt(d, fehl)); stand.textContent = statusSatz(d, fehl); }) });
     const zuWeitere = (anker) => (e) => { e.preventDefault(); zuAbschnitt(anker); };
     /* Zwei klare Teile (Entscheidung 07.12.2026): "Lernpfade" ist die Fuehrung (ohne Rolle hoechstens vier Einstiegspfade, mit Rolle die weiteren Pfade der Rolle, alles
        Uebrige zugeklappt darunter, auch die Stufenpfade), "Bibliothek" sind die Bereiche, zugeklappt mit Seitenzahl. */
@@ -2942,6 +3180,7 @@
     });
     const block = h("details", { class: "sprung-block", dataset: { testid: "sprungmarken" } }, h("summary", null, icon("chevron"), "Auf dieser Seite", h("small", null, abs.length + " Abschnitte")),
       h("nav", { "aria-label": "Auf dieser Seite" }, h("ul", { class: "sprung-liste" }, chips)));
+    if ((INHALT.seiten[id] || {}).sprungOffen) block.open = true;          // Seitenfeld sprungOffen: die Inhaltsuebersicht steht schon aufgeklappt oben (lange Handreichungen)
     abs[0].parentNode.insertBefore(block, abs[0]);
   }
   function seiteBetreten(id) {
@@ -2999,19 +3238,23 @@
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
     const imPfad = !!pfadFuer(id);
-    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
-      hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
+    // Seiten mit Labor (widget oder demo, nicht "nach den Abschnitten"): Labor direkt nach dem Kurztext, das Video folgt als kompakte Vorschau, der Kopf ist gestrafft
+    // und die Lernziele stehen als Chip in der Zeile der Kennzahlen.
+    const laborVorn = (!!seite.widget && !(seite.widgetNach || id === "sicherheit-einfach")) || !!seite.demo;
+    const lzb = lernzieleBlock(seite);
+    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") + (laborVorn ? " labor-vorn" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
+      hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite).concat(laborVorn && lzb ? [lzb] : []) }));
     if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
       "Diese Seite ist für Lehrkräfte. Lösungen und Hilfen sind zugeklappt. Lernziele, Aufgaben, Nachdenken und Quiz stehen im Wortlaut für die Klasse, in der Du-Form. ",
       h("a", { href: adresse(id, "weg=schule&ansicht=klasse") }, "Ansicht für die Klasse öffnen"), ".")));
-    const lzb = lernzieleBlock(seite); if (lzb) out.append(lzb);
-    // Seitenfeld downloads: [{text, sub?, href}] als Knöpfe direkt unter dem Kopf (nur Dateien unter /static/)
+    if (lzb && !laborVorn) out.append(lzb);
+    // Seitenfeld downloads: [{text, sub?, href}] als Knöpfe direkt unter dem Kopf (nur Dateien unter /static/); ab vier Dateien eine kompakte Liste mit Textlinks statt vieler blauer Vollbreiten-Knöpfe
     const dls = (seite.downloads || []).filter((d) => d && typeof d.href === "string" && d.href.startsWith("/static/") && !d.href.startsWith("//"));
-    const dlBox = !dls.length ? null : h("section", { class: "downloads-box" }, h("p", { class: "druck-pdf" }, "Als PDF: " + dls.map((d) => "ki-labor-" + d.href.split("/").pop()).join(", ") + ". Die Dateien liegen auf der Seite unter „Zum Ausdrucken“."), h("h2", { class: "downloads-titel" }, icon("file-text"), "Zum Ausdrucken"), h("div", { class: "downloads", role: "group", "aria-label": "Zum Ausdrucken", dataset: { n: String(dls.length) } },
+    const dlBox = !dls.length ? null : h("section", { class: "downloads-box" }, h("p", { class: "druck-pdf" }, "Als PDF: " + dls.map((d) => "ki-labor-" + d.href.split("/").pop()).join(", ") + ". Die Dateien liegen auf der Seite unter „Zum Ausdrucken“."), h("h2", { class: "downloads-titel" }, icon("file-text"), "Zum Ausdrucken"), h("div", { class: "downloads" + (dls.length >= 4 ? " dl-kompakt" : ""), role: "group", "aria-label": "Zum Ausdrucken", dataset: { n: String(dls.length) } },
       dls.map((d) => h("a", { class: "dlkarte", href: d.href, download: "ki-labor-" + d.href.split("/").pop(), target: "_blank", rel: "noopener", "aria-label": d.text + " herunterladen" },
         h("span", { class: "dl-icon", "aria-hidden": "true" }, icon("file-text")),
         h("span", { class: "dl-text" }, h("b", null, d.text), d.sub ? h("small", null, d.sub) : null),
-        h("span", { class: "btn primary klein dl-knopf" }, icon("download"), h("span", null, "Herunterladen"))))));
+        h("span", { class: (dls.length >= 4 ? "textlink" : "btn primary klein") + " dl-knopf" }, icon("download"), h("span", null, "Herunterladen"))))));
     if (seite.experimente) out.append(experimenteGruppen());
     if (imSchulweg(id)) out.append(h("p", { class: "kamera-hinweis" }, icon("camera"), h("span", null, h("b", null, "Braucht Kamera oder Mikrofon. "),
       "Im Unterricht ist das nicht nötig. Nutze es nur mit Einverständnis, bei unter 16 Jahren mit dem der Eltern.")));
@@ -3023,10 +3266,11 @@
     const widgetKnoten = seite.widget ? baustein("widgets", seite.widget, seite, seite.widgetTitel || "Ausprobieren", seite.widgetSymbol || "play") : null;
     if (dlBox && !widgetZuerst) out.append(dlBox);          // Spiel zuerst: Das Spiel steht ueber dem Falz, Downloads folgen danach
     if (widgetZuerst) { out.append(widgetKnoten); if (dlBox) out.append(dlBox); }
-    if (vids.length) out.append(videoBlock(vids));
+    if (vids.length && !laborVorn) out.append(videoBlock(vids));
     if (widgetKnoten && !widgetZuerst && !widgetNach) out.append(widgetKnoten);
     if (id === "echt-oder-ki") out.append(h("p", { class: "kl-hinweis klasse-link" }, icon("users"), h("span", null, h("a", { href: adresse("klassenmodus", "eok=1") }, "Mit der Klasse spielen"), ": Lehrkräfte zeigen eine Karte, alle tippen auf dem eigenen Gerät, die Wand zeigt die Summe. Ohne Namen.")));
     if (seite.demo) out.append(baustein("demos", seite.demo, seite, "Live ausprobieren", "live"));
+    if (vids.length && laborVorn) out.append(videoBlock(vids, true));          // kompakte Vorschau unter dem Labor, ein Klick oeffnet den Spieler an Ort und Stelle
     out.append(abschnitte(seite));
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
     if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, seitenSie ? "Das nehmen Sie mit" : "Das nimmst du mit"), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));

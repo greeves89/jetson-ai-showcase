@@ -29,7 +29,7 @@ K.GLOBAL_FEHLVERSUCHE_MINUTE = K.GLOBAL_FEHLVERSUCHE_STUNDE = 10 ** 6
 K.GLOBAL_PAUSE_S = 0.0
 K.VERSUCHE_JE_MINUTE = 10 ** 6                       # die Rate-Tests stellen 20 selbst ein
 K.UEBERLAST_PAUSE_S = 0.0
-K.BEITRITTE_JE_ADRESSE = 40                          # der Test "Mehrfach-Beitritt" stellt den Standard (3) selbst ein
+STANDARD_JE_ADRESSE = K.BEITRITTE_JE_ADRESSE         # Standard muss 40 sein (Klasse hinter einer Schuladresse); der Test "Mehrfach-Beitritt" stellt 3 selbst ein
 FENSTER = K.NACHRICHTEN_FENSTER
 K.NACHRICHTEN_FENSTER = (10_000, 10.0)          # nur der Flut-Test nutzt die echte Grenze
 app = FastAPI()
@@ -855,16 +855,48 @@ with TestClient(app, base_url="http://testserver") as c:
         w.send_json({"t": "beitritt", "code": k.code})
         rr = w.receive_json()
         ok(rr["t"] == "fehler" and "Von deinem Anschluss" in rr["text"], "PoC Review: vierter Beitritt von derselben Adresse abgewiesen")
+    st_ab = stand(k.l, lambda m: m.get("abgewiesen", 0) >= 1)
+    ok(st_ab["abgewiesen"] == 1 and st_ab["je_adresse"] == 3, "Abweisung wird der Lehrkraft als Zahl gemeldet (1 Gerät abgewiesen, Grenze 3)")
     k.l.send_json({"t": "je_adresse", "n": 7})
     ok(lies(k.l, lambda m: m.get("t") == "fehler")["t"] == "fehler", "ungueltiger Wert fuer 'Geraete je Adresse': Fehler")
     k.l.send_json({"t": "je_adresse", "n": 10})
-    stand(k.l, lambda m: m["je_adresse"] == 10)
+    st10 = stand(k.l, lambda m: m["je_adresse"] == 10)
+    ok(st10["abgewiesen"] == 0, "Grenze erhöht: Zähler der Abweisungen beginnt neu")
     k.schueler()
     ok(len(k.s) == 4, "Lehrkraft hat fuer ein Schulnetz auf 10 erhoeht: vierter Beitritt klappt")
     k.s[0].send_json({"t": "je_adresse", "n": 40})
     ok(lies(k.s[0], lambda m: m.get("t") == "fehler")["t"] == "fehler", "Schueler kann die Grenze nicht aendern")
     k.schliesse()
-    K.BEITRITTE_JE_ADRESSE = 40
+    K.BEITRITTE_JE_ADRESSE = STANDARD_JE_ADRESSE
+    zuruecksetzen()
+    ok(STANDARD_JE_ADRESSE == 40, "Standard: 40 Geräte je Netzwerkadresse (ganze Klasse hinter einer Schuladresse)")
+    k = Klasse(c, schueler=0)
+    ok(k.antwort_erstellt.get("je_adresse") == 40, "neue Sitzung meldet den Standard 40")
+    for _ in range(5):
+        k.schueler()
+    ok(len(k.s) == 5, "Standard 40: mehr als 3 Geräte von einer Adresse treten ohne Einstellung bei")
+    k.schliesse()
+    zuruecksetzen()
+    with c.websocket_connect("/ws/klasse", headers=H) as w:
+        w.send_json({"t": "neu", "je_adresse": 3})
+        e = w.receive_json()
+        ok(e["je_adresse"] == 3, "Auswahl im Formular vor dem Start: Sitzung startet mit 3")
+        st = stand(w)
+        ok(st["je_adresse"] == 3 and st["abgewiesen"] == 0, "Stand zeigt die gewählte Grenze")
+    zuruecksetzen()
+    with c.websocket_connect("/ws/klasse", headers=H) as w:
+        w.send_json({"t": "neu", "je_adresse": 7})
+        ok(w.receive_json()["je_adresse"] == 40, "ungültige Auswahl beim Start fällt auf den Standard 40")
+    zuruecksetzen()
+    # 40 hebelt keine andere Grenze aus: Sitzungsgröße, Sitzungen je Adresse und Verbindungen je Adresse gelten weiter
+    k = Klasse(c, schueler=K.MAX_TEILNEHMER)
+    with c.websocket_connect("/ws/klasse", headers=H) as w:
+        w.send_json({"t": "beitritt", "code": k.code})
+        rr = w.receive_json()
+        ok(rr["t"] == "fehler" and "voll" in rr["text"], "41. Gerät: Sitzung ist voll (Teilnehmergrenze gilt trotz 40 je Adresse)")
+    ok(K.MAX_VERB_JE_IP >= K.MAX_TEILNEHMER + 2 and K.MAX_SITZUNGEN_JE_IP == 3 and K.BEITRITTE_JE_ADRESSE <= K.MAX_TEILNEHMER,
+       "Grenzen bleiben: Verbindungen je Adresse, Sitzungen je Adresse (3), Beitritte je Adresse höchstens Sitzungsgröße")
+    k.schliesse()
     zuruecksetzen()
     es = contextlib.ExitStack()
     offen = 0
