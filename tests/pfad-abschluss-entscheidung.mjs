@@ -1,6 +1,6 @@
 // node tests/pfad-abschluss-entscheidung.mjs: Pfade, Abschlusskarte und Entscheidungshilfe (Entscheidung 07.12.2026).
 //   1. "Neu hier" ist ein echter Lernpfad (id neu-hier): Knopf "Hier anfangen" und jeder Link tragen ?pfad=neu-hier, Balken "Schritt n von 3", Weiter, Abschlussseite.
-//   2. Abschlusskarte am Lektionsende: erst offen, mit sichtbarem Seitenende "Schritt 1 erledigt" (nächster Schritt mit Titel und Zeit), Zähler im Menü sofort,
+//   2. Abschlusskarte am Lektionsende: erst offen, mit sichtbarem Seitenende "Schritt 1 angesehen" (nächster Schritt mit Titel und Zeit; "ausprobiert" erst nach Bedienen des Labors), Zähler im Menü sofort,
 //      Rücknahme über "Mein Pfad"; auch Weiter ohne Scrollen hakt ab.
 //   3. Betriebspfad: "Ihre Entscheidung" ist Schritt 5 ("0 von 5"), kein doppeltes Ziel auf der Abschlussseite.
 //   4. Entscheidungshilfe: Empfehlung läuft mit den Haken (6 = Starten, 4 bis 5 = Nachbessern mit offenen Fragen als Aufgaben, unter 4 = Lassen oder später),
@@ -31,7 +31,7 @@ const zumEnde = async (page) => { await page.evaluate(() => window.scrollTo(0, d
   await zumEnde(page);
   await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "1", null, { timeout: 5000 });
   const k = norm(await page.textContent(".schritt-karte"));
-  pruefe(/^Schritt 1 erledigt1 von 3 Schritten im Pfad erledigtAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(k), "Abschlusskarte: " + k);
+  pruefe(/^Schritt 1 angesehen1 von 3 Schritten angesehen, davon 0 ausprobiert im PfadAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(k), "Abschlusskarte: " + k);
   pruefe(await page.evaluate(() => window.KL.gelesen("karte")), "Schritt gilt als gelesen");
   pruefe(await page.evaluate(() => [...document.querySelectorAll("#seite .gr-zahl")].some((e) => !e.hidden && /^1 von \d+$/.test(e.textContent.trim()))), "Zähler im Menü: 1 von n, sofort");
   pruefe(!(await page.locator("#inhalt").textContent()).includes("Danach in Grundlagen") || await page.evaluate(() => !!document.querySelector("details.mehr-seiten:not([open])")), "Der Bereichs-Verweis 'Danach in Grundlagen' liegt zugeklappt unter Mehr Seiten, nicht neben dem Pfad");
@@ -39,13 +39,18 @@ const zumEnde = async (page) => { await page.evaluate(() => window.scrollTo(0, d
   await page.click(".pfad-leiste a");
   await page.waitForFunction(() => location.pathname === "/chat");
   pruefe(/pfad=neu-hier/.test(page.url()) && /Schritt 2 von 3/.test(norm(await page.textContent(".pfad-balken"))), "Schritt 2 im Pfad: " + page.url());
+  // Schritt 2 ist das Chat-Labor: Eingabe tippen zählt als ausprobiert (Senden ist dafür nicht nötig)
+  await page.fill("#chat-eingabe", "Was ist ein Token?");
+  await zumEnde(page);
+  await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.ausprobiert === "1", null, { timeout: 5000 });
+  pruefe(/^Schritt 2 ausprobiert2 von 3 Schritten angesehen, davon 1 ausprobiert/.test(norm(await page.textContent(".schritt-karte"))), "Chat-Schritt nach Bedienen des Labors: 'ausprobiert': " + norm(await page.textContent(".schritt-karte")));
   await page.evaluate(() => document.querySelector(".pfad-leiste a").click());
   await page.waitForFunction(() => location.pathname === "/business");
   pruefe(/Schritt 3 von 3/.test(norm(await page.textContent(".pfad-balken"))) && await page.evaluate(() => window.KL.gelesen("chat")), "Schritt 3 von 3; Schritt 2 wurde mit Weiter ohne Scrollen erledigt");
   await page.evaluate(() => document.querySelector(".pfad-leiste a").click());
   await page.waitForFunction(() => location.pathname === "/pfad-geschafft");
   await page.waitForSelector("#inhalt h1");
-  pruefe(/Geschafft/.test(await page.textContent("#inhalt h1")) && /3 von 3 Schritten sind abgehakt/.test(norm(await page.textContent("#inhalt"))), "Abschlussseite: Geschafft, 3 von 3 abgehakt");
+  pruefe(/Geschafft/.test(await page.textContent("#inhalt h1")) && /3 von 3 Schritten angesehen, davon 1 ausprobiert/.test(norm(await page.textContent("#inhalt"))) && !/abgehakt/.test(await page.textContent("#inhalt")), "Abschlussseite: Geschafft, 3 von 3 angesehen, davon 1 ausprobiert (nicht 'abgehakt')");
   pruefe(/Nächster Pfad: Verstehen/.test(norm(await page.textContent("a[data-ziel=weiter]"))), "Weg danach: Folgepfad Verstehen");
   // Rücknahme über Mein Pfad (Rolle erwachsene hat einen Rollenpfad, dort bleibt das Zurücknehmen)
   await page.goto(URL_LABOR + "/?weg=erwachsene", { waitUntil: "load" });
@@ -66,6 +71,7 @@ const zumEnde = async (page) => { await page.evaluate(() => window.scrollTo(0, d
   pruefe(ids.length === 5 && ids[4] === "/betrieb-entscheidung", "Schritt 5 ist Ihre Entscheidung: " + ids.join(" "));
   pruefe(await page.evaluate(() => !JSON.stringify(window.KL.INHALT.pfadAbschluss.beruf).includes("ziel")), "Abschlussseite des Betriebspfads hat kein zweites Ziel mehr");
   pruefe(await page.locator("#entscheider").count() === 0, "kein zweiter Block 'in 15 Minuten' neben Mein Pfad");
+  pruefe(!/Minuten/.test(await page.evaluate(() => window.KL.INHALT.lernpfade.find((p) => p.id === "beruf").name)), "Pfadname trägt keine Minuten");
   await t.schliessen();
 }
 

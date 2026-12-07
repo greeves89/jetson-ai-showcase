@@ -2547,7 +2547,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -2730,7 +2730,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -2901,7 +2901,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3072,7 +3072,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3243,7 +3243,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -3927,6 +3927,37 @@
       "publisher": {
        "@id": "https://daniel-alisch.site/#person"
       }
+     },
+     {
+      "@type": "FAQPage",
+      "@id": "__BASIS__/ml#faq",
+      "inLanguage": "de",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Ein Spamfilter lernt aus E-Mails, die als „Spam“ oder „kein Spam“ markiert sind. Wie heißt diese Art zu lernen?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Überwachtes Lernen. Die Beispiele kommen mit der richtigen Antwort (dem Etikett). Ohne Etiketten wäre es unüberwachtes Lernen, mit Belohnung bestärkendes."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Was passiert bei der Inferenz?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Das fertige Modell bekommt neue Daten und liefert eine Vorhersage. Inferenz ist das Anwenden: neue Daten rein, Vorhersage raus. Das passiert ständig und ist günstig. Das Einstellen des Modells ist das Training."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Ein Modell trifft bei seinen Trainingsbeispielen fast alles, bei neuen Fotos aber wenig. Was ist wahrscheinlich passiert?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Es hat die Beispiele auswendig gelernt (Überanpassung). Das nennt man Überanpassung. Darum prüft man immer mit Daten, die das Modell vorher nie gesehen hat."
+        }
+       }
+      ]
      }
     ]
    }
@@ -19310,7 +19341,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19488,7 +19519,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19683,7 +19714,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -19895,7 +19926,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20102,7 +20133,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20325,7 +20356,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -20489,7 +20520,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-22",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -22857,7 +22888,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23076,7 +23107,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"
@@ -23208,7 +23239,7 @@
        "__BASIS__/static/og/standard.png"
       ],
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "isPartOf": [
        {
         "@id": "__BASIS__/#website"

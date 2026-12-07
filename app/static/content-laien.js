@@ -538,7 +538,7 @@ INHALT.lernpfade = [
      {name: "Daten, Netze, Training", seiten: ["daten", "neuronale-netze", "training", "bewertung"]},
      {name: "Bilder und Fairness", seiten: ["bild-als-zahlen", "cnn-intuition", "verzerrung-ethik"]},
    ]},
-  {id: "beruf", rolle: "beruf", name: "Für den Betrieb in 15 Minuten", kurz: "Fünf Seiten für alle, die entscheiden müssen: Was ist KI, ein Praxisbeispiel aus dem Handwerk, Kosten, der Einstieg und am Ende Ihre Entscheidung. Danach folgen Datenschutz und die Praxis.",
+  {id: "beruf", rolle: "beruf", name: "Für den Betrieb", kurz: "Fünf Seiten für alle, die entscheiden müssen: Was ist KI, ein Praxisbeispiel aus dem Handwerk, Kosten, der Einstieg und am Ende Ihre Entscheidung. Danach folgen Datenschutz und die Praxis.",
    seiten: ["alltag-ki-kurz", "uc-handwerk", "kosten-energie", "ki-einfuehrung", "betrieb-entscheidung"]},
   {id: "beruf-praxis", rolle: "beruf", name: "KI im Betrieb: Praxis und Entscheidung", kurz: "Beispiele aus Handwerk, Fertigung und Büro, gut fragen, Kosten, Recht und Datenschutz. Am Ende steht deine Entscheidung mit sechs Fragen zum Abhaken.",
    kapitel: [
@@ -558,7 +558,7 @@ INHALT.lernpfade = [
 INHALT.lernpfade.push(
   {id: "neu-hier", name: "Neu hier: in drei Schritten", kurz: "Was KI ist, selbst fragen und sehen, was es im Alltag bringt. Drei kurze Seiten, ohne Vorwissen und ohne Kamera.",
    seiten: ["karte", "chat", "business"]},
-  {id: "alltag-15", rolle: "erwachsene", name: "KI im Alltag in 15 Minuten", get kurz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause, ohne Video und Labor: was KI ist, einen Chat nutzen und prüfen, Betrug erkennen, besser fragen, ist das sicher? Für Berufstätige und alle ohne Vorwissen."; },
+  {id: "alltag-15", rolle: "erwachsene", name: "KI im Alltag, kurz", get kurz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause, ohne Video und Labor: was KI ist, einen Chat nutzen und prüfen, Betrug erkennen, besser fragen, ist das sicher? Für Berufstätige und alle ohne Vorwissen."; },
    seiten: ["alltag-ki-kurz", "alltag-chat", "alltag-betrug", "prompts-alltag", "alltag-sicher"],
    vorn: ["erwachsene"]},
   {id: "eltern", rolle: "eltern", name: "Für Eltern", kurz: "Wie KI im Alltag von Kindern vorkommt, was mit Daten passiert und wie Sie darüber sprechen. Zum Ausprobieren zusammen, ohne Kamera.",
@@ -732,7 +732,7 @@ INHALT.startRollen = {
   erwachsene: {h1: "KI verstehen, Schritt für Schritt", get satz() { return pfadSatz("erwachsene", "zuerst der Schutz vor Betrug am Telefon, dann die Grundlagen, danach Fälschungen erkennen, zum Schluss Datenschutz. Ohne Vorwissen."); },
     bloecke: ["empfohlen"], pfad: "erwachsene",
     empfohlen: [
-      {id: "alltag-ki-kurz", h: "KI im Alltag in 15 Minuten", get satz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause: KI, Chat prüfen, Betrug erkennen, besser fragen, Datenschutz."; }},
+      {id: "alltag-ki-kurz", h: "KI im Alltag, kurz", get satz() { return zahlSeiten("alltag-15") + " kurze Seiten für die Pause: KI, Chat prüfen, Betrug erkennen, besser fragen, Datenschutz."; }},
       {id: "karte", satz: "Eine Landkarte der Begriffe in zwei Minuten."},
       {id: "falscher-anruf", satz: "Auflegen, zurückrufen, 110: Schutz vor Enkeltrick und Schockanruf."},
       {id: "echt-oder-ki", satz: "Woran du gefälschte Bilder, Texte und Stimmen erkennst."},
@@ -801,9 +801,9 @@ INHALT.lernzieleErgaenzung = {
   "lizenzen": ["Du kannst nachlesen, welche Modelle, Stimmen und Fotos hier laufen und unter welcher Lizenz.", "Du kannst KI-erzeugte Inhalte im Labor erkennen."],
 };
 
-/* "Quiz zu diesem Labor": Punkte-Labor, Chat und Objekt-Labor haben kein eigenes Quiz. Der Abschnitt unter dem Labor verweist auf die
+/* "Quiz zu diesem Labor": Chat und Objekt-Labor haben kein eigenes Quiz (die Seite ml hat seit 07.12.2026 ihre drei Fragen selbst). Der Abschnitt unter dem Labor verweist auf die
    Seite zum Thema, die ein Quiz hat (Prompt-Vergleich: das Quiz steht auf der Seite selbst). Die Fragenzahl kommt aus den Seitendaten. */
-for (const [id, ziel] of [["ml", "daten"], ["chat", "tokens-sprachmodelle"], ["objekt", "vision-aufgaben"]]) {
+for (const [id, ziel] of [["chat", "tokens-sprachmodelle"], ["objekt", "vision-aufgaben"]]) {
   const sd = INHALT.seiten[id], z = INHALT.seiten[ziel];
   if (!sd || !z || !(z.quiz || []).length || (sd.abschnitte || []).some((x) => x.h === "Quiz zu diesem Labor")) continue;
   const abs = {h: "Quiz zu diesem Labor", kurz: "Teste, was du hier gelernt hast: " + (z.quiz.length === 1 ? "ein Quiz" : z.quiz.length + " Quizfragen") + " auf der Seite {{" + ziel + "|" + z.titel + "}}."};

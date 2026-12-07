@@ -3,7 +3,7 @@
 //   2. Pfad "KI verstehen" (Rolle erwachsene) mit Ja zum Merken: Startseite mit Kapiteln (aktuelles offen), Merken-Streifen beim ersten Pfadstart,
 //      Weiter hakt ab (nicht Scrollen), Kapitelende mit drei Merksaetzen, Merkblatt, Weiter mit Kapitel 2, Haken zuruecknehmen, Neuladen behaelt den Stand.
 //   3. Nein zum Merken: Streifen kommt nicht wieder, nach dem Neuladen ist der Fortschritt weg, Fusszeile sagt "aus".
-//   4. Rolle schule (du) am Handy 390x844: Weiter-Knopf fest unten, deckt Fusszeile nicht, Anrede "du"; Rolle erwachsene sagt "Sie".
+//   4. Rolle schule (du) am Handy 390x844: Weiter-Knopf erst nach dem Scrollen fest unten (hoechstens 56 px), deckt Fusszeile nicht, Anrede "du"; Rolle erwachsene sagt "Sie".
 //   5. Abschluss (/pfad-geschafft): drei Merksaetze, Quizstand nur lokal (mit Ja localStorage, sonst sessionStorage), Frage, Folgepfad bzw. Ziel (Betrieb: Entscheidungshilfe),
 //      Merkblatt drucken, Startseite danach mit Folgepfad als Hauptaktion.
 //   Mit LABOR_URL=http://localhost:8765 gegen einen Static-Server oder gegen die Labor-Adresse.
@@ -48,7 +48,7 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   pruefe((await gelesen(page)).length === 0 && await page.evaluate(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "0"), "Seitenanfang: Schritt noch offen, Abschlusskarte nicht abgehakt");
   // Merken-Streifen: oben, vor der Ueberschrift, Weiter bleibt erreichbar
   const streifen = page.locator(".merken-streifen");
-  pruefe(await streifen.isVisible() && /Fortschritt auf diesem Gerät merken\?/.test(await streifen.textContent()), "Merken-Streifen beim ersten Pfadstart");
+  pruefe(await streifen.isVisible() && /Fortschritt merken\?/.test(await streifen.textContent()), "Merken-Streifen beim ersten Pfadstart");
   pruefe(await page.evaluate(() => { const s = document.querySelector(".merken-streifen").getBoundingClientRect(), h = document.querySelector("#inhalt h1").getBoundingClientRect(); return s.bottom <= h.top && s.height < 80; }), "Streifen schmal und über der Überschrift");
   pruefe(await page.evaluate(() => { const w = document.querySelector(".pfad-weiter a"); w.scrollIntoView({ block: "center", behavior: "instant" }); const r = w.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return document.elementFromPoint(x, y).closest(".pfad-weiter") !== null; }), "nichts verdeckt den Weiter-Knopf");
   pruefe((await ls(page, "kl-merken")) === null, "vor der Antwort ist nichts gemerkt");
@@ -59,7 +59,7 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForFunction(() => document.querySelector(".schritt-karte")?.dataset.erledigt === "1", null, { timeout: 5000 });
   const karteText = norm(await page.textContent(".schritt-karte"));
-  pruefe(/^Schritt 1 erledigt1 von \d+ Schritten im Pfad erledigtAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(karteText) && (await gelesen(page)).join() === "falscher-anruf", "Seitenende sichtbar: Abschlusskarte 'Schritt 1 erledigt' mit nächstem Schritt und Zeit, gemerkt: " + karteText);
+  pruefe(/^Schritt 1 angesehen1 von \d+ Schritten angesehen, davon 0 ausprobiert im PfadAls Nächstes: .+, (ca\.|rund) \d+ Min/.test(karteText) && (await gelesen(page)).join() === "falscher-anruf", "Seitenende sichtbar, nichts bedient: Abschlusskarte 'Schritt 1 angesehen' (nicht 'ausprobiert') mit nächstem Schritt und Zeit, gemerkt: " + karteText);
   pruefe(await page.evaluate(() => [...document.querySelectorAll("#seite .gr-zahl")].some((e) => !e.hidden && /^1 von \d+$/.test(e.textContent.trim()))), "Zähler im Menü ('1 von n') aktualisiert sich sofort");
   // Zwei Schritte per Weiter
   await weiterZur(page, "falscher-anruf");
@@ -158,7 +158,11 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
     return { pos: getComputedStyle(document.querySelector(".pfad-leiste")).position, unten: Math.round(window.innerHeight - l.bottom), hoehe: window.innerHeight, fussTop: Math.round(f.top - window.scrollY), leisteBottom: Math.round(l.bottom), scroll: window.scrollY };
   });
   let l = await leiste();
-  pruefe(l.pos === "sticky" && l.unten >= 0 && l.unten <= 2, "Handy: Weiter-Knopf steht fest unten im Bild " + JSON.stringify(l));
+  pruefe(l.pos === "static", "Handy: am Seitenanfang liegt die Weiter-Leiste noch nicht fest unten (verdeckt das Labor nicht) " + JSON.stringify(l));
+  await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(300);
+  l = await leiste();
+  const hoeheLeiste = await page.evaluate(() => Math.round(document.querySelector(".pfad-leiste").getBoundingClientRect().height));
+  pruefe(l.pos === "sticky" && l.unten >= 0 && l.unten <= 2 && hoeheLeiste <= 56, "Handy: nach dem Scrollen steht der Weiter-Knopf fest unten im Bild, höchstens 56 px hoch (" + hoeheLeiste + ") " + JSON.stringify(l));
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(200);
   const ende = await page.evaluate(() => { const l = document.querySelector(".pfad-leiste").getBoundingClientRect(), f = document.querySelector("#fuss").getBoundingClientRect(), m = document.querySelector(".mehr-seiten"); return { leisteBottom: l.bottom, fussTop: f.top, mehrBottom: m ? m.getBoundingClientRect().bottom : 0, leisteTop: l.top, vp: window.innerHeight }; });
   pruefe(ende.leisteBottom <= ende.fussTop + 1 && ende.leisteTop >= ende.mehrBottom - 1, "am Seitenende deckt der Knopf weder Fußzeile noch Inhalt ab " + JSON.stringify(ende));
@@ -171,7 +175,7 @@ const weiterZur = async (page, vonId) => { await page.click(".pfad-weiter a"); a
   await weiterZur(page, id2);
   const endeText = norm(await page.textContent(".kapitel-ende"));
   pruefe(/Kapitel geschafft/.test(endeText) && /Das nimmst du mit/.test(endeText) && !/Das nehmen Sie mit/.test(endeText), "Schule: Kapitelende spricht du");
-  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
+  await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(300);
   l = await leiste();
   pruefe(l.pos === "sticky" && l.unten >= 0 && l.unten <= 2 && /Weiter mit Kapitel 2/.test(await page.textContent(".pfad-leiste")), "Kapitelende: Knopf Weiter mit Kapitel 2 fest unten " + JSON.stringify(l));
   pruefe(t.fehler.length === 0, "keine Konsolenfehler " + t.fehler.join("; "));
@@ -256,7 +260,7 @@ async function pfadBisAbschluss(page, weg) {
   const gross = page.locator("a[data-ziel=weiter]");
   pruefe(/pfad=beruf-praxis$/.test(await gross.getAttribute("href")) && /Nächster Pfad: KI im Betrieb: Praxis und Entscheidung/.test(await gross.textContent()), "Hauptaktion führt auf den Folgepfad (die Entscheidung war schon Schritt 5 des Pfades)");
   pruefe(await page.evaluate(() => window.KL.INHALT.lernpfade.find((p) => p.id === "beruf").seiten.at(-1) === "betrieb-entscheidung") && !(await page.evaluate(() => JSON.stringify(window.KL.INHALT.pfadAbschluss.beruf)).then((j) => /ziel/.test(j))), "Betriebspfad: Ihre Entscheidung ist Schritt 5, kein doppelter Verweis als Ziel");
-  pruefe(/Sie haben den Pfad/.test(await page.textContent(".abschluss-seite")) && /Das nehmen Sie mit/.test(await page.textContent(".abschluss-blatt")), "Betrieb spricht Sie");
+  pruefe(/Sie sind am Ende des Pfades/.test(await page.textContent(".abschluss-seite")) && /Das nehmen Sie mit/.test(await page.textContent(".abschluss-blatt")), "Betrieb spricht Sie");
   pruefe(await page.evaluate((id) => !Object.keys(localStorage).some((k) => k.startsWith("kl-quiz-")) && !!sessionStorage.getItem("kl-quiz-" + id), quiz.id), "ohne Ja nur in der Sitzung (sessionStorage), nichts im lokalen Speicher");
   pruefe(/weg, wenn Sie den Tab schließen/.test(norm(await page.textContent(".abschluss-quiz-hinweis"))), "Hinweis nennt, dass der Stand mit dem Tab endet");
   await gross.click();

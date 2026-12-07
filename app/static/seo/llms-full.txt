@@ -9,7 +9,7 @@ Lizenz der Inhalte: Texte und Grafiken stammen von Daniel Alisch, alle Rechte vo
 # KI in 2 Minuten: Was ist das?
 
 Adresse: __BASIS__/alltag-ki-kurz
-Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-07.
 
 Kurz gesagt: KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.
 
@@ -40,7 +40,7 @@ Erklärvideo: KI in zwei Minuten (1.3 Minuten), __BASIS__/static/videos/ki-in-zw
 # Einen Chatbot nutzen und die Antwort prüfen
 
 Adresse: __BASIS__/alltag-chat
-Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-07.
 
 Kurz gesagt: Im Chat des Labors stellen Sie eine Alltagsfrage. Bei viel Betrieb dauert die Antwort bis zu zwei Minuten. Sie prüfen sie gegen eine zweite Quelle und fragen bei Regeln mit Folgen die zuständige Stelle.
 
@@ -71,7 +71,7 @@ Erklärvideo: Chatbot nutzen, Antwort prüfen (1.2 Minuten), __BASIS__/static/vi
 # Betrug am Telefon und mit KI: das Wichtigste
 
 Adresse: __BASIS__/alltag-betrug
-Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-07.
 
 Kurz gesagt: Bei einem verdächtigen Anruf mit Geldwunsch: auflegen, unter einer selbst bekannten Nummer zurückrufen, bei Verdacht die 110 wählen. Mit KI lassen sich Stimmen aus kurzen Aufnahmen nachbauen, oft reichen Sekunden bis wenige Minuten. Das BSI warnt vor solchen Anrufen. Ein Codewort in der Familie hilft.
 
@@ -102,7 +102,7 @@ Erklärvideo: Betrug am Telefon und mit KI (1.2 Minuten), __BASIS__/static/video
 # Gute Fragen an die KI: die Alltagskarte
 
 Adresse: __BASIS__/prompts-alltag
-Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-07.
 
 Kurz gesagt: Eine gute Frage sagt, in welcher Rolle die KI antwortet (Wer), was sie tun soll (Was) und wie die Antwort aussehen soll (Wie). Drei Alltagsbeispiele: Einkauf, Brief an die Vermieterin, Urlaubsplan. Zum Schluss ein Satz, der ans Prüfen erinnert.
 
@@ -131,7 +131,7 @@ Erklärvideo: Gute Fragen an die KI (1.3 Minuten), __BASIS__/static/videos/promp
 # Ist das sicher? Die Kurzfassung
 
 Adresse: __BASIS__/alltag-sicher
-Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-06.
+Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-07.
 
 Kurz gesagt: Das Labor braucht kein Konto, speichert keine Kamerabilder und Aufnahmen, und eingetippte Texte verfallen nach 30 Minuten Ruhe. Passwörter, Kontodaten und Daten anderer gehören in keinen Chatbot. Die ausführliche Antwort steht auf Ist das sicher?
 
@@ -250,10 +250,6 @@ Jedes Bild wird zu einer Zahlenliste. Ähnliche Bilder liegen im Zahlenraum nah 
 
 Ein Modell, das Beispiele auswendig lernt, versagt bei neuen Daten. Darum wird mit ungesehenen Daten geprüft.
 
-## Quiz zu diesem Labor
-
-Teste, was du hier gelernt hast: 5 Quizfragen auf der Seite Daten, der Rohstoff.
-
 ## Weiterlesen
 
 Quellen zu dieser Seite, geprüft am 22.11.2026, mit Hinweis zum Zitieren.
@@ -263,6 +259,17 @@ Quellen zu dieser Seite, geprüft am 22.11.2026, mit Hinweis zum Zitieren.
 - Ein Modell besteht aus Zahlen, die im Training aus Beispielen entstehen.
 - Training passiert einmal und ist teuer, Inferenz passiert ständig und ist günstig.
 - Die Qualität der Beispiele bestimmt die Qualität des Modells.
+
+## Fragen und Antworten
+
+Frage: Ein Spamfilter lernt aus E-Mails, die als „Spam“ oder „kein Spam“ markiert sind. Wie heißt diese Art zu lernen?
+Antwort: Überwachtes Lernen. Die Beispiele kommen mit der richtigen Antwort (dem Etikett). Ohne Etiketten wäre es unüberwachtes Lernen, mit Belohnung bestärkendes.
+
+Frage: Was passiert bei der Inferenz?
+Antwort: Das fertige Modell bekommt neue Daten und liefert eine Vorhersage. Inferenz ist das Anwenden: neue Daten rein, Vorhersage raus. Das passiert ständig und ist günstig. Das Einstellen des Modells ist das Training.
+
+Frage: Ein Modell trifft bei seinen Trainingsbeispielen fast alles, bei neuen Fotos aber wenig. Was ist wahrscheinlich passiert?
+Antwort: Es hat die Beispiele auswendig gelernt (Überanpassung). Das nennt man Überanpassung. Darum prüft man immer mit Daten, die das Modell vorher nie gesehen hat.
 
 Erklärvideo: Maschinelles Lernen (1.5 Minuten), __BASIS__/static/videos/maschinelles-lernen.mp4, Untertitel: __BASIS__/static/videos/maschinelles-lernen.vtt
 
@@ -4398,7 +4405,7 @@ Erklärvideo: Wie das Labor aufgebaut ist (1.3 Minuten), __BASIS__/static/videos
 # KI im Unterricht: Einstieg für Klassen und Lehrkräfte
 
 Adresse: __BASIS__/schule-start
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: Das KI-Labor ist ein kostenloses Lernangebot zu künstlicher Intelligenz auf Deutsch. Für Klasse 8 gibt es drei Stunden von je 45 Minuten, die ohne Konto, Kamera und Mikrofon auskommen. Der Klassenlink lautet /?weg=schule.
 
@@ -4443,7 +4450,7 @@ Erklärvideo: KI im Unterricht (1.3 Minuten), __BASIS__/static/videos/schule-sta
 # KI 1: Was ist KI? Erkennen, Lernen, Entscheiden
 
 Adresse: __BASIS__/schule-stunde-1
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: KI 1 von 3 für Klasse 8: Was ist KI? Die Klasse erlebt im Punkte-Labor, dass ein Modell aus Beispielen lernt, und verbessert in der Prompt-Werkstatt eine Frage an ein Sprachmodell. Mit Zeitplan, Aufgaben, Lösungshinweisen und Tafelbild.
 
@@ -4509,7 +4516,7 @@ Erklärvideo: KI 1: Was ist KI? (1.3 Minuten), __BASIS__/static/videos/schule-st
 # KI 2: Wie lernt ein Computer? Daten, Training, Fehler
 
 Adresse: __BASIS__/schule-stunde-2
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: KI 2 von 3 für Klasse 8: Wie lernt ein Computer? Die Klasse arbeitet mit dem Punkte-Labor und dem Netz-Spielplatz, beide ohne Kamera. Sie sieht, wie Daten und Fehler das Lernen verändern und warum Netze Zwischenschichten brauchen.
 
@@ -4575,7 +4582,7 @@ Erklärvideo: KI 2: Wie lernt ein Computer? (1.3 Minuten), __BASIS__/static/vide
 # KI 3: Echt oder erfunden? KI prüfen
 
 Adresse: __BASIS__/schule-stunde-3
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: KI 3 von 3 für Klasse 8: Echt oder erfunden? Die Klasse testet im Chat, wie ein Sprachmodell Antworten erfindet (Halluzination), spielt das Risiko-Spiel und übt die Quellenprüfung in drei Schritten. Ohne Kamera, mit Zeitplan, Aufgaben und Lösungshinweisen.
 
@@ -4641,7 +4648,7 @@ Erklärvideo: KI 3: Echt oder erfunden? (1.2 Minuten), __BASIS__/static/videos/s
 # Handreichung für Lehrkräfte
 
 Adresse: __BASIS__/schule-lehrkraefte
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: Handreichung für Lehrkräfte zu den drei KI-Stunden und den sieben Medien-Einheiten in Klasse 8: Lernziele nach den Stufen Verstehen, Anwenden, Erstellen und Bewerten, Übersicht der Medien-Einheiten, Pläne für Einzel- und Doppelstunde (45 oder 90 Minuten), Lehrplanbezug und Bezug zur KMK-Strategie, Kamera und Mikrofon am Schulgerät sperren, Anpassung für Klasse 7 und 9, Vorbereitung, Fachbegriffe, häufige Schülerfragen mit Antworten, Stolperstellen und Quellen zum Weiterlesen.
 
@@ -4653,19 +4660,19 @@ Vier Stufen, verteilt auf die drei Stunden, angelehnt an gängige Kompetenzrahme
 
 ## Die sieben Medien-Einheiten
 
-Sieben weitere Einheiten zur Medienkompetenz, je 45 oder 90 Minuten, mit Arbeitsblatt und Lösungsblatt wie bei den KI-Stunden.
+Sieben weitere Einheiten, je 45 oder 90 Minuten, mit Arbeits- und Lösungsblatt.
 
 ## Operatoren in den Aufgaben
 
-Jede Aufgabe beginnt mit einem Operator. Das Kürzel zeigt, wie anspruchsvoll sie ist: I nennen und beschreiben, II erklären, zuordnen und vergleichen, III begründen und beurteilen.
+Der Operator am Anfang jeder Aufgabe zeigt mit I bis III, wie anspruchsvoll sie ist.
 
 ## So sind die Arbeitsblätter aufgebaut
 
-Vier Seiten DIN A4, schwarzweiß druckbar: zuerst Ziele und Aufgaben mit Schreibzeilen, danach Quiz, Nachdenken, Zusatz und Legende, dazu QR-Code.
+Vier Seiten DIN A4, schwarzweiß druckbar, mit Aufgaben, Quiz und QR-Code.
 
 ## Einzelstunde oder Doppelstunde
 
-Dasselbe Material, zwei Pläne: Einzelstunde mit mündlicher Reflexion, Quiz und Nachdenken zu Hause. Doppelstunde mit allem in der Stunde.
+Dasselbe Material, zwei Pläne: Einzelstunde mit Rest zu Hause, Doppelstunde mit allem in der Stunde.
 
 ## Vorbereitung in zehn Minuten
 
@@ -4685,23 +4692,19 @@ Typische Probleme im Unterricht und wie Sie sie umgehen.
 
 ## Kamera und Mikrofon am Schulgerät sperren
 
-Im Unterricht bleiben Kamera und Mikrofon aus. Sperren Sie sie zusätzlich im Browser, dann schaltet sie auch ein versehentlicher Klick nicht ein.
+Kamera und Mikrofon bleiben im Unterricht aus. Im Browser lassen sie sich zusätzlich sperren.
 
-## Lehrplanbezug und KMK-Strategie
+## Lehrplanbezug, Fächer und KMK-Strategie
 
-Die Einheiten knüpfen an die sechs Kompetenzbereiche der KMK-Strategie „Bildung in der digitalen Welt“ an. Das ist keine amtliche Zuordnung.
-
-## Fachbezug
-
-Welche Fächer passen und wo Sie Ihren Landeslehrplan finden.
+Anknüpfung an die sechs KMK-Kompetenzbereiche, Fächer und Landeslehrpläne (keine amtliche Zuordnung).
 
 ## Für Klasse 7 und 9 anpassen
 
-Die Blätter sind für Klasse 8 geschrieben. Für Klasse 7 kürzen Sie, für Klasse 9 erweitern Sie.
+Für Klasse 7 kürzen, für Klasse 9 erweitern.
 
 ## Weiterlesen
 
-Quellen zu Kompetenzrahmen, Datenschutz in der Schule und Sprachmodellen im Unterricht.
+Quellen zu Kompetenzrahmen, Datenschutz und Sprachmodellen.
 
 ## Das nimmst du mit
 
@@ -4714,7 +4717,7 @@ Erklärvideo: Handreichung für Lehrkräfte (1.4 Minuten), __BASIS__/static/vide
 # Information für die Schulleitung
 
 Adresse: __BASIS__/schule-schulleitung
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: Information in einfacher Sprache für Schulleitungen zum KI-Labor: kostenloses Angebot ohne Konto, welche Daten verarbeitet werden und welche nicht, Verantwortlicher und Hosting, Kamera und Mikrofon im Unterricht nicht vorgesehen. Die Schule entscheidet über den Einsatz und klärt die Rechtsgrundlage. Kein Rechtsrat, Stand 22.11.2026.
 
@@ -4765,7 +4768,7 @@ Erklärvideo: Information für die Schulleitung (1.3 Minuten), __BASIS__/static/
 # Information für Eltern
 
 Adresse: __BASIS__/schule-eltern
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: Kurzinfo für Eltern in einfacher Sprache: Die Klasse nutzt das kostenlose KI-Labor im Unterricht. Es braucht kein Konto, es gibt keine Kamera und kein Mikrofon im Unterricht. Eingaben werden nicht dauerhaft gespeichert. Stand 22.11.2026, kein Rechtsrat.
 
@@ -5492,7 +5495,7 @@ Erklärvideo: Welche Fächer passen? (1.3 Minuten), __BASIS__/static/videos/schu
 # Klassenmodus: gemeinsam abstimmen, ohne Namen
 
 Adresse: __BASIS__/klassenmodus
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: Klassenmodus des KI-Labors für Lehrkräfte: eine Sitzung mit Kurzcode ohne Konto, Zufallsnamen statt Namen, Abstimmungen, Skalen, Schätzfragen, Quizfragen aus den Lektionen, Echt oder KI und Prompt-Vergleich, Ergebnis nur als Summe an der Wand, kleine-Zahlen-Schutz, Speicherung nur im Arbeitsspeicher, Löschung nach höchstens zwei Stunden oder per Knopf, signiertes Löschprotokoll, Hinweise für Schulleitung und Eltern, Ablauf einer 45-Minuten-Stunde.
 
@@ -5506,7 +5509,7 @@ Merke: Die Klasse schickt nur Auswahlwerte, nie Text. Darum braucht der Klassenm
 
 ## Eine ganze Klasse hinter einer Schuladresse
 
-Vor dem Beitritt einmal "Geräte je Netzwerkadresse" auf 40 stellen, sonst nimmt der Dienst nur 3 Geräte auf.
+Standard sind 40 Geräte je Netzwerkadresse, eine ganze Klasse kommt ohne Einstellung hinein. Wer strenger begrenzen will, wählt 3 oder 10.
 
 ## Welche Aufgaben es gibt
 
@@ -5571,7 +5574,7 @@ Erklärvideo: Klassenmodus (1.3 Minuten), __BASIS__/static/videos/klassenmodus.m
 # Mitmachen: Code eingeben und abstimmen
 
 Adresse: __BASIS__/klasse-mitmachen
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: Seite für Schülerinnen und Schüler zum Mitmachen im Klassenmodus: Code eingeben, Zufallsname, Antworten per Auswahl, Ergebnis der Klasse, was mit den Antworten passiert, Hilfe bei Problemen.
 
@@ -5608,7 +5611,7 @@ Antwort: Du prüfst die acht Zeichen und fragst im Zweifel deine Lehrkraft. Fals
 # Die Wand für den Beamer
 
 Adresse: __BASIS__/klasse-wand
-Bereich: Für die Schule. Stand: 2026-12-06.
+Bereich: Für die Schule. Stand: 2026-12-07.
 
 Kurz gesagt: Wand-Ansicht des Klassenmodus für den Beamer: Warteansicht mit Code, Fortschritt, Ergebnis als Balken, Vollbild.
 

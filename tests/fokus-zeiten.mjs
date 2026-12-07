@@ -82,10 +82,7 @@ for (const [tag, b, h] of [["Handy", 390, 844], ["Tablet", 820, 1180], ["Desktop
     document.querySelectorAll("details").forEach((d) => { d.open = true; });
     return [...document.querySelectorAll(".pfad-karte")].map((k) => ({ t: k.querySelector(".karte-titel").textContent.replace(/ /g, " ").trim(), m: k.querySelector(".karte-meta").textContent.replace(/ /g, " ") }));
   });
-  const fest = titel.filter((x) => /in 15 Minuten/.test(x.t));
-  pruefe("Pfadtitel mit fester Zeitangabe nur, wenn die Summe höchstens 15 Minuten ist", fest.every((x) => +(/rund (\d+) Minuten/.exec(x.m) || [0, 99])[1] <= 15), fest.map((x) => x.t + " / " + x.m).join(" | "));
-  const rund = titel.filter((x) => /in rund \d+ Minuten/.test(x.t));
-  pruefe("Pfadtitel mit Summe nennt dieselbe Zahl wie die Karte", rund.length > 0 && rund.every((x) => x.t.includes((/rund \d+ Minuten/.exec(x.m) || [""])[0])), rund.map((x) => x.t + " / " + x.m).join(" | "));
+  pruefe("Pfadtitel tragen keine Minuten (die Zeit steht nur im Zusatz der Karte, eine Quelle)", titel.length > 0 && titel.every((x) => !/\d+\s*Minuten/.test(x.t)) && titel.every((x) => /rund \d+ Minuten/.test(x.m)), titel.map((x) => x.t + " / " + x.m).join(" | "));
   await t.schliessen();
 }
 process.exitCode = ok ? 0 : 1;
