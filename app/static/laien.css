@@ -1252,6 +1252,7 @@ details.fuer-admins .fuer-admins-in{padding:0 16px 12px;overflow-wrap:anywhere}
 @media(max-height:600px){
   dialog.wk .wk-weg{min-height:46px}
   dialog.wk .wk-klein{display:none}
+}
 
 /* ---------- Lange Adressen in Quellenlisten und Absaetzen brechen um (Seitenueberlauf am Handy, z. B. Schul-Ueberblick bei 390 px) ---------- */
 .text :is(li,p,dd,figcaption){overflow-wrap:break-word}

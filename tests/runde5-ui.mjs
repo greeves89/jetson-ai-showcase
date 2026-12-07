@@ -139,7 +139,9 @@ const genau = (k) => k.addInitScript(() => { try { localStorage.setItem("kl-lese
 {
   const t = await starte({ kamera: false, dunkel: false, breite: 375, hoehe: 667, willkommen: true });
   const { page } = t;
-  await page.goto(URL_LABOR + "/?willkommen=1");
+  await page.goto(URL_LABOR + "/");
+  await page.waitForSelector("#inhalt h1");
+  await page.evaluate(() => window.KL.willkommen.oeffnen({ aendern: true }));
   await page.waitForSelector("dialog.wk[open]");
   await page.waitForTimeout(500);
   const r = await page.evaluate(() => { const d = document.querySelector("dialog.wk"); const b = d.querySelector(".wk-spaeter").getBoundingClientRect(); return { n: d.querySelectorAll(".wk-weg").length, scroll: d.scrollHeight > d.clientHeight + 1, spaeter: b.bottom <= innerHeight && b.height > 0, rollen: [...d.querySelectorAll(".wk-weg")].every((w) => w.getBoundingClientRect().bottom <= innerHeight) }; });
