@@ -3269,7 +3269,7 @@
       box.classList.toggle("erledigt", fertig);
       box.dataset.erledigt = fertig ? "1" : "0";
       box.dataset.ausprobiert = probiert ? "1" : "0";
-      haken.replaceChildren(fertig ? icon("check") : null);
+      if (fertig) haken.replaceChildren(icon("check")); else haken.replaceChildren();
       titel.textContent = fertig ? "Schritt " + nr + (probiert ? " ausprobiert" : " angesehen") : "Schritt " + nr + " von " + pf.ids.length;
       stand.textContent = "Im Pfad: " + schrittStandText(schrittStand(pf.ids));
     };

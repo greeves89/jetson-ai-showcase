@@ -757,7 +757,7 @@ details.mehr.immer-offen>summary{display:none}
   .prompt-block{border:1pt solid #999!important;padding:6pt!important;break-inside:avoid}
   .prompt-block .pb-text{font-size:11pt!important}
   /* Checkliste (ein Blatt): nur Kopf, Titel und die Fragen, alles andere bleibt weg */
-  .seitenbreite:has([data-testid="checkliste"])>*:not(.druck-kopf):not(.hero):not(:has([data-testid="checkliste"])){display:none!important}
+  html:not(.druck-merkblatt) .seitenbreite:has([data-testid="checkliste"])>*:not(.druck-kopf):not(.hero):not(:has([data-testid="checkliste"])){display:none!important}
   /* Kopf: Titel und Adresse */
   .druck-kopf{display:flex!important;flex-direction:column;gap:2pt;margin:0 0 10pt;padding:0 0 6pt;border-bottom:1.5pt solid #000;font-size:10pt}
   .druck-kopf b{font-size:12pt}
