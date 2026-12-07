@@ -72,7 +72,13 @@
    STARTSEITE OHNE ROLLE (Entscheidung 06.12.2026): Hero, Schaufenster (#schaufenster: Punkte-Labor verkleinert mit Abstimmung der fuenf Nachbarn, laeuft von selbst, Anhalten-Knopf,
      Pfeiltasten und Ziehen; daneben Watt, Temperatur, Auslastung aus KL.stats, fehlende Werte weg; "Alles hier rechnet auf diesem Gerät."; ohne Bewegung bei prefers-reduced-motion),
      Rollenwahl in einer Zeile, drei Einstiegskarten, zugeklappt "Alle Pfade und Bereiche" (#weitere mit Lernpfaden und Bereichen). Mit Rolle bleibt die Startseite unveraendert.
-   VIDEOSPIELER: "Vollbild" legt den Container (Bild, Untertitelzeile, Knopf "Schließen", Hinweis "Handy quer halten" unten) in den Vollbildmodus; "Breiter" blendet die Seitenleiste aus
+   LABOR ZUERST (Seiten mit widget oder demo, nicht widgetNach): Seitenbreite bekommt die Klasse labor-vorn. Reihenfolge: Kopf (gestrafft, h1 hoechstens 2,5rem, Lernziele als Chip in der Kennzahlenzeile),
+     Labor, dann das Video als kompakte Vorschau (.video-vorschau: Standbild, Laenge, Titel; Klick oeffnet den Spieler an Ort und Stelle, startet ihn und setzt den Fokus auf den Abspielknopf), danach die Abschnitte.
+     Seiten ohne Labor zeigen das Video wie bisher gross vor den Abschnitten (videoBlock(ids, kompakt)).
+   LESEPOSITION: Beim Wechsel Kurz lesen/Genau lesen merkt leseAnker() den obersten sichtbaren Baustein samt Abstand zum Fensterrand, leseAnkerHalten() scrollt danach dorthin zurueck.
+   VIDEOSPIELER: Native Steuerung aus (kein controls); eine eigene Leiste (.spieler-leiste) unter Bild und Untertitelzeile: Abspielen/Pause, Zeit, Zeitleiste (range, aria-valuetext), Ton und Lautstaerke,
+     Untertitel, Breiter, Vollbild; alle Knoepfe 44 px mit Namen. Das Bild (.spieler) ist fest 16:9. Leertaste/K und Pfeil links/rechts (5 s) wirken mit Fokus irgendwo im Spieler (auch im Vollbild); Pos1/Ende auf der Zeitleiste.
+   VIDEOSPIELER: "Vollbild" legt den Container (Bild, Untertitelzeile, Leiste, Knopf "Schließen", Hinweis "Handy quer halten" unten) in den Vollbildmodus; "Breiter" blendet die Seitenleiste aus
      und begrenzt die Breite so, dass die Untertitelzeile im Fenster bleibt. Im Vollbild liegt der Fokus im Container (Leertaste und K = Pause oder Weiter, Pfeil links/rechts = 5 s), Untertitel ab 3,4 % der Hoehe (clamp, Beamer), beim Schliessen kehrt der Fokus auf den Vollbild-Knopf zurueck.
      "Text zum Video" (aufklappbar) laedt die VTT-Datei, Zeitmarken springen. Faellt /api/videos aus oder
      antwortet nicht binnen 12 Sekunden, zeigt der Block eine Meldung mit "Neu laden".
@@ -170,6 +176,7 @@
     hardware: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>',
     check: '<path d="M5 12l4 4 10-10"/>',
     play: '<path d="M7 4l13 8-13 8z"/>',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
     chevron: '<path d="M9 6l6 6-6 6"/>',
     live: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
@@ -503,7 +510,7 @@
     });
     return d;
   }
-  function videoBlock(ids) {
+  function videoBlock(ids, kompakt) {
     ids = [].concat(ids).filter(Boolean);
     const reihe = ids.length > 1;
     const wrap = h("section", { class: "block video-block", hidden: true }, h("h2", null, icon("play"), reihe ? "Videoreihe" : "Erklärvideo"));
@@ -533,7 +540,7 @@
         const STILL = 3;
         // Poster: das Standbild der Folge (echtes Bild aus dem Video, <id>.jpg), damit vor dem Start nie ein graues oder schwarzes Bild steht. Die Wiedergabe beginnt immer
         // bei 0:00 (kein #t=3 in der Quelle). Fehlt das Poster, zeigt das Video ersatzweise sein Bild bei Sekunde 3 (nurVorschau), startet aber bei 0.
-        const video = h("video", { controls: true, controlsList: "nofullscreen", preload: "metadata", playsinline: true, poster: basis + ".jpg", "aria-label": v.titel + " (Sprecherstimme KI-erzeugt)" },
+        const video = h("video", { preload: "metadata", playsinline: true, poster: basis + ".jpg", "aria-label": v.titel + " (Sprecherstimme KI-erzeugt)" },
           h("source", { src: basis + ".mp4", type: "video/mp4" }),
           h("track", { kind: "subtitles", srclang: "de", label: "Deutsch", src: basis + ".vtt", default: true }));
         const kap = (v.kapitel || []).map((k) => h("li", null,
@@ -559,13 +566,12 @@
           unterZeigen();
         };
         const utTitel = () => (untertitelAn ? "Untertitel ausschalten" : "Untertitel einschalten");          // Knopf nennt die Handlung, aria-pressed den Zustand
-        const utText = h("span", null, utTitel());
-        const utKnopf = spur ? h("button", { type: "button", class: "btn klein ut-schalter", "aria-pressed": String(untertitelAn), onclick: () => {
+        const utKnopf = spur ? h("button", { type: "button", class: "sp-knopf ut-schalter", "aria-pressed": String(untertitelAn), "aria-label": utTitel(), title: utTitel(), onclick: () => {
           untertitelAn = !untertitelAn;
           utKnopf.setAttribute("aria-pressed", String(untertitelAn));
-          utText.textContent = utTitel();
+          utKnopf.setAttribute("aria-label", utTitel()); utKnopf.title = utTitel();
           unterModus();
-        } }, icon("captions"), utText) : null;
+        } }, icon("captions")) : null;
         if (spur) {
           spur.addEventListener("cuechange", unterZeigen);
           video.addEventListener("loadedmetadata", unterModus);
@@ -583,17 +589,13 @@
         probe.src = basis + ".jpg";
         video.addEventListener("loadedmetadata", () => { if (nurVorschau) video.currentTime = STILL; });
         video.addEventListener("play", () => { if (nurVorschau) { nurVorschau = false; video.currentTime = 0; } });
-        // Tipp oder Klick aufs Bild startet und pausiert; grosser Play-Knopf mittig, solange das Video steht. Die Steuerleiste darunter bleibt frei.
-        const tippText = () => (video.paused ? "Video abspielen" : "Video pausieren");
-        const tipp = h("button", { type: "button", class: "spieler-tipp", "aria-label": tippText(), onclick: () => { if (video.paused) video.play().catch(() => {}); else video.pause(); } },
-          h("span", { class: "spieler-play", "aria-hidden": "true" }, icon("play")));
-        const tippSync = () => { tipp.classList.toggle("steht", video.paused); tipp.setAttribute("aria-label", tippText()); };
-        for (const ev of ["play", "pause", "ended", "loadedmetadata"]) video.addEventListener(ev, tippSync);
-        tippSync();
+        // Tipp oder Klick aufs Bild startet und pausiert (reine Zeigerhilfe, per Tastatur bedient die Leiste darunter). Kein zweiter Abspielknopf im Bild.
+        const umschalten = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
+        const tipp = h("button", { type: "button", class: "spieler-tipp", tabindex: "-1", "aria-hidden": "true", onclick: umschalten });
         // Ende: nicht im schwarzen Schlussbild stehen bleiben, sondern Standbild und "Nochmal ansehen"
         const ende = h("div", { class: "spieler-ende", hidden: true }, h("button", { type: "button", class: "btn primary", onclick: () => { amEnde = false; ende.hidden = true; video.currentTime = 0; video.play().catch(() => {}); } }, icon("refresh-cw"), "Nochmal ansehen"));
         let amEnde = false;
-        video.addEventListener("ended", () => { amEnde = true; video.currentTime = STILL; ende.hidden = false; const b = $("button", ende); if (b && video.isConnected && document.activeElement === video) b.focus(); });
+        video.addEventListener("ended", () => { amEnde = true; video.currentTime = STILL; ende.hidden = false; const b = $("button", ende); if (b && video.isConnected && spalte.contains(document.activeElement)) b.focus(); });
         video.addEventListener("play", () => { amEnde = false; ende.hidden = true; });
         video.addEventListener("seeking", () => { if (!amEnde) ende.hidden = true; });
         video.addEventListener("seeked", () => { amEnde = false; });
@@ -621,16 +623,17 @@
           } else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); if (mobil) querZeigen(); }
           else if (mobil) querZeigen();
         };
-        // Tastatur im eigenen Vollbild: Leertaste (und K) = Pause oder Weiter, Pfeil links/rechts = 5 Sekunden zurueck/vor. Capture-Phase, damit die Steuerleiste des Browsers nicht doppelt schaltet;
-        // auf Knoepfen bleibt die Leertaste deren Klick.
+        // Tastatur im Spieler (Fokus irgendwo in der Spalte, auch im Vollbild): Leertaste und K = Pause oder Weiter, Pfeil links/rechts = 5 Sekunden zurueck/vor, auf der Zeitleiste
+        // zusaetzlich Pos1/Ende. Capture-Phase, damit der Zeitleistenregler nicht doppelt springt; auf Knoepfen bleibt die Leertaste deren Klick; die Lautstaerke behaelt ihre Pfeile.
         spalte.tabIndex = -1;
         spalte.addEventListener("keydown", (e) => {
-          if (document.fullscreenElement !== spalte && document.webkitFullscreenElement !== spalte) return;
           if (e.altKey || e.ctrlKey || e.metaKey) return;
-          const t = e.target && e.target.tagName;
-          if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
-          if ((e.key === " " || e.key === "k") && t !== "BUTTON") { e.preventDefault(); e.stopPropagation(); if (video.paused) video.play().catch(() => {}); else video.pause(); }
-          else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); video.currentTime = Math.max(0, Math.min(video.duration || 1e9, video.currentTime + (e.key === "ArrowRight" ? 5 : -5))); }
+          const ziel = e.target, t = ziel && ziel.tagName;
+          if ((t === "INPUT" && ziel !== zeitleiste) || t === "SELECT" || t === "TEXTAREA") return;
+          const springen = (zu) => { video.currentTime = Math.max(0, Math.min(video.duration || 1e9, zu)); posSync(); };
+          if ((e.key === " " || e.key === "k") && t !== "BUTTON") { e.preventDefault(); e.stopPropagation(); umschalten(); }
+          else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); springen(video.currentTime + (e.key === "ArrowRight" ? 5 : -5)); }
+          else if (ziel === zeitleiste && (e.key === "Home" || e.key === "End")) { e.preventDefault(); e.stopPropagation(); springen(e.key === "Home" ? 0 : (video.duration || 0)); }
         }, true);
         let warVoll = false;
         const entsperren = () => {
@@ -644,13 +647,44 @@
         document.addEventListener("fullscreenchange", entsperren);
         spieler.append(video, tipp, ende);
         const grossAn = document.body.classList.contains("video-gross");
-        const grossKnopf = h("button", { type: "button", class: "btn klein primary gross-schalter", title: "Das Video füllt den ganzen Bildschirm (Schließen-Knopf oder Escape beenden es)", onclick: vollbildAn }, icon("maximize-2"), h("span", null, "Vollbild"));
-        const ansichtKnopf = h("button", { type: "button", class: "btn klein gross-ansicht", "aria-pressed": String(grossAn),
-          title: "Seitenleiste ausblenden und das Bild verbreitern, die Seite bleibt sichtbar (Escape zum Zurückkehren)", onclick: () => grossansichtSetzen(!document.body.classList.contains("video-gross"), video) },
-          icon("arrow-left-right"), h("span", null, grossAn ? "Wieder schmaler" : "Breiter"));
-        const knoepfe = h("div", { class: "spieler-knoepfe" }, grossKnopf, ansichtKnopf, utKnopf);
+        const grossKnopf = h("button", { type: "button", class: "sp-knopf gross-schalter", title: "Vollbild (Schließen-Knopf oder Escape beenden es)", onclick: vollbildAn }, icon("maximize-2"), h("span", { class: "nur-sr" }, "Vollbild"));
+        const ansichtKnopf = h("button", { type: "button", class: "sp-knopf gross-ansicht", "aria-pressed": String(grossAn),
+          title: "Seitenleiste ausblenden und das Bild verbreitern (Escape zum Zurückkehren)", onclick: () => grossansichtSetzen(!document.body.classList.contains("video-gross"), video) },
+          icon("arrow-left-right"), h("span", { class: "nur-sr" }, grossAn ? "Wieder schmaler" : "Breiter"));
+        // Eigene, einzige Bedienleiste (native Steuerung aus): Abspielen/Pause, Zeit, Zeitleiste, Ton, Untertitel, Breiter, Vollbild. Alle Knoepfe 44 px, mit Namen fuer Screenreader.
+        const playKnopf = h("button", { type: "button", class: "sp-knopf sp-play", "aria-label": "Abspielen", title: "Abspielen", onclick: umschalten }, icon("play"));
+        const zeitAkt = h("span", null, "0:00"), zeitGes = h("span", { class: "sp-dauer" }, " / " + mmss(v.dauer_s || 0));
+        const zeitAnzeige = h("span", { class: "sp-zeit", "aria-hidden": "true" }, zeitAkt, zeitGes);
+        const zeitleiste = h("input", { type: "range", class: "sp-regler sp-pos", min: "0", max: String(v.dauer_s || 0), step: "any", value: "0", "aria-label": "Zeitleiste" });
+        let ziehen = false;
+        const dauerGes = () => (isFinite(video.duration) && video.duration > 0 ? video.duration : (v.dauer_s || 0));
+        const posSync = () => {
+          const d = dauerGes(), c = ziehen ? Number(zeitleiste.value) : (video.currentTime || 0);
+          zeitleiste.max = String(d); if (!ziehen) zeitleiste.value = String(c);
+          zeitleiste.style.setProperty("--p", String(d ? Math.min(100, c / d * 100) : 0));
+          zeitleiste.setAttribute("aria-valuetext", mmss(c) + " von " + mmss(d));
+          zeitAkt.textContent = mmss(c); zeitGes.textContent = " / " + mmss(d);
+        };
+        zeitleiste.addEventListener("input", () => { video.currentTime = Number(zeitleiste.value); posSync(); });
+        zeitleiste.addEventListener("pointerdown", () => { ziehen = true; });
+        for (const ev of ["pointerup", "pointercancel", "blur"]) zeitleiste.addEventListener(ev, () => { ziehen = false; posSync(); });
+        const playSync = () => { const steht = video.paused, t = steht ? "Abspielen" : "Pause"; playKnopf.replaceChildren(icon(steht ? "play" : "pause")); playKnopf.setAttribute("aria-label", t); playKnopf.title = t; };
+        const tonKnopf = h("button", { type: "button", class: "sp-knopf sp-ton", "aria-label": "Ton ausschalten", title: "Ton ausschalten", onclick: () => { video.muted = !video.muted; if (!video.muted && video.volume === 0) video.volume = 1; } }, icon("volume-2"));
+        const lautstaerke = h("input", { type: "range", class: "sp-regler sp-laut", min: "0", max: "1", step: "0.05", value: "1", "aria-label": "Lautstärke" });
+        lautstaerke.addEventListener("input", () => { video.volume = Number(lautstaerke.value); video.muted = video.volume === 0; });
+        const tonSync = () => {
+          const aus = video.muted || video.volume === 0, t = aus ? "Ton einschalten" : "Ton ausschalten";
+          tonKnopf.replaceChildren(icon(aus ? "volume-x" : "volume-2")); tonKnopf.setAttribute("aria-label", t); tonKnopf.title = t;
+          const l = aus ? 0 : video.volume; lautstaerke.value = String(l); lautstaerke.style.setProperty("--p", String(l * 100));
+          lautstaerke.setAttribute("aria-valuetext", Math.round(l * 100) + " Prozent");
+        };
+        for (const ev of ["play", "pause", "ended", "loadedmetadata"]) video.addEventListener(ev, playSync);
+        for (const ev of ["timeupdate", "seeked", "durationchange", "loadedmetadata", "ended"]) video.addEventListener(ev, posSync);
+        video.addEventListener("volumechange", tonSync);
+        playSync(); posSync(); tonSync();
+        const leiste = h("div", { class: "spieler-leiste", role: "group", "aria-label": "Bedienung des Videos" }, playKnopf, zeitAnzeige, zeitleiste, tonKnopf, lautstaerke, utKnopf, ansichtKnopf, grossKnopf);
         const zuKnopf = h("button", { type: "button", class: "btn klein vollbild-zu", onclick: vollbildZu }, icon("x"), "Schließen");
-        spalte.append(spieler, unter, knoepfe, zuKnopf, quer);
+        spalte.append(spieler, unter, leiste, zuKnopf, quer);
         const transkript = transkriptBlock(basis + ".vtt", video);
         const kopf = h("div", { class: "video" + (kap.length ? "" : " leer") },
           spalte,
@@ -672,6 +706,7 @@
               h("span", { class: "du" }, mmss(f.dauer_s || 0)))))));
           if (offen > 0) teile.push(h("p", { class: "folgen-info" }, offen === 1 ? "Eine weitere Folge ist in Arbeit." : offen + " weitere Folgen sind in Arbeit."));
         }
+        flaeche.classList.remove("video-kompakt");
         flaeche.replaceChildren(...teile);
         video.addEventListener("timeupdate", () => {
           const knoepfe = $$(".kapitel button", flaeche);
@@ -681,6 +716,23 @@
         });
         if (abspielen) video.play().catch(() => {});
       };
+      if (kompakt) {
+        // Seite mit Labor: erst nur eine schmale Vorschau (Standbild, Laenge, Titel); ein Klick baut den Spieler an derselben Stelle auf und startet ihn.
+        const v0 = fertig[0], dauer = mmss(v0.dauer_s || 0);
+        const vorschau = h("button", { type: "button", class: "video-vorschau", "aria-label": (reihe ? "Videoreihe ansehen: " : "Video ansehen: ") + v0.titel + ", Länge " + dauer + " Minuten", onclick: () => {
+          zeigen(0, true);
+          const pk = $(".sp-play", flaeche);
+          if (pk) pk.focus({ preventScroll: true });
+          flaeche.scrollIntoView({ block: "nearest" });
+        } },
+          h("span", { class: "vv-bild", "aria-hidden": "true" }, h("img", { src: "/static/videos/" + v0.id + ".jpg", alt: "", loading: "lazy", decoding: "async" }),
+            h("span", { class: "vv-play" }, icon("play")), h("span", { class: "vv-dauer" }, dauer)),
+          h("span", { class: "vv-text" }, h("b", null, v0.titel),
+            h("small", null, reihe ? "Videoreihe mit " + ids.length + " Folgen, " + geste("klicken", "tippen") + " zum Ansehen" : "Erklärvideo, " + geste("klicken", "tippen") + " zum Ansehen")));
+        flaeche.replaceChildren(vorschau);
+        flaeche.classList.add("video-kompakt");
+        return;
+      }
       zeigen(0, false);
     };
     const spaet = setTimeout(() => { wrap.hidden = false; }, 1500);          // dauert der Katalog laenger, zeigt der Block "wird geladen" statt Leere
@@ -1997,11 +2049,35 @@
   let lesemodusGemerkt = false;          // true, sobald du selbst umgeschaltet hast: dann gilt deine Wahl vor dem Standard des Weges
   { const m = speicherLesen("kl-lesemodus"); if (MODI.includes(m)) { lesemodus = m; lesemodusGemerkt = true; } }
   document.documentElement.dataset.lesemodus = lesemodus;
+  /** Leseposition beim Wechsel Kurz/Genau: der oberste sichtbare Textbaustein (Ueberschrift, Absatz, Listenpunkt, Aufklapper) merkt sich seinen Abstand zum Fensterrand,
+   *  nach dem Umbau wird so gescrollt, dass er wieder an derselben Stelle steht. Verschwindet er (Aufklapper schliesst sich), gilt der naechste sichtbare Vorfahr. */
+  function leseAnker() {
+    const grenze = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--leiste")) || 56) + 8;
+    const kandidaten = $$("#inhalt :is(h1,h2,h3,p,li,.flaeche,details.mehr,figure,.codeblock)");
+    let ersatz = null;
+    for (const el of kandidaten) {
+      if (el.closest("summary") || !el.getClientRects().length) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top >= grenze - 4 && r.top < innerHeight) return { el, top: r.top };          // erster Baustein, dessen Anfang voll im Bild steht
+      if (!ersatz && r.bottom > grenze + 4) ersatz = { el, top: r.top };          // sonst der, der oben hereinragt
+    }
+    return ersatz;
+  }
+  function leseAnkerHalten(a) {
+    if (!a) return;
+    let el = a.el;
+    while (el && el !== document.body && !el.getClientRects().length) el = el.parentElement;
+    if (!el || el === document.body || !el.isConnected) return;
+    const dy = el.getBoundingClientRect().top - a.top;
+    if (Math.abs(dy) > 1) window.scrollTo({ top: window.scrollY + dy, behavior: "instant" });
+  }
   function lesemodusSetzen(m) {
     if (!MODI.includes(m)) return;
     lesemodusGemerkt = true;
     speicherSchreiben("kl-lesemodus", m);
+    const anker = m !== lesemodus ? leseAnker() : null;
     lesemodusAnwenden(m);
+    leseAnkerHalten(anker);
   }
   /** Standard-Lesemodus der aktuellen Seite und des Weges (siehe seitenStandardModus), solange du selbst nichts eingestellt hast. Wird nicht gespeichert. */
   function wegLesemodus() {
@@ -3154,12 +3230,16 @@
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
     const imPfad = !!pfadFuer(id);
-    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
-      hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite) }));
+    // Seiten mit Labor (widget oder demo, nicht "nach den Abschnitten"): Labor direkt nach dem Kurztext, das Video folgt als kompakte Vorschau, der Kopf ist gestrafft
+    // und die Lernziele stehen als Chip in der Zeile der Kennzahlen.
+    const laborVorn = (!!seite.widget && !(seite.widgetNach || id === "sicherheit-einfach")) || !!seite.demo;
+    const lzb = lernzieleBlock(seite);
+    const out = h("div", { class: "seitenbreite" + (imPfad ? " im-pfad" : "") + (laborVorn ? " labor-vorn" : "") }, druckKopf(seite.titel), imPfad ? merkenStreifen() : null, zurueckZeile(imPfad ? pfadBalken(id) : null), sprungDirekt(seite),
+      hero({ symbol: seite.symbol, ueber, titel: seite.titel, lead: seite.kurz, kennzahlen: kennzahlenFuer(seite).concat(laborVorn && lzb ? [lzb] : []) }));
     if (ansichten && !klasse) out.append(h("p", { class: "kl-hinweis ansicht-hinweis" }, icon("users"), h("span", null,
       "Diese Seite ist für Lehrkräfte. Lösungen und Hilfen sind zugeklappt. Lernziele, Aufgaben, Nachdenken und Quiz stehen im Wortlaut für die Klasse, in der Du-Form. ",
       h("a", { href: adresse(id, "weg=schule&ansicht=klasse") }, "Ansicht für die Klasse öffnen"), ".")));
-    const lzb = lernzieleBlock(seite); if (lzb) out.append(lzb);
+    if (lzb && !laborVorn) out.append(lzb);
     // Seitenfeld downloads: [{text, sub?, href}] als Knöpfe direkt unter dem Kopf (nur Dateien unter /static/); ab vier Dateien eine kompakte Liste mit Textlinks statt vieler blauer Vollbreiten-Knöpfe
     const dls = (seite.downloads || []).filter((d) => d && typeof d.href === "string" && d.href.startsWith("/static/") && !d.href.startsWith("//"));
     const dlBox = !dls.length ? null : h("section", { class: "downloads-box" }, h("p", { class: "druck-pdf" }, "Als PDF: " + dls.map((d) => "ki-labor-" + d.href.split("/").pop()).join(", ") + ". Die Dateien liegen auf der Seite unter „Zum Ausdrucken“."), h("h2", { class: "downloads-titel" }, icon("file-text"), "Zum Ausdrucken"), h("div", { class: "downloads" + (dls.length >= 4 ? " dl-kompakt" : ""), role: "group", "aria-label": "Zum Ausdrucken", dataset: { n: String(dls.length) } },
@@ -3178,10 +3258,11 @@
     const widgetKnoten = seite.widget ? baustein("widgets", seite.widget, seite, seite.widgetTitel || "Ausprobieren", seite.widgetSymbol || "play") : null;
     if (dlBox && !widgetZuerst) out.append(dlBox);          // Spiel zuerst: Das Spiel steht ueber dem Falz, Downloads folgen danach
     if (widgetZuerst) { out.append(widgetKnoten); if (dlBox) out.append(dlBox); }
-    if (vids.length) out.append(videoBlock(vids));
+    if (vids.length && !laborVorn) out.append(videoBlock(vids));
     if (widgetKnoten && !widgetZuerst && !widgetNach) out.append(widgetKnoten);
     if (id === "echt-oder-ki") out.append(h("p", { class: "kl-hinweis klasse-link" }, icon("users"), h("span", null, h("a", { href: adresse("klassenmodus", "eok=1") }, "Mit der Klasse spielen"), ": Lehrkräfte zeigen eine Karte, alle tippen auf dem eigenen Gerät, die Wand zeigt die Summe. Ohne Namen.")));
     if (seite.demo) out.append(baustein("demos", seite.demo, seite, "Live ausprobieren", "live"));
+    if (vids.length && laborVorn) out.append(videoBlock(vids, true));          // kompakte Vorschau unter dem Labor, ein Klick oeffnet den Spieler an Ort und Stelle
     out.append(abschnitte(seite));
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
     if (seite.mitnehmen) out.append(h("section", { class: "block mitnehmen" }, h("h2", null, seitenSie ? "Das nehmen Sie mit" : "Das nimmst du mit"), h("ul", null, seite.mitnehmen.map((m) => h("li", null, m)))));
