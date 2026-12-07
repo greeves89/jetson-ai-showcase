@@ -150,16 +150,17 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(!/Jetson|GPU|in diesem Netz/.test(kopf), "erster Bildschirm ohne Jetson, GPU, 'in diesem Netz'");
   pruefe(/Kostenlos/.test(kopf) && /Ohne Anmeldung/.test(kopf), "kostenlos und ohne Anmeldung sichtbar");
   const einstieg = await page.textContent("#einstiege");
-  pruefe(/Neu hier/.test(einstieg) && /Für den Betrieb in (15|rund \d+) Minuten/.test(einstieg) && /Schutz vor Betrug am Telefon/.test(einstieg) && await page.locator("#einstiege .karte").count() === 3, "ohne Rolle: drei große Einstiege (Neu hier, Für den Betrieb in 15 Minuten, Schutz vor Betrug am Telefon)");
+  pruefe(/Neu hier/.test(einstieg) && /Für den Betrieb in (15|rund\s\d+)\sMinuten/.test(einstieg) && /Schutz vor Betrug am Telefon/.test(einstieg) && await page.locator("#einstiege .karte").count() === 3, "ohne Rolle: drei große Einstiege (Neu hier, Für den Betrieb in 15 Minuten, Schutz vor Betrug am Telefon)");
   pruefe(await page.locator("#weitere").count() === 1 && await page.$eval("#weitere", (d) => !d.open), "Alle Pfade und Bereiche ist zugeklappt");
   pruefe(/Der Rechner (ist bereit|meldet sich)|Gerade viel los/.test(await page.textContent(".statuschip")), "Status in Klartext: " + (await page.textContent(".statuschip")).trim());
-  pruefe((await page.$$eval("#anfangen .start-schritte li", (l) => l.length)) === 3, "drei Schritte unter Neu hier");
-  pruefe((await page.$$eval("#entscheider .start-schritte li", (l) => l.length)) === 4, "vier feste Seiten fuer Entscheider");
+  pruefe((await page.$$eval("#anfangen .pfad-seiten li", (l) => l.length)) === 3 && (await page.$$eval("#anfangen .pfad-seiten a", (l) => l.every((a) => /pfad=neu-hier$/.test(a.getAttribute("href"))))), "Neu hier ist ein Pfad mit drei Schritten, jeder Link trägt ?pfad=neu-hier");
+  pruefe((await page.$$eval("#entscheider .pfad-seiten li", (l) => l.length)) === 5 && (await page.$$eval("#entscheider .pfad-seiten li:last-child a", (a) => /\/betrieb-entscheidung\?pfad=beruf$/.test(a[0].getAttribute("href")))), "fünf feste Seiten für Entscheider, die fünfte ist Ihre Entscheidung");
+  pruefe(await page.locator("#lernpfade > .karten .pfad-karte").count() === 4 && await page.locator("#lernpfade > .karten .pfad-karte[data-pfad=verstehen]").count() === 0 && await page.locator("#bibliothek").count() === 1 && await page.$eval("#bibliothek", (d) => !d.open) && await page.$eval("#pfade-rollen", (d) => !d.open), "Pfade: höchstens vier Einstiegspfade, Stufenpfade und Rest zugeklappt, Bibliothek zugeklappt");
   pruefe(/Was ist ein Jetson\?/.test(await page.textContent(".start-fuss")), "Jetson in einem Satz weiter unten erklaert");
   pruefe(await page.locator(".hero .gl").count() >= 1, "Glossarbegriff auf der Startseite");
   const gl = await page.evaluate(() => { const g = document.querySelector(".hero .gl"); const c = getComputedStyle(g); const a = getComputedStyle(g, "::after"); return { bg: c.backgroundColor, u: c.textDecorationLine, q: a.content }; });
   pruefe(gl.u.includes("underline") && gl.bg !== "rgba(0, 0, 0, 0)" && /\?/.test(gl.q), "Fachwort sichtbar markiert (Tint, Unterstrich, Fragezeichen)");
-  const ersterSchritt = await page.$eval("#anfangen .start-schritte li a", (a) => a.getAttribute("href"));
+  const ersterSchritt = await page.$eval("#einstiege a:has-text('Hier anfangen')", (a) => a.getAttribute("href"));
   await page.click("#einstiege a:has-text('Hier anfangen')");
   await page.waitForFunction((h) => location.pathname === h.split("?")[0], ersterSchritt, { timeout: 8000 });
   pruefe(await page.evaluate(() => !!document.querySelector("#inhalt h1")) && new URL(page.url()).pathname === ersterSchritt.split("?")[0], "Hier anfangen öffnet Schritt 1 (" + ersterSchritt + "), scrollt nicht nur");
@@ -320,9 +321,8 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(/ml/.test(await page.getAttribute("#weiter a.btn", "href")), "Weiter führt zur zuletzt geöffneten, ungelesenen Seite (ml)");
   pruefe(/ab 16 Jahren/.test(await page.textContent(".start-fuss")) && /kein Alterscheck/.test(await page.textContent(".start-fuss")), "Startseite nennt 16+ und kein Alterscheck");
   // Rollenwahl
-  pruefe(await page.locator(".weg-kachel").count() === 6 && !(await ls("kl-weg")), "sechs Kacheln, ohne Wahl nichts gespeichert");
-  await page.click("#weitere > summary");
-  await page.click(".weg-kachel[data-weg=schule]");
+  pruefe(await page.locator(".rollen-chip").count() === 6 && await page.locator(".weg-kachel").count() === 0 && !(await ls("kl-weg")), "sechs Rollen-Chips in einer Zeile (keine zweite Rollenauswahl im Block Alle Pfade), ohne Wahl nichts gespeichert");
+  await page.click(".rollen-chip[data-weg=schule]");
   await page.waitForSelector("#inhalt h1");
   await page.evaluate(() => { const d = document.querySelector("#alle-pfade"); if (d) d.open = true; });
   await page.waitForSelector("#experimente");
@@ -330,8 +330,8 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(/Ich bin Schüler:in/.test(await page.textContent(".weg-chip-leiste")), "Kopfzeile: Rollenschild nennt die Rolle wie im Willkommens-Fenster");
   pruefe(await page.locator("a.nav[data-id=gesicht] .kam:not([hidden])").count() === 1 && /im Unterricht nicht nötig/.test(await page.getAttribute("a.nav[data-id=gesicht] .kam", "aria-label")) && !/braucht Kamera/.test(await page.textContent("a.nav[data-id=gesicht]")), "Schulweg: Kamera-Labor im Menü mit Kamera-Symbol (title und aria-label statt Text) gekennzeichnet");
   pruefe(await page.locator(".weg-kachel").count() === 0, "Nach der Wahl keine zweite Rollenauswahl auf der Startseite");
-  pruefe(await page.locator("#lernpfade .pfad-karte").count() >= 6 && await page.locator("#lernpfade .pfad-karte[data-pfad=schule-einstieg]").count() === 1, "Pfade: Stufen und Rollenpfade");
-  const schulPfad = await page.$$eval("#lernpfade .pfad-karte[data-pfad=schule-einstieg] .pfad-seiten a", (a) => a.map((x) => x.getAttribute("href").split("?")[0]));      // ?pfad= (gewählter Pfad) gehört nicht zur Seite
+  pruefe(await page.locator("#lernpfade .pfad-karte").count() >= 6 && await page.locator("#lernpfade > .karten .pfad-karte[data-pfad=schule-vertiefung]").count() === 1 && await page.locator("#lernpfade > .karten .pfad-karte[data-pfad=schule-einstieg]").count() === 0 && await page.locator("#lernpfade > .karten .pfad-karte[data-pfad=verstehen]").count() === 0, "Pfade mit Rolle: weitere Pfade der Rolle offen (Einstieg steht oben als Mein Pfad), Stufen zugeklappt");
+  const schulPfad = await page.$$eval("#mein-pfad .pfad-seiten a", (a) => a.map((x) => x.getAttribute("href").split("?")[0]));      // ?pfad= (gewählter Pfad) gehört nicht zur Seite
   pruefe(schulPfad[0] === "/ml" && schulPfad.every((h) => !/gesicht|objekt|anlernen|whisper|schule-start|lehrkraefte|schulleitung|stunde|eltern/.test(h)), "Schülerpfad: beginnt mit einem konkreten Labor (Punkte-Labor, nicht der Experimente-Liste), nichts für Lehrkräfte, keine Kamera-Labore");
   pruefe(await page.locator("#experimente .karte").count() === 6 && await page.locator("#empfohlen .karte").count() === 3, "Schule: sechs Experimente und drei Empfehlungen");
   await page.reload({ waitUntil: "load" });
@@ -476,14 +476,14 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
     }
   }
   { // Eltern, Technik, Erwachsene (Alias neugierig): Klassenlink wirkt ohne Speichern, Pfade da
-    for (const [w, ich, anzahl] of [["eltern", /Ich bin Elternteil/, 11], ["technik", /Ich arbeite in der IT/, 8], ["neugierig", /Ich will KI verstehen/, 11], ["erwachsene", /Ich will KI verstehen/, 11]]) {
+    for (const [w, ich, anzahl] of [["eltern", /Ich bin Elternteil/, 11], ["technik", /Ich arbeite in der IT/, 10], ["neugierig", /Ich will KI verstehen/, 11], ["erwachsene", /Ich will KI verstehen/, 11]]) {
       const t = await neu(); const { page } = t;
       await page.goto(URL_LABOR + "/?weg=" + w, { waitUntil: "load" });
       await page.waitForSelector("#inhalt h1");
       await page.evaluate(() => { const d = document.querySelector("#alle-pfade"); if (d) d.open = true; });
       await page.waitForSelector("#empfohlen");
       pruefe(ich.test(await page.textContent(".weg-chip-leiste")) && await page.locator("#empfohlen .karte").count() === 3 && !(await ls(page, "kl-weg")), w + ": Weg aus dem Link, drei Empfehlungen, nichts gespeichert");
-      const n = await page.locator("#lernpfade .pfad-karte[data-pfad=" + (w === "neugierig" ? "erwachsene" : w) + "] .pfad-seiten a").count();
+      const n = await page.locator("#mein-pfad .pfad-seiten a").count();
       pruefe(n === anzahl, w + ": Pfad mit " + anzahl + " Seiten (" + n + ")");
       const menue = await page.locator("#nav-liste a.nav:visible").count();
       pruefe(menue <= 16, w + ": höchstens 16 sichtbare Menüeinträge beim Start (Für dich bis 14) (" + menue + ")");

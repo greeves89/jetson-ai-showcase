@@ -26,21 +26,6 @@ seiten: {
 start: {
   nav: "Start", typ: "start", titel: "KI verstehen, indem du sie ausprobierst", symbol: "start",
   kurz: "Hier erlebst du [[ki|künstliche Intelligenz]] live: Fragen stellen, Bilder erkennen lassen, Sprache verstehen. Alles läuft auf einem kleinen Spezialrechner, den du dabei arbeiten siehst. Kostenlos und ohne Anmeldung.",
-  anfangen: [
-    {id: "karte", h: "Verstehen, was KI ist", p: "Eine Landkarte der Begriffe, in etwa zwei Minuten gelesen."},
-    {id: "chat", h: "Selbst ausprobieren", p: "Stelle einem Sprachmodell eine Frage und sieh Wort für Wort, wie es antwortet. Dafür brauchst du keine Kamera."},
-    {id: "business", h: "Sehen, was es im Alltag bringt", p: "Beispiele aus Betrieben und die drei Fragen, die vor jedem Einsatz stehen."},
-  ],
-  entscheider: {
-    titel: "Für den Betrieb in 15 Minuten: Was bringt KI meinem Betrieb?",
-    lead: "Vier feste Seiten für alle, die entscheiden müssen und keine Technik lernen wollen: Was KI ist, ein Praxisbeispiel aus dem Handwerk, was der Einsatz kostet und wie Sie den Einstieg planen. Der Datenschutz folgt gleich danach im Pfad „KI im Betrieb“. Die angezeigte Gesamtzeit rechnet Lesen, Videos und Labore zusammen und beträgt etwa 15 Minuten.",
-    schritte: [
-      {id: "alltag-ki-kurz", h: "Was ist KI, und was nicht?", min: 2},
-      {id: "uc-handwerk", h: "Praxisbeispiel Handwerk", min: 3},
-      {id: "kosten-energie", h: "Was der Einsatz kostet", min: 3},
-      {id: "ki-einfuehrung", h: "Wie Sie den Einstieg planen", min: 4},
-    ],
-  },
   jetson: "Ein Jetson ist ein kleiner Spezialrechner für KI-Rechnungen, etwa so groß wie eine Handfläche. Er braucht wenig Strom und steht hier im Hintergrund, damit du bei jedem Versuch siehst, was er gerade tut.",
   pfad: [
     {id: "karte", h: "Was ist KI überhaupt?", p: "Eine Landkarte der Begriffe: [[ki|künstliche Intelligenz]], [[ml|maschinelles Lernen]], [[dl|Deep Learning]], generative KI, Robotik."},

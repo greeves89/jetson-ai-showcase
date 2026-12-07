@@ -16,7 +16,8 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(await page.evaluate(() => { const r = document.querySelector("#rollen-zeile").getBoundingClientRect(), h = document.querySelector("h1").getBoundingClientRect(); return r.top > h.bottom && r.bottom < innerHeight && document.querySelector(".hero").contains(document.querySelector("#rollen-zeile")) && r.bottom <= document.querySelector("#schaufenster").getBoundingClientRect().top + 1; }), "Rollenzeile steht im Kopf unter dem Einleitungssatz, vor dem Schaufenster, ohne Scrollen sichtbar (Desktop)");
   const ziel = await page.$eval("#einstiege a:has-text('Hier anfangen')", (a) => a.getAttribute("href"));
   await page.click("#einstiege a:has-text('Hier anfangen')");
-  await page.waitForFunction((z) => location.pathname === z, ziel, { timeout: 8000 });
+  await page.waitForFunction((z) => location.pathname === z.split("?")[0], ziel, { timeout: 8000 });
+  pruefe(/\?pfad=neu-hier$/.test(ziel) && /pfad=neu-hier/.test(page.url()), "Hier anfangen führt in den Pfad 'Neu hier' (" + ziel + "), nicht auf eine lose Seite");
   pruefe(await page.evaluate(() => !!document.querySelector("#inhalt h1") && !document.querySelector("#rollen-zeile")), "Hier anfangen öffnet Schritt 1 (" + ziel + ") statt nur zu scrollen");
   // Zeitsumme der Reihe wird aus den Seiten gerechnet
   const zeit = async () => {
@@ -28,7 +29,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   await oeffneSeite(page, "start");
   let z = await zeit();
   pruefe(z.summe <= 15 ? z.titel === "Für den Betrieb in 15 Minuten" : z.titel === "Für den Betrieb in rund " + z.summe + " Minuten", `Titel passt zur Summe der Seiten (${z.summe} Min): "${z.titel}"`);
-  await page.evaluate(() => { const ids = Object.keys(window.KL.INHALT.seiten).filter((i) => !["start"].includes(i)).slice(0, 12); window.KL.INHALT.seiten.start.entscheider.schritte = ids.map((id) => ({ id, h: id })); });
+  await page.evaluate(() => { const ids = Object.keys(window.KL.INHALT.seiten).filter((i) => !["start"].includes(i)).slice(0, 12); window.KL.INHALT.lernpfade.find((p) => p.id === "beruf").seiten = ids; });
   await page.evaluate(() => { history.pushState({ y: 0, i: 1 }, "", "/karte"); dispatchEvent(new PopStateEvent("popstate", { state: history.state })); }); await page.waitForTimeout(300);
   await page.click("a.nav[data-id='start']"); await page.waitForSelector("#einstiege");
   await page.waitForTimeout(800);
