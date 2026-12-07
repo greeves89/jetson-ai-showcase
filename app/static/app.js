@@ -3223,10 +3223,22 @@
       kurz: sd.kurzKlasse || sd.kurz, weiter: null, videos: [], video: null,      // die Videos der Stunden sind Unterrichtsplanung für Lehrkräfte
     });
   }
+  /** Fokusseiten des Klassenmodus: kein Seitenkopf, keine Seitenleiste (Klasse fokus-<id> am body, siehe klasse.css), nur der Baustein.
+      klasse-mitmachen: Schüler am Handy, darunter zugeklappt die Hilfe. klasse-wand: Beamer, randlos. */
+  const FOKUS_SEITEN = new Set(["klasse-mitmachen", "klasse-wand"]);
+  function fokusSeite(id, seite) {
+    const root = h("div", { class: "kl-fokus-box" });
+    const reg = (window.KL.widgets || {})[seite.widget];
+    const out = h("div", { class: "seitenbreite fokus-seite fokus-" + id }, root);
+    try { montiert.push(reg(root, seite)); } catch (e) { console.error(e); root.append(h("p", { class: "erklaerung" }, "Der Baustein konnte nicht starten: " + e.message)); }
+    if (id === "klasse-mitmachen") out.append(h("details", { class: "kl-hilfe" }, h("summary", null, icon("chevron"), "Hilfe und Datenschutz"), abschnitte(seite)));
+    return out;
+  }
   function seiteBauen(id) {
     let seite = Object.assign({ id, query: aktuelleAbfrage }, INHALT.seiten[id]);
     if (seite.typ === "start") return startSeite(seite);
     if (seite.typ === "abschluss") return abschlussSeite(seite);
+    if (FOKUS_SEITEN.has(id)) { anredeSetzen(id, id === "klasse-mitmachen"); return fokusSeite(id, seite); }
     const ansichten = hatAnsichten(seite), klasse = ansichten && aktuelleAbfrage.ansicht === "klasse";
     const form = anredeSetzen(id, klasse);
     if (klasse) seite = klassenSeite(seite);
@@ -3269,7 +3281,8 @@
     if (vids.length && !laborVorn) out.append(videoBlock(vids));
     if (widgetKnoten && !widgetZuerst && !widgetNach) out.append(widgetKnoten);
     if (id === "echt-oder-ki") out.append(h("p", { class: "kl-hinweis klasse-link" }, icon("users"), h("span", null, h("a", { href: adresse("klassenmodus", "eok=1") }, "Mit der Klasse spielen"), ": Lehrkräfte zeigen eine Karte, alle tippen auf dem eigenen Gerät, die Wand zeigt die Summe. Ohne Namen.")));
-    if (seite.demo) out.append(baustein("demos", seite.demo, seite, "Live ausprobieren", "live"));
+    const demoKnoten = seite.demo ? baustein("demos", seite.demo, seite, seite.demoTitel || "Live ausprobieren", seite.demoSymbol || "live") : null;
+    if (demoKnoten && !seite.demoEnde) out.append(demoKnoten);          // demoEnde: Der Baustein steht ganz unten, vor den Verweisen (Klassenmodus: Löschprotokoll prüfen)
     if (vids.length && laborVorn) out.append(videoBlock(vids, true));          // kompakte Vorschau unter dem Labor, ein Klick oeffnet den Spieler an Ort und Stelle
     out.append(abschnitte(seite));
     if (widgetKnoten && widgetNach) out.append(widgetKnoten);
@@ -3293,6 +3306,7 @@
     if (seite.rechtslinks) out.append(rechtsBlock());
     const d3 = dreiSchritteBlock(seite.dreiSchritte); if (d3) out.append(d3);
     // Nur im aktiv gewaehlten Pfad: genau EIN grosser Knopf "Weiter", alle anderen Verweise liegen zugeklappt unter "Mehr Seiten"
+    if (demoKnoten && seite.demoEnde) out.append(demoKnoten);
     const pw = klasse ? null : pfadWeiterBlock(id), bw = klasse ? null : bereichWeiterBlock(id), w = weiterBlock(seite.weiter);
     if (pw) {
       // Reihenfolge: Abschlusskarte des Schritts, Kapitelabschluss (nur am Kapitelende), "Mehr Seiten", zuletzt der Weiter-Knopf (am Handy fest unten, am Ende der Seite wieder an seinem Platz)
@@ -3361,6 +3375,7 @@
     if (!lesemodusGemerkt) { const m = seitenStandardModus(gueltig || "start"); if (m !== lesemodus) lesemodusAnwenden(m); }      // Standardmodus je Seite, wenn du nichts gewaehlt hast
     if (document.body.classList.contains("menue-offen")) menueSchalten(false);        // Handy: das offene Menue deckt die neue Seite nicht ab (Link im Menue, Zurueck-Taste, Adresse)
     const main = $("#inhalt");
+    for (const f of FOKUS_SEITEN) document.body.classList.toggle("fokus-" + f, f === gueltig);
     if (gueltig) {
       main.replaceChildren(seiteBauen(gueltig));
       widgetBegriffe(main); setTimeout(() => { if (main.isConnected) widgetBegriffe(main); }, 900);          // Bausteine bauen ihre Regler teils spaeter auf
