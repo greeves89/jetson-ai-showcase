@@ -57,7 +57,7 @@ for (const [b, h, grenze] of [[390, 844, 700], [1366, 768, 640]]) {
     await page.waitForSelector("#inhalt h1");
   }
   const text = norm(await page.textContent("#inhalt"));
-  pruefe(/3 von 3 Schritten angesehen, davon 0 ausprobiert/.test(text) && !/abgehakt/.test(text), "drei Klicks ohne Bedienen: '3 von 3 angesehen, davon 0 ausprobiert', nirgends 'abgehakt'");
+  pruefe(/3 von 3 Schritten angesehen(?!, davon)/.test(text) && !/davon 0 ausprobiert/.test(text) && !/abgehakt/.test(text), "drei Klicks ohne Bedienen: '3 von 3 angesehen' ohne 'davon 0 ausprobiert', nirgends 'abgehakt'");
   pruefe(/Nichts davon (hast du|haben Sie) bedient/.test(text), "Abschluss weist darauf hin, dass nichts bedient wurde");
   pruefe(!/bis zum Ende durchgearbeitet/.test(text), "kein 'durchgearbeitet' ohne Bedienen");
   await t.schliessen();

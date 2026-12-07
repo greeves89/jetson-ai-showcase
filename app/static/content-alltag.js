@@ -11,8 +11,8 @@ const ROLLE = ["erwachsene"];
 
 S["alltag-ki-kurz"] = {
   anrede: "sie",
-  nav: "KI in 2 Minuten", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "KI in 2 Minuten: Was ist das?", symbol: "sparkles", rollen: ["erwachsene", "betrieb"],
-  kurz: "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter.",
+  nav: "KI kurz erklärt", typ: "lektion", gruppe: "KI im Alltag in 15 Minuten", titel: "KI kurz erklärt: Was ist das?", symbol: "sparkles", rollen: ["erwachsene", "betrieb"],
+  kurz: "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Kurz und ohne Fachwörter.",
   zusammenfassung: "KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.",
   abschnitte: [
     {h: "Was KI ist",

@@ -771,7 +771,7 @@
      Mit Einwilligung (kl-merken) liegt er dauerhaft in localStorage. Ein Altbestand in localStorage ohne Einwilligung wird einmal in die Sitzung uebernommen und dort entfernt. */
   const sitzungLesen = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   const sitzungSchreiben = (k, v) => { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* nur im Arbeitsspeicher */ } };
-  if (!merken) for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt", "kl-weg"]) { const alt = speicherLesen(k); if (alt != null) { if (sitzungLesen(k) == null) sitzungSchreiben(k, alt); speicherSchreiben(k, null); } }
+  if (!merken) for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt", "kl-weg", "kl-lesemodus"]) { const alt = speicherLesen(k); if (alt != null) { if (sitzungLesen(k) == null) sitzungSchreiben(k, alt); speicherSchreiben(k, null); } }
   /** Liest einen Eintrag dorthin, wo er gerade liegt (mit Einwilligung lokal, sonst in der Sitzung). */
   const fortschrittLesen = (k) => (merken ? speicherLesen(k) : sitzungLesen(k));
   const fortschrittSchreiben = (k, v) => { if (merken) { speicherSchreiben(k, v); sitzungSchreiben(k, null); } else sitzungSchreiben(k, v); };
@@ -832,8 +832,8 @@
     const b = ids.filter((x) => gelesen.has(x) && !ausprobiert.has(x)).length;
     return { m: ids.length, a, b, o: ids.length - a - b };
   }
-  /** "2 von 3 Schritten angesehen, davon 1 ausprobiert": angesehen zaehlt alles, was gelesen oder ausprobiert ist. */
-  const schrittStandText = (st) => (st.a + st.b) + " von " + st.m + " Schritten angesehen, davon " + st.a + " ausprobiert";
+  /** "2 von 3 Schritten angesehen, davon 1 ausprobiert" (ohne "davon 0 ausprobiert": der Zusatz steht nur, wenn etwas bedient wurde): angesehen zaehlt alles, was gelesen oder ausprobiert ist. */
+  const schrittStandText = (st) => (st.a + st.b) + " von " + st.m + " Schritten angesehen" + (st.a ? ", davon " + st.a + " ausprobiert" : "");
   function zuletztSpeichern() { if (zuletzt)fortschrittSchreiben("kl-zuletzt", JSON.stringify(zuletzt)); }
   /** Einwilligung zum Merken des Fortschritts: an schreibt den aktuellen Stand, aus leert beide Eintraege (die laufende Ansicht behaelt ihn bis zum Neuladen). */
   function merkenSetzen(an) {
@@ -841,8 +841,9 @@
     speicherSchreiben("kl-merken", merken ? "1" : null);
     if (!merken) speicherSchreiben("kl-hilfe", null); else if (hilfeImSpeicher) speicherSchreiben("kl-hilfe", "1");
     // Wechsel zwischen lokal (mit Einwilligung) und Sitzung (ohne): der Stand zieht mit, Aus leert nur den dauerhaften Teil (die laufende Sitzung behaelt ihn bis zum Tab-Schliessen)
-    for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt", "kl-weg"]) { speicherSchreiben(k, null); sitzungSchreiben(k, null); }
+    for (const k of ["kl-gelesen", "kl-ausprobiert", "kl-zuletzt", "kl-weg", "kl-lesemodus"]) { speicherSchreiben(k, null); sitzungSchreiben(k, null); }
     fortschrittSchreiben("kl-gelesen", JSON.stringify([...gelesen])); fortschrittSchreiben("kl-ausprobiert", JSON.stringify([...ausprobiert])); zuletztSpeichern();
+    if (lesemodusGemerkt) fortschrittSchreiben("kl-lesemodus", lesemodus);
     wegSpeichern();
     if (!merken) { haken.leeren(); quizStand.leeren(); } else quizStand.uebernehmen();
     document.dispatchEvent(new CustomEvent("kl-merken-geaendert"));          // Checklisten schreiben ihren Stand neu (an: dauerhaft, aus: nur Sitzung)
@@ -857,12 +858,21 @@
     if (merken || merkenNein || merkenGezeigt) return null;
     merkenGezeigt = true;                                                       // nur EINMAL je Sitzung (erste Pfadseite), auch wenn er nicht beantwortet wird
     try { sessionStorage.setItem("kl-merken-gezeigt", "1"); } catch (e) { /* nur Arbeitsspeicher */ }
-    const schliessen = () => { for (const x of $$(".merken-streifen")) x.hidden = true; };
+    // Die Antwort wird bestaetigt: der Streifen wird zur Statuszeile (aria-live), die Knoepfe entfallen, nach ein paar Sekunden schliesst er sich.
+    const antworten = (text) => {
+      for (const x of $$(".merken-streifen")) {
+        const p = $("p", x), k = $(".merken-streifen-knoepfe", x);
+        if (k) k.hidden = true;
+        if (p) p.textContent = text;
+        x.classList.add("bestaetigt");
+        setTimeout(() => { x.hidden = true; }, 4000);
+      }
+    };
     return h("div", { class: "merken-streifen keine-druck", role: "region", "aria-label": "Fortschritt merken" },
-      h("p", null, h("b", null, "Fortschritt merken?"), " Bleibt nur auf diesem Gerät."),
+      h("p", { role: "status", "aria-live": "polite" }, h("b", null, "Fortschritt merken?"), " Bleibt nur auf diesem Gerät."),
       h("div", { class: "merken-streifen-knoepfe" },
-        h("button", { type: "button", class: "btn klein primary", dataset: { merken: "ja" }, onclick: () => { merkenSetzen(true); schliessen(); } }, "Ja"),
-        h("button", { type: "button", class: "btn klein", dataset: { merken: "nein" }, onclick: () => { merkenNein = true; try { sessionStorage.setItem("kl-merken-nein", "1"); } catch (e) { /* egal */ } schliessen(); } }, "Nein")));
+        h("button", { type: "button", class: "btn klein primary", dataset: { merken: "ja" }, onclick: () => { merkenSetzen(true); antworten(an("Gemerkt. Dein Fortschritt bleibt auf diesem Gerät.", "Gemerkt. Ihr Fortschritt bleibt auf diesem Gerät.")); } }, "Ja"),
+        h("button", { type: "button", class: "btn klein", dataset: { merken: "nein" }, onclick: () => { merkenNein = true; try { sessionStorage.setItem("kl-merken-nein", "1"); } catch (e) { /* egal */ } antworten(an("Nicht gemerkt. Dein Fortschritt gilt nur, solange dieser Tab offen ist.", "Nicht gemerkt. Ihr Fortschritt gilt nur, solange dieser Tab offen ist.")); } }, "Nein")));
   }
   /** Haken von Checklisten (Schluessel kl-haken-<seite>, Liste der gesetzten Nummern): mit Einwilligung zum Merken (kl-merken) in localStorage, sonst nur
       in dieser Sitzung (sessionStorage, weg beim Schliessen des Tabs). Aus beim Merken leert die dauerhaften Eintraege wie den Fortschritt. */
@@ -912,7 +922,7 @@
     const f = fortschritt();
     for (const el of $$(".fs-text")) {
       const kurz = !!el.closest(".nav-fortschritt");                                   // Menue: eine Zeile
-      el.textContent = f.n ? f.prozent + " Prozent gelesen" + (kurz ? "" : " (" + f.n + " von " + f.von + " Seiten)") : "Noch nichts gelesen" + (kurz ? "" : " (" + f.von + " Seiten)");
+      el.textContent = f.n ? f.prozent + " Prozent" + (kurz ? " aller Seiten" : "") + " gelesen" + (kurz ? "" : " (" + f.n + " von " + f.von + " Seiten)") : "Noch nichts gelesen" + (kurz ? "" : " (" + f.von + " Seiten)");
     }
     for (const b of $$(".fs-balken")) { b.setAttribute("aria-valuenow", String(f.prozent)); const i = $("i", b); if (i) i.style.width = f.prozent + "%"; }
     for (const a of $$(".nav")) { const ok = $(".ok", a); if (ok) ok.hidden = !(gelesen.has(a.dataset.id) && a.dataset.id !== "start"); }
@@ -1609,7 +1619,6 @@
     if (alle) {
       // Suche: "Fuer dich" weg, "Alle Bereiche" offen; ohne Suche wieder wie zuvor
       fuerDich.sec.hidden = !!q.length;
-      if (rolleBlock) rolleBlock.hidden = !!q.length || !aktiverWeg();
       alle.kopf.hidden = !!q.length;
       alleOeffnen(q.length ? true : alle.offen, false);
       navEinhaengen(sortiert ? gruppen : null);
@@ -1718,7 +1727,6 @@
   /* Menue: Suche, "Fuer dich" (je Rolle hoechstens sechs Seiten, offen) und der zugeklappte Block "Alle Bereiche" (Akkordeon der Gruppen).
      Ohne Rolle steht statt "Fuer dich" der "Einstieg": Start, Neu hier, Für den Betrieb. */
   let fuerDich = null, alle = null;
-  let rolleBlock = null;                       // "Rolle ändern" unter "Alle Bereiche", nur mit gewaehlter Rolle sichtbar
   /** Ein Menueeintrag (Link) fuer eine Seite. */
   function navEintrag(id, text) {
     const s = INHALT.seiten[id];
@@ -1767,7 +1775,7 @@
     fuerDich.titel.textContent = "Für dich";               // gleiche Ueberschrift mit und ohne Rolle: der Block wechselt nur seine Eintraege, nicht sein Aussehen
     const eintraege = [navEintrag("start").el];
     if (w) {
-      // Mit Rolle hoechstens 8 Eintraege (Entscheidung 03.12.2026): Start, Mein Pfad, drei Einstiege; danach "Alle Bereiche" (zugeklappt) und "Rolle aendern"
+      // Mit Rolle hoechstens 8 Eintraege (Entscheidung 03.12.2026): Start, Mein Pfad, drei Einstiege; danach "Alle Bereiche" (zugeklappt); die Rolle aendert man EINMAL ueber das Rollenschild in der Kopfzeile (chipZeigen), nicht zusaetzlich im Menue oder auf der Startseite
       const rp = rollenPfad(w);
       if (rp) eintraege.push(navPfadEintrag(rp));
       for (const e of einstiegeFuer(w).slice(0, 3)) eintraege.push(navEintrag(e.id, e.titel).el);
@@ -1776,7 +1784,6 @@
         navAnker("route", "Lernpfade", "lernpfade"), navAnker("user-round", "Rolle wählen", "rollen-zeile"));
     }
     fuerDich.liste.replaceChildren(...eintraege);
-    if (rolleBlock) rolleBlock.hidden = !w;
     // "Alle Bereiche": fuenf Oberbereiche in fester Reihenfolge, unabhaengig von der Rolle (sie ordnet nur "Fuer dich")
     for (const gr of navGruppen) gr.verborgen = gr.name === "Start";
     for (const gr of navGruppen) gr.sec.hidden = !!gr.verborgen;
@@ -1973,9 +1980,8 @@
     const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true }, ohneKameraSchalter("nav-filter"), legende);
     alle = { kopf, inhalt, offen: false, sec: h("div", { class: "navgruppe nav-alle-block" }, h("h2", null, kopf), inhalt) };
     kopf.addEventListener("click", () => alleOeffnen(kopf.getAttribute("aria-expanded") !== "true"));
-    rolleBlock = h("div", { class: "navgruppe nav-rolle", hidden: true }, h("a", { class: "nav nav-rolle-link", href: "/", onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); wegAendern(); } }, icon("user-round"), h("span", { class: "nav-text" }, "Rolle ändern")));
     navEinhaengen(null);
-    nav.append(fuerDich.sec, alle.sec, rolleBlock, h("p", { id: "nav-leer", class: "nav-leer", hidden: true }, "Keine Seite gefunden."));
+    nav.append(fuerDich.sec, alle.sec, h("p", { id: "nav-leer", class: "nav-leer", hidden: true }, "Keine Seite gefunden."));
     const f = document.createDocumentFragment();
     f.append(suche, nav);
     return f;
@@ -2200,7 +2206,7 @@
   const MODI = ["kompakt", "ausfuehrlich"];
   let lesemodus = "kompakt";
   let lesemodusGemerkt = false;          // true, sobald du selbst umgeschaltet hast: dann gilt deine Wahl vor dem Standard des Weges
-  { const m = speicherLesen("kl-lesemodus"); if (MODI.includes(m)) { lesemodus = m; lesemodusGemerkt = true; } }
+  { const m = fortschrittLesen("kl-lesemodus"); if (MODI.includes(m)) { lesemodus = m; lesemodusGemerkt = true; } }          // wie der Fortschritt: nur mit "Fortschritt merken" dauerhaft, sonst nur in diesem Tab
   document.documentElement.dataset.lesemodus = lesemodus;
   /** Leseposition beim Wechsel Kurz/Genau: der oberste sichtbare Textbaustein (Ueberschrift, Absatz, Listenpunkt, Aufklapper) merkt sich seinen Abstand zum Fensterrand,
    *  nach dem Umbau wird so gescrollt, dass er wieder an derselben Stelle steht. Verschwindet er (Aufklapper schliesst sich), gilt der naechste sichtbare Vorfahr. */
@@ -2227,7 +2233,7 @@
   function lesemodusSetzen(m) {
     if (!MODI.includes(m)) return;
     lesemodusGemerkt = true;
-    speicherSchreiben("kl-lesemodus", m);
+    fortschrittSchreiben("kl-lesemodus", m);
     const anker = m !== lesemodus ? leseAnker() : null;
     lesemodusAnwenden(m);
     leseAnkerHalten(anker);
@@ -2315,7 +2321,7 @@
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     const h1 = $("#inhalt h1");
     if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
-    ansagen(w ? "Rolle gewählt: " + WEGE[w].titel + ". " + an("Die Startseite zeigt jetzt deinen Weg.", "Die Startseite zeigt jetzt Ihren Weg.") : "Rolle abgewählt. Die Startseite zeigt wieder alle Einstiege.");
+    ansagen(w ? "Rolle gewählt: " + WEGE[w].titel + ". " + an("Die Startseite zeigt jetzt deine Rolle.", "Die Startseite zeigt jetzt Ihre Rolle.") : "Rolle abgewählt. Die Startseite zeigt wieder alle Einstiege.");
   }
   /** Kurze Meldung fuer Screenreader (hoeflich, nicht unterbrechend); die Region liegt dauerhaft im Dokument. */
   function ansagen(text) {
@@ -2340,8 +2346,8 @@
       c.hidden = !w;
       if (!w) continue;
       $("b", c).textContent = WEGE[w].titel;           // wie im Willkommens-Fenster ("Ich will KI verstehen")
-      c.title = (wegUrl ? "Dieser Weg kommt aus dem Link und wird nicht gespeichert. " : "") + geste("Klicken", "Tippen") + ", um den Weg zu ändern";
-      c.setAttribute("aria-label", WEGE[w].titel + ". Weg ändern");
+      c.title = (wegUrl ? "Diese Rolle kommt aus dem Link und wird nicht gespeichert. " : "") + geste("Klicken", "Tippen") + ", um die Rolle zu ändern";
+      c.setAttribute("aria-label", WEGE[w].titel + ". Rolle ändern");
     }
   }
   function wegAendern() {
@@ -2803,22 +2809,21 @@
     return karte({ symbol: "link", kicker: "Für deine Klasse", titel: "Klassenlink", text: "Öffnet den Schulweg. Auf den Geräten wird nichts gespeichert.", klasse: "klassen-karte",
       fuss: [feld, h("button", { type: "button", class: "btn primary klein", onclick: kopieren }, icon("copy"), "Link kopieren"), status] });
   }
-  /** Rollenwahl: ohne Weg sechs Kacheln (freiwillig, keine Altersabfrage), mit Weg nur eine Zeile "Weg ändern". */
+  /** Rollenwahl: ohne Rolle sechs Kacheln (freiwillig, keine Altersabfrage), mit Rolle nur eine Zeile "Rolle zurücksetzen" (das Ändern geht über das Rollenschild in der Kopfzeile). */
   function wegBlock() {
     const aktiv = aktiverWeg();
     if (aktiv) {
       return h("section", { class: "block weg-wahl weg-gewaehlt", id: "weg" },
-        h("p", { class: "weg-fuss" }, h("span", null, "Dein Weg: ", h("b", null, WEGE[aktiv].titel)),
-          h("button", { type: "button", class: "textlink", onclick: wegAendern }, icon("user-round"), "Weg ändern"),
-          h("button", { type: "button", class: "textlink", onclick: () => wegWaehlen(null) }, wegUrl ? "Auswahl ignorieren" : "Auswahl aufheben"),
-          wegUrl ? h("span", null, "Dieser Weg kommt aus dem Link und wird nicht gespeichert.") : null));
+        h("p", { class: "weg-fuss" }, h("span", null, an("Deine Rolle: ", "Ihre Rolle: "), h("b", null, WEGE[aktiv].titel)),
+          h("button", { type: "button", class: "textlink", onclick: () => wegWaehlen(null) }, wegUrl ? "Rolle aus dem Link ignorieren" : "Rolle zurücksetzen"),
+          wegUrl ? h("span", null, "Diese Rolle kommt aus dem Link und wird nicht gespeichert.") : null));
     }
     const kacheln = Object.entries(WEGE).map(([k, w]) => h("button", { type: "button", class: "weg-kachel", "aria-pressed": "false", dataset: { weg: k },
       onclick: () => wegWaehlen(k) },
       h("span", { class: "weg-ic", "aria-hidden": "true" }, icon(w.symbol)), h("span", { class: "weg-text" }, h("b", null, w.titel), h("span", null, w.satz))));
     return h("section", { class: "block weg-wahl", id: "weg" },
       h("h2", null, icon("compass"), "Wofür bist du hier?"),
-      h("p", { class: "start-lead" }, "Freiwillig. Die Wahl ordnet nur diese Seite, nichts wird gesendet."),
+      h("p", { class: "start-lead" }, an("Freiwillig. Die Rolle ordnet nur diese Seite und bleibt in deinem Browser.", "Freiwillig. Die Rolle ordnet nur diese Seite und bleibt in Ihrem Browser.")),
       h("div", { class: "weg-kacheln karten karten-3" }, kacheln));
   }
   /** Bloecke der Startseite je Rolle (INHALT.startRollen). */
@@ -3025,7 +3030,7 @@
         karte({ symbol: "phone-call", kicker: "Schutz", titel: "Schutz vor Betrug am Telefon", text: "Falscher Anruf: auflegen, selbst zurückrufen, im Zweifel 110.", meta: zeitFeld("falscher-anruf"), href: adresse("falscher-anruf"), knopf: "Ansehen" })));
     // Ohne gewaehlte Rolle stehen die sechs Rollen direkt unter der Ueberschrift (auch wenn das Willkommens-Fenster fehlt oder zu ist)
     const rollenZeile = w ? null : h("section", { class: "block rollen-zeile", id: "rollen-zeile", "aria-label": "Rolle wählen" },
-      h("p", { class: "rollen-lead" }, "Wofür bist du hier?", h("small", null, "Freiwillig, nichts wird gesendet.")),
+      h("p", { class: "rollen-lead" }, "Wofür bist du hier?", h("small", null, an("Die Rolle bleibt in deinem Browser.", "Die Rolle bleibt in Ihrem Browser."))),
       h("div", { class: "rollen-chips", role: "group", "aria-label": "Rolle wählen" }, Object.entries(WEGE).map(([k, wg]) =>
         h("button", { type: "button", class: "chip rollen-chip", dataset: { weg: k }, onclick: () => wegWaehlen(k) }, icon(wg.symbol), wg.titel))));
     const fuss = h("section", { class: "block start-fuss" },
@@ -3262,14 +3267,23 @@
       box.dataset.ausprobiert = probiert ? "1" : "0";
       haken.replaceChildren(fertig ? icon("check") : null);
       titel.textContent = fertig ? "Schritt " + nr + (probiert ? " ausprobiert" : " angesehen") : "Schritt " + nr + " von " + pf.ids.length;
-      stand.textContent = schrittStandText(schrittStand(pf.ids)) + " im Pfad";
+      stand.textContent = "Im Pfad: " + schrittStandText(schrittStand(pf.ids));
     };
     const erledigt = () => { gelesenMerken(id); zeigen(); };
     zeigen();
     if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); erledigt(); } }, { threshold: 0.6 });
+      // Reines Durchscrollen zaehlt nicht: der Schritt gilt erst als angesehen, wenn die Karte im Bild ist UND seit dem Oeffnen der Seite MIN_LESEDAUER vergangen ist ("Weiter" zaehlt sofort).
+      const start = Date.now();
+      let sichtbar = false, timer = null;
+      const pruefen = () => {
+        if (!sichtbar) return;
+        const rest = MIN_LESEDAUER - (Date.now() - start);
+        if (rest > 0) { if (!timer) timer = setTimeout(() => { timer = null; pruefen(); }, rest + 30); return; }
+        io.disconnect(); erledigt();
+      };
+      const io = new IntersectionObserver((es) => { if (es.length) sichtbar = es[es.length - 1].isIntersecting; pruefen(); }, { threshold: 0.6 });
       io.observe(box);
-      montiert.push({ destroy() { io.disconnect(); } });
+      montiert.push({ destroy() { io.disconnect(); clearTimeout(timer); } });
     }
     const hoeren = () => zeigen();
     document.addEventListener("kl-merken-geaendert", hoeren);
@@ -3461,7 +3475,9 @@
     else if (!ansichten && form !== (seite.anrede === "sie" ? "sie" : "du") && window.KLAnrede) seite = Object.assign({ id, query: aktuelleAbfrage }, window.KLAnrede.seite(INHALT.seiten[id], form));   // Rolle verlangt die andere Anrede: Text umschreiben
     // "Lektion N" nur mit echter Nummer und nicht im gewaehlten Pfad (dort zaehlt der Schritt "Schritt x von y", sonst stuende "Lektion 2" bei Schritt 1); sonst nur die Gruppe
     const lektionsNr = seite.typ === "lektion" && seite.nr && !pfadFuer(id) ? "Lektion " + seite.nr : "";
-    const ueberText = seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? (lektionsNr ? "Grundlagen · " + lektionsNr : "Grundlagen") : seite.gruppe;
+    // Im gewaehlten Pfad nennt die Zeile ueber der Ueberschrift den Pfad (nicht die Gruppe der Seite, die oft eine eigene Minutenangabe traegt), dazu EINE Zeit: die der Seite.
+    const pfadKicker = pfadFuer(id);
+    const ueberText = pfadKicker ? pfadKicker.name : seite.typ === "lektion" && seite.gruppe === "Grundlagen" ? (lektionsNr ? "Grundlagen · " + lektionsNr : "Grundlagen") : seite.gruppe;
     const lzk = lesezeitKopf(seite);
     // Punkt nur zwischen zwei Angaben (nie haengend); am Handy stehen Gruppe und Zeit in zwei Zeilen ohne Punkt (CSS)
     const ueber = lzk ? (ueberText ? [ueberText, h("span", { class: "ueber-trenner", "aria-hidden": "true" }, " · "), lzk] : lzk) : ueberText;
