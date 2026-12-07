@@ -81,8 +81,8 @@
 .kl-beenden .ic{color:var(--rot)}
 .kl-beenden.sicher{background:var(--rot);color:#fff}
 .kl-beenden.sicher .ic{color:#fff}
-.kl-ende h3{display:flex;gap:10px;align-items:center;margin-top:0}
-.kl-ende h3 .ic{color:var(--gruen);width:26px;height:26px}
+.kl-ende h3,.kl-ende h1{display:flex;gap:10px;align-items:center;margin-top:0}
+.kl-ende h3 .ic,.kl-ende h1 .ic{color:var(--gruen);width:26px;height:26px}
 .kl-protokoll{margin:12px 0;padding:14px;border-radius:var(--r2);background:var(--flaeche2);color:var(--text);font:.875rem/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;overflow-x:auto}
 .kl-status{min-height:1.4em;color:var(--gruen);font-size:.9062rem}
 .kl-pruef-ergebnis{margin:10px 0;padding:12px 14px;border-radius:var(--r2);background:var(--flaeche2)}
@@ -122,3 +122,30 @@
 .kl-abgewiesen{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:10px 0;padding:12px 14px;border:1px solid color-mix(in srgb,var(--orange,#c76a00) 55%,transparent);border-radius:var(--r2);background:color-mix(in srgb,var(--orange,#c76a00) 10%,transparent)}
 .kl-abgewiesen p{margin:0;flex:1 1 240px}
 .kl-je-start{margin:16px 0}
+
+/* Fokusseiten (Schüler am Handy, Beamer-Wand): kein Seitenkopf, keine Seitenleiste, nur der Baustein */
+body.fokus-klasse-mitmachen .seite,body.fokus-klasse-wand .seite,body.fokus-klasse-wand .fuss{display:none !important}
+body.fokus-klasse-mitmachen .shell,body.fokus-klasse-wand .shell{grid-template-columns:minmax(0,1fr)}
+.fokus-seite{max-width:560px;margin:0 auto;padding:16px 16px 32px}
+.fokus-klasse-wand{max-width:none;padding:12px 16px}
+.kl-fokus-box{min-width:0}
+.kl-titel{display:flex;gap:10px;align-items:center;margin:4px 0 12px;font-size:1.75rem;line-height:1.2}
+.kl-titel .ic{flex:none;width:26px;height:26px;color:var(--akzent)}
+.kl-code-hilfe{margin:0 0 8px;font-size:.875rem}
+.kl-code-eingabe[aria-invalid="true"]{border-color:var(--rot);box-shadow:0 0 0 2px color-mix(in srgb,var(--rot) 30%,transparent)}
+.kl-zeile-form{min-width:0}
+.kl-zeile-form .kl-code-eingabe{max-width:100%;min-width:0}
+.kl-hilfe{margin:28px 0 0}
+.kl-hilfe summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+/* Antwort abschicken bleibt am unteren Rand sichtbar (Schüler tippt, Knopf liegt nie unter der Falz) */
+.kl-schueler .kl-senden{position:sticky;bottom:12px;width:100%;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:2}
+/* Lehrkraft: nichts darf breiter werden als der Bildschirm (WCAG 1.4.10, 320 px) */
+.kl,.kl-form,.kl-einstellungen{min-width:0;max-width:100%}
+.kl select,.kl input,.kl-form select,.kl-form input{max-width:100%;min-width:0;box-sizing:border-box}
+.kl-form select{width:100%}
+.kl-einstellungen{margin:14px 0;border:1px solid var(--linie);border-radius:var(--r2);padding:0 12px}
+.kl-einstellungen summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600}
+.kl-einstellungen summary .ic{width:18px;height:18px;color:var(--akzent)}
+.kl-einstellungen .kl-form{margin:0 0 12px;padding:0;background:none;max-width:none}
+body.fokus-klasse-mitmachen .leiste,body.fokus-klasse-wand .leiste{display:none}
+#kw-code{width:14ch}

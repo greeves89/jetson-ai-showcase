@@ -17,6 +17,7 @@ seiten: {
   anrede: "sie", nav: "Klassenmodus", typ: "labor", gruppe: "Für die Schule", titel: "Klassenmodus: gemeinsam abstimmen, ohne Namen",
   symbol: "users", widget: "klasse-lehrkraft", widgetZuerst: true, widgetTitel: "Sitzung für Ihre Klasse", widgetSymbol: "presentation",
   demo: "klasse-nachweis-pruefen",
+  demoTitel: "Löschprotokoll prüfen", demoSymbol: "shield-check", demoEnde: true,
   kurz: "Sie starten eine Sitzung mit Code. Die Klasse macht auf dem eigenen Gerät mit, die Wand zeigt nur Summen. Ohne Konto, ohne Namen, mit Löschprotokoll.",
   zusammenfassung: "Klassenmodus des KI-Labors für Lehrkräfte: eine Sitzung mit Kurzcode ohne Konto, Zufallsnamen statt Namen, Abstimmungen, Skalen, Schätzfragen, Quizfragen aus den Lektionen, Echt oder KI und Prompt-Vergleich, Ergebnis nur als Summe an der Wand, kleine-Zahlen-Schutz, Speicherung nur im Arbeitsspeicher, Löschung nach höchstens zwei Stunden oder per Knopf, signiertes Löschprotokoll, Hinweise für Schulleitung und Eltern, Ablauf einer 45-Minuten-Stunde.",
   lernziele: [
@@ -179,7 +180,7 @@ seiten: {
       beschriftung: "Probleme und Lösungen",
       kopf: ["Was du siehst", "Was du tun kannst"],
       zeilen: [
-       ["Diesen Code gibt es nicht", "Prüfe die acht Zeichen. Es gibt kein O, keine 0, kein I und kein L. Nach einem falschen Code schließt die Verbindung, du tippst ihn neu ein. Viele falsche Eingaben hintereinander werden gebremst."],
+       ["Code nicht gefunden", "Prüfe die acht Zeichen. Es gibt kein O, keine 0, kein I und kein L. Deine Eingabe bleibt stehen, du korrigierst sie einfach. Viele falsche Eingaben hintereinander werden gebremst."],
        ["Von deinem Anschluss sind schon 3 Geräte in dieser Sitzung", "Die Lehrkraft hat die Zahl der Geräte je Netzwerkadresse begrenzt (zum Beispiel auf 3). Sag es deiner Lehrkraft, sie sieht die Abweisung und kann die Grenze erhöhen."],
        ["Die Sitzung ist voll", "Es können 40 Personen mitmachen. Frag deine Lehrkraft."],
        ["Die Verbindung ist weg", "Warte einen Moment. Die Seite verbindet sich allein neu und du bleibst \"Roter Fuchs\", solange der Tab offen ist."],

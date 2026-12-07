@@ -120,13 +120,13 @@
   const hinweis = (symbol, ...kids) => h("p", { class: "kl-hinweis" }, icon(symbol), h("span", null, ...kids));
 
   /** Aufgabe auf Wand und Lehrkraft: Frage, Bild, Texte. */
-  function aufgabeKarte(a, info, gross) {
+  function aufgabeKarte(a, info, gross, ohneListe) {
     const k = h("div", { class: "kl-aufgabe" + (gross ? " gross" : "") });
     k.append(h("p", { class: "kl-frage" }, info.frage));
     if (info.bild) k.append(h("div", { class: "eok-bildbox kl-bild" }, h("img", { class: "eok-bild", src: info.bild, alt: "Bild zur Frage: echt oder KI-erzeugt" })));
     if (info.texte) {
       k.append(h("div", { class: "kl-texte" }, info.texte.map((t, i) => h("div", { class: "kl-text" }, h("b", null, info.optionen[i]), h("p", null, t)))));
-    } else if (info.optionen.length && a.art === "wahl") {
+    } else if (info.optionen.length && a.art === "wahl" && !ohneListe) {
       k.append(h("ol", { class: "kl-optionen", type: "A" }, info.optionen.map((o) => h("li", null, o))));
     }
     if (a.art === "schaetzung") k.append(h("p", { class: "kl-bereich" }, "Schätze eine Zahl von " + a.lo + " bis " + a.hi + "."));
@@ -174,6 +174,7 @@
     let verb = null, daten = null, stand = null, ende = null, status = "zu", zaehlerZeit = 0, timer = 0, zaehlerVorher = null, zaehlerNachher = null;
     let schluesselSichtbar = false, bestaetigen = 0;
     let waehlArt = null;
+    let einstellungenOffen = false;
     let jeWahl = 40;                                  // Geräte je Netzwerkadresse, im Startformular wählbar (Standard 40: ganze Klasse hinter einer Schuladresse)
     const JE_OPTIONEN = [[3, "3 (strenger Schutz vor Mehrfachstimmen)"], [10, "10"], [40, "40 (Standard: Klasse im Schulnetz)"]];
     const oeffnen = () => sp.lesen(LEHRER_SP);
@@ -380,10 +381,11 @@
       teile.push(hinweis("shield-check", "Alles liegt nur im Arbeitsspeicher des Rechners, höchstens zwei Stunden. Sie können jederzeit löschen und bekommen ein Protokoll."));
       if (fehlertext) teile.push(h("p", { class: "kl-fehler", role: "alert" }, fehlertext));
       if (zaehler && zaehler.bereit === false) teile.push(hinweis("triangle-alert", "Der Klassenmodus ist auf diesem Dienst noch nicht eingerichtet. Bitte den Betreiber informieren."));
-      teile.push(h("div", { class: "kl-form kl-je-start" }, h("label", { for: "kl-je-start" }, "Geräte je Netzwerkadresse"),
-        h("select", { id: "kl-je-start", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { jeWahl = Number(e.target.value); } },
-          JE_OPTIONEN.map(([n, text]) => h("option", { value: String(n), selected: n === jeWahl }, text))),
-        h("p", { class: "leise" }, "Schulen teilen sich meist eine Netzwerkadresse, darum steht der Wert auf 40. Wählen Sie 3 oder 10 nur, wenn Sie die Zahl der Geräte je Anschluss bewusst begrenzen wollen. Sie können das später ändern.")));
+      teile.push(h("details", { class: "kl-einstellungen kl-je-start" }, h("summary", null, icon("settings"), "Einstellungen"),
+        h("div", { class: "kl-form" }, h("label", { for: "kl-je-start" }, "Geräte je Netzwerkadresse"),
+          h("select", { id: "kl-je-start", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { jeWahl = Number(e.target.value); } },
+            JE_OPTIONEN.map(([n, text]) => h("option", { value: String(n), selected: n === jeWahl }, text))),
+          h("p", { class: "leise" }, "Schulen teilen sich meist eine Netzwerkadresse, darum steht der Wert auf 40. Wählen Sie 3 oder 10 nur, wenn Sie die Zahl der Geräte je Anschluss bewusst begrenzen wollen. Sie können das später ändern."))));
       teile.push(h("div", { class: "kl-knoepfe" }, h("button", { type: "button", class: "btn primary kl-start-knopf", disabled: zaehler && zaehler.bereit === false, onclick: starten }, icon("play"), status === "verbinde" ? "Verbinde ..." : "Sitzung starten")));
       if (zaehler) teile.push(h("p", { class: "kl-zaehler", role: "status" }, icon("activity"), h("span", null, "Aktive Sitzungen im Labor: ", h("b", null, String(zaehler.aktiv)), " von höchstens " + zaehler.max)));
       return teile;
@@ -428,11 +430,12 @@
       unten.replaceChildren(
         h("h3", null, "Nächste Aufgabe"),
         hinweis("info", "Teilnehmende schicken nur Auswahlwerte, keinen Text. Die Frage stellen Sie mündlich oder sie kommt aus einer Lektion."),
-        h("div", { class: "kl-form" }, h("label", { for: "kl-je" }, "Geräte je Netzwerkadresse"),
-          h("select", { id: "kl-je", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { if (verb) verb.senden({ t: "je_adresse", n: Number(e.target.value) }); } },
-            JE_OPTIONEN.map(([n, text]) => h("option", { value: String(n), selected: n === ((stand && stand.je_adresse) || 40) }, text))),
-          h("p", { class: "leise" }, "Mehrere Geräte hinter einer Schuladresse zählen als eine Adresse. Wird die Grenze erreicht, weist der Dienst weitere Geräte ab und Sie sehen oben einen Hinweis.")),
         artWahl(), artFormular() || "",
+        h("details", { class: "kl-einstellungen", open: einstellungenOffen || null, ontoggle: (e) => { einstellungenOffen = e.target.open; } }, h("summary", null, icon("settings"), "Einstellungen"),
+          h("div", { class: "kl-form" }, h("label", { for: "kl-je" }, "Geräte je Netzwerkadresse"),
+            h("select", { id: "kl-je", "aria-label": "Geräte je Netzwerkadresse", onchange: (e) => { if (verb) verb.senden({ t: "je_adresse", n: Number(e.target.value) }); } },
+              JE_OPTIONEN.map(([n, text]) => h("option", { value: String(n), selected: n === ((stand && stand.je_adresse) || 40) }, text))),
+            h("p", { class: "leise" }, "Mehrere Geräte hinter einer Schuladresse zählen als eine Adresse. Wird die Grenze erreicht, weist der Dienst weitere Geräte ab und Sie sehen oben einen Hinweis."))),
         h("div", { class: "kl-gefahr" },
           h("p", null, "Mit dem Beenden wird alles gelöscht: Code, Pseudonyme, Antworten. Sie bekommen ein Protokoll mit Prüfergebnissen."),
           h("button", { type: "button", class: "btn kl-beenden" + (bestaetigen ? " sicher" : ""), onclick: () => {
@@ -484,7 +487,7 @@
   KL.widgets["klasse-schueler"] = function (root) {
     const wurzel = h("div", { class: "kl kl-schueler" });
     root.append(wurzel);
-    let verb = null, st = null, name = "", status = "aus", ende = false, fehler = "", gewaehlt = null, meine = {}, skalaWahl = null;
+    let verb = null, st = null, name = "", status = "aus", ende = false, fehler = "", gewaehlt = null, meine = {}, skalaWahl = null, codeText = "";
     const gemerkt = () => sp.lesen(SCHUELER_SP);
     let zeichneFokus = null;
 
@@ -502,8 +505,8 @@
       else if (m.t === "stand") { st = m; name = m.name || name; if (m.aktivitaet && !m.aktivitaet.offen) { /* Auswahl bleibt lokal */ } }
       else if (m.t === "ende") { ende = true; st = null; sp.loeschen(SCHUELER_SP); if (verb) verb.stoppeNeuverbinden(); }
       else if (m.t === "fehler") {
-        fehler = m.text;
-        if (!st) {            // Beitritt gescheitert
+        fehler = !st && /Code gibt es nicht/.test(m.text || "") ? "Code nicht gefunden. Prüfe die acht Zeichen." : m.text;
+        if (!st) {            // Beitritt gescheitert (die Eingabe bleibt stehen)
           if (verb) { verb.beenden(); verb = null; }
           sp.loeschen(SCHUELER_SP); gestartet = false;
         }
@@ -521,7 +524,7 @@
     function aufgabe(a) {
       const info = anzeige(a);
       const box = h("div", { class: "kl-aufgabe schueler" });
-      box.append(aufgabeKarte(a, info, false));
+      box.append(aufgabeKarte(a, info, false, true));       // Antworten stehen nur als Knöpfe, nicht doppelt als Liste
       if (st.aktivitaet.beantwortet) {
         box.append(hinweis("circle-check", "Deine Antwort ist angekommen. Sie ist endgültig. Warte, bis die Lehrkraft das Ergebnis zeigt."));
         return box;
@@ -551,32 +554,41 @@
     }
 
     function zeichnen() {
-      if (document.activeElement && wurzel.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+      const aktiv = document.activeElement;
+      const imCodeFeld = !!aktiv && wurzel.contains(aktiv) && aktiv.id === "kl-code";
+      if (aktiv && wurzel.contains(aktiv) && aktiv.tagName === "INPUT" && !imCodeFeld) return;
+      if (imCodeFeld) codeText = aktiv.value;
       wurzel.replaceChildren(...aufbau().filter(Boolean));       // leere Platzhalter (null) sonst als Text "null" sichtbar
+      if (imCodeFeld && fehler) { const f = wurzel.querySelector("#kl-code"); if (f) f.focus(); }
     }
 
     function aufbau() {
       if (ende) {
-        return [h("div", { class: "kl-ende" }, h("h3", null, icon("shield-check"), "Die Sitzung ist zu Ende"),
+        return [h("div", { class: "kl-ende" }, h("h1", { class: "kl-titel" }, icon("shield-check"), "Die Sitzung ist zu Ende"),
           h("p", null, "Die Lehrkraft hat die Sitzung gelöscht oder sie ist abgelaufen. Dein Zufallsname und deine Antworten sind beim Dienst entfernt. Auf deinem Gerät bleibt nichts zurück."),
           h("button", { type: "button", class: "btn", onclick: () => { ende = false; fehler = ""; gestartet = false; verb = null; zeichnen(); } }, icon("refresh-cw"), "Anderer Code"))];
       }
       if (!st) {
-        const feld = h("input", { type: "text", id: "kl-code", class: "kl-code-eingabe", maxlength: "12", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Code der Klasse, acht Zeichen", placeholder: "ABCD-EFGH" });
+        const feld = h("input", { type: "text", id: "kl-code", class: "kl-code-eingabe", maxlength: "12", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Code der Klasse, acht Zeichen", "aria-describedby": "kl-code-hilfe" });
+        feld.value = codeText;
+        if (fehler) { feld.setAttribute("aria-invalid", "true"); feld.setAttribute("aria-describedby", "kl-code-fehler kl-code-hilfe"); }
         const los = () => {
+          codeText = feld.value;
           const c = feld.value.replace(/[\s-]/g, "").toUpperCase();
-          if (c.length !== 8) { fehler = "Der Code hat acht Zeichen, zum Beispiel ABCD-EFGH."; zeichnen(); return; }
-          codeAktuell = c; verbinden(c); zeichnen();
+          if (c.length !== 8) { fehler = "Code nicht gefunden. Prüfe die acht Zeichen."; zeichnen(); return; }
+          fehler = ""; codeAktuell = c; verbinden(c); zeichnen();
         };
         feld.addEventListener("keydown", (e) => { if (e.key === "Enter") los(); });
         const g = gemerkt();
         if (g && g.code && !gestartet) { codeAktuell = g.code; verbinden(g.code); }
-        return [h("p", { class: "kl-lead" }, "Gib den Code ein, den deine Lehrkraft zeigt. Du brauchst keinen Namen und kein Konto."),
+        return [h("h1", { class: "kl-titel" }, icon("users"), "Gib den Code ein"),
+          h("p", { class: "kl-lead" }, "Gib den Code ein, den deine Lehrkraft zeigt. Du brauchst keinen Namen und kein Konto."),
           h("div", { class: "kl-zeile-form" }, h("label", { for: "kl-code" }, "Code"), feld, h("button", { type: "button", class: "btn primary", onclick: los }, icon("play"), status === "verbinde" ? "Verbinde ..." : "Mitmachen")),
-          fehler ? h("p", { class: "kl-fehler", role: "alert" }, fehler) : null,
+          h("p", { class: "kl-code-hilfe leise", id: "kl-code-hilfe" }, "8 Zeichen, zum Beispiel ABCD-EFGH"),
+          fehler ? h("p", { class: "kl-fehler", id: "kl-code-fehler", role: "alert" }, fehler) : null,
           hinweis("shield-check", "Du bekommst einen Zufallsnamen. Niemand sieht, was du antwortest, nur die Summe aller Antworten. Nach der Stunde wird alles gelöscht.")];
       }
-      const t = [];
+      const t = [h("h1", { class: "kl-titel" }, icon("circle-check"), "Du bist dabei")];
       t.push(h("p", { class: "kl-ich" }, icon("user-round"), h("span", null, "Du bist ", h("b", null, name || "ein Gast"), ". Das ist nur ein Zufallsname."), h("span", { class: "leise" }, st.teilnehmer + " dabei")));
       if (status === "getrennt") t.push(hinweis("wifi-off", "Die Verbindung ist weg. Sie wird automatisch wiederhergestellt."));
       const a = st.aktivitaet;
