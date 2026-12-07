@@ -100,7 +100,10 @@
      und zeigt die Markierung "braucht sudo". Der Knopf "Kopieren" ist mindestens 44 px hoch, nutzt navigator.clipboard und notfalls execCommand;
      die Stile stehen inline in codeBlock() (style.css gehoert anderen). Der Block steht im aufklappbaren Teil des Abschnitts, nach den Absaetzen.
    MENUE UND STARTSEITE: Das Menue zeigt beim Start nur Suche, "Fuer dich" (INHALT.menue.fuerDich, hoechstens 14 Seiten) und den zugeklappten Block
-     "Alle Bereiche" (Akkordeon). Die Startseite zeigt je Rolle INHALT.startRollen (Ueberschrift, Satz, Bloecke), alles Uebrige liegt unter "Weitere Wege".
+     "Alle Bereiche": fuenf Oberbereiche (INHALT.menue.bereiche: Verstehen, Ausprobieren, Schule, Betrieb, Ueber und Sicherheit, aufklappbar, immer nur einer offen) mit den
+     bisherigen Bereichen als Gruppen darunter; die Gruppe der aktiven Seite und ihr Oberbereich sind offen. Jede Seite hat genau EINEN Hauptlink (a.nav[data-id]); Seiten aus
+     INHALT.menue.zusatz ("Sicherheit") stehen nur dort, weitere Fundorte sind gekennzeichnete Querverweise (INHALT.menue.auchIn, a.nav-quer ohne data-id, "auch in ...").
+     Die Suche zeigt weiter eine flache Trefferliste der Gruppen (navEinhaengen). Die Startseite zeigt je Rolle INHALT.startRollen (Ueberschrift, Satz, Bloecke), alles Uebrige liegt unter "Weitere Wege".
      Karten (karte()) haben immer Kopfzeile, Titel, Satz und Fuss; der Fuss liegt unten (margin-top:auto), damit Knoepfe in einer Zeile stehen.
      Der Rohtext der Startseite fuer Suchmaschinen (scripts/seo_bauen.mjs) bleibt unveraendert; die Rolle aendert nur die Darstellung im Browser.
    RUNDE 5 (Chat und Lernseiten):
@@ -1175,7 +1178,13 @@
     const rest = alleSeiten().find((id) => !gelesen.has(id));
     return rest ? { id: rest, art: "rest" } : null;
   }
-  let navGruppen = [];
+  let navGruppen = [], navOber = [];
+  function navOberLesen() {
+    try { return localStorage.getItem("kl-nav-ober") || ""; } catch (e) { return ""; }
+  }
+  function navOberSchreiben(name) {
+    try { localStorage.setItem("kl-nav-ober", name); } catch (e) { /* ohne Speicher */ }
+  }
   function navOffenLesen() {
     try { return new Set(JSON.parse(localStorage.getItem("kl-nav-offen") || "[]")); } catch (e) { return new Set(); }
   }
@@ -1187,11 +1196,37 @@
     if (offen && exklusiv) for (const x of navGruppen) if (x !== gr && x.kopf.getAttribute("aria-expanded") === "true") gruppeOeffnen(x, false, false);
     gr.kopf.setAttribute("aria-expanded", offen ? "true" : "false");
     gr.liste.hidden = !offen;
+    if (offen && exklusiv && gr.ober) oberOeffnen(gr.ober, true, false, true);                      // die Gruppe der Seite macht ihren Oberbereich auf
     if (merken) {
       const m = exklusiv ? new Set() : navOffenLesen();
       if (offen) m.add(gr.name); else m.delete(gr.name);
       navOffenSchreiben(m);
     }
+  }
+  /** Oberbereich auf- oder zuklappen. Auf: die anderen Oberbereiche gehen zu (exklusiv). Zu: auch seine Gruppen gehen zu, damit der gemerkte Zustand zusammenpasst. */
+  function oberOeffnen(ob, offen, merken, exklusiv) {
+    if (offen && exklusiv) for (const x of navOber) if (x !== ob && x.offen) oberOeffnen(x, false, false);
+    ob.offen = offen;
+    ob.kopf.setAttribute("aria-expanded", offen ? "true" : "false");
+    ob.inhalt.hidden = !offen;
+    if (!offen && merken) for (const g of ob.gruppen) if (g.kopf.getAttribute("aria-expanded") === "true") gruppeOeffnen(g, false, true);
+    if (merken) navOberSchreiben(offen ? ob.name : "");
+  }
+  /** Gruppen in den Block "Alle Bereiche" einhaengen: ohne Suche je Oberbereich in fester Reihenfolge, mit Trefferliste (flach = Gruppen nach Treffer) ohne Oberbereiche. */
+  function navEinhaengen(flach) {
+    if (!alle) return;
+    if (flach) {
+      for (const ob of navOber) ob.sec.hidden = true;
+      alle.inhalt.append(...flach.map((g) => g.sec));
+      return;
+    }
+    for (const ob of navOber) {
+      ob.inhalt.append(...ob.gruppen.map((g) => g.sec));
+      ob.sec.hidden = !ob.gruppen.some((g) => !g.sec.hidden);
+      const n = ob.gruppen.reduce((summe, g) => summe + (parseInt(g.nEl.textContent, 10) || 0), 0);
+      ob.nEl.textContent = String(n); ob.nEl.setAttribute("aria-label", n + " Seiten");
+    }
+    alle.inhalt.append(...navOber.map((o) => o.sec), ...navGruppen.filter((g) => !g.ober).map((g) => g.sec));
   }
   /* ---- Suche: Volltext ueber alle Seiten, Glossarbegriffe, Suchwoerter (Synonyme) und Vorschlaege bei leerem Treffer */
   const norm = (t) => String(t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
@@ -1496,7 +1531,7 @@
     let beste = 0, besteTeil = 0, titelTreffer = false;
     const phrase = suchText(text);
     if (q.length) {
-      for (const gr of navGruppen) if (!gr.sammel) for (const a of gr.eintraege) {
+      for (const gr of navGruppen) for (const a of gr.eintraege) {
         const ix = suchIndex.seiten[a.id];
         const r = ix ? suchPunkte(q, a.id === "start" ? [[ix.titel, 8]] : [[ix.titel, 10], [ix.kopf, 4], [ix.kurz, 3], [ix.text, 1]], a.id, true) : { summe: 0, n: 0 };
         if (ix && a.id !== "start" && r.n === q.length) { const b = titelBonus(ix, phrase); if (b) { r.summe += b; titelTreffer = true; } }
@@ -1511,7 +1546,6 @@
     const teilErlaubt = new Set([...teilTreffer].filter((a) => punkte.get(a) >= grenzeTeil).sort((x, y) => punkte.get(y) - punkte.get(x)).slice(0, beste ? 6 : 12));
     let treffer = 0, teilAnzahl = 0;
     for (const gr of navGruppen) {
-      if (gr.sammel) { gr.sec.hidden = true; continue; }                       // Sammelgruppen doppeln nur Seiten: in der Suche aus
       let inGruppe = 0;
       gr.beste = 0;
       for (const a of gr.eintraege) {
@@ -1545,9 +1579,8 @@
     const nav = $("#nav-liste"), leerEl = $("#nav-leer");
     treffer += teilAnzahl;
     const sortiert = q.length && treffer;
-    const gruppen = sortiert ? navGruppen.filter((g) => !g.sammel).map((g, i) => [g, i]).sort((x, y) => y[0].beste - x[0].beste || x[1] - y[1]).map(([g]) => g) : navGruppen;
+    const gruppen = sortiert ? navGruppen.map((g, i) => [g, i]).sort((x, y) => y[0].beste - x[0].beste || x[1] - y[1]).map(([g]) => g) : navGruppen;
     for (const gr of navGruppen) {
-      if (gr.sammel) continue;
       const eintraege = sortiert ? gr.eintraege.map((e, i) => [e, i]).sort((x, y) => y[0].p - x[0].p || x[1] - y[1]).map(([e]) => e) : gr.eintraege;
       gr.fuellen(eintraege, !sortiert);
     }
@@ -1557,7 +1590,7 @@
       if (rolleBlock) rolleBlock.hidden = !!q.length || !aktiverWeg();
       alle.kopf.hidden = !!q.length;
       alleOeffnen(q.length ? true : alle.offen, false);
-      alle.inhalt.append(...(sortiert ? gruppen : navGruppen).map((g) => g.sec));
+      navEinhaengen(sortiert ? gruppen : null);
       // Teiltreffer (nur einzelne Woerter der Anfrage) stehen in einem eigenen Block NACH allen vollen Treffern, damit "alle Woerter" immer zuerst kommt
       const teilListe = [];
       for (const gr of navGruppen) for (const a of gr.eintraege) if (a.el.dataset.treffer === "teil") teilListe.push(a);
@@ -1594,7 +1627,7 @@
     if (!el) return;
     const sichtbar = $$(".navkopf, a.nav", $("#nav-liste")).filter((x) => !x.closest("[hidden]") && !x.hidden && x.getClientRects().length);
     const i = sichtbar.indexOf(el);
-    const gr = navGruppen.find((g) => g.kopf === el);
+    const gr = navGruppen.find((g) => g.kopf === el), ob = navOber.find((o) => o.kopf === el);
     let ziel = null;
     if (alle && el === alle.kopf && (k === "ArrowRight" || k === "ArrowLeft")) {
       const auf = k === "ArrowRight";
@@ -1605,11 +1638,17 @@
     else if (k === "ArrowUp") ziel = sichtbar[Math.max(0, i - 1)];
     else if (k === "Home") ziel = sichtbar[0];
     else if (k === "End") ziel = sichtbar[sichtbar.length - 1];
-    else if (k === "ArrowRight" && !ziel && gr) {
+    else if (ob && k === "ArrowRight") {
+      if (!ob.offen) { oberOeffnen(ob, true, true, true); ziel = el; }
+      else ziel = sichtbar[i + 1];
+    } else if (ob && k === "ArrowLeft") {
+      if (ob.offen) { oberOeffnen(ob, false, true); ziel = el; }
+      else if (alle) ziel = alle.kopf;
+    } else if (k === "ArrowRight" && !ziel && gr) {
       if (gr.kopf.getAttribute("aria-expanded") !== "true") { gruppeOeffnen(gr, true, true); ziel = el; }
       else ziel = sichtbar[i + 1];
     } else if (k === "ArrowLeft" && !(alle && el === alle.kopf)) {
-      if (gr) { if (gr.kopf.getAttribute("aria-expanded") === "true") { gruppeOeffnen(gr, false, true); ziel = el; } }
+      if (gr) { if (gr.kopf.getAttribute("aria-expanded") === "true") { gruppeOeffnen(gr, false, true); ziel = el; } else if (gr.ober) ziel = gr.ober.kopf; }
       else { const g2 = navGruppen.find((g) => g.eintraege.some((x) => x.el === el)); if (g2) ziel = g2.kopf; }
     }
     if (ziel) { e.preventDefault(); ziel.focus(); }
@@ -1703,7 +1742,6 @@
   function navAnordnen() {
     if (!fuerDich || !alle) return;
     const w = aktiverWeg();
-    const M = INHALT.menue || { fuerDich: {}, reihenfolge: {}, sammel: {} };
     fuerDich.titel.textContent = "Für dich";               // gleiche Ueberschrift mit und ohne Rolle: der Block wechselt nur seine Eintraege, nicht sein Aussehen
     const eintraege = [navEintrag("start").el];
     if (w) {
@@ -1717,12 +1755,10 @@
     }
     fuerDich.liste.replaceChildren(...eintraege);
     if (rolleBlock) rolleBlock.hidden = !w;
-    // "Alle Bereiche": feste Reihenfolge, unabhaengig von der Rolle (sie ordnet nur "Fuer dich"); die Rolle blendet nur ihre Sammelgruppen ein
-    const reihe = (w && M.reihenfolge[w]) || [];
-    for (const gr of navGruppen) gr.verborgen = gr.name === "Start" || (gr.sammel && !reihe.includes(gr.name));
-    navGruppen.sort((x, y) => x.nr - y.nr);
-    alle.inhalt.append(...navGruppen.map((g) => g.sec));
+    // "Alle Bereiche": fuenf Oberbereiche in fester Reihenfolge, unabhaengig von der Rolle (sie ordnet nur "Fuer dich")
+    for (const gr of navGruppen) gr.verborgen = gr.name === "Start";
     for (const gr of navGruppen) gr.sec.hidden = !!gr.verborgen;
+    navEinhaengen(null);
     navKennzeichnen();
     fortschrittZeigen();
     if (aktuelleId) navMarkieren(aktuelleId);
@@ -1822,28 +1858,48 @@
       if (fokus && fokus.isConnected && fokus !== document.activeElement && fokus.closest("#seite")) fokus.focus();       // Fokus bleibt auf dem Schalter
     });
     nav.append(fortschrittLeiste("nav-fortschritt"), h("div", { id: "such-ergebnis", class: "such-ergebnis", "aria-live": "polite", hidden: true }));
-    navGruppen = [];
+    navGruppen = []; navOber = [];
     const gespeichert = navOffenLesen();
-    const bauen = (name, seiten, sammel, nr) => {
+    const M = INHALT.menue || {};
+    // Hauptort: Seiten einer Menue-Zusatzgruppe ("Sicherheit") stehen nur dort, in ihrer Gruppe aus INHALT.gruppen nicht noch einmal
+    const hauptort = new Map();
+    for (const [gname, ids] of Object.entries(M.zusatz || {})) for (const id of ids) if (gibt(id)) hauptort.set(id, gname);
+    /** Gekennzeichneter Querverweis ("auch in ..."): Link ohne data-id, zaehlt nicht als zweiter Seitenlink und wird nicht als aktuelle Seite markiert. */
+    const querEintrag = (ref) => {
+      if (ref.startsWith("pfad:")) {
+        const p = pfadeListe().find((x) => x.id === ref.slice(5));
+        if (!p) return null;
+        return h("a", { class: "nav nav-quer", href: adresse(p.ids[0], pfadQuery(p.id)), dataset: { quer: ref } }, icon("route"),
+          h("span", { class: "nav-text" }, p.name, " ", h("small", { class: "nav-quer-wo" }, "Lernpfad")));
+      }
+      const sd = INHALT.seiten[ref];
+      if (!sd || !zaehlbar(ref)) return null;
+      return h("a", { class: "nav nav-quer", href: adresse(ref), dataset: { quer: ref } }, icon("arrow-up-right"),
+        h("span", { class: "nav-text" }, sd.nav || sd.titel, " ", h("small", { class: "nav-quer-wo" }, "auch in " + (hauptort.get(ref) || sd.gruppe))));
+    };
+    const bauen = (name, seiten, nr) => {
+      const eigene = seiten.filter((id) => !hauptort.has(id) || hauptort.get(id) === name);
+      if (!eigene.length) return;
       const liste = h("div", { class: "navliste" });
       const zahl = h("span", { class: "gr-zahl", hidden: true });
-      const nEl = h("span", { class: "nav-n", "aria-label": seiten.length + " Seiten" }, String(seiten.length));
+      const nEl = h("span", { class: "nav-n", "aria-label": eigene.length + " Seiten" }, String(eigene.length));
       const kopf = h("button", { type: "button", class: "navkopf", "aria-expanded": "true" }, h("span", null, name, zahl), nEl, icon("chevron"));
-      const sec = h("div", { class: "navgruppe" }, h("h2", null, kopf), liste);
-      const gr = { name, sec, kopf, liste, eintraege: [], zahl, nEl, ids: seiten.filter(zaehlbar), sammel, nr };
-      for (const id of seiten) { const e = navEintrag(id); gr.eintraege.push(e); }
+      const sec = h("div", { class: "navgruppe" }, h("h4", null, kopf), liste);
+      const gr = { name, sec, kopf, liste, eintraege: [], zahl, nEl, ids: eigene.filter(zaehlbar), nr, quer: ((M.auchIn || {})[name] || []).map(querEintrag).filter(Boolean), ober: null };
+      for (const id of eigene) { const e = navEintrag(id); gr.eintraege.push(e); }
       /* Untergruppen (INHALT.menue.untergruppen, z. B. "Für die Schule"): kleine Zwischenüberschriften in der Liste. Nur ohne Suche; die Suche sortiert nach Treffer. */
-      const unter = (((INHALT.menue || {}).untergruppen) || {})[name];
-      const koepfe = unter ? unter.map((u) => ({ el: h("h3", { class: "nav-unter" }, u.name), ids: new Set(u.seiten) })) : [];
+      const unter = ((M.untergruppen) || {})[name];
+      const koepfe = unter ? unter.map((u) => ({ el: h("h5", { class: "nav-unter" }, u.name), ids: new Set(u.seiten) })) : [];
       gr.fuellen = (reihe, mitKoepfe) => {
-        if (!mitKoepfe || !koepfe.length) { liste.replaceChildren(...reihe.map((e) => e.el)); return; }
+        const nach = mitKoepfe ? gr.quer : [];                       // Querverweise nur ohne Suche
+        if (!mitKoepfe || !koepfe.length) { liste.replaceChildren(...reihe.map((e) => e.el), ...nach); return; }
         const kids = reihe.filter((e) => !koepfe.some((k) => k.ids.has(e.id))).map((e) => e.el);
         for (const k of koepfe) {
           const mit = reihe.filter((e) => k.ids.has(e.id));
           k.el.hidden = !mit.some((e) => !e.el.hidden);
           kids.push(k.el, ...mit.map((e) => e.el));
         }
-        liste.replaceChildren(...kids);
+        liste.replaceChildren(...kids, ...nach);
       };
       gr.fuellen(gr.eintraege, true);
       kopf.addEventListener("click", () => gruppeOeffnen(gr, kopf.getAttribute("aria-expanded") !== "true", true, true));
@@ -1851,8 +1907,35 @@
       navGruppen.push(gr);
     };
     let nr = 0;
-    for (const g of INHALT.gruppen) if (g.seiten.length) bauen(g.name, g.seiten, false, nr++);
-    for (const [name, ids] of Object.entries((INHALT.menue && INHALT.menue.sammel) || {})) bauen(name, ids.filter(gibt), true, nr++);
+    const alleGruppen = new Map(INHALT.gruppen.filter((g) => g.seiten.length).map((g) => [g.name, g.seiten]));
+    for (const [name, ids] of Object.entries(M.zusatz || {})) alleGruppen.set(name, ids.filter(gibt));
+    const gebaut = new Set();
+    // Start gehoert zu keinem Oberbereich (steht nur in "Fuer dich" und in der Suche)
+    if (alleGruppen.has("Start")) { bauen("Start", alleGruppen.get("Start"), nr++); gebaut.add("Start"); }
+    const oberListe = (M.bereiche || []).map((b) => ({ ...b, gruppen: b.gruppen.slice() }));
+    // Gruppen, die in keinem Oberbereich stehen (z. B. spaeter ueber INHALT.registriere ergaenzt), landen im ersten: keine Seite faellt aus dem Menue
+    for (const name of alleGruppen.keys()) if (name !== "Start" && oberListe.length && !oberListe.some((b) => b.gruppen.includes(name))) oberListe[0].gruppen.push(name);
+    oberListe.forEach((b, i) => {
+      const inhalt = h("div", { class: "nav-ober-inhalt", id: "nav-ober-" + i, hidden: true });
+      const nEl = h("span", { class: "nav-n" }, "0");
+      const kopf = h("button", { type: "button", class: "navkopf nav-ober-kopf", "aria-expanded": "false", "aria-controls": inhalt.id }, icon(b.symbol), h("span", null, b.name), nEl, icon("chevron"));
+      const ob = { name: b.name, kopf, inhalt, nEl, gruppen: [], offen: false, sec: h("div", { class: "nav-ober" }, h("h3", null, kopf), inhalt) };
+      for (const gname of b.gruppen) {
+        if (!alleGruppen.has(gname) || gebaut.has(gname)) continue;
+        bauen(gname, alleGruppen.get(gname), nr++); gebaut.add(gname);
+        const gr = navGruppen[navGruppen.length - 1];
+        if (gr && gr.name === gname) { gr.ober = ob; ob.gruppen.push(gr); }
+      }
+      kopf.addEventListener("click", () => oberOeffnen(ob, !ob.offen, true, true));
+      navOber.push(ob);
+    });
+    // Anfangszustand: der gemerkte Oberbereich oder der mit der geoeffneten Gruppe
+    const gemerkt = navOberLesen();
+    let ersterOffen = false;
+    for (const ob of navOber) {
+      const auf = !ersterOffen && (ob.name === gemerkt || ob.gruppen.some((g) => g.kopf.getAttribute("aria-expanded") === "true"));
+      oberOeffnen(ob, auf, false); ersterOffen = ersterOffen || auf;
+    }
     fuerDich = { titel: h("h2", { class: "nav-titel" }, "Für dich"), liste: h("div", { class: "navliste" }) };
     fuerDich.sec = h("div", { class: "navgruppe nav-fuerdich" }, fuerDich.titel, fuerDich.liste);
     const kopf = h("button", { type: "button", class: "navkopf nav-alle", "aria-expanded": "false", "aria-controls": "nav-alle-inhalt" }, h("span", null, "Alle Bereiche"), icon("chevron"));
@@ -1863,6 +1946,7 @@
     alle = { kopf, inhalt, offen: false, sec: h("div", { class: "navgruppe nav-alle-block" }, h("h2", null, kopf), inhalt) };
     kopf.addEventListener("click", () => alleOeffnen(kopf.getAttribute("aria-expanded") !== "true"));
     rolleBlock = h("div", { class: "navgruppe nav-rolle", hidden: true }, h("a", { class: "nav nav-rolle-link", href: "/", onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); wegAendern(); } }, icon("user-round"), h("span", { class: "nav-text" }, "Rolle ändern")));
+    navEinhaengen(null);
     nav.append(fuerDich.sec, alle.sec, rolleBlock, h("p", { id: "nav-leer", class: "nav-leer", hidden: true }, "Keine Seite gefunden."));
     const f = document.createDocumentFragment();
     f.append(suche, nav);
@@ -1895,9 +1979,9 @@
     const suche = $("#nav-suche");
     const sucht = !!(suche && suche.value.trim());
     if (id === "start") alleOeffnen(false);
-    else if (id && fuerDich && !fuerDich.liste.querySelector('a.nav[data-id="' + id + '"]') && navGruppen.some((g) => !g.sammel && g.eintraege.some((x) => x.id === id)) && !sucht) alleOeffnen(true);
+    else if (id && fuerDich && !fuerDich.liste.querySelector('a.nav[data-id="' + id + '"]') && navGruppen.some((g) => g.eintraege.some((x) => x.id === id)) && !sucht) alleOeffnen(true);
     for (const gr of navGruppen) {
-      if (!gr.sammel && gr.eintraege.some((x) => x.id === id) && !sucht && id !== "start" && alle && !alle.inhalt.hidden) gruppeOeffnen(gr, true, false, true);
+      if (gr.eintraege.some((x) => x.id === id) && !sucht && id !== "start" && alle && !alle.inhalt.hidden) gruppeOeffnen(gr, true, false, true);
     }
     const ak = $('.nav[aria-current="page"]');
     if (ak && ak.scrollIntoView) ak.scrollIntoView({ block: "nearest" });
@@ -3200,7 +3284,7 @@
   }
   /** Ohne gewaehlten Pfad: vorherige und naechste Seite im Bereich des Menues (gleiche Reihenfolge wie dort). Kamera-Labore bleiben im Weg "Schule" aussen vor. */
   function bereichWeiterBlock(id) {
-    const gr = navGruppen.find((g) => !g.sammel && g.eintraege.some((x) => x.id === id));
+    const gr = navGruppen.find((g) => g.eintraege.some((x) => x.id === id));
     if (!gr || id === "start") return null;
     const w = aktiverWeg();
     const ids = gr.eintraege.map((x) => x.id).filter((x) => x === id || !(w === "schule" && kameraSeiten().has(x)));
