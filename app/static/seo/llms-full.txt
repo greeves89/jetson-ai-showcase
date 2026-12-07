@@ -6,14 +6,14 @@ Quelle: __BASIS__/ (Autor: Daniel Alisch). Jeder Abschnitt nennt die Adresse der
 
 Lizenz der Inhalte: Texte und Grafiken stammen von Daniel Alisch, alle Rechte vorbehalten. Zitate mit Quellenangabe (Adresse der Seite) sind erlaubt. Stimmen der Sprachausgabe, Beispielfotos und Icons stammen von Dritten und stehen unter eigenen Lizenzen (__BASIS__/lizenzen).
 
-# KI in 2 Minuten: Was ist das?
+# KI kurz erklärt: Was ist das?
 
 Adresse: __BASIS__/alltag-ki-kurz
 Bereich: KI im Alltag in 15 Minuten. Stand: 2026-12-07.
 
 Kurz gesagt: KI ist Software, die Aufgaben löst, für die sonst Denken nötig ist. Sie lernt aus Beispielen. Chatbots wählen Wort für Wort, was wahrscheinlich als Nächstes kommt, und klingen auch dann sicher, wenn sie irren.
 
-Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter.
+Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Kurz und ohne Fachwörter.
 
 ## Was KI ist
 

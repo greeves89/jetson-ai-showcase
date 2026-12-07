@@ -158,7 +158,7 @@
        {
         "@type": "ListItem",
         "position": 1,
-        "name": "KI in 2 Minuten: Was ist das?",
+        "name": "KI kurz erklärt: Was ist das?",
         "url": "__BASIS__/alltag-ki-kurz"
        },
        {
@@ -2484,9 +2484,9 @@
    }
   },
   "alltag-ki-kurz": {
-   "titel": "KI in 2 Minuten: Was ist das? · KI-Labor",
-   "ueberschrift": "KI in 2 Minuten: Was ist das?",
-   "beschreibung": "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
+   "titel": "KI kurz erklärt: Was ist das? · KI-Labor",
+   "ueberschrift": "KI kurz erklärt: Was ist das?",
+   "beschreibung": "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Kurz und ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
    "typ": "seite",
    "datei": "content-alltag.js",
    "bild": "/static/og/standard.png",
@@ -2526,9 +2526,9 @@
        "LearningResource"
       ],
       "@id": "__BASIS__/alltag-ki-kurz#artikel",
-      "headline": "KI in 2 Minuten: Was ist das?",
-      "name": "KI in 2 Minuten: Was ist das?",
-      "description": "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Zwei Minuten, ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
+      "headline": "KI kurz erklärt: Was ist das?",
+      "name": "KI kurz erklärt: Was ist das?",
+      "description": "Was KI ist, wo Sie ihr täglich begegnen und wo sie danebenliegt. Kurz und ohne Fachwörter. Ein Chatbot klingt auch dann sicher, wenn er sich irrt.",
       "url": "__BASIS__/alltag-ki-kurz",
       "mainEntityOfPage": {
        "@type": "WebPage",
@@ -2601,7 +2601,7 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "KI in 2 Minuten: Was ist das?",
+        "name": "KI kurz erklärt: Was ist das?",
         "item": "__BASIS__/alltag-ki-kurz"
        }
       ]
