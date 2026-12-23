@@ -87,3 +87,11 @@ Prüfung der Live-Seite: fünf überlappende Ordnungen (6 Rollen, 4 Stufenpfade,
 3. Anrede je Rolle, Schrift größer, Betrieb-Beispiele nach Branche.
 4. Unterrichtsweg: Phasen, Schüleransicht ohne Lösungen, Klassenlink.
 5. Prüfung mit vier neuen Prüfern, Ziel 8,5.
+
+## Seitenleiste mit Bereichsfarben und Live-Chip (Änderung 23.12.2026)
+- Breite Fenster (ab 961 px): Die fünf Bereiche stehen von Anfang an sichtbar da, jeder zugeklappt. Vorher war die halbe Leiste leer und die Bibliothek hinter einem Klick versteckt.
+  Bis 960 px gilt weiter: höchstens 8 Punkte, "Alle Bereiche" zugeklappt. Wer den Block selbst schaltet, behält seine Wahl, bis die Seite neu lädt.
+- Jeder Bereich hat eine Farbe (`INHALT.menue.bereiche[].farbe`, Werte in `leiste.css`). Sie erscheint an der Kachel, an den Seitenzeichen, im Seitenkopf und im Fortschrittsbalken. Knöpfe und Links bleiben blau.
+- Gruppen und Seiten stehen im offenen Bereich auf einer Kante, ohne Führungslinien. "Ohne Kamera" und die Legende stehen darunter.
+- Unten zeigt der Chip gemessene Werte: 6 Prozessorkerne (`/api/stats` `cpu_kerne`), 32 Felder für die Grafikeinheit, 8 Segmente Speicher. Ohne frische Messung bleibt er dunkel.
+- Der Fortschrittsbalken erscheint erst, wenn eine Seite gelesen ist.

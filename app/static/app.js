@@ -99,8 +99,8 @@
      textContent in <pre><code> kommt (wie md() nie als HTML) und genau so kopiert wird; titel ist die Beschriftung; sudo ist ein Satz mit dem Grund
      und zeigt die Markierung "braucht sudo". Der Knopf "Kopieren" ist mindestens 44 px hoch, nutzt navigator.clipboard und notfalls execCommand;
      die Stile stehen inline in codeBlock() (style.css gehoert anderen). Der Block steht im aufklappbaren Teil des Abschnitts, nach den Absaetzen.
-   MENUE UND STARTSEITE: Das Menue zeigt beim Start nur Suche, "Fuer dich" (INHALT.menue.fuerDich, hoechstens 14 Seiten) und den zugeklappten Block
-     "Alle Bereiche": fuenf Oberbereiche (INHALT.menue.bereiche: Verstehen, Ausprobieren, Schule, Betrieb, Ueber und Sicherheit, aufklappbar, immer nur einer offen) mit den
+   MENUE UND STARTSEITE: Das Menue zeigt beim Start nur Suche, "Fuer dich" (INHALT.menue.fuerDich, hoechstens 14 Seiten) und den Block
+     "Alle Bereiche" (breite Fenster: offen, die fuenf Bereiche selbst zugeklappt; bis 960 px zugeklappt): fuenf Oberbereiche (INHALT.menue.bereiche: Verstehen, Ausprobieren, Schule, Betrieb, Ueber und Sicherheit, aufklappbar, immer nur einer offen) mit den
      bisherigen Bereichen als Gruppen darunter; die Gruppe der aktiven Seite und ihr Oberbereich sind offen. Jede Seite hat genau EINEN Hauptlink (a.nav[data-id]); Seiten aus
      INHALT.menue.zusatz ("Sicherheit") stehen nur dort, weitere Fundorte sind gekennzeichnete Querverweise (INHALT.menue.auchIn, a.nav-quer ohne data-id, "auch in ...").
      Die Suche zeigt weiter eine flache Trefferliste der Gruppen (navEinhaengen). Die Startseite zeigt je Rolle INHALT.startRollen (Ueberschrift, Satz, Bloecke), alles Uebrige liegt unter "Weitere Wege".
@@ -120,7 +120,7 @@
      SPRUNGMARKEN: Seiten mit mehr als 5 Abschnitten oder mehr als 3 Bildschirmen zeigen den aufklappbaren Block "Auf dieser Seite" (nicht im Druck), mit Seitenfeld sprungOffen: true schon aufgeklappt. Seitenfeld bilderImMehr: true legt die Abschnittsbilder unter "Mehr dazu".
      DRUCK: Mehr-dazu-Teile werden gedruckt, Quiz nur mit seite.typ "arbeitsblatt" oder seite.quizDruck, Downloads als Hinweis "Als PDF: Dateiname", Kopf mit oeffentlicher Adresse.
      MENUE MIT ROLLE (Entscheidung 03.12.2026, docs/entscheidung-navigation-lernpfade.md): hoechstens 8 Eintraege: Start, Mein Pfad (n von m, springt zum naechsten
-       offenen Schritt des Rollenpfades, rollenPfad()), die drei Einstiege INHALT.menue.einstiege, "Alle Bereiche" (zugeklappt), "Rolle aendern".
+       offenen Schritt des Rollenpfades, rollenPfad()), die drei Einstiege INHALT.menue.einstiege, "Alle Bereiche" (bis 960 px zugeklappt), "Rolle aendern".
      STARTSEITE MIT ROLLE: Knopf "Weiter: Titel, Schritt n von m" (ohne Fortschritt "Mit Schritt 1 starten"), Schrittliste mit Haken, "Direkt zu" (die drei Einstiege),
        alles Uebrige (Rollenbloecke, Lernpfade, Bereiche, Hinweise) in einem zugeklappten Block #alle-pfade.
      KAPITEL (Schritt 2, Entscheidung A, B, E): Pfade stehen in Kapiteln mit hoechstens 5 Schritten (INHALT.lernpfade[].kapitel, pfadBauen() liefert ids + kap). Anzeige
@@ -386,20 +386,46 @@
     zustandOn(fn) { this._z.add(fn); fn(this.letzte, this.fehl); return () => this._z.delete(fn); },
   };
   const live = {};
+  /* LIVE-BILD DES CHIPS (Seitenleiste und Schaufenster der Startseite): 6 Felder = die CPU-Kerne (Helligkeit = Last je Kern, stats.cpu_kerne),
+     32 Felder = die Grafikeinheit (1024 Rechenkerne, je Feld 32; es leuchten so viele Felder, wie die Auslastung hergibt), 8 Segmente = der Speicher.
+     Nur gemessene Werte: ohne frische Messung bleibt alles dunkel. Rein bildlich (aria-hidden), die Zahlen stehen daneben als Text. */
+  const CHIP_GPU = 32, CHIP_CPU = 6, CHIP_RAM = 8;
+  const chipRang = Array.from({ length: CHIP_GPU }, (_, i) => (i * 13 + 5) % CHIP_GPU);      // feste, verstreute Reihenfolge der Felder
+  function chipBild(klasse) {
+    const felder = (n) => Array.from({ length: n }, () => h("i"));
+    const cpu = felder(CHIP_CPU), gpu = felder(CHIP_GPU), ram = felder(CHIP_RAM);
+    const el = h("span", { class: "chipbild " + (klasse || ""), "aria-hidden": "true" },
+      h("span", { class: "cb-cpu" }, cpu), h("span", { class: "cb-gpu" }, gpu), h("span", { class: "cb-ram" }, ram));
+    const an = (feld, wert) => feld.style.setProperty("--an", Math.max(0, Math.min(1, wert || 0)).toFixed(2));
+    const setzen = (d) => {
+      const da = !!(d && d.frisch), kerne = (da && d.cpu_kerne) || [];
+      cpu.forEach((f, i) => an(f, da ? Math.sqrt((kerne[i] != null ? kerne[i] : d.cpu_pct || 0) / 100) : 0));          // Wurzel: auch kleine Last bleibt sichtbar
+      const hell = da ? (d.gpu_pct || 0) / 100 * CHIP_GPU : 0;
+      gpu.forEach((f, i) => an(f, hell - chipRang[i]));
+      const voll = da && d.ram_max_mb ? d.ram_mb / d.ram_max_mb * CHIP_RAM : 0;
+      ram.forEach((f, i) => an(f, voll - i));
+    };
+    setzen(null);
+    return { el, setzen };
+  }
   function liveBauen() {
-    const bar = (cls) => h("div", { class: "balken " + (cls || "") }, h("i"));
     live.punkt = h("span", { class: "punkt laedt" });
-    live.status = h("span", null, "verbinde…");
-    live.gpu = h("b", null, "–"); live.gpuB = bar();
-    live.ram = h("b", null, "–"); live.ramB = bar();
-    live.w = h("b", null, "–");
-    live.modell = h("div", { class: "modell" }, "kein Modell geladen");
+    live.status = h("span", { class: "live-status" }, "verbinde…");
+    live.chip = chipBild("cb-klein");
+    live.kurz = h("span", { class: "live-kurz", "aria-hidden": "true" });
+    live.cpu = h("b", null, "–"); live.gpu = h("b", null, "–"); live.ram = h("b", null, "–"); live.w = h("b", null, "–"); live.temp = h("b", null, "–");
+    live.modell = h("p", { class: "modell" }, "kein Modell geladen");
+    const zeile = (art, name, zusatz, wert) => h("div", { class: "live-zeile" }, h("dt", null, h("i", { class: "live-farbe " + art, "aria-hidden": "true" }), h("span", null, name, zusatz ? h("small", null, zusatz) : null)), h("dd", null, wert));
     return h("details", { class: "livebox", "aria-live": "off" },
-      h("summary", { class: "kopfz" }, live.punkt, live.status, icon("chevron")),
-      h("div", { class: "mini" }, h("div", { class: "z" }, "Auslastung", live.gpu), live.gpuB),
-      h("div", { class: "mini" }, h("div", { class: "z" }, "Speicher", live.ram), live.ramB),
-      h("div", { class: "mini" }, h("div", { class: "z" }, "Strom", live.w)),
-      live.modell);
+      h("summary", null, h("span", { class: "live-kopf" }, live.punkt, live.status, icon("chevron")), live.chip.el, live.kurz),
+      h("dl", { class: "live-liste" },
+        zeile("lf-cpu", "Prozessor", "6 Kerne", live.cpu),
+        zeile("lf-gpu", "Grafikchip", "je Feld 32 Rechenkerne", live.gpu),
+        zeile("lf-ram", "Speicher", null, live.ram),
+        zeile("", "Strom", null, live.w),
+        zeile("", "Temperatur", null, live.temp)),
+      live.modell,
+      h("a", { class: "live-mehr", href: adresse("hardware") }, "Mehr zum Rechner", icon("chevron")));
   }
   /** EINE Aussage zur Auslastung fuer Seitenleiste, Startseite und Chat (KL.rechner). Quelle ist die Warteschlange des Servers
       (dieselben Zahlen wie /api/warteschlange, kommen mit den Live-Werten): "voll" (alle Plaetze belegt oder jemand wartet), "rechnet"
@@ -427,13 +453,14 @@
   function liveAktualisieren(d) {
     const z = rechnerZustand(d);
     live.status.textContent = !d.frisch ? "Messwerte werden gelesen" : z === "voll" ? "Rechner live, gerade viel los" : z === "vorbereiten" ? "Rechner live, bereitet das Sprachmodell vor" : z === "rechnet" ? "Rechner live, rechnet gerade" : "Rechner live und frei";
-    if (d.gpu_pct != null) { live.gpu.textContent = d.gpu_pct + " %"; live.gpuB.firstChild.style.width = d.gpu_pct + "%"; }
-    if (d.ram_mb != null) {
-      live.ram.textContent = (d.ram_mb / 1024).toFixed(1).replace(".", ",") + " von " + (d.ram_max_mb / 1024).toFixed(1).replace(".", ",") + " GB";
-      live.ramB.firstChild.style.width = (d.ram_mb / d.ram_max_mb * 100) + "%";
-      live.ramB.classList.toggle("warn", d.ram_mb / d.ram_max_mb > 0.9);
-    }
-    if (d.power_w != null) live.w.textContent = String(d.power_w).replace(".", ",") + " W";
+    live.chip.setzen(d);
+    const komma = (v, n) => Number(v).toFixed(n).replace(".", ",");
+    if (d.cpu_pct != null) live.cpu.textContent = d.cpu_pct + " %";
+    if (d.gpu_pct != null) live.gpu.textContent = d.gpu_pct + " %";
+    if (d.ram_mb != null) live.ram.textContent = komma(d.ram_mb / 1024, 1) + " von " + komma(d.ram_max_mb / 1024, 1) + " GB";
+    if (d.power_w != null) live.w.textContent = komma(d.power_w, 1) + " W";
+    if (d.temp_c != null) live.temp.textContent = komma(d.temp_c, 0) + " °C";
+    live.kurz.replaceChildren(...(d.frisch ? [d.power_w != null ? komma(d.power_w, 1) + " W" : null, d.temp_c != null ? komma(d.temp_c, 0) + " °C" : null, d.gpu_pct != null ? "Grafik " + d.gpu_pct + " %" : null].filter(Boolean).map((t) => h("span", null, t)) : []));
     live.modell.textContent = d.modelle_geladen && d.modelle_geladen.length
       ? "Im Speicher: " + d.modelle_geladen.join(", ") : "Kein Modell im Speicher";
   }
@@ -926,6 +953,17 @@
     if (aktuelleId === "start") route(window.scrollY);
   }
   /** Haken im Menue, Gruppenzaehler, Prozent und Balken auf dem Stand halten. */
+  /** Fortschrittsbalken im Menue: gelesene Seiten in der Farbe ihres Bereichs, Anteil = Zahl der Seiten. Ohne gelesene Seite steht der Block nicht da (kein leerer Balken). */
+  function fortschrittFarben() {
+    const el = $(".nav-fortschritt");
+    if (!el) return;
+    const ids = [...gelesen].filter(zaehlbar), farben = ((INHALT.menue || {}).bereiche || []).map((b) => b.farbe);
+    el.classList.toggle("leer", !ids.length);
+    let ab = 0;
+    const teile = farben.map((f) => { const n = ids.filter((id) => bereichVon(id) === f).length; const von = ab; ab += n; return n ? `var(--b-${f}) ${von / ids.length * 100}% ${ab / ids.length * 100}%` : null; }).filter(Boolean);
+    const i = $(".fs-balken i", el);
+    if (i) i.style.background = teile.length ? "linear-gradient(to right," + teile.join(",") + ")" : "";
+  }
   function fortschrittZeigen() {
     const f = fortschritt();
     for (const el of $$(".fs-text")) {
@@ -934,6 +972,7 @@
     }
     for (const b of $$(".fs-balken")) { b.setAttribute("aria-valuenow", String(f.prozent)); const i = $("i", b); if (i) i.style.width = f.prozent + "%"; }
     for (const a of $$(".nav")) { const ok = $(".ok", a); if (ok) ok.hidden = !(gelesen.has(a.dataset.id) && a.dataset.id !== "start"); }
+    fortschrittFarben();
     navPfadAktualisieren();
     document.dispatchEvent(new CustomEvent("kl-fortschritt"));                        // Pfadbalken, Abschlusskarte und Kapitelende zeichnen sich nach dem Stand neu
     for (const gr of navGruppen) {
@@ -1227,6 +1266,19 @@
     const rest = alleSeiten().find((id) => !gelesen.has(id));
     return rest ? { id: rest, art: "rest" } : null;
   }
+  /** Oberbereich (Farbschluessel aus INHALT.menue.bereiche) einer Seite, "" ohne Bereich (Start). Die Farbe traegt Menue, Seitenkopf und Fortschritt (leiste.css). */
+  let bereichKarte = null;
+  function bereichVon(id) {
+    if (!bereichKarte) {
+      bereichKarte = new Map();
+      const M = INHALT.menue || {}, ober = new Map();
+      for (const b of M.bereiche || []) for (const g of b.gruppen) ober.set(g, b);
+      for (const g of INHALT.gruppen) for (const x of g.seiten) if (ober.has(g.name)) bereichKarte.set(x, ober.get(g.name));
+      for (const [g, ids] of Object.entries(M.zusatz || {})) for (const x of ids) if (ober.has(g)) bereichKarte.set(x, ober.get(g));          // Hauptort gewinnt
+    }
+    const b = bereichKarte.get(id);
+    return b ? b.farbe : "";
+  }
   let navGruppen = [], navOber = [];
   function navOberLesen() {
     try { return localStorage.getItem("kl-nav-ober") || ""; } catch (e) { return ""; }
@@ -1275,7 +1327,7 @@
       const n = ob.gruppen.reduce((summe, g) => summe + (parseInt(g.nEl.textContent, 10) || 0), 0);
       ob.nEl.textContent = String(n); ob.nEl.setAttribute("aria-label", n + " Seiten");
     }
-    alle.inhalt.append(...navOber.map((o) => o.sec), ...navGruppen.filter((g) => !g.ober).map((g) => g.sec));
+    alle.inhalt.append(...navOber.map((o) => o.sec), ...navGruppen.filter((g) => !g.ober).map((g) => g.sec), alle.fuss);          // Umschalter und Legende stehen unter den Bereichen
   }
   /* ---- Suche: Volltext ueber alle Seiten, Glossarbegriffe, Suchwoerter (Synonyme) und Vorschlaege bei leerem Treffer */
   const norm = (t) => String(t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
@@ -1762,7 +1814,7 @@
   function navEintrag(id, text) {
     const s = INHALT.seiten[id];
     // Leerzeichen vor dem Zusatz, damit auch der reine Text "Bilder erzeugen in Arbeit" lautet (nicht "Bilder erzeugenbald")
-    const el = h("a", { class: "nav", href: adresse(id), dataset: { id } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel),
+    const el = h("a", { class: "nav", href: adresse(id), dataset: { id, b: bereichVon(id) } }, icon(s.symbol), h("span", { class: "nav-text" }, text || s.nav || s.titel),
       kameraSeiten().has(id) ? h("span", { class: "kam", role: "img", title: kameraTitel(), "aria-label": kameraTitel() }, icon("camera")) : null,
       s.demo && s.typ !== "lektion" ? h("span", { class: "nav-labor", title: "Zum Ausprobieren", "aria-label": "Zum Ausprobieren" }, icon("flask-conical")) : null,
       s.anfaenger ? h("span", { class: "einst", role: "img", title: "Für Einsteiger", "aria-label": "Für Einsteiger" }, icon("smile")) : null,
@@ -1811,7 +1863,9 @@
       if (rp) eintraege.push(navPfadEintrag(rp));
       for (const e of einstiegeFuer(w).slice(0, 3)) eintraege.push(navEintrag(e.id, e.titel).el);
     } else {
-      eintraege.push(navAnker("smile", "Neu hier", "anfangen"), navAnker("briefcase", rechenFeld(() => { const b = pfadAnsicht("beruf"); return b ? b.name + " · " + pfadMinuten(b.ids) : "Für den Betrieb"; }), "entscheider"),
+      eintraege.push(navAnker("smile", "Neu hier", "anfangen"), navAnker("briefcase", [rechenFeld(() => { const b = pfadAnsicht("beruf"); return b ? b.name + " · " + pfadMinuten(b.ids) : "Für den Betrieb"; }, "nav-lang"),
+        // sichtbar kurz: Name links, Minuten rechts in der Zahlenspalte; der volle Satz bleibt fuer Screenreader (nav-lang)
+        h("span", { class: "nav-kurz", "aria-hidden": "true" }, "Für den Betrieb", rechenFeld(() => { const b = pfadAnsicht("beruf"), m = b && /\d+/.exec(pfadMinuten(b.ids)); return m ? m[0] + " Min" : ""; }, "nav-pfad-zahl"))], "entscheider"),
         navAnker("route", "Lernpfade", "lernpfade"), navAnker("user-round", "Rolle wählen", "rollen-zeile"));
     }
     fuerDich.liste.replaceChildren(...eintraege);
@@ -1985,8 +2039,8 @@
     oberListe.forEach((b, i) => {
       const inhalt = h("div", { class: "nav-ober-inhalt", id: "nav-ober-" + i, hidden: true });
       const nEl = h("span", { class: "nav-n" }, "0");
-      const kopf = h("button", { type: "button", class: "navkopf nav-ober-kopf", "aria-expanded": "false", "aria-controls": inhalt.id }, icon(b.symbol), h("span", null, b.name), nEl, icon("chevron"));
-      const ob = { name: b.name, kopf, inhalt, nEl, gruppen: [], offen: false, sec: h("div", { class: "nav-ober" }, h("h3", null, kopf), inhalt) };
+      const kopf = h("button", { type: "button", class: "navkopf nav-ober-kopf", "aria-expanded": "false", "aria-controls": inhalt.id }, h("i", { class: "nav-kachel", "aria-hidden": "true" }, icon(b.symbol)), h("span", null, b.name), nEl, icon("chevron"));
+      const ob = { name: b.name, kopf, inhalt, nEl, gruppen: [], offen: false, sec: h("div", { class: "nav-ober", dataset: { b: b.farbe || "" } }, h("h3", null, kopf), inhalt) };
       for (const gname of b.gruppen) {
         if (!alleGruppen.has(gname) || gebaut.has(gname)) continue;
         bauen(gname, alleGruppen.get(gname), nr++); gebaut.add(gname);
@@ -2009,9 +2063,9 @@
     // Legende der kleinen Merkmal-Symbole hinter den Menuepunkten (sonst nur als Tooltip lesbar)
     const legende = h("p", { class: "nav-legende" },
       h("span", null, icon("camera"), "Kamera nötig"), h("span", null, icon("flask-conical"), "Zum Ausprobieren"), h("span", null, icon("smile"), "Für Einsteiger"));
-    const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true }, ohneKameraSchalter("nav-filter"), legende);
-    alle = { kopf, inhalt, offen: false, sec: h("div", { class: "navgruppe nav-alle-block" }, h("h2", null, kopf), inhalt) };
-    kopf.addEventListener("click", () => alleOeffnen(kopf.getAttribute("aria-expanded") !== "true"));
+    const inhalt = h("div", { class: "nav-alle-inhalt", id: "nav-alle-inhalt", hidden: true });
+    alle = { kopf, inhalt, offen: false, wahl: null, fuss: h("div", { class: "nav-anzeige" }, ohneKameraSchalter("nav-filter"), legende), sec: h("div", { class: "navgruppe nav-alle-block" }, h("h2", null, kopf), inhalt) };
+    kopf.addEventListener("click", () => { alle.wahl = kopf.getAttribute("aria-expanded") !== "true"; alleOeffnen(alle.wahl); });
     navEinhaengen(null);
     nav.append(fuerDich.sec, alle.sec, h("p", { id: "nav-leer", class: "nav-leer", hidden: true }, "Keine Seite gefunden."));
     const f = document.createDocumentFragment();
@@ -2051,7 +2105,9 @@
     });
     const suche = $("#nav-suche");
     const sucht = !!(suche && suche.value.trim());
-    if (id === "start") alleOeffnen(false);
+    document.documentElement.dataset.bereich = id ? bereichVon(id) : "";
+    // Breite Fenster haben Platz: die fuenf Bereiche stehen dort von Anfang an da (zugeklappt), am Handy bleibt der Block zu. Wer ihn selbst schaltet, behaelt seine Wahl.
+    if (id === "start") alleOeffnen(alle && alle.wahl != null ? alle.wahl : !schmal.matches, false);
     else if (id && fuerDich && !fuerDich.liste.querySelector('a.nav[data-id="' + id + '"]') && navGruppen.some((g) => g.eintraege.some((x) => x.id === id)) && !sucht) alleOeffnen(true);
     for (const gr of navGruppen) {
       if (gr.eintraege.some((x) => x.id === id) && !sucht && id !== "start" && alle && !alle.inhalt.hidden) gruppeOeffnen(gr, true, false, true);
@@ -2974,7 +3030,7 @@
     function starten() { lauf = true; knopfSync(); cancelAnimationFrame(raf); raf = requestAnimationFrame(takt); }
     function stopp() { lauf = false; cancelAnimationFrame(raf); raf = 0; knopfSync(); }
     // Anfassen: Maus oder Touch ziehen den Ring, Pfeiltasten schieben ihn; beides haelt die Bewegung an
-    const aufFeld = (e) => { const r = svg.getBoundingClientRect(); x = Math.min(SF_B - 8, Math.max(8, (e.clientX - r.left) / r.width * SF_B)); y = Math.min(SF_H - 8, Math.max(8, (e.clientY - r.top) / r.height * SF_H)); zeigen(); };
+    const aufFeld = (e) => { const m = svg.getScreenCTM(); if (!m) return; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); x = Math.min(SF_B - 8, Math.max(8, q.x)); y = Math.min(SF_H - 8, Math.max(8, q.y)); zeigen(); };
     svg.addEventListener("pointerdown", (e) => { stopp(); handlauf = true; try { svg.setPointerCapture(e.pointerId); } catch (err) { /* ohne Capture reicht move */ } aufFeld(e); });
     svg.addEventListener("pointermove", (e) => { if (handlauf) aufFeld(e); });
     svg.addEventListener("pointerup", () => { handlauf = false; });
@@ -3004,9 +3060,12 @@
     };
     werteZeigen(null);
     montiert.push({ destroy: stats.on(werteZeigen) });
+    const bild = chipBild("cb-gross");
+    montiert.push({ destroy: stats.on(bild.setzen) });
     const rechner = h("div", { class: "sf-rechner" },
       h("h2", { id: "sf-rechner" }, icon("cpu"), "Die Sprachmodelle rechnen auf einem Jetson im Labor."),
-      h("p", { class: "sf-lead" }, "Das meldet der Rechner gerade:"),
+      h("p", { class: "sf-lead" }, "Das meldet der Rechner gerade. Je mehr Felder leuchten, desto mehr rechnet er."),
+      bild.el, h("p", { class: "cb-legende" }, "Orange: 6 Prozessorkerne. Grün: Grafikchip, je Feld 32 Rechenkerne. Blau: Speicher."),
       werte, chip,
       h("a", { class: "textlink", href: adresse("hardware") }, "Mehr zum Rechner", icon("chevron")));
     zeigen(); knopfSync();

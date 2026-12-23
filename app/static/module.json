@@ -17,7 +17,8 @@
     "laien.css",
     "echtoderki.css",
     "demo-bildschutz.css",
-    "klasse.css"
+    "klasse.css",
+    "leiste.css"
   ],
   "content": [
     "content-sprache.js",

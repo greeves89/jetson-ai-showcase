@@ -1,0 +1,181 @@
+/* Seitenleiste, Bereichsfarben und Live-Bild des Chips.
+   Fuenf Bereiche haben je eine Farbe (INHALT.menue.bereiche[].farbe). Sie steht im Menue, im Seitenkopf und im Fortschritt und sagt, wo man ist; Knoepfe und Links bleiben blau.
+   --b-<name>: Fuellung (weisse Zeichen darauf mind. 5,4:1). --bt-<name>: dieselbe Farbe als Zeichen und Schrift auf dem Grund der Seite (hell und dunkel mind. 4,5:1). */
+:root{
+  --b-verstehen:#5b55d6;--b-ausprobieren:#b24a00;--b-schule:#1a7a3a;--b-betrieb:#0066cc;--b-sicherheit:#56616d;
+  --bt-verstehen:#5049c9;--bt-ausprobieren:#a34300;--bt-schule:#166c32;--bt-betrieb:#005bb8;--bt-sicherheit:#4d5762;
+  --chip-grund:#16181d;--chip-aus:rgba(255,255,255,.1);--chip-rand:rgba(255,255,255,.09);
+  --chip-cpu:#ffb340;--chip-gpu:#3ddc84;--chip-ram:#6cb8ff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bt-verstehen:#aaa6ff;--bt-ausprobieren:#ffab66;--bt-schule:#5fd985;--bt-betrieb:#6cb8ff;--bt-sicherheit:#b6c0cb;
+  --chip-grund:#0b0c0f;--chip-aus:rgba(255,255,255,.11);--chip-rand:rgba(255,255,255,.14);
+}}
+[data-b=verstehen],[data-bereich=verstehen]{--b:var(--b-verstehen);--bt:var(--bt-verstehen)}
+[data-b=ausprobieren],[data-bereich=ausprobieren]{--b:var(--b-ausprobieren);--bt:var(--bt-ausprobieren)}
+[data-b=schule],[data-bereich=schule]{--b:var(--b-schule);--bt:var(--bt-schule)}
+[data-b=betrieb],[data-bereich=betrieb]{--b:var(--b-betrieb);--bt:var(--bt-betrieb)}
+[data-b=sicherheit],[data-bereich=sicherheit]{--b:var(--b-sicherheit);--bt:var(--bt-sicherheit)}
+
+/* Die Farbe der offenen Seite (html[data-bereich]) gilt im Inhalt; in der Leiste bringt jede Zeile ihre eigene mit */
+.seite{--b:initial;--bt:initial}
+
+/* ---------- Geruest der Leiste ---------- */
+@media(min-width:961px){
+  .shell{grid-template-columns:312px minmax(0,1fr)}
+  .seite{padding:16px 10px 10px;gap:10px}
+  .marke{padding:0 8px 4px}
+}
+.marke .logo{border-radius:11px;background:var(--chip-grund);color:var(--chip-gpu)}
+
+/* Suche: helles Feld mit feinem Rand, Lupe und Text auf einer Linie */
+.seite .navsuche svg.ic{top:50%;transform:translateY(-50%)}
+.seite .navsuche input[type=search]{background:var(--flaeche)}
+@media(min-width:961px){
+  .seite .navsuche{padding:0 2px}
+  .seite .navsuche input[type=search]{height:40px;min-height:40px;border-radius:12px}
+  .seite .navsuche svg.ic{left:14px}
+  .seite .such-kuerzel{top:50%;right:12px;transform:translateY(-50%);border-color:transparent;background:var(--fuell)}
+}
+
+/* ---------- Zeilen: ein Raster fuer alles. Zeichen 28 px, Text, Zahlenspalte rechts ---------- */
+.seite .nav{gap:10px;min-height:36px;padding:4px 10px;border-radius:11px}
+.seite .nav>svg.ic:first-child{width:20px;height:20px;margin:0 4px;color:var(--bt,var(--akzent))}
+.seite .nav .nav-text{min-width:0}
+.seite .nav[aria-current=page]{background:color-mix(in srgb,var(--b,var(--akzent-fl)) 14%,transparent);color:var(--text)}
+@media (prefers-color-scheme:dark){.seite .nav[aria-current=page]{background:color-mix(in srgb,var(--bt,var(--akzent)) 24%,transparent)}}
+.seite .nav[aria-current=page]>svg.ic:first-child{stroke-width:2.3}
+.seite .nav-titel{padding:6px 12px 4px;color:var(--leise)}
+.seite .nav-fuerdich{margin-top:0}
+.seite .nav-pfad .nav-text,.seite .nav-kurz{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%}
+.seite .nav-pfad-zahl,.seite .navkopf .nav-n{font-size:.875rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--leise)}
+.nav-lang{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Merkmale hinter dem Namen: leise und klein, die Farbe gehoert dem Bereich */
+.seite .nav :is(.kam,.nav-labor,.einst){margin-left:0;color:var(--leise);opacity:1}
+.seite .nav :is(.kam,.nav-labor,.einst) svg.ic{width:14px;height:14px;color:inherit}
+.seite .nav .ok{margin-left:0;background:none;color:var(--bt,var(--gruen))}
+.seite .nav .ok svg{width:15px;height:15px;stroke-width:2.8;color:inherit}
+
+/* Fortschritt: nur wenn es einen gibt */
+.seite .nav-fortschritt{margin:0 2px 8px;padding:4px 10px 8px;background:none;flex-direction:column;align-items:stretch;gap:6px}
+.nav-fortschritt.leer{display:none}
+.seite .nav-fortschritt .fs-text{font-weight:500;color:var(--leise)}
+.seite .nav-fortschritt .fs-balken{flex:none;height:6px}
+
+/* ---------- Bereiche: farbige Kachel, offen eine getoente Flaeche. Gruppen und Seiten stehen darin auf EINER Kante, ohne Fuehrungslinien ---------- */
+.seite .nav-alle-block{margin-top:6px}
+.seite .nav-alle{min-height:32px;padding:4px 12px;font-size:.875rem;font-weight:600;color:var(--leise)}
+.seite .nav-alle:hover{color:var(--text)}
+.seite .nav-alle-inhalt{padding-left:0}
+.seite .nav-ober{margin-top:0;border-radius:14px;transition:background .3s var(--feder)}
+.seite .nav-ober:has(>h3>[aria-expanded=true]){background:color-mix(in srgb,var(--b) 7%,transparent);margin-block:4px}
+@media (prefers-color-scheme:dark){.seite .nav-ober:has(>h3>[aria-expanded=true]){background:color-mix(in srgb,var(--bt) 11%,transparent)}}
+.seite .nav-alle-inhalt .nav-ober-kopf{gap:10px;min-height:40px;padding:4px 10px;border-radius:14px;font-size:.9375rem;font-weight:600;letter-spacing:-.016em}
+.seite .nav-ober-kopf:hover{background:var(--fuell)}
+.seite .nav-ober-kopf[aria-expanded=true]:hover{background:none}
+.seite .nav-alle-inhalt .nav-ober-kopf[aria-expanded=true]{color:var(--text);font-weight:700}
+.nav-kachel{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--b);color:#fff}
+.seite .navkopf .nav-kachel svg.ic{width:17px;height:17px;stroke-width:2;transform:none}
+.seite .nav-ober-inhalt{margin:0;padding:0 4px 6px;border:0}
+.seite .nav-ober-inhalt .navkopf{min-height:34px;padding:4px 6px 4px 12px;border-radius:10px;font-size:.875rem;font-weight:600;color:var(--text)}
+.seite .nav-ober-inhalt .navkopf:hover{background:var(--fuell)}
+.seite .nav-ober-inhalt .navkopf[aria-expanded=true]{color:var(--bt)}
+.seite .nav-ober-inhalt .navliste{margin:0 0 6px;padding:0;border:0}
+.seite .nav-ober-inhalt .nav{padding:4px 6px;min-height:36px}
+.seite .nav-ober-inhalt .nav-unter{padding:2px 12px;letter-spacing:0;font-weight:500}
+.seite .navkopf>svg.ic:last-child{color:var(--leise)}
+.seite .navkopf .gr-zahl{margin-left:6px;font-weight:500;color:var(--leise)}
+@media (pointer:coarse),(max-width:960px){
+  .seite .nav,.seite .nav-ober-inhalt .nav,.seite .nav-ober-inhalt .navkopf,.seite .nav-alle,.seite .nav-alle-inhalt .nav-ober-kopf{min-height:44px}
+}
+/* Umschalter und Legende: Fussnote unter den Bereichen */
+.nav-anzeige{margin-top:4px}
+.seite .nav-filter{margin:0;min-height:40px;padding:4px 10px;background:none;box-shadow:none}
+.seite .nav-filter:hover{background:var(--fuell)}
+.seite .nav-filter svg.ic{width:18px;height:18px;margin:0 5px;color:var(--leise)}
+.seite .nav-filter .ok-text{font-size:.9375rem;font-weight:400}
+.seite .nav-legende{margin:0;padding:2px 12px;gap:0 14px}
+@media(min-width:961px){.seite .navscroll{padding-bottom:28px}}
+@media (pointer:coarse),(max-width:960px){.seite .nav-filter{min-height:44px}}
+
+/* ---------- Live-Bild des Chips ---------- */
+.chipbild{--luecke:3px;display:grid;grid-template-columns:3fr 8fr;gap:8px 10px;padding:10px;border-radius:12px;background:var(--chip-grund);box-shadow:inset 0 0 0 1px var(--chip-rand)}
+.chipbild>span{display:grid;gap:var(--luecke)}
+.cb-cpu{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);--an-farbe:var(--chip-cpu)}
+.cb-gpu{grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr);--an-farbe:var(--chip-gpu)}
+.cb-ram{grid-column:1/-1;grid-template-columns:repeat(8,1fr);--an-farbe:var(--chip-ram)}
+.chipbild i{--an:0;position:relative;display:block;height:9px;border-radius:2.5px;background:var(--chip-aus);overflow:hidden}
+.chipbild i::after{content:"";position:absolute;inset:0;background:var(--an-farbe);opacity:var(--an);transition:opacity .7s var(--feder)}
+.cb-cpu i{height:auto;min-height:13px}
+.cb-ram i{height:4px;border-radius:2px}
+.cb-ram i::after{opacity:1;transform:scaleX(var(--an));transform-origin:left;transition:transform .7s var(--feder)}
+.cb-gross{--luecke:5px;gap:12px 16px;padding:18px;border-radius:20px;margin:4px 0 0}
+.cb-gross i{height:20px;border-radius:5px}
+.cb-gross .cb-cpu i{height:auto}
+.cb-gross .cb-ram i{height:7px;border-radius:3.5px}
+.cb-legende{margin:10px 0 18px;font-size:.875rem;line-height:1.4;color:var(--leise)}
+@media (prefers-reduced-motion:reduce){.chipbild i::after,.cb-ram i::after{transition:none}}
+@media (forced-colors:active){.chipbild{forced-color-adjust:none}}
+
+/* Kasten "Rechner live" unten in der Leiste: Zustand, Chip, drei Werte; aufgeklappt die Zahlen mit Farbschluessel */
+.livebox{flex:none;margin:0;padding:0;border-radius:16px;background:var(--fuell);font-size:.875rem;overflow:hidden auto;max-height:62%}
+.livebox>summary{display:flex;flex-direction:column;gap:8px;padding:10px;cursor:pointer;list-style:none;border-radius:16px}
+.livebox>summary::-webkit-details-marker{display:none}
+.live-kopf{display:flex;align-items:center;gap:9px;min-height:22px;padding:0 4px;font-weight:600;line-height:1.3;color:var(--text)}
+.live-kopf svg.ic{margin-left:auto;width:14px;height:14px;color:var(--leise);transition:transform .25s var(--feder)}
+.livebox[open] .live-kopf svg.ic{transform:rotate(90deg)}
+.live-kurz{display:flex;justify-content:space-between;gap:8px;padding:0 4px;font-variant-numeric:tabular-nums;color:var(--leise)}
+.live-kurz:empty,.livebox[open] .live-kurz{display:none}
+.live-liste{margin:0;padding:2px 14px 0}
+.live-zeile{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0}
+.live-zeile dt{display:flex;align-items:baseline;gap:8px;min-width:0;color:var(--text)}
+.live-zeile dt small{display:block;font-size:.875rem;color:var(--leise)}
+.live-zeile dd{margin:0;white-space:nowrap}
+.live-zeile dd b{font-weight:600;font-variant-numeric:tabular-nums}
+.live-farbe{flex:none;width:9px;height:9px;border-radius:2.5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.live-farbe:not(.lf-cpu):not(.lf-gpu):not(.lf-ram){visibility:hidden}
+.lf-cpu{background:var(--chip-cpu)}.lf-gpu{background:var(--chip-gpu)}.lf-ram{background:var(--chip-ram)}
+.livebox .modell{margin:6px 14px 0;color:var(--leise);line-height:1.35;overflow-wrap:anywhere}
+.live-mehr{display:inline-flex;align-items:center;gap:4px;min-height:36px;margin:2px 14px 8px;font-weight:600}
+.live-mehr svg.ic{width:13px;height:13px;stroke-width:2.4}
+/* Niedrige Fenster: Der Platz gehoert dem Menue, der Chip erscheint erst aufgeklappt */
+@media(max-height:760px){.livebox:not([open]) :is(.chipbild,.live-kurz){display:none}}
+@media(max-width:960px){.livebox{display:none}}
+
+/* ---------- Bereichsfarbe im Seitenkopf ---------- */
+.hero .ueber{color:var(--bt,var(--leise))}
+.hero .ueber .ueber-trenner,.hero .ueber .lz-kopf,.hero .ueber .lz{color:var(--leise)}
+.block>h2 svg.ic{color:var(--bt,var(--akzent))}
+
+/* ---------- Startseite ohne Rolle ---------- */
+.start-ohne .hero>.ueber{display:none}      /* der Name steht schon in der Leiste */
+.start-ohne .rollen-chip{min-height:52px;padding:8px 18px;border-radius:16px;background:var(--flaeche);font-weight:600}
+.start-ohne .rollen-chip .ic{width:22px;height:22px}
+.start-ohne .rollen-chip:hover{background:color-mix(in srgb,var(--akzent) 9%,var(--flaeche));color:var(--text)}
+.start .schaufenster{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp)}
+@media(min-width:861px){.start .sf-feld{flex:1 1 auto;min-height:0;max-height:none}.start .sf-satz{min-height:0}}      /* das Spielfeld fuellt die Hoehe, beide Seiten schliessen unten ab */
+.sf-rechner{justify-content:flex-start;padding:var(--sp);border-radius:var(--r);background:var(--flaeche)}
+@media(max-width:860px){.start .schaufenster{grid-template-columns:minmax(0,1fr)}.sf-rechner{padding:var(--sp)}}
+/* Drei Einstiege als eine gruppierte Liste statt drei gleicher Karten: Zeichen, Titel und Satz, Zeit, Knopf */
+.einstiege .karten{display:block;border-radius:var(--r);background:var(--flaeche);overflow:hidden}
+.einstiege .karte{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:16px;row-gap:2px;align-items:center;padding:18px var(--sp);border-radius:0;background:none}
+.einstiege .karte + .karte{box-shadow:0 -1px 0 var(--linie2)}
+.einstiege .karte-kicker{grid-row:1/3;overflow:visible}
+.einstiege .karte-kicker span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.einstiege .karte-kicker svg.ic{box-sizing:border-box;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--b);color:#fff}
+.einstiege .karte:nth-child(1){--b:var(--b-verstehen)}
+.einstiege .karte:nth-child(2){--b:var(--b-betrieb)}
+.einstiege .karte:nth-child(3){--b:var(--b-schule)}
+.einstiege .karte-titel{align-self:end;font-size:1.1875rem}
+.einstiege .karte-text{align-self:start;grid-column:2}
+.einstiege .karte-fuss{grid-column:3;grid-row:1/3;flex-direction:row;align-items:center;gap:20px;margin:0;padding:0}
+.einstiege .karte-fuss .btn{min-width:164px;justify-content:space-between}
+@media(max-width:760px){
+  .einstiege .karte{grid-template-columns:44px minmax(0,1fr);padding:18px 16px}
+  .einstiege .karte-fuss{grid-column:2;grid-row:3;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-top:8px}
+  .einstiege .karte-fuss .btn{min-width:0}
+}
+/* Drei Hinweise: ruhiger Text am Seitenende, keine Karten */
+.start-ohne>.start-fuss .hinweis{background:none;padding:0;gap:12px}
+.start-ohne>.start-fuss .hinweis svg.ic{color:var(--leise)}
+@media print{.chipbild,.cb-legende{display:none!important}}
