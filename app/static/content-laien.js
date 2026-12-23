@@ -635,7 +635,7 @@ INHALT.kameraSeiten = ["gesicht", "hand-gesicht", "bild-schuetzen", "text-lesen"
 /* Menü und Startseite je Rolle (gelesen von app.js, nur Darstellung im Browser).
    menue.fuerDich     je Rolle höchstens zwölf Seiten (meist sechs): der Block "Für dich" im Menü, aufgeklappt.
    menue.reihenfolge  je Rolle die Gruppen, die in der Suche vor den übrigen stehen (rollenGewicht in app.js); die Reihenfolge im Menü ist für alle gleich (menue.bereiche).
-   menue.bereiche     die fünf Oberbereiche des zugeklappten Blocks "Alle Bereiche": {name, symbol, satz, gruppen: [Gruppennamen aus INHALT.gruppen oder menue.zusatz]}. Jede Gruppe steht in genau einem Oberbereich.
+   menue.bereiche     die fünf Oberbereiche des zugeklappten Blocks "Alle Bereiche": {name, farbe (Schluessel der Bereichsfarbe, leiste.css [data-b]), symbol, satz, gruppen: [Gruppennamen aus INHALT.gruppen oder menue.zusatz]}. Jede Gruppe steht in genau einem Oberbereich.
    menue.zusatz       Gruppen, die es nur im Menü gibt (Name: [Seiten-IDs]). Ihre Seiten haben HIER ihren Hauptort und stehen in ihrer Gruppe aus INHALT.gruppen nicht noch einmal im Menü.
    menue.auchIn       Querverweise: {Gruppenname: [Seiten-ID oder "pfad:<Lernpfad-ID>"]}. Ein gekennzeichneter Eintrag ("auch in …") ohne zweiten Seitenlink; die Seite zählt nur an ihrem Hauptort.
    menue.einstiege    je Rolle genau drei Einstiege {id, titel, satz}: "Direkt zu" auf der Startseite und die drei Einträge in der Seitenleiste (Entscheidung 03.12.2026, Tabelle D).
@@ -680,11 +680,11 @@ INHALT.menue = {
     eltern: ["Medienkompetenz", "Für die Schule", "Grundlagen"],
   },
   bereiche: [
-    {name: "Verstehen", symbol: "lightbulb", gruppen: ["KI im Alltag in 15 Minuten", "Grundlagen", "Wissen und RAG", "Agenten", "Daten und Prognosen"]},
-    {name: "Ausprobieren", symbol: "flask-conical", gruppen: ["Experimente", "Sehen", "Sprache"]},
-    {name: "Schule", symbol: "graduation-cap", gruppen: ["Für die Schule", "Medienkompetenz"]},
-    {name: "Betrieb", symbol: "briefcase", gruppen: ["KI im Betrieb", "Business-Use-Cases"]},
-    {name: "Über und Sicherheit", symbol: "shield-check", gruppen: ["Sicherheit", "Der Rechner dahinter"]},
+    {name: "Verstehen", farbe: "verstehen", symbol: "lightbulb", gruppen: ["KI im Alltag in 15 Minuten", "Grundlagen", "Wissen und RAG", "Agenten", "Daten und Prognosen"]},
+    {name: "Ausprobieren", farbe: "ausprobieren", symbol: "flask-conical", gruppen: ["Experimente", "Sehen", "Sprache"]},
+    {name: "Schule", farbe: "schule", symbol: "graduation-cap", gruppen: ["Für die Schule", "Medienkompetenz"]},
+    {name: "Betrieb", farbe: "betrieb", symbol: "briefcase", gruppen: ["KI im Betrieb", "Business-Use-Cases"]},
+    {name: "Über und Sicherheit", farbe: "sicherheit", symbol: "shield-check", gruppen: ["Sicherheit", "Der Rechner dahinter"]},
   ],
   zusatz: {
     Sicherheit: ["sicherheit-einfach", "datenschutz-im-alltag", "recht", "agenten-sicherheit"],

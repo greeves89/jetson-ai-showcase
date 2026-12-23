@@ -166,7 +166,7 @@ const strom = (page, warteMs, wortMs) => page.addInitScript(([w, m]) => {
   await page.fill("#nav-suche", "");
   await page.waitForTimeout(300);
   const leer = await page.evaluate(() => ({ chip: [...document.querySelectorAll("#nav-liste .fs")].some((e) => e.getClientRects().length > 0), sucht: document.querySelector("#nav-liste").classList.contains("sucht") }));
-  pruefe(leer.chip && !leer.sucht, "ohne Suchwort ist der Fortschritts-Chip wieder da");
+  pruefe(!leer.chip && !leer.sucht, "ohne Suchwort ist das Menü wieder normal, ohne gelesene Seite steht kein leerer Fortschrittsbalken da");
   // Tippfehler: nur "Meintest du", keine Zeile "keine Treffer" ueber den Treffern
   await page.fill("#nav-suche", "Datenschtz");
   await page.waitForTimeout(500);

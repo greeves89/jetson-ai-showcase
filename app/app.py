@@ -380,6 +380,7 @@ def _parse_tegrastats(z):
     if m:
         kerne = [int(x) for x in re.findall(r"(\d+)%@", m.group(1))]
         d["cpu_pct"] = round(sum(kerne) / len(kerne)) if kerne else 0
+        d["cpu_kerne"] = kerne          # je Kern in Prozent, fuer das Live-Bild des Chips (app.js chipBild)
     m = re.search(r"tj@([\d.]+)C", z) or re.search(r"gpu@([\d.]+)C", z)
     if m:
         d["temp_c"] = round(float(m.group(1)), 1)

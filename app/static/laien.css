@@ -452,12 +452,6 @@ html[data-mathe=aus] .mathe{display:none}
 .nav-alle-inhalt[hidden]{display:none}
 .nav-alle-inhalt{padding-left:6px}
 .nav-alle-inhalt .navgruppe{margin-top:0}
-.livebox{padding:0}
-.livebox>summary{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;font-weight:600;color:var(--text);cursor:pointer;list-style:none}
-.livebox>summary::-webkit-details-marker{display:none}
-.livebox>summary svg.ic{margin-left:auto;width:14px;height:14px;color:var(--leise);transition:transform .25s var(--feder)}
-.livebox[open]>summary svg.ic{transform:rotate(90deg)}
-.livebox>:not(summary){margin-left:12px;margin-right:12px}
 .livebox[open]{padding-bottom:12px}
 
 /* Links im Text: [Text](Adresse) */
@@ -867,7 +861,6 @@ html[data-lesemodus=ausfuehrlich] .alles-auf{display:none}
 /* ---------- Menue aufgeraeumt: Bereiche als Ueberschriften, Seiten eingerueckt mit Fuehrungslinie, Labor-Zeichen, Zurueck/Weiter im Bereich ---------- */
 .nav-alle-inhalt .navkopf{font-size:.875rem;font-weight:700;letter-spacing:0;color:var(--text)}
 .nav-alle-inhalt .navkopf[aria-expanded=true]{color:var(--akzent)}
-.nav-alle-inhalt .navliste{margin:2px 0 6px 14px;padding-left:6px;border-left:2px solid var(--fuell)}
 .nav .nav-text{flex:1 1 auto}
 .nav .nav-labor{margin-left:6px;flex:none;display:inline-flex;color:var(--akzent);opacity:.85}
 .nav .nav-labor svg.ic{width:14px;height:14px}
@@ -1248,12 +1241,8 @@ details.fuer-admins .fuer-admins-in{padding:0 16px 12px;overflow-wrap:anywhere}
 .nav-ober h3,.navgruppe h4{margin:0;padding:0}
 .nav-alle-inhalt .nav-ober-kopf{justify-content:flex-start;gap:8px;min-height:40px;font-size:.9375rem;font-weight:700;color:var(--text)}
 .nav-alle-inhalt .nav-ober-kopf[aria-expanded=true]{color:var(--akzent)}
-.nav-ober-kopf>svg:first-child{width:16px;height:16px;flex:none}
-.navkopf.nav-ober-kopf[aria-expanded=true]>svg:first-child{transform:none}
 .nav-ober-kopf>span:not(.nav-n){flex:0 1 auto;min-width:0}
-.nav-ober-inhalt{margin:2px 0 8px 12px;padding-left:4px;border-left:2px solid var(--fuell)}
 .nav-ober-inhalt .navkopf{font-size:.875rem;font-weight:600}
-.nav-alle-inhalt .nav-ober-inhalt .navliste{margin-left:8px}
 @media (pointer:coarse),(max-width:900px){.nav-alle-inhalt .nav-ober-kopf{min-height:44px}}
 /* Querverweis: gleiche Zeile wie ein Seitenlink, aber als Verweis gekennzeichnet (Pfeil, "auch in ...") */
 .nav-quer>svg{color:var(--leise)}

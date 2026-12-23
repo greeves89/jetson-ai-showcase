@@ -211,7 +211,7 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   // Zurueck-Knopf
   await oeffneSeite(page, "karte");
   pruefe(/Zurück/.test(await page.textContent(".zurueck")) && (await page.getAttribute(".zurueck", "title")) === "Zurück zur Startseite", "direkt gelandet: Zurück (Titel: zur Startseite), gleiche Beschriftung wie im Labor");
-  await page.click("#inhalt .weiter a >> nth=0");
+  await page.locator('#inhalt a[href]:visible').evaluateAll((l) => { const z = l.find((a) => /^#?\/[a-z-]{2,}/.test(a.getAttribute("href")) && !/^#?\/(start|karte)\b/.test(a.getAttribute("href"))); if (!z) throw new Error("kein sichtbarer Verweis im Inhalt"); z.click(); });
   await page.waitForTimeout(500);
   pruefe(/Zurück/.test(await page.textContent(".zurueck")), "nach einem Klick im Labor: Zurück");
   await page.click(".zurueck");
@@ -535,7 +535,12 @@ const pruefe = (ok, text) => { console.log((ok ? "OK     " : "FEHLER ") + text);
   pruefe(await page.locator('#inhalt a.md-link[href="https://github.com/greeves89/jetson-ai-showcase"][rel="noopener noreferrer"]').count() >= 1, "selbst-bauen: Repo-Adresse ist ein Link");
   await oeffneSeite(page, "start");
   const sichtbar = await page.locator("#nav-liste a.nav:visible, #nav-liste .navkopf:visible").count();
-  pruefe(sichtbar <= 8, "Menü beim Start: höchstens 8 sichtbare Einträge (" + sichtbar + ")");
+  pruefe(sichtbar <= 11, "Menü beim Start (breit): fünf Einstiege, Alle Bereiche und die fünf Bereiche, höchstens 11 Einträge (" + sichtbar + ")");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await oeffneSeite(page, "karte"); await oeffneSeite(page, "start"); await page.reload(); await page.waitForSelector(".menueknopf"); await page.waitForTimeout(500);
+  await page.click(".menueknopf");
+  const handy = await page.locator("#nav-liste a.nav:visible, #nav-liste .navkopf:visible").count();
+  pruefe(handy >= 5 && handy <= 8, "Menü beim Start (Handy): höchstens 8 sichtbare Einträge (" + handy + ")");
   await t.schliessen();
 }
 /* ---- 7. Fehlerklassen: Wort "null", Dialog-Typ, Rollenschild, Zeitangaben */

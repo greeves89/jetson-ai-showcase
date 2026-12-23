@@ -91,19 +91,13 @@ code{font-family:var(--mono);font-size:.88em;background:var(--flaeche2);padding:
 .nav .ok svg{width:11px;height:11px;stroke-width:3;color:var(--gruen)}
 .nav .ok[hidden]{display:none}
 .nav-leer{margin:16px 8px;font-size:.9375rem;color:var(--leise)}
-.livebox{flex:none;margin:0 4px;padding:12px 16px;border-radius:16px;background:var(--fuell);font-size:.875rem}
-.livebox .kopfz{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.875rem;color:var(--text)}
 .punkt{width:8px;height:8px;border-radius:50%;background:var(--gruen);box-shadow:0 0 0 3px color-mix(in srgb,var(--gruen) 25%,transparent);flex:none}
 .punkt.laedt{background:var(--leise);box-shadow:0 0 0 3px color-mix(in srgb,var(--leise) 25%,transparent)}
 .punkt.last{background:var(--orange);box-shadow:0 0 0 3px color-mix(in srgb,var(--orange) 25%,transparent)}
 .punkt.aus{background:var(--rot);box-shadow:0 0 0 3px color-mix(in srgb,var(--rot) 25%,transparent)}
-.mini{margin-top:8px}
-.mini .z{display:flex;justify-content:space-between;color:var(--leise);font-size:.875rem}
-.mini .z b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
 .balken{height:6px;border-radius:3px;background:var(--flaeche3);box-shadow:inset 0 0 0 1px var(--rand-bedien);margin-top:4px;overflow:hidden}
 .balken>i{display:block;height:100%;width:0;background:var(--akzent-fl);border-radius:3px;transition:width .5s var(--feder)}
 .balken.gruen>i{background:var(--gruen)}.balken.warn>i{background:var(--rot)}
-.livebox .modell{margin-top:8px;color:var(--leise);font-size:.875rem;line-height:1.35}
 
 .haupt{min-width:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 main{min-width:0;padding:calc(var(--leiste) + 16px) clamp(24px,5vw,72px) 96px;outline:none;flex:1 0 auto;overflow-anchor:none}
